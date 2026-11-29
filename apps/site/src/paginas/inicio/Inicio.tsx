@@ -1,11 +1,10 @@
 // Página inicial (index.html), em React com o DS (D-053, lote S3). Mesmos textos, endereço, cabeça, formulário
 // "Notificar lançamento" e eventos de medição. Peças do DS em cada seção: ver docs/engineering/SITE_REACT.md, seção 6c.
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import { Bell, CircleCheck, Handshake, Users } from "lucide-react";
 import { AvisoProjeto } from "@/components/ui/aviso-projeto";
-import { BotaoDeEnvio, type EstadoDoEnvio } from "@/components/ui/botao-de-envio";
 import { linkWhatsApp } from "@/components/ui/botao-whatsapp";
-import { CampoDeEmail } from "@/components/ui/campo-de-email";
+import { CampoComBotao, type EstadoDoCampoComBotao } from "@/components/ui/campo-com-botao";
 import { CardDeArtigo } from "@/components/ui/card-de-artigo";
 import { CardDeDepoimento } from "@/components/ui/card-de-depoimento";
 import { CardDeRedeSocial } from "@/components/ui/card-de-rede-social";
@@ -36,63 +35,38 @@ function comNegrito(texto: string) {
   return texto.split("**").map((t, i) => (i % 2 ? <strong key={i}>{t}</strong> : t));
 }
 
+/** "Notificar lançamento": o CampoComBotao do DS (29/11/2026, "Opção B"), com os mesmos textos, ids e evento. */
 function AvisoDeLancamento() {
-  const [email, setEmail] = useState("");
-  const [erro, setErro] = useState<string | null>(null);
-  const [estado, setEstado] = useState<EstadoDoEnvio>("parado");
+  const [estado, setEstado] = useState<EstadoDoCampoComBotao>("ocioso");
 
-  const enviar = async (e: FormEvent) => {
-    e.preventDefault();
-    if (estado !== "parado") return;
-    const invalido = validarEmailDoAviso(email);
-    setErro(invalido);
-    if (invalido) {
-      document.getElementById("notify-email")?.focus();
-      return;
-    }
+  const enviar = async (email: string) => {
     setEstado("enviando");
     try {
       await gravarAvisoDeLancamento(email);
-      setEmail("");
-      setEstado("feito");
+      setEstado("sucesso");
       registrarEvento("cadastro_lancamento", { origem: "pagina_inicial" });
     } catch (falha) {
       console.error(falha);
-      setEstado("parado");
-      setErro(TEXTOS_DO_AVISO.falha);
+      setEstado("erro");
     }
   };
 
   return (
-    <form id="notify-form" noValidate onSubmit={enviar} className="flex w-full max-w-xl flex-col gap-4">
-      <CampoDeEmail
-        id="notify-email"
-        name="email"
-        rotulo="Seu e-mail corporativo"
-        placeholder="nome@empresa.com.br"
-        autoComplete="email"
-        valor={email}
-        onValorChange={(v) => {
-          setEmail(v);
-          if (erro) setErro(null);
-        }}
-        erro={erro}
-        disabled={estado !== "parado"}
-        classeDoBloco="w-full"
-      />
-      <BotaoDeEnvio
-        type="submit"
-        size="lg"
-        estado={estado}
-        icone={<Bell aria-hidden />}
-        textos={{ enviando: TEXTOS_DO_AVISO.enviando, feito: TEXTOS_DO_AVISO.feito }}
-        voltarApos={TEMPO_DO_OBRIGADO}
-        onVoltar={() => setEstado("parado")}
-        className="w-full sm:w-auto sm:self-start"
-      >
-        {TEXTOS_DO_AVISO.parado}
-      </BotaoDeEnvio>
-    </form>
+    <CampoComBotao
+      id="notify-form"
+      idDoCampo="notify-email"
+      rotulo="Seu e-mail corporativo"
+      textoDoBotao={TEXTOS_DO_AVISO.parado}
+      icone={<Bell aria-hidden />}
+      estado={estado}
+      mensagens={{ enviando: TEXTOS_DO_AVISO.enviando, sucesso: TEXTOS_DO_AVISO.feito, invalido: TEXTOS_DO_AVISO.invalido, erro: TEXTOS_DO_AVISO.falha }}
+      validar={(v) => !validarEmailDoAviso(v)}
+      onEnviar={enviar}
+      onValorChange={() => { if (estado === "erro") setEstado("ocioso"); }}
+      voltarApos={TEMPO_DO_OBRIGADO}
+      onVoltar={() => setEstado("ocioso")}
+      className="w-full max-w-xl"
+    />
   );
 }
 

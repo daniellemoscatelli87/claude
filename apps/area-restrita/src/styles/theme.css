@@ -266,7 +266,7 @@
   --border-strong: rgba(255, 255, 255, 0.12);
 
   --success:            #22C55E;
-  --success-foreground: #FFFFFF;
+  --success-foreground: var(--graphite-900);   /* texto grafite sobre o verde do escuro: 7,6:1 (o branco dava 2,3:1; 29/11/2026, como no FindLook) */
   --success-muted:      rgba(34, 197, 94, 0.12);
   --success-text:       var(--success);
   --warning:            #F5B040;   /* laranja amarelado do tema escuro: 9,5:1 no card escuro; texto sobre ele em grafite */
@@ -440,6 +440,9 @@
   --color-warning: var(--warning);
   --color-warning-text: var(--warning-text);
   --color-success-text: var(--success-text);
+  /* 29/11/2026: faltava no DS Dani Moscatelli (o FindLook já tinha). Sem ele, text-success-foreground não gerava CSS e o
+     texto do BotaoDeEnvio no "feito" ficava na cor do texto da página sobre o verde (3,8:1). */
+  --color-success-foreground: var(--success-foreground);
   --color-info-text: var(--info-text);
   --color-error-text: var(--error-text);
   --color-error: var(--error);
@@ -735,7 +738,8 @@
    Componentes em CSS puro (28/11/2026, aprovados pela dona do produto). Estas classes são a única fonte do desenho do
    LinkDeRedeSocial (ui/link-de-rede-social.tsx), da PilulaDeDestaque (ui/pilula-de-destaque.tsx), do
    CardDeDepoimento (ui/card-de-depoimento.tsx), do BotaoWhatsApp (ui/botao-whatsapp.tsx) e das etiquetas (ui/etiqueta.tsx): o componente em React só
-   monta o HTML e aplica estas mesmas classes.
+   monta o HTML e aplica estas mesmas classes. Desde 29/11/2026, também a cápsula e as mensagens do CampoComBotao
+   (ui/campo-com-botao.tsx) e o botão suave em HTML puro (.ds-botao-suave).
    Páginas em HTML puro (as páginas originais do site) usam as classes direto, com os tokens deste arquivo.
    Bloco igual nos dois design systems (Dani Moscatelli e FindLook), menos o trecho marcado "Só no DS Dani Moscatelli"
    (CardDeRedeSocial); só tokens com o mesmo nome nos dois. Os tamanhos de texto (--text-*) ficam no @theme do
@@ -1173,6 +1177,151 @@
     .ds-botao-whatsapp:hover { scale: none; }
   }
   .ds-espaco-botao-whatsapp { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+
+  /* ── CampoComBotao: um campo e um botão numa cápsula branca flutuante (29/11/2026, "Opção B" da dona do produto) ──
+     <div class="ds-campo-com-botao-bloco">
+       <form class="ds-campo-com-botao" novalidate>
+         <label class="ds-so-leitor" for="aviso-campo">Seu e-mail corporativo</label>
+         <input class="ds-campo-com-botao__campo" id="aviso-campo" type="email" autocomplete="email" placeholder="Seu e-mail corporativo" aria-describedby="aviso-mensagem">
+         <button class="ds-campo-com-botao__botao ds-botao-suave" type="submit" data-estado="ocioso">
+           <svg data-icone="ocioso" …>(Bell)</svg><svg data-icone="enviando" …>(LoaderCircle)</svg><svg data-icone="sucesso" …>(Check)</svg>
+           <span class="ds-campo-com-botao__rotulo" aria-live="polite">Notificar lançamento</span>
+         </button>
+       </form>
+       <div class="ds-campo-com-botao__mensagens" id="aviso-mensagem" aria-live="polite">
+         <p class="ds-campo-com-botao__mensagem">Texto de apoio (exemplo).</p>
+         (erro: <p class="ds-campo-com-botao__mensagem ds-campo-com-botao__mensagem--erro"><svg …>(XCircle)</svg>Informe um e-mail válido.</p>)
+       </div>
+     </div>
+     Cápsula: branco a 95% (--card), sombra --shadow-md, 8 px de respiro e 8 px entre as peças. Celular: cantos de 16 px,
+     campo do DS com borda (44 px, texto de 16 px) e botão na largura inteira embaixo. A partir de 640 px: pílula, campo
+     sem borda (40 px; 44 px em tela de dedo) e botão à direita; o anel de foco e a borda de erro passam para a cápsula.
+     Botão: pílula de 44 px; data-estado "ocioso" | "enviando" (a cor dele a 80%, giro, sem clique) | "sucesso" (verde
+     de sucesso com o check) | "erro" (volta ao texto de sempre; o motivo vai nas mensagens). O React (CampoComBotao)
+     usa a cápsula e as mensagens destas classes, com o Input e o Button (variant="suave") do DS por dentro. */
+  .ds-campo-com-botao-bloco { min-width: 0; }
+  .ds-campo-com-botao {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+    width: 100%;
+    margin: 0;
+    padding: var(--space-2);
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius) + 4px);
+    background-color: color-mix(in srgb, var(--card) 95%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-md);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    transition: box-shadow var(--duration-normal) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  }
+  .dark .ds-campo-com-botao { border-color: var(--border-strong); }
+  .ds-campo-com-botao:hover { box-shadow: var(--shadow-lg); }
+  .ds-campo-com-botao__campo {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    margin: 0;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--input);
+    border-radius: var(--radius);
+    background-color: var(--input-background);
+    color: var(--foreground);
+    font: inherit;
+    font-size: var(--text-body, 1rem);
+    line-height: 1.5;
+    outline: none;
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+  .dark .ds-campo-com-botao__campo { background-color: color-mix(in srgb, var(--input-fundo) 30%, transparent); }
+  .ds-campo-com-botao__campo::placeholder { color: var(--muted-foreground); opacity: 1; }
+  .ds-campo-com-botao__campo:focus-visible { border-color: var(--ring); outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-campo-com-botao__campo[aria-invalid="true"] { border-color: var(--error); }
+  .ds-campo-com-botao__botao {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    padding: 0 var(--space-5);
+    border: 0;
+    border-radius: 9999px;
+    font-family: inherit;
+    font-size: var(--text-button, 0.875rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+  }
+  .ds-campo-com-botao__botao:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-campo-com-botao__botao svg { display: block; flex: none; width: 16px; height: 16px; }
+  .ds-campo-com-botao__botao [data-icone] { display: none; }
+  .ds-campo-com-botao__botao[data-estado="ocioso"] [data-icone="ocioso"],
+  .ds-campo-com-botao__botao[data-estado="erro"] [data-icone="ocioso"],
+  .ds-campo-com-botao__botao[data-estado="enviando"] [data-icone="enviando"],
+  .ds-campo-com-botao__botao[data-estado="sucesso"] [data-icone="sucesso"] { display: block; }
+  .ds-campo-com-botao__botao [data-icone="enviando"] { animation: ds-campo-com-botao-giro 1s linear infinite; }
+  @keyframes ds-campo-com-botao-giro { to { rotate: 360deg; } }
+  /* Suave: rosa clarinho, texto num vermelho mais escuro (o Button variant="suave" usa os mesmos tokens). */
+  .ds-botao-suave { background-color: var(--primary-muted); color: var(--primary-text); }
+  .ds-botao-suave:hover { background-color: color-mix(in srgb, var(--primary) 8%, var(--primary-muted)); }
+  /* Principal: o botão cheio, para quando esta é a ação principal da página. */
+  .ds-botao-principal { background-color: var(--primary); color: var(--primary-foreground); }
+  .ds-botao-principal:hover { background-color: var(--primary-hover); }
+  /* Enviando: a própria cor a 80%, sem clique. Sucesso: verde com o check. Desabilitado: cinza (a ação não está disponível). */
+  .ds-campo-com-botao__botao[data-estado="enviando"] { opacity: 0.8; pointer-events: none; cursor: progress; }
+  .ds-campo-com-botao__botao[data-estado="sucesso"],
+  .ds-campo-com-botao__botao[data-estado="sucesso"]:hover { background-color: var(--success); color: var(--success-foreground); }
+  .ds-campo-com-botao__botao:disabled,
+  .ds-campo-com-botao__botao:disabled:hover { background-color: var(--disabled); color: var(--disabled-foreground); cursor: not-allowed; }
+  .ds-campo-com-botao__mensagens { margin-top: var(--space-3); padding-inline: var(--space-2); }
+  .ds-campo-com-botao__mensagens:empty { display: none; }
+  .ds-campo-com-botao__mensagem {
+    margin: 0;
+    color: var(--muted-foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-body-sm, 0.875rem);
+    line-height: 1.25rem;
+  }
+  .ds-campo-com-botao__mensagem--erro { display: flex; align-items: flex-start; gap: var(--space-2); color: var(--error-text); font-weight: var(--font-weight-medium); }
+  .ds-campo-com-botao__mensagem--erro svg { display: block; flex: none; width: 16px; height: 16px; margin-top: 2px; }
+  @media (min-width: 640px) {
+    .ds-campo-com-botao { flex-direction: row; align-items: center; border-radius: 9999px; }
+    .ds-campo-com-botao:has(input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+    .ds-campo-com-botao:has(input[aria-invalid="true"]) { border-color: var(--error); }
+    .ds-campo-com-botao__campo {
+      flex: 1 1 auto;
+      width: auto;
+      height: 40px;
+      padding: 0 var(--space-3) 0 var(--space-4);
+      border: 0;
+      border-radius: 9999px;
+      background-color: transparent;
+    }
+    .dark .ds-campo-com-botao__campo { background-color: transparent; }
+    .ds-campo-com-botao__campo:focus-visible { outline: none; }
+    .ds-campo-com-botao__botao { width: auto; }
+    .ds-campo-com-botao__mensagens { padding-inline: var(--space-6); }
+  }
+  @media (min-width: 640px) and (pointer: coarse) {
+    .ds-campo-com-botao__campo { height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-campo-com-botao, .ds-campo-com-botao__campo, .ds-campo-com-botao__botao { transition: none; }
+    .ds-campo-com-botao__botao [data-icone="enviando"] { animation: none; }
+  }
 
   /* Texto só para leitores de tela (o aviso "(abre em nova aba)" dos links externos). */
   .ds-so-leitor {

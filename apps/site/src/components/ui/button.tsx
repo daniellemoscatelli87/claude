@@ -26,6 +26,14 @@ const buttonVariants = cva(
         // Use variant="secondary". variant="outline" é apelido do mesmo botão, mantido para nada quebrar nos produtos.
         secondary: varianteSecundaria,
         outline: varianteSecundaria,
+        // Suave (29/11/2026, decisão da dona do produto, "Opção B"): rosa clarinho com o texto num vermelho mais escuro.
+        // Para uma ação de importância secundária que ainda pede cor, como a inscrição "Notificar lançamento" do
+        // CampoComBotao; nunca para a ação principal da página (essa é o default, cheio). Fundo --primary-muted, texto
+        // --primary-text, sem borda. Hover um passo mais forte (8% da primária no fundo). Medido: claro 5,1:1 (#B82828
+        // sobre #FAE4E4), hover 4,6:1; escuro 5,8:1 (#E88080 sobre o rosa a 15% no card), hover 5,3:1. Desabilitado e
+        // carregando seguem as regras de todos os botões (cinza; a própria cor a 80%).
+        suave:
+          "bg-primary-muted text-primary-text hover:bg-[color-mix(in_srgb,var(--primary)_8%,var(--primary-muted))]",
         // Exclusão em contorno (27/11/2026, especificação da área restrita, ADMIN_REACT.md §7.1): ação destrutiva que não
         // é a principal da área ("Excluir", "Apagar tudo"); o vermelho cheio (destructive) fica só na confirmação.
         // Contorno e texto --error-text (5,5:1 no branco), hover --error-muted, foco com anel de erro.

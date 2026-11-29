@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { htmlDoBotaoWhatsApp } from "@/components/ui/botao-whatsapp";
 import { svgDaRedeSocial } from "@/components/ui/link-de-rede-social";
 import { htmlDaEtiquetaComMarcador, htmlDaEtiquetaDeSecao } from "@/components/ui/etiqueta";
+import { htmlDoCampoComBotao } from "@/components/ui/campo-com-botao";
 import { BOTAO_WHATSAPP_HTML } from "../../../src/compartilhado/partes";
 
 const raiz = (caminho: string) => readFileSync(new URL(`../../../${caminho}`, import.meta.url), "utf8");
@@ -55,5 +56,17 @@ describe("Páginas originais: peças do DS em CSS puro", () => {
       expect(raiz(p), p).not.toMatch(/class="(rp-selo|rp-carta-selo|pq-selo|convite-selo)"><span aria-hidden="true"><\/span>/);
       expect(raiz(p), p).not.toContain("animate-pulse\"></span>PROGRAMA");
     }
+  });
+  it("início: \"Notificar lançamento\" é o CampoComBotao do DS em HTML puro (mesma marcação, ids de sempre)", () => {
+    // O HTML do DS com os ids da página trocados (o script e a medição usam notify-form, notify-email, notify-btn…)
+    const ds = htmlDoCampoComBotao({ id: "x", rotulo: "Seu e-mail corporativo", textoDoBotao: "Notificar lançamento" });
+    const classes = (s: string) => [...s.matchAll(/class="([^"]+)"/g)].map((m) => m[1].split(" ").filter((c) => c.startsWith("ds-")).join(" "));
+    const trecho = inicio.slice(inicio.indexOf('<div class="ds-campo-com-botao-bloco'), inicio.indexOf('id="notify-msg"') + 80);
+    expect(classes(trecho)).toEqual(classes(ds));
+    expect(trecho).toContain('data-estado="ocioso"');
+    expect(trecho).toMatch(/<div class="ds-campo-com-botao__mensagens" id="notify-msg" aria-live="polite"><\/div>/);
+    for (const id of ["notify-form", "notify-email", "notify-btn", "notify-btn-label", "notify-msg"]) expect(trecho).toContain(`id="${id}"`);
+    expect(raiz("src/em-breve.css")).not.toContain(".notify-btn");
+    expect(inicio).not.toContain("Prometemos");
   });
 });

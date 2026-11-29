@@ -22,28 +22,6 @@
     linear-gradient(to bottom, color-mix(in srgb, var(--graphite-300) 4%, transparent) 1px, transparent 1px);
 }
 
-/* Botão "Notificar lançamento": idle → sending → success */
-.notify-btn {
-  background-color: var(--crimson-100);
-  color: var(--color-brand-red);
-  box-shadow: 0 10px 25px -3px color-mix(in srgb, var(--crimson-100) 60%, transparent);
-}
-.notify-btn[data-state="idle"]:hover {
-  background-color: var(--crimson-200);
-  box-shadow: 0 12px 28px -3px color-mix(in srgb, var(--crimson-100) 80%, transparent);
-  transform: translateY(-2px);
-}
-.notify-btn[data-state="sending"] { cursor: wait; }
-.notify-btn[data-state="success"] {
-  background-color: var(--success);
-  color: var(--primary-foreground);
-  box-shadow: 0 10px 25px -3px color-mix(in srgb, var(--success) 35%, transparent);
-  cursor: default;
-}
-.notify-btn [data-icon] { display: none; }
-.notify-btn[data-state="idle"] [data-icon="idle"],
-.notify-btn[data-state="sending"] [data-icon="sending"],
-.notify-btn[data-state="success"] [data-icon="success"] { display: block; }
 
 /* Celular: campos com 16px evitam o zoom automático do iPhone ao tocar no campo,
    que deixava a página desencaixada; e nada pode criar rolagem lateral. */
@@ -54,8 +32,6 @@ html { overflow-x: clip; }
 /* "Meu negócio é..." com o mesmo tamanho de texto dos outros campos. */
 .biz-label { font-size: 13px; }
 
-/* Botão "Notificar lançamento": rosa claro com texto vermelho (regras no topo do arquivo) */
-.notify-btn:focus-visible { box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 40%, transparent); }
 
 /* Home: botão Contato do cabeçalho em vermelho outline */
 .pagina-inicio .site-header:not(.is-scrolled) .btn-contato { border-color: var(--primary); color: var(--primary); }
@@ -64,7 +40,6 @@ html { overflow-x: clip; }
 /* Celular: conteúdo da coluna principal centralizado */
 @media (max-width: 767px) {
   .coluna-inicio { align-items: center; text-align: center; }
-  .coluna-inicio #notify-msg { padding-left: 0; text-align: center; }
 }
 
 /* =========================================================================
@@ -131,7 +106,6 @@ html body #ie3-home #depoimentos { border-top: 0 !important; }
   .ih-movel { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding: 1.5rem 1.5rem 0; }
   .ih-movel .ih-form { display: flex; flex-direction: column; align-items: stretch; max-width: 34rem; }
   .ih-movel #notify-form { width: 100%; }
-  .ih-movel #notify-msg { padding-left: 0; text-align: center; }
   .ih-movel .ih-p3 { margin: 0; max-width: 34rem; display: flex; flex-direction: column; align-items: center; text-align: center; font-size: .9375rem; line-height: 1.6; color: var(--color-brand-muted, var(--muted-foreground)); }
   .ih-movel .ih-p3 p { margin: 0; }
 }
@@ -143,8 +117,6 @@ html body #ie3-home #depoimentos { border-top: 0 !important; }
 .ih-tag-movel { display: none; }
 @media (max-width: 1023px) { .ih-tag-pc { display: none; } .ih-tag-movel { display: inline-flex; } }
 .ih-p3 p { margin: 0; }
-/* aviso abaixo do campo de e-mail: só aparece quando há mensagem (erro ou confirmação) */
-#notify-msg:empty { display: none; }
 @media (max-width: 1023px) { .ih-movel .ih-tag { align-self: center; margin-bottom: -.75rem; } }
 /* Celular: faixa escura com desfoque atrás do botão do WhatsApp e do aviso "Tem um projeto?" (a mesma do Projeto Piloto
    e do Seja Parceiro); aparece enquanto o aviso estiver na tela */

@@ -6,6 +6,14 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-11-29 · "Notificar lançamento" com o CampoComBotao do DS, DS f8779e5 (D-066)
+
+- **Status:** feito e testado localmente; branch `claude/site-admin-ds`; não publicado.
+- **Sincronização:** DS `f8779e5` em `apps/site` e `apps/area-restrita` (novo `campo-com-botao.tsx`, variante `suave` do `Button`, `--success-foreground` corrigido); cópias do EI sem mudança. O `virtual:pecas-ds.css` leva as classes `.ds-campo-com-botao…`, `.ds-botao-suave` e `.ds-botao-principal` (vêm do bloco "@ds-css-puro").
+- **Página inicial:** `index.html` com a marcação do `htmlDoCampoComBotao` (ids de sempre: `notify-form`, `notify-email`, `notify-btn`, `notify-btn-label`, `notify-msg`; ícone do sino; linha de ajuda vazia); `src/em-breve.ts` troca `data-estado` e a mensagem (erro com o ícone do DS), campo só de leitura no envio e no obrigado, volta ao ocioso em 4 s; saem as regras `.notify-btn` e `#notify-msg` do `src/em-breve.css`. A sugestão de domínio (`sugerirEmail`) continua.
+- **Prévia em React:** `Inicio.tsx` usa o `CampoComBotao` (mesmos ids, textos e evento); `tests/navegador/inicio.cjs` sem a conferência da sugestão de domínio (o componente não tem) e com "só de leitura" no lugar de "desabilitado".
+- **Testes executados:** build da raiz; `apps/site` typecheck, `npm test` (12 arquivos, 67, com o teste novo do campo), conformidade em zero; `apps/area-restrita` typecheck, `npm test` (49), conformidade em zero. Comportamento da página original no navegador (`campo-shot.cjs`, Supabase simulado): 28/28 em 390 e 1280 (inválido, foco, enviando, obrigado, grava só o e-mail, volta em 4 s, falha do servidor, 44 px, sem rolagem, sem erros). axe na página inicial: some a violação de contraste do botão antigo, nenhuma nova. Suítes de navegador (dist local): `apps/site` início 38/0, projeto-piloto 34/0, rede-parceiros 27/0, pesquisa-moda 51/0, cadastro 97/1, páginas 34/3; `apps/area-restrita` início 92/0, páginas 205/0, parceiros-pesquisas 250/0; as falhas são as mesmas do `main` (Esc na gaveta do cadastro, 404 "Pular para o conteúdo", descadastro; `galeria-autorizar.cjs` para no `#tempo` nos dois).
+
 ## 2026-11-29 · Tipos de etiqueta do DS no site e na área restrita, DS 0990415 (D-066)
 
 - **Status:** feito e testado localmente; branch `claude/site-admin-ds` (junta `claude/site-pecas-ds` e `claude/pesquisas-card`); não publicado.
