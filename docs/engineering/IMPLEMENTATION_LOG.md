@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-11-29 · Vocabulário "Online"/"Offline" padronizado na área restrita (D-056)
+
+- **Status:** feito e testado na branch `claude/pesquisas-card`; não publicado.
+- **Arquivos:** `apps/area-restrita/src/telas/Pesquisas.tsx` (botões, janela de confirmação, avisos, dica, descrição da página, log), `src/dados/pesquisas.ts` (Situação do Excel), `src/dados/parceiros.ts` ("Galeria online no site"), `src/telas/Configuracoes.tsx` (`textoDoLog`: os dois textos antigos do log aparecem com o vocabulário novo, sem mexer no banco); testes `tests/paginas.test.ts` (textoDoLog) e `tests/navegador/parceiros-pesquisas.cjs` (textos novos e o log gravado "Deixou a pesquisa offline").
+- **Testes executados:** área restrita: typecheck, `npm test` (49), conformidade em zero, build; `parceiros-pesquisas.cjs` em 1280 e 390 numa rodada só: 251 conferências, todas passaram (em outras rodadas, a segunda largura voltou à tela de login antes de Parceiros: falha intermitente do teste, antes da tela mudada); `inicio.cjs` (93) e `paginas.cjs` (206) passaram. Site: typecheck, 62 testes e build passaram.
+
 ## 2026-11-29 · Pesquisas (área restrita): etiquetas "Online" e "Offline" (D-056)
 
 - **Status:** feito e testado na branch `claude/pesquisas-card`; não publicado (depende do `ChipDeEstado` com `ponto` da branch `claude/etiqueta-no-ar` dos DS chegar ao `main` do DS).

@@ -358,16 +358,17 @@ async function pesquisas(page, L, reg, celular) {
   await foto(page, "pesquisas-qr", L);
   await page.keyboard.press("Escape");
   await page.getByRole("dialog", { name: "QR Code da pesquisa" }).waitFor({ state: "hidden", timeout: 3000 }).catch(async () => { console.log("AVISO QR: Esc não fechou; diálogos abertos: " + await page.getByRole("dialog").count()); });
-  // Tirar do ar e apagar
+  // Deixar offline e apagar
   // aria-disabled (o Playwright não clica em aria-disabled sem force): o toque mostra o aviso, como na página de HTML
   await page.getByRole("button", { name: "Apagar pesquisa" }).click({ force: true });
-  await page.getByText("Não é possível apagar uma pesquisa no ar. Primeiro toque em “Tirar do ar”.").waitFor();
-  ok(true, `${L} Painel: não apaga pesquisa no ar`);
-  await page.getByRole("button", { name: "Tirar do ar" }).click();
-  await page.getByRole("alertdialog").getByRole("button", { name: "Tirar do ar" }).click();
-  await page.getByText("Pesquisa fora do ar").waitFor();
-  ok(await page.getByRole("button", { name: "Colocar no ar" }).waitFor({ timeout: 3000 }).then(() => true, () => false) && reg.escritas.some((e) => /^PATCH pesquisas\?slug=eq\.moda-curitiba/.test(e)), `${L} Painel: tirar do ar e o botão vira Colocar no ar`);
-  ok(await page.locator("[data-cartao-do-link] [data-ponto=apagado]").getByText("Offline", { exact: true }).isVisible() && await page.locator("[data-cartao-do-link] [data-ponto=apagado] [data-slot=chip-de-estado-ponto] > *").count() === 1, `${L} Painel: depois de tirar do ar, etiqueta Offline com a bolinha cinza apagada (sem halo)`);
+  await page.getByText("Não é possível apagar uma pesquisa online. Primeiro toque em “Deixar offline”.").waitFor();
+  ok(true, `${L} Painel: não apaga pesquisa online`);
+  await page.getByRole("button", { name: "Deixar offline" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Deixar offline" }).click();
+  await page.getByText("Pesquisa offline").waitFor();
+  ok(await page.getByRole("button", { name: "Colocar online" }).waitFor({ timeout: 3000 }).then(() => true, () => false) && reg.escritas.some((e) => /^PATCH pesquisas\?slug=eq\.moda-curitiba/.test(e)), `${L} Painel: deixar offline e o botão vira Colocar online`);
+  ok(reg.log.some((x) => x.acao === "Deixou a pesquisa offline"), `${L} Painel: o log registra "Deixou a pesquisa offline"`);
+  ok(await page.locator("[data-cartao-do-link] [data-ponto=apagado]").getByText("Offline", { exact: true }).isVisible() && await page.locator("[data-cartao-do-link] [data-ponto=apagado] [data-slot=chip-de-estado-ponto] > *").count() === 1, `${L} Painel: depois de deixar offline, etiqueta Offline com a bolinha cinza apagada (sem halo)`);
   await page.getByRole("button", { name: "Apagar pesquisa" }).click();
   const ap = page.getByRole("alertdialog");
   ok((await ap.innerText()).includes("Para confirmar, digite APAGAR"), `${L} Painel: apagar pede a palavra APAGAR`);

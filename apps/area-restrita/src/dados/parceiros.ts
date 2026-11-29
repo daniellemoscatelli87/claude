@@ -130,7 +130,7 @@ export function kpis(rows: Parceiro[], totalGeral: number): Kpi[] {
     tempo
       ? { chave: "tempo", valor: tempo[1], total: t, rotulo: "Têm " + tempoTxt + " de carreira", apoio: pct(tempo[1], t) + "% dos parceiros, na principal especialidade" }
       : { chave: "tempo", valor: null, rotulo: "Tempo de carreira", apoio: "Sem dados" },
-    { chave: "galeria", valor: vis, rotulo: vis === 1 ? "Perfil visível na galeria" : "Perfis visíveis na galeria", apoio: vis >= 3 ? "Galeria no ar no site" : "A galeria aparece no site a partir de 3" },
+    { chave: "galeria", valor: vis, rotulo: vis === 1 ? "Perfil visível na galeria" : "Perfis visíveis na galeria", apoio: vis >= 3 ? "Galeria online no site" : "A galeria aparece no site a partir de 3" },
   ];
 }
 
