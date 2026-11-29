@@ -481,6 +481,9 @@ async function rodar(browser, largura) {
   await page.getByLabel("E-mail").fill("admin@exemplo.com");
   await page.locator("#entrar-senha").fill("senha-de-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
+  // A tela de login também tem "main h1" (Entrar): esperar o formulário sumir, senão o teste segue antes do login
+  // terminar e o painel volta para o login (corrida que fazia o teste falhar às vezes).
+  await page.locator("#entrar-senha").waitFor({ state: "detached" });
   await page.locator("main h1").waitFor();
   for (const [nome, f] of [["Parceiros", parceiros], ["Pesquisas", pesquisas]]) {
     try { await f(page, L, registro, celular); } catch (e) { ok(false, `${L} ${nome}: parou com erro: ${e.message.split("\n").slice(0, 3).join(" | ")}`); await page.screenshot({ path: `${S}/erro-${nome}-${L}.png`, fullPage: true }).catch(() => {}); }
