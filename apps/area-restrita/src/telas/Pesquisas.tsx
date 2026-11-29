@@ -1,8 +1,10 @@
 // Pesquisas (A8): a mesma informação, as mesmas consultas, funções e textos de public/admin/pesquisas/index.html, só com
 // componentes do Design System Dani Moscatelli:
-// - lista: LinhaDeLista + IconeComBase + ChipDeEstado ("N novas");
+// - lista: LinhaDeLista + IconeComBase (tom marca: a linha é clicável) e, na coluna do fim, ChipDeEstado da situação
+//   ("Online" com a bolinha verde piscando, ponto="aceso"; "Offline" neutro com a bolinha cinza apagada) e "N novas"; o card corta o hover nos
+//   cantos arredondados (overflow-hidden);
 // - painel (?p=): CabecalhoDaPagina com "Exportar relatório" (DropdownMenu: PDF e Excel) e "Apagar pesquisa"; card do
-//   link com ChipDeEstado (no ar / fora do ar), CampoCopiavel, Abrir, QR Code (Dialog), Compartilhar e Tirar do ar;
+//   link com ChipDeEstado (Online, com a bolinha piscando / Offline, com a bolinha apagada), CampoCopiavel, Abrir, QR Code (Dialog), Compartilhar e Deixar offline;
 // - abas Resultado, Inteligência e Dados (Tabs; pesquisas/Resultados.tsx, Inteligencia.tsx e Dados.tsx).
 // As respostas novas deixam de aparecer no sino só quando a aba Dados é aberta.
 import * as React from "react";
@@ -47,20 +49,25 @@ function Lista() {
   React.useEffect(() => { document.title = "Pesquisas | Área restrita"; void carregarLista().then(setR); }, []);
   return (
     <div className="grid gap-6">
-      <CabecalhoDaPagina titulo="Pesquisas" descricao="Pesquisas do Studio: acompanhe as respostas, compartilhe o link e tire do ar quando quiser." />
+      <CabecalhoDaPagina titulo="Pesquisas" descricao="Pesquisas do Studio: acompanhe as respostas, compartilhe o link e deixe offline quando quiser." />
       {!r ? <Skeleton aria-busy="true" aria-label="Carregando as pesquisas" className="h-40 rounded-xl" />
         : "erro" in r ? <Alert variant="error" role="alert"><CircleAlert aria-hidden /><AlertTitle>Não foi possível carregar</AlertTitle><AlertDescription>{r.erro}</AlertDescription></Alert>
         : !r.pesquisas.length ? <Card><CardContent className="pt-6"><EstadoVazio icone={<ClipboardList />} titulo="Nenhuma pesquisa ainda" descricao="Quando houver uma pesquisa, ela aparece aqui." /></CardContent></Card>
         : (
-          <Card className="py-0">
+          <Card className="overflow-hidden py-0">
             <ul aria-label="Pesquisas" className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300">
               {r.pesquisas.map((p) => (
                 <LinhaDeLista
                   key={p.slug} as="li" interativa className="relative border-b border-border px-6 last:border-b-0" alinhar="centro"
-                  inicio={<IconeComBase tom={r.contagem[p.slug] ? "marca" : "neutro"}><ClipboardList /></IconeComBase>}
-                  titulo={<LinkDaArea href={"/admin/pesquisas/?p=" + encodeURIComponent(p.slug)} className="font-semibold text-foreground outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-ring">{p.titulo}</LinkDaArea>}
-                  descricao={(p.ativa ? "No ar" : "Fora do ar") + " · criada em " + new Date(p.criada_em).toLocaleDateString("pt-BR")}
-                  fim={r.contagem[p.slug] ? <ChipDeEstado tom="marca">{plural(r.contagem[p.slug], "nova", "novas")}</ChipDeEstado> : undefined}
+                  inicio={<IconeComBase tom="marca"><ClipboardList /></IconeComBase>}
+                  titulo={<LinkDaArea href={"/admin/pesquisas/?p=" + encodeURIComponent(p.slug)} className="font-semibold text-foreground outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring">{p.titulo}</LinkDaArea>}
+                  descricao={"criada em " + new Date(p.criada_em).toLocaleDateString("pt-BR")}
+                  fim={
+                    <>
+                      <ChipDeEstado tom={p.ativa ? "sucesso" : "neutro"} ponto={p.ativa ? "aceso" : "apagado"}>{p.ativa ? "Online" : "Offline"}</ChipDeEstado>
+                      {r.contagem[p.slug] ? <ChipDeEstado tom="marca">{plural(r.contagem[p.slug], "nova", "novas")}</ChipDeEstado> : null}
+                    </>
+                  }
                 />
               ))}
             </ul>
@@ -118,19 +125,19 @@ function Painel({ slug }: { slug: string }) {
   const alternar = async () => {
     const ligar = !P.ativa;
     const ok = await pedir(ligar
-      ? { titulo: "Colocar a pesquisa no ar?", mensagem: "O link volta a aceitar respostas na hora.", ok: "Colocar no ar" }
-      : { titulo: "Tirar a pesquisa do ar?", mensagem: "Quem abrir o link verá que a pesquisa não está recebendo respostas. As respostas já recebidas continuam aqui, e você pode colocar no ar de novo quando quiser.", ok: "Tirar do ar", destrutiva: true });
+      ? { titulo: "Colocar a pesquisa online?", mensagem: "O link volta a aceitar respostas na hora.", ok: "Colocar online" }
+      : { titulo: "Deixar a pesquisa offline?", mensagem: "Quem abrir o link verá que a pesquisa não está recebendo respostas. As respostas já recebidas continuam aqui, e você pode colocar online de novo quando quiser.", ok: "Deixar offline", destrutiva: true });
     if (!ok) return;
     setOcupado("alternar");
     const { error } = await sb.from("pesquisas").update({ ativa: ligar, atualizado_em: new Date().toISOString() }).eq("slug", P.slug);
     setOcupado("");
     if (error) return toast.error("Não foi possível alterar: " + error.message);
     setD({ ...d, P: { ...P, ativa: ligar } });
-    void registrar(ligar ? "Colocou a pesquisa no ar" : "Tirou a pesquisa do ar", P.titulo);
-    toast.success(ligar ? "Pesquisa no ar" : "Pesquisa fora do ar");
+    void registrar(ligar ? "Colocou a pesquisa online" : "Deixou a pesquisa offline", P.titulo);
+    toast.success(ligar ? "Pesquisa online" : "Pesquisa offline");
   };
   const apagarPesquisa = async () => {
-    if (P.ativa) return toast.info("Não é possível apagar uma pesquisa no ar. Primeiro toque em “Tirar do ar”.");
+    if (P.ativa) return toast.info("Não é possível apagar uma pesquisa online. Primeiro toque em “Deixar offline”.");
     const total = d.R.length + d.RP.length;
     const ok = await pedir({
       titulo: "Apagar a pesquisa inteira?", ok: "Apagar pesquisa", destrutiva: true, palavra: "APAGAR",
@@ -225,7 +232,7 @@ function Painel({ slug }: { slug: string }) {
                 <DropdownMenuItem onSelect={() => void exportarExcel()}><FileDown aria-hidden />Excel</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button type="button" variant="exclusao-contorno" aria-disabled={P.ativa || undefined} title={P.ativa ? "Para apagar, primeiro tire a pesquisa do ar." : undefined} disabled={ocupado === "apagar"} onClick={() => void apagarPesquisa()}>
+            <Button type="button" variant="exclusao-contorno" aria-disabled={P.ativa || undefined} title={P.ativa ? "Para apagar, primeiro deixe a pesquisa offline." : undefined} disabled={ocupado === "apagar"} onClick={() => void apagarPesquisa()}>
               <Trash2 aria-hidden />Apagar pesquisa
             </Button>
           </>
@@ -234,7 +241,7 @@ function Painel({ slug }: { slug: string }) {
       <Card className="gap-4" data-cartao-do-link="">
         <CardContent className="grid gap-4 pt-6">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <ChipDeEstado tom={P.ativa ? "sucesso" : "neutro"}>{P.ativa ? "No ar" : "Fora do ar"}</ChipDeEstado>
+            <ChipDeEstado tom={P.ativa ? "sucesso" : "neutro"} ponto={P.ativa ? "aceso" : "apagado"}>{P.ativa ? "Online" : "Offline"}</ChipDeEstado>
             <p className="flex items-center gap-1.5 text-body-sm text-muted-foreground"><Clock aria-hidden className="size-4" />{d.R[0] ? "Última resposta em " + fmtDate(d.R[0].created_at) : "Ainda sem respostas"}</p>
           </div>
           <CampoCopiavel valor={url} rotulo="Link da pesquisa" onCopiar={() => toast.success("Link copiado")} />
@@ -244,7 +251,7 @@ function Painel({ slug }: { slug: string }) {
             <Button type="button" variant="outline" aria-haspopup="dialog" aria-label="Mostrar o QR Code da pesquisa" onClick={() => setQr(true)}><QrCode aria-hidden />QR Code</Button>
             <Button type="button" variant="outline" aria-label="Compartilhar a pesquisa" onClick={() => void compartilhar()}><Share2 aria-hidden />Compartilhar</Button>
             <Button type="button" variant={P.ativa ? "exclusao-contorno" : "default"} className="sm:ml-auto" disabled={ocupado === "alternar"} onClick={() => void alternar()}>
-              {ocupado === "alternar" ? <LoaderCircle aria-hidden className="motion-safe:animate-spin" /> : P.ativa ? <Pause aria-hidden /> : <Play aria-hidden />}{P.ativa ? "Tirar do ar" : "Colocar no ar"}
+              {ocupado === "alternar" ? <LoaderCircle aria-hidden className="motion-safe:animate-spin" /> : P.ativa ? <Pause aria-hidden /> : <Play aria-hidden />}{P.ativa ? "Deixar offline" : "Colocar online"}
             </Button>
           </div>
         </CardContent>

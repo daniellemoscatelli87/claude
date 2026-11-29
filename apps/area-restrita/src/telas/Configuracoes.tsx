@@ -44,6 +44,16 @@ export function erroAuth(m: string) {
 export const caminhoFoto = (url?: string | null) => ((url || "").includes(BUCKET) ? decodeURIComponent(url!.split(BUCKET)[1].split("?")[0]) : null);
 
 /** Ícone de cada linha do log: o mesmo critério da página de HTML; exclusões na base rosa. */
+/**
+ * Textos antigos do log gravados no banco antes da troca de vocabulário (dona do produto, 29/11/2026: "Online" e
+ * "Offline" no lugar de "no ar" e "fora do ar"). Só a exibição muda; o registro no banco fica como foi gravado.
+ */
+const ACOES_ANTIGAS: Record<string, string> = {
+  "Colocou a pesquisa no ar": "Colocou a pesquisa online",
+  "Tirou a pesquisa do ar": "Deixou a pesquisa offline",
+};
+export const textoDoLog = (acao: string) => ACOES_ANTIGAS[acao] ?? acao;
+
 export function iconeDoLog(acao: string): { icone: LucideIcon; exclusao: boolean } {
   if (/^(Apagou|Excluiu|Cancelou|Descartou)/.test(acao)) return { icone: X, exclusao: true };
   if (/reuni|Meet|Google Agenda/i.test(acao)) return { icone: CalendarCheck, exclusao: false };
@@ -387,7 +397,7 @@ function LogDaPlataforma({ versao }: { versao: number }) {
                 <LinhaDeLista
                   className="px-5 sm:px-6" data-exclusao={exclusao ? "" : undefined}
                   inicio={<IconeComBase tom={exclusao ? "marca" : "neutro"} redonda tamanho="sm"><Icone /></IconeComBase>}
-                  titulo={<span className="[overflow-wrap:anywhere]">{r.acao}</span>}
+                  titulo={<span className="[overflow-wrap:anywhere]">{textoDoLog(r.acao)}</span>}
                   descricao={r.detalhe ? <span className="[overflow-wrap:anywhere]">{r.detalhe}</span> : undefined}
                 >
                   <span className="mt-0.5 block text-body-sm text-muted-foreground tabular-nums">{dataHora(r.created_at)}</span>

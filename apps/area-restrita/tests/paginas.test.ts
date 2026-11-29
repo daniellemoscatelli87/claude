@@ -1,7 +1,7 @@
 // Regras das páginas dos lotes A2 a A4 (Lançamento, Configurações, Comunicados): as mesmas das páginas de HTML.
 import { describe, expect, it } from "vitest";
 import { linhasDaAba, resumoDoLancamento, TEXTO_PADRAO, type Cadastro } from "../src/telas/Lancamento";
-import { AREAS, caminhoFoto, erroAuth, iconeDoLog } from "../src/telas/Configuracoes";
+import { AREAS, caminhoFoto, erroAuth, iconeDoLog, textoDoLog } from "../src/telas/Configuracoes";
 import { destinatariosTexto, estadoDaMensagem, listaDoContato, norm, type Mensagem } from "../src/telas/Contatos";
 import { filtrar, limpa, opcoes, paraTexto, recebe, type Parceiro } from "../src/telas/Comunicados";
 
@@ -41,6 +41,10 @@ describe("Configurações", () => {
   });
   it("ícone do log: exclusões na base rosa, o resto pelo assunto", () => {
     expect(iconeDoLog("Apagou os dados de Contatos").exclusao).toBe(true);
+    // log antigo (antes de 29/11/2026) aparece com o vocabulário Online/Offline; o resto fica como foi gravado
+    expect(textoDoLog("Colocou a pesquisa no ar")).toBe("Colocou a pesquisa online");
+    expect(textoDoLog("Tirou a pesquisa do ar")).toBe("Deixou a pesquisa offline");
+    expect(textoDoLog("Entrou na área restrita")).toBe("Entrou na área restrita");
     expect(iconeDoLog("Disparou o e-mail de lançamento").icone.displayName).toMatch(/Rocket/);
     expect(iconeDoLog("Entrou na área restrita").exclusao).toBe(false);
   });

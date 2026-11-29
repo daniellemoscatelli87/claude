@@ -162,7 +162,7 @@ export function resumoLinhas(d: DadosDoPainel): (string | number)[][] {
   return [[d.P.titulo], ["Relatório gerado em " + fmtDate(new Date().toISOString())], [],
     ["Participações", d.R.length], ["Respostas completas", c], ["Fora do público", d.R.length - c],
     ["Querem novidades", d.R.filter((x) => x.quer_novidades).length], ["Contatos guardados", d.I.length],
-    ["Situação", d.P.ativa ? "No ar, recebendo respostas" : "Fora do ar"]];
+    ["Situação", d.P.ativa ? "Online, recebendo respostas" : "Offline"]];
 }
 type Xlsx = { utils: { book_new: () => unknown; aoa_to_sheet: (r: unknown[][]) => Record<string, unknown>; book_append_sheet: (wb: unknown, ws: unknown, nome: string) => void }; writeFile: (wb: unknown, nome: string) => void };
 let XLSX_P: Promise<Xlsx> | null = null;

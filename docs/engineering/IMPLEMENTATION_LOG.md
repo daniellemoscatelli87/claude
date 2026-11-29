@@ -19,6 +19,26 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 - **Área restrita:** `Acesso.tsx` e `Configuracoes.tsx` usam `carregando`/`textoCarregando` do `Button` (antes, desabilitado cinza com o giro à mão).
 - **Testes executados:** build da raiz (`npm run build`, passou); `apps/site`: typecheck, 65 testes e conformidade em zero; `apps/area-restrita`: typecheck, 49 testes e conformidade em zero. Navegador, com o dist servido localmente: peças antes (no ar) e depois em 390 e 1280 px, sem rolagem horizontal nova, sem erros de console, links iguais e axe sem violações nas peças; área restrita `inicio.cjs` passou; `parceiros-pesquisas.cjs` passou (uma falha em 390 px na primeira rodada, que não se repetiu); `paginas.cjs` falha em 390 px (Lançamento, Configurações, Comunicados, Reuniões e Contato) igual no build do `main`; site: `inicio`, `projeto-piloto`, `rede-parceiros` e `pesquisa-moda` passaram; `paginas`, `rede-parceiros-cadastro` (Esc na gaveta) e `galeria-autorizar` falham igual no build do `main`.
 
+## 2026-11-29 · Vocabulário "Online"/"Offline" padronizado na área restrita (D-056)
+
+- **Status:** feito e testado na branch `claude/pesquisas-card`; não publicado.
+- **Arquivos:** `apps/area-restrita/src/telas/Pesquisas.tsx` (botões, janela de confirmação, avisos, dica, descrição da página, log), `src/dados/pesquisas.ts` (Situação do Excel), `src/dados/parceiros.ts` ("Galeria online no site"), `src/telas/Configuracoes.tsx` (`textoDoLog`: os dois textos antigos do log aparecem com o vocabulário novo, sem mexer no banco); testes `tests/paginas.test.ts` (textoDoLog) e `tests/navegador/parceiros-pesquisas.cjs` (textos novos e o log gravado "Deixou a pesquisa offline").
+- **Testes executados:** área restrita: typecheck, `npm test` (49), conformidade em zero, build; `parceiros-pesquisas.cjs` em 1280 e 390 numa rodada só: 251 conferências, todas passaram (em outras rodadas, a segunda largura voltou à tela de login antes de Parceiros: falha intermitente do teste, antes da tela mudada); `inicio.cjs` (93) e `paginas.cjs` (206) passaram. Site: typecheck, 62 testes e build passaram.
+
+## 2026-11-29 · Pesquisas (área restrita): etiquetas "Online" e "Offline" (D-056)
+
+- **Status:** feito e testado na branch `claude/pesquisas-card`; não publicado (depende do `ChipDeEstado` com `ponto` da branch `claude/etiqueta-no-ar` dos DS chegar ao `main` do DS).
+- **O que mudou:** "No ar" virou "Online" (`ponto="aceso"`, bolinha verde piscando) e "Fora do ar" virou "Offline" (`ponto="apagado"`, bolinha cinza parada), na lista e no painel. Cópia do `chip-de-estado.tsx` atualizada em `apps/area-restrita` e `apps/site`; conferências do `parceiros-pesquisas.cjs` atualizadas (mais uma: depois de "Tirar do ar", a etiqueta "Offline" com a bolinha apagada, sem halo).
+- **Testes executados:** área restrita: typecheck, `npm test` (49), conformidade em zero e build, todos passaram. `parceiros-pesquisas.cjs`: 249 conferências em 390 e 1280 numa rodada, todas passaram; em duas outras rodadas, a segunda largura voltou à tela de login antes de Parceiros (falha intermitente do teste, antes da tela mudada); cada largura sozinha passou (117 e 133). `inicio.cjs` (93) e `paginas.cjs` (206) passaram. Site: typecheck, 62 testes, conformidade em zero e build, todos passaram.
+
+## 2026-11-28 · Pesquisas (área restrita): etiqueta "No ar" com a bolinha piscando e ícone clicável (D-056)
+
+- **Status:** feito e testado na branch `claude/pesquisas-card`; não publicado (depende do `ChipDeEstado aoVivo` da branch `claude/etiqueta-no-ar` dos DS chegar ao `main` do DS).
+- **Arquivos:** `apps/area-restrita/src/telas/Pesquisas.tsx`; `apps/area-restrita/src/components/ui/chip-de-estado.tsx` e `apps/site/src/components/ui/chip-de-estado.tsx` (cópia do arquivo da branch do DS, com a prop `aoVivo`); `apps/area-restrita/tests/navegador/parceiros-pesquisas.cjs` (conferências novas).
+- **O que mudou:** lista com o ícone sempre em `IconeComBase tom="marca"`; "No ar" (`ChipDeEstado tom="sucesso" aoVivo`) ou "Fora do ar" (neutro) na coluna do fim, antes do "N novas"; descrição "criada em …"; card com `overflow-hidden` (o hover da linha segue o raio do card) e foco do link por dentro (`ring-inset`). No painel, "No ar" com a bolinha. Com "menos movimento", a bolinha fica parada.
+- **Testes executados (área restrita):** `npm run typecheck` (passou); `npm test` (6 arquivos, 49 testes, passou); `npm run conformidade` (zero desvios); `npm run build` (passou); `tests/navegador/parceiros-pesquisas.cjs` em 1280 e 390 com axe (247 conferências, todas passaram), `inicio.cjs` (93) e `paginas.cjs` (206), todos passaram (com o dist montado pelo `montar-saida.mjs` e os arquivos de `public/`). Site (`apps/site`): typecheck, 62 testes, conformidade em zero e build, todos passaram.
+- **Conferido no navegador (dados simulados):** hover da primeira linha em 1280 antes (cantos quadrados para fora do card) e depois (cantos seguem o card); bolinha com o halo pulsando (`ping`) e, com "menos movimento", sem animação.
+
 ## 2026-11-28 · Projeto Piloto: novo título em "Para sua empresa"
 
 - **Status:** feito e testado; publicado pelo pull request da branch `claude/piloto-texto-clareza`.

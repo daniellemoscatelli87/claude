@@ -318,7 +318,10 @@ async function pesquisas(page, L, reg, celular) {
   await page.goto(BASE + RAIZ + "pesquisas/");
   await page.getByRole("heading", { level: 1, name: "Pesquisas" }).waitFor();
   await page.getByRole("link", { name: "Moda em Curitiba" }).waitFor();
-  ok(await page.getByText(/No ar · criada em/).isVisible() && await page.getByText("6 novas").isVisible(), `${L} Pesquisas: lista com situação, data e respostas novas`);
+  const linhaPq = page.locator("ul[aria-label=Pesquisas] > li").first();
+  ok(await linhaPq.getByText(/^criada em \d{2}\/\d{2}\/\d{4}$/).isVisible() && await linhaPq.locator("[data-slot=linha-de-lista-fim] [data-ponto=aceso]").getByText("Online", { exact: true }).isVisible() && await linhaPq.locator("[data-slot=linha-de-lista-fim]").getByText("6 novas").isVisible(), `${L} Pesquisas: lista com data, a etiqueta Online (bolinha acesa) e as respostas novas no fim da linha`);
+  ok(await linhaPq.locator("[data-slot=linha-de-lista-fim] [data-slot=chip-de-estado]").evaluateAll((l) => l.map((c) => c.textContent.trim()).join(",")) === "Online,6 novas", `${L} Pesquisas: situação antes da contagem`);
+  ok(await linhaPq.locator("[data-slot=linha-de-lista-inicio] > *").evaluate((e) => e.className.includes("--primary-muted")), `${L} Pesquisas: ícone colorido na base rosa (linha clicável)`);
   await foto(page, "pesquisas-lista", L);
   await geral(page, L, "Pesquisas lista", celular);
   await page.getByRole("link", { name: "Moda em Curitiba" }).click();
@@ -326,7 +329,7 @@ async function pesquisas(page, L, reg, celular) {
   await page.getByText("Quem chegou até onde").waitFor();
   await espera(800);
   ok(page.url().includes("p=moda-curitiba"), `${L} Painel: abre por ?p=`);
-  ok(await page.getByText("No ar", { exact: true }).isVisible() && await page.getByText(/Última resposta em/).isVisible(), `${L} Painel: situação e última resposta`);
+  ok(await page.locator("[data-cartao-do-link] [data-ponto=aceso]").getByText("Online", { exact: true }).isVisible() && await page.getByText(/Última resposta em/).isVisible(), `${L} Painel: situação (Online com a bolinha acesa) e última resposta`);
   ok(await page.getByText(/Ficaram fora do público: 1 pessoa mora fora de Curitiba/).isVisible() && await page.getByText("3 contatos guardados de quem pediu os avisos do lançamento.", { exact: false }).isVisible(), `${L} Resultado: funil com quem ficou fora do público e os contatos guardados`);
   ok(await page.locator("[data-q=q1]").getByText("moram em Curitiba ou na Região Metropolitana", { exact: false }).isVisible() || celular, `${L} Resultado: resumo da pergunta 1`);
   const ordemQ = await page.locator("[data-q]").evaluateAll((l) => l.map((x) => x.getAttribute("data-q")));
@@ -355,15 +358,17 @@ async function pesquisas(page, L, reg, celular) {
   await foto(page, "pesquisas-qr", L);
   await page.keyboard.press("Escape");
   await page.getByRole("dialog", { name: "QR Code da pesquisa" }).waitFor({ state: "hidden", timeout: 3000 }).catch(async () => { console.log("AVISO QR: Esc não fechou; diálogos abertos: " + await page.getByRole("dialog").count()); });
-  // Tirar do ar e apagar
+  // Deixar offline e apagar
   // aria-disabled (o Playwright não clica em aria-disabled sem force): o toque mostra o aviso, como na página de HTML
   await page.getByRole("button", { name: "Apagar pesquisa" }).click({ force: true });
-  await page.getByText("Não é possível apagar uma pesquisa no ar. Primeiro toque em “Tirar do ar”.").waitFor();
-  ok(true, `${L} Painel: não apaga pesquisa no ar`);
-  await page.getByRole("button", { name: "Tirar do ar" }).click();
-  await page.getByRole("alertdialog").getByRole("button", { name: "Tirar do ar" }).click();
-  await page.getByText("Pesquisa fora do ar").waitFor();
-  ok(await page.getByRole("button", { name: "Colocar no ar" }).waitFor({ timeout: 3000 }).then(() => true, () => false) && reg.escritas.some((e) => /^PATCH pesquisas\?slug=eq\.moda-curitiba/.test(e)), `${L} Painel: tirar do ar e o botão vira Colocar no ar`);
+  await page.getByText("Não é possível apagar uma pesquisa online. Primeiro toque em “Deixar offline”.").waitFor();
+  ok(true, `${L} Painel: não apaga pesquisa online`);
+  await page.getByRole("button", { name: "Deixar offline" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Deixar offline" }).click();
+  await page.getByText("Pesquisa offline").waitFor();
+  ok(await page.getByRole("button", { name: "Colocar online" }).waitFor({ timeout: 3000 }).then(() => true, () => false) && reg.escritas.some((e) => /^PATCH pesquisas\?slug=eq\.moda-curitiba/.test(e)), `${L} Painel: deixar offline e o botão vira Colocar online`);
+  ok(reg.log.some((x) => x.acao === "Deixou a pesquisa offline"), `${L} Painel: o log registra "Deixou a pesquisa offline"`);
+  ok(await page.locator("[data-cartao-do-link] [data-ponto=apagado]").getByText("Offline", { exact: true }).isVisible() && await page.locator("[data-cartao-do-link] [data-ponto=apagado] [data-slot=chip-de-estado-ponto] > *").count() === 1, `${L} Painel: depois de deixar offline, etiqueta Offline com a bolinha cinza apagada (sem halo)`);
   await page.getByRole("button", { name: "Apagar pesquisa" }).click();
   const ap = page.getByRole("alertdialog");
   ok((await ap.innerText()).includes("Para confirmar, digite APAGAR"), `${L} Painel: apagar pede a palavra APAGAR`);
@@ -476,6 +481,9 @@ async function rodar(browser, largura) {
   await page.getByLabel("E-mail").fill("admin@exemplo.com");
   await page.locator("#entrar-senha").fill("senha-de-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
+  // A tela de login também tem "main h1" (Entrar): esperar o formulário sumir, senão o teste segue antes do login
+  // terminar e o painel volta para o login (corrida que fazia o teste falhar às vezes).
+  await page.locator("#entrar-senha").waitFor({ state: "detached" });
   await page.locator("main h1").waitFor();
   for (const [nome, f] of [["Parceiros", parceiros], ["Pesquisas", pesquisas]]) {
     try { await f(page, L, registro, celular); } catch (e) { ok(false, `${L} ${nome}: parou com erro: ${e.message.split("\n").slice(0, 3).join(" | ")}`); await page.screenshot({ path: `${S}/erro-${nome}-${L}.png`, fullPage: true }).catch(() => {}); }
