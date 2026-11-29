@@ -3,7 +3,6 @@
 // Checkbox, Button, Alert). O DS ainda não tem o template de autenticação importável (AuthTemplate é só
 // demonstração): ver docs/engineering/ADMIN_REACT.md, peças que faltam.
 import * as React from "react";
-import { LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Heading } from "@/components/ui/heading";
@@ -48,9 +47,9 @@ function Moldura({ titulo, descricao, children }: { titulo: string; descricao: R
 
 function Enviar({ ocupado, rotulo, rotuloOcupado }: { ocupado: boolean; rotulo: string; rotuloOcupado: string }) {
   return (
-    <Button type="submit" className="w-full" disabled={ocupado} aria-busy={ocupado}>
-      {ocupado && <LoaderCircle className="motion-safe:animate-spin" aria-hidden />}
-      {ocupado ? rotuloOcupado : rotulo}
+    // Carregando do DS (28/11/2026): na cor do botão, a 80%, com o giro e o texto de ocupado; sem clique enquanto envia.
+    <Button type="submit" className="w-full" carregando={ocupado} textoCarregando={rotuloOcupado}>
+      {rotulo}
     </Button>
   );
 }

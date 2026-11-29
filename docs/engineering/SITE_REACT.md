@@ -11,7 +11,7 @@
 | App em `apps/site/` (Vite 6 + React 18.3 + Tailwind 4.1.12, as versões do DS e da área restrita) | implementado e testado |
 | HTML pronto de cada página gravado no build (o React assume a página no navegador) | implementado e testado |
 | Mapa de páginas com o lote de cada uma e o estado "previa" ou "publicada" (`apps/site/src/rotas.json`) | implementado e testado |
-| Pasta `ui` inteira do DS sincronizada no app (`22c26c9` desde 28/11/2026; antes `4bbaaca`, `27ff621`, `0685afb` e `d2aeb40`) | implementado; os contornos que o DS corrigiu saíram (seção 9) |
+| Pasta `ui` inteira do DS sincronizada no app (`7942645` desde 29/11/2026; antes `22c26c9`, `4bbaaca`, `27ff621`, `0685afb` e `d2aeb40`) | implementado; os contornos que o DS corrigiu saíram (seção 9) |
 | Conformidade com o DS (`npm run conformidade`) | zero desvios |
 | Lote S0: app React antigo apagado (cerca de 3.000 linhas sem uso) | feito; o dist ficou igual byte a byte |
 | Lote S7: 404, descadastro e privacidade **publicadas** | feito e testado (seção 6) |
@@ -145,10 +145,10 @@ Ordem sugerida (junto com a área restrita): S7 (feito) → S1 → S2 → S3 →
 |---|---|
 | Hero | `Selo` ("Em breve"; "Meaningful Experiences" no celular), `Heading size="hero"` com os destaques, `LuzesDifusas`, `SurgirAoRolar`, foto da página |
 | Notificar lançamento | `CampoDeEmail` (rótulo visível e sugestão de domínio), `BotaoDeEnvio` (Enviando… e Obrigado! Até breve!, volta em 4 s) |
-| Redes sociais | `Button variant="outline" size="lg"` com os ícones `Linkedin` e `Instagram` de `icones-preservados` |
+| Redes sociais | `GrupoDeRedesSociais` com `LinkDeRedeSocial` (D-065, 29/11/2026; antes `Button variant="outline"`) |
 | Saiba mais | `LinkSaibaMais` |
-| Depoimentos | `CabecalhoDeSecao` (comum ao site: `Selo`, `Heading`, `SurgirAoRolar`), `Badge variant="outline"` com ícones, `Carousel` com `CardDeDepoimento` (1, 2 ou 3 por vez), `CarouselPrevious`/`CarouselNext` (44 px) e o contador "1 de N" |
-| Ver as 35 recomendações | `Card orientacao="horizontal"` + `CardMidia tipo="icone"`, divisor e `Button` no canto inferior direito |
+| Depoimentos | `CabecalhoDeSecao` (comum ao site: `Selo`, `Heading`, `SurgirAoRolar`), `GrupoDePilulasDeDestaque` com `PilulaDeDestaque` (CircleCheck, Handshake, Users; D-065), `Carousel` com `CardDeDepoimento` (1, 2 ou 3 por vez), `CarouselPrevious`/`CarouselNext` (44 px) e o contador "1 de N" |
+| Ver as 35 recomendações | `CardDeRedeSocial` (LinkedIn; D-065, antes `Card` horizontal) |
 | Artigos | `CardDeArtigo` (destaque e horizontais) em `GradeDeCards` |
 | Empresas atendidas | `FaixaDeLogos` (com o botão Pausar; com menos movimento, grade parada) |
 | Fixos | `AvisoProjeto` ("Tem um projeto?", abre o WhatsApp), `BotaoWhatsApp`, `RodapeSite variante="claro"` |

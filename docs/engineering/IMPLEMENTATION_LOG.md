@@ -6,6 +6,19 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-11-29 · Peças do DS nas páginas originais e DS 7942645 no site e na área restrita (D-065)
+
+- **Status:** feito e testado localmente; branch `claude/site-pecas-ds` (não publicado).
+- **Sincronização:** `scripts/sincronizar-design-system.sh` na versão `7942645` (antes `22c26c9`): `apps/site` e `apps/area-restrita` (estilos e a pasta `ui` inteira, com os novos `link-de-rede-social`, `pilula-de-destaque`, `card-de-rede-social`, `alternador-compacto` e `avaliacao`) e `design-system/CATALOGO.md`. As cópias do app Experience Intelligence ficaram como estavam (fora do escopo); `versao.txt` registra a versão do site e da área.
+- **Build da raiz (`vite.config.ts`):** novo módulo `virtual:pecas-ds.css` (importado em `src/compartilhado/menu.ts`): o bloco "@ds-css-puro" do `theme.css` sincronizado, sem mudança, mais os tokens que ele usa (espaços, raio, fonte, pesos, sombra, movimento, tamanhos de texto), presos às peças (`:where([class^="ds-"], [class*=" ds-"])`) para não mudar o resto das páginas; declara a ordem das camadas do Tailwind, porque chega antes do CSS de cada página. As cores continuam no `virtual:cores-ds.css`, que agora traz os tokens novos (como o `--disabled` mais claro). Marcador `<!-- @botao-whatsapp -->` (HTML em `src/compartilhado/partes.ts`).
+- **Páginas:**
+  - `index.html`: links "Me siga nas redes sociais" (`ds-grupo-redes-sociais`/`ds-link-rede-social`, com o evento de medição de antes); pílulas (`ds-grupo-pilulas-destaque`, ícones CircleCheck, Handshake e Users da Lucide em SVG); os 21 depoimentos (`ds-card-depoimento`, no mesmo carrossel e com as mesmas larguras); card do LinkedIn (`ds-card-rede-social--linkedin`); botão do WhatsApp do DS e o espaço do DS no rodapé. `src/em-breve.css`: saem as regras das peças antigas; entra a ponte para o reset da IE-3.
+  - `projeto-piloto/`, `rede-parceiros/` e `rede-parceiros/cadastro/`: o `whatsapp.js` dá lugar ao botão do DS; o rodapé leva `ds-espaco-botao-whatsapp`. A pesquisa não tem nenhuma dessas peças.
+  - Botões "enviando" a 80%: gaveta de contato (`partes.ts`), Projeto Piloto e pesquisa (`pesquisa-moda.css`).
+- **Prévia em React (`apps/site/src/paginas/inicio/Inicio.tsx`):** `GrupoDeRedesSociais`/`LinkDeRedeSocial`, `GrupoDePilulasDeDestaque`/`PilulaDeDestaque` e `CardDeRedeSocial` no lugar de `Button outline`, `Badge` e `Card`. Teste novo `apps/site/tests/pecas-ds-paginas-originais.test.ts`; `tests/navegador/inicio.cjs` mede a área de toque do `LinkDeRedeSocial` (44 px no `::after`).
+- **Área restrita:** `Acesso.tsx` e `Configuracoes.tsx` usam `carregando`/`textoCarregando` do `Button` (antes, desabilitado cinza com o giro à mão).
+- **Testes executados:** build da raiz (`npm run build`, passou); `apps/site`: typecheck, 65 testes e conformidade em zero; `apps/area-restrita`: typecheck, 49 testes e conformidade em zero. Navegador, com o dist servido localmente: peças antes (no ar) e depois em 390 e 1280 px, sem rolagem horizontal nova, sem erros de console, links iguais e axe sem violações nas peças; área restrita `inicio.cjs` passou; `parceiros-pesquisas.cjs` passou (uma falha em 390 px na primeira rodada, que não se repetiu); `paginas.cjs` falha em 390 px (Lançamento, Configurações, Comunicados, Reuniões e Contato) igual no build do `main`; site: `inicio`, `projeto-piloto`, `rede-parceiros` e `pesquisa-moda` passaram; `paginas`, `rede-parceiros-cadastro` (Esc na gaveta) e `galeria-autorizar` falham igual no build do `main`.
+
 ## 2026-11-28 · Projeto Piloto: novo título em "Para sua empresa"
 
 - **Status:** feito e testado; publicado pelo pull request da branch `claude/piloto-texto-clareza`.

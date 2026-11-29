@@ -57,10 +57,11 @@ async function abrir(b, largura, { movimento = "reduce", resposta = 201, aviso =
     if (w === 390) {
       const pequenos = await p.evaluate(() => [...document.querySelectorAll("main a, main button, header a, header button")]
         .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest("p, .sr-only, [aria-hidden=true]"); })
-        .map((el) => ({ t: (el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 40), h: Math.round(el.getBoundingClientRect().height) }))
+        // A área de toque pode ser maior que o desenho: o LinkDeRedeSocial do DS (32 px) tem 44 px no ::after.
+        .map((el) => ({ t: (el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 40), h: Math.round(Math.max(el.getBoundingClientRect().height, parseFloat(getComputedStyle(el, "::after").height) || 0)) }))
         .filter((x) => x.h < 44));
       ok(pequenos.length === 0, `390px: alvos de toque de 44 px${pequenos.length ? " -> " + JSON.stringify(pequenos) : ""}`);
-      const bordas = await p.evaluate(() => ["#ih-titulo", "#notify-form", "#conteudo section:first-child ul", "[data-slot=card-de-depoimento]", "#depoimentos [data-slot=card][data-orientacao], #depoimentos [data-slot=card]", "#artigos [data-slot=card-de-artigo]"].map((s) => { const el = document.querySelector(s); return el ? Math.round(el.getBoundingClientRect().left) : null; }));
+      const bordas = await p.evaluate(() => ["#ih-titulo", "#notify-form", "#conteudo section:first-child ul", "[data-slot=card-de-depoimento]", "#depoimentos [data-slot=card-de-rede-social]", "#artigos [data-slot=card-de-artigo]"].map((s) => { const el = document.querySelector(s); return el ? Math.round(el.getBoundingClientRect().left) : null; }));
       ok(new Set(bordas).size === 1, "390px: título, formulário, redes, depoimentos, recomendações e artigos na mesma borda esquerda " + JSON.stringify(bordas));
     }
     await ctx.close();

@@ -2,7 +2,7 @@ import { defineConfig, type Plugin } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { cabecalhoHtml, GAVETA_HTML, rodapeHtml, rodapeCompactoHtml } from './src/compartilhado/partes.ts'
+import { BOTAO_WHATSAPP_HTML, cabecalhoHtml, GAVETA_HTML, rodapeHtml, rodapeCompactoHtml } from './src/compartilhado/partes.ts'
 
 // Cores do design system Dani Moscatelli (D-064): as páginas originais em HTML mantêm a estrutura de antes, mas as
 // cores vêm do DS. Este módulo lê o theme.css sincronizado (apps/site/src/styles/theme.css, nunca editado aqui) e
@@ -39,7 +39,59 @@ function coresDoDS(): Plugin {
   }
 }
 
-// Insere o cabeçalho e a gaveta de contato compartilhados em cada página (mesmo HTML no site todo).
+// Peças do DS em CSS puro (28/11/2026): LinkDeRedeSocial, PilulaDeDestaque, CardDeDepoimento, BotaoWhatsApp e
+// CardDeRedeSocial. O DS guarda o desenho delas no theme.css, entre os marcadores "@ds-css-puro:inicio" e
+// "@ds-css-puro:fim"; as páginas originais usam as mesmas classes (.ds-…). Este módulo entrega esse bloco sem mudar
+// nada nele, mais os tokens que ele usa (espaços, raio, fonte, pesos, sombra, movimento, tamanhos de texto) lidos do
+// mesmo theme.css. Esses tokens ficam presos às peças (elementos com classe ds-…), e não no :root, para não mudar o
+// resto das páginas (o Tailwind das páginas tem --ease-out e --shadow-md próprios). As cores já vêm de cores-ds.
+// Uso: import 'virtual:pecas-ds.css'.
+const PECAS_DS = 'virtual:pecas-ds.css'
+const SO_PECAS_DS = ':where([class^="ds-"], [class*=" ds-"])'
+export function pecasDoTema(css: string): string {
+  const marca = css.indexOf('@ds-css-puro:inicio')
+  const fimMarca = css.indexOf('@ds-css-puro:fim')
+  if (marca < 0 || fimMarca < 0) throw new Error('theme.css do DS sem o bloco @ds-css-puro')
+  const bloco = css.slice(css.lastIndexOf('/*', marca), css.indexOf('*/', fimMarca) + 2)
+  // Definições do tema claro: blocos :root e @theme (não o @theme inline, que só aponta para as variáveis).
+  const definicoes = new Map<string, string>()
+  for (const m of css.matchAll(/(?:^|\n)(:root|@theme)\s*\{([\s\S]*?)\n\}/g)) {
+    for (const d of m[2].replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
+      if (!definicoes.has(d[1])) definicoes.set(d[1], d[2].trim())
+    }
+  }
+  const noBloco = new Set([...bloco.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]))
+  const usados = (texto: string) => [...texto.matchAll(/var\(\s*(--[\w-]+)/g)].map((m) => m[1])
+  const tokens = new Map<string, string>()
+  const pendentes = usados(bloco)
+  while (pendentes.length) {
+    const nome = pendentes.shift()!
+    if (tokens.has(nome) || noBloco.has(nome) || NOME_DE_COR.test(nome)) continue
+    const valor = definicoes.get(nome)
+    if (valor === undefined) continue // --text-* sem definição: o bloco já traz o valor de reserva
+    tokens.set(nome, valor)
+    pendentes.push(...usados(valor))
+  }
+  if (!tokens.has('--space-4') || !tokens.has('--radius')) throw new Error('theme.css do DS sem os tokens de espaço ou raio')
+  const linhas = [...tokens].map(([n, v]) => `  ${n}: ${v};`).join('\n')
+  // O bloco fica em @layer components. Este CSS chega à página antes do CSS dela (que abre as camadas do Tailwind):
+  // a ordem das camadas é declarada aqui, igual à do Tailwind, para o reset (base) não passar por cima das peças.
+  return `/* Peças do DS Dani Moscatelli em CSS puro (gerado de apps/site/src/styles/theme.css) */\n@layer properties, theme, base, components, utilities;\n${SO_PECAS_DS} {\n${linhas}\n}\n${bloco}\n`
+}
+function pecasDoDS(): Plugin {
+  const arquivo = resolve(import.meta.dirname, 'apps/site/src/styles/theme.css')
+  return {
+    name: 'pecas-ds',
+    resolveId: (id) => (id === PECAS_DS ? '\0' + PECAS_DS : undefined),
+    load(id) {
+      if (id !== '\0' + PECAS_DS) return
+      this.addWatchFile(arquivo)
+      return pecasDoTema(readFileSync(arquivo, 'utf8'))
+    },
+  }
+}
+
+// Insere o cabeçalho, a gaveta de contato, o rodapé e o botão do WhatsApp compartilhados em cada página (mesmo HTML no site todo).
 function partesCompartilhadas(): Plugin {
   return {
     name: 'partes-compartilhadas',
@@ -49,6 +101,7 @@ function partesCompartilhadas(): Plugin {
         return html
           .replace(/<!-- @cabecalho:(inicio|projeto|parceiros) -->/g, (_, p) => cabecalhoHtml(p))
           .replace('<!-- @gaveta -->', GAVETA_HTML)
+          .replace('<!-- @botao-whatsapp -->', BOTAO_WHATSAPP_HTML)
           .replace('<!-- @rodape:compacto -->', rodapeCompactoHtml())
           .replace(/<!-- @rodape:(claro|escuro) -->/g, (_, v) => rodapeHtml(v))
       },
@@ -59,7 +112,7 @@ function partesCompartilhadas(): Plugin {
 // Páginas originais em HTML (D-064, fora do site em React).
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [partesCompartilhadas(), coresDoDS(), tailwindcss()],
+  plugins: [partesCompartilhadas(), coresDoDS(), pecasDoDS(), tailwindcss()],
   build: {
     rollupOptions: {
       input: {

@@ -4,6 +4,7 @@
 // o CSS (src/compartilhado/menu.css) é importado pelo CSS de cada página.
 
 import 'virtual:cores-ds.css'; // cores do DS Dani Moscatelli em todas as páginas que usam estas partes (D-064)
+import 'virtual:pecas-ds.css'; // peças do DS em CSS puro (redes sociais, pílulas, depoimento, botão do WhatsApp), 28/11/2026
 
 const SUPABASE_URL = 'https://lipfvnerohkaajegqvwr.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_vOvysMZ0LE2qpKIzLlcM6A_tckkDIej';

@@ -140,7 +140,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .pq-btn-primario:active { transform: scale(.98); }
 .pq-btn-voltar { background: transparent; color: var(--pq-muted); padding: 0 14px; }
 .pq-btn-voltar:hover { color: var(--pq-ink); }
-.pq-btn:disabled { opacity: .7; cursor: wait; }
+.pq-btn:disabled { opacity: .8; cursor: wait; } /* carregando: na cor do botão, a 80% (botão do DS, 28/11/2026) */
 .pq-carregando .pq-seta { display: none; }
 .pq-carregando::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--card) 45%, transparent); border-top-color: var(--card); animation: pq-gira .8s linear infinite; }
 @keyframes pq-gira { to { transform: rotate(360deg); } }

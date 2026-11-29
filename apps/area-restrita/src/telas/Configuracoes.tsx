@@ -84,9 +84,9 @@ function AcaoDoCard({ children }: { children: React.ReactNode }) {
 
 function BotaoDeEnviar({ ocupado, rotulo, rotuloOcupado }: { ocupado: boolean; rotulo: string; rotuloOcupado: string }) {
   return (
-    <Button type="submit" disabled={ocupado}>
-      {ocupado && <LoaderCircle aria-hidden className="motion-safe:animate-spin" />}
-      {ocupado ? rotuloOcupado : rotulo}
+    // Carregando do DS (28/11/2026): na cor do botão, a 80%, com o giro e o texto de ocupado; sem clique enquanto envia.
+    <Button type="submit" carregando={ocupado} textoCarregando={rotuloOcupado}>
+      {rotulo}
     </Button>
   );
 }
