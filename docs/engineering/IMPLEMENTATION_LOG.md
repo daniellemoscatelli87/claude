@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-11-29 · Pesquisas (área restrita): etiquetas "Online" e "Offline" (D-056)
+
+- **Status:** feito e testado na branch `claude/pesquisas-card`; não publicado (depende do `ChipDeEstado` com `ponto` da branch `claude/etiqueta-no-ar` dos DS chegar ao `main` do DS).
+- **O que mudou:** "No ar" virou "Online" (`ponto="aceso"`, bolinha verde piscando) e "Fora do ar" virou "Offline" (`ponto="apagado"`, bolinha cinza parada), na lista e no painel. Cópia do `chip-de-estado.tsx` atualizada em `apps/area-restrita` e `apps/site`; conferências do `parceiros-pesquisas.cjs` atualizadas (mais uma: depois de "Tirar do ar", a etiqueta "Offline" com a bolinha apagada, sem halo).
+- **Testes executados:** área restrita: typecheck, `npm test` (49), conformidade em zero e build, todos passaram. `parceiros-pesquisas.cjs`: 249 conferências em 390 e 1280 numa rodada, todas passaram; em duas outras rodadas, a segunda largura voltou à tela de login antes de Parceiros (falha intermitente do teste, antes da tela mudada); cada largura sozinha passou (117 e 133). `inicio.cjs` (93) e `paginas.cjs` (206) passaram. Site: typecheck, 62 testes, conformidade em zero e build, todos passaram.
+
 ## 2026-11-28 · Pesquisas (área restrita): etiqueta "No ar" com a bolinha piscando e ícone clicável (D-056)
 
 - **Status:** feito e testado na branch `claude/pesquisas-card`; não publicado (depende do `ChipDeEstado aoVivo` da branch `claude/etiqueta-no-ar` dos DS chegar ao `main` do DS).

@@ -1,10 +1,10 @@
 // Pesquisas (A8): a mesma informação, as mesmas consultas, funções e textos de public/admin/pesquisas/index.html, só com
 // componentes do Design System Dani Moscatelli:
 // - lista: LinhaDeLista + IconeComBase (tom marca: a linha é clicável) e, na coluna do fim, ChipDeEstado da situação
-//   ("No ar" com a bolinha piscando, aoVivo; "Fora do ar" neutro, sem bolinha) e "N novas"; o card corta o hover nos
+//   ("Online" com a bolinha verde piscando, ponto="aceso"; "Offline" neutro com a bolinha cinza apagada) e "N novas"; o card corta o hover nos
 //   cantos arredondados (overflow-hidden);
 // - painel (?p=): CabecalhoDaPagina com "Exportar relatório" (DropdownMenu: PDF e Excel) e "Apagar pesquisa"; card do
-//   link com ChipDeEstado (no ar, com a bolinha piscando / fora do ar), CampoCopiavel, Abrir, QR Code (Dialog), Compartilhar e Tirar do ar;
+//   link com ChipDeEstado (Online, com a bolinha piscando / Offline, com a bolinha apagada), CampoCopiavel, Abrir, QR Code (Dialog), Compartilhar e Tirar do ar;
 // - abas Resultado, Inteligência e Dados (Tabs; pesquisas/Resultados.tsx, Inteligencia.tsx e Dados.tsx).
 // As respostas novas deixam de aparecer no sino só quando a aba Dados é aberta.
 import * as React from "react";
@@ -64,7 +64,7 @@ function Lista() {
                   descricao={"criada em " + new Date(p.criada_em).toLocaleDateString("pt-BR")}
                   fim={
                     <>
-                      <ChipDeEstado tom={p.ativa ? "sucesso" : "neutro"} aoVivo={p.ativa}>{p.ativa ? "No ar" : "Fora do ar"}</ChipDeEstado>
+                      <ChipDeEstado tom={p.ativa ? "sucesso" : "neutro"} ponto={p.ativa ? "aceso" : "apagado"}>{p.ativa ? "Online" : "Offline"}</ChipDeEstado>
                       {r.contagem[p.slug] ? <ChipDeEstado tom="marca">{plural(r.contagem[p.slug], "nova", "novas")}</ChipDeEstado> : null}
                     </>
                   }
@@ -241,7 +241,7 @@ function Painel({ slug }: { slug: string }) {
       <Card className="gap-4" data-cartao-do-link="">
         <CardContent className="grid gap-4 pt-6">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <ChipDeEstado tom={P.ativa ? "sucesso" : "neutro"} aoVivo={P.ativa}>{P.ativa ? "No ar" : "Fora do ar"}</ChipDeEstado>
+            <ChipDeEstado tom={P.ativa ? "sucesso" : "neutro"} ponto={P.ativa ? "aceso" : "apagado"}>{P.ativa ? "Online" : "Offline"}</ChipDeEstado>
             <p className="flex items-center gap-1.5 text-body-sm text-muted-foreground"><Clock aria-hidden className="size-4" />{d.R[0] ? "Última resposta em " + fmtDate(d.R[0].created_at) : "Ainda sem respostas"}</p>
           </div>
           <CampoCopiavel valor={url} rotulo="Link da pesquisa" onCopiar={() => toast.success("Link copiado")} />

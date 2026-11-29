@@ -319,8 +319,8 @@ async function pesquisas(page, L, reg, celular) {
   await page.getByRole("heading", { level: 1, name: "Pesquisas" }).waitFor();
   await page.getByRole("link", { name: "Moda em Curitiba" }).waitFor();
   const linhaPq = page.locator("ul[aria-label=Pesquisas] > li").first();
-  ok(await linhaPq.getByText(/^criada em \d{2}\/\d{2}\/\d{4}$/).isVisible() && await linhaPq.locator("[data-slot=linha-de-lista-fim] [data-ao-vivo]").getByText("No ar", { exact: true }).isVisible() && await linhaPq.locator("[data-slot=linha-de-lista-fim]").getByText("6 novas").isVisible(), `${L} Pesquisas: lista com data, a etiqueta No ar (bolinha piscando) e as respostas novas no fim da linha`);
-  ok(await linhaPq.locator("[data-slot=linha-de-lista-fim] [data-slot=chip-de-estado]").evaluateAll((l) => l.map((c) => c.textContent.trim()).join(",")) === "No ar,6 novas", `${L} Pesquisas: situação antes da contagem`);
+  ok(await linhaPq.getByText(/^criada em \d{2}\/\d{2}\/\d{4}$/).isVisible() && await linhaPq.locator("[data-slot=linha-de-lista-fim] [data-ponto=aceso]").getByText("Online", { exact: true }).isVisible() && await linhaPq.locator("[data-slot=linha-de-lista-fim]").getByText("6 novas").isVisible(), `${L} Pesquisas: lista com data, a etiqueta Online (bolinha acesa) e as respostas novas no fim da linha`);
+  ok(await linhaPq.locator("[data-slot=linha-de-lista-fim] [data-slot=chip-de-estado]").evaluateAll((l) => l.map((c) => c.textContent.trim()).join(",")) === "Online,6 novas", `${L} Pesquisas: situação antes da contagem`);
   ok(await linhaPq.locator("[data-slot=linha-de-lista-inicio] > *").evaluate((e) => e.className.includes("--primary-muted")), `${L} Pesquisas: ícone colorido na base rosa (linha clicável)`);
   await foto(page, "pesquisas-lista", L);
   await geral(page, L, "Pesquisas lista", celular);
@@ -329,7 +329,7 @@ async function pesquisas(page, L, reg, celular) {
   await page.getByText("Quem chegou até onde").waitFor();
   await espera(800);
   ok(page.url().includes("p=moda-curitiba"), `${L} Painel: abre por ?p=`);
-  ok(await page.locator("[data-cartao-do-link] [data-ao-vivo]").getByText("No ar", { exact: true }).isVisible() && await page.getByText(/Última resposta em/).isVisible(), `${L} Painel: situação (No ar com a bolinha piscando) e última resposta`);
+  ok(await page.locator("[data-cartao-do-link] [data-ponto=aceso]").getByText("Online", { exact: true }).isVisible() && await page.getByText(/Última resposta em/).isVisible(), `${L} Painel: situação (Online com a bolinha acesa) e última resposta`);
   ok(await page.getByText(/Ficaram fora do público: 1 pessoa mora fora de Curitiba/).isVisible() && await page.getByText("3 contatos guardados de quem pediu os avisos do lançamento.", { exact: false }).isVisible(), `${L} Resultado: funil com quem ficou fora do público e os contatos guardados`);
   ok(await page.locator("[data-q=q1]").getByText("moram em Curitiba ou na Região Metropolitana", { exact: false }).isVisible() || celular, `${L} Resultado: resumo da pergunta 1`);
   const ordemQ = await page.locator("[data-q]").evaluateAll((l) => l.map((x) => x.getAttribute("data-q")));
@@ -367,6 +367,7 @@ async function pesquisas(page, L, reg, celular) {
   await page.getByRole("alertdialog").getByRole("button", { name: "Tirar do ar" }).click();
   await page.getByText("Pesquisa fora do ar").waitFor();
   ok(await page.getByRole("button", { name: "Colocar no ar" }).waitFor({ timeout: 3000 }).then(() => true, () => false) && reg.escritas.some((e) => /^PATCH pesquisas\?slug=eq\.moda-curitiba/.test(e)), `${L} Painel: tirar do ar e o botão vira Colocar no ar`);
+  ok(await page.locator("[data-cartao-do-link] [data-ponto=apagado]").getByText("Offline", { exact: true }).isVisible() && await page.locator("[data-cartao-do-link] [data-ponto=apagado] [data-slot=chip-de-estado-ponto] > *").count() === 1, `${L} Painel: depois de tirar do ar, etiqueta Offline com a bolinha cinza apagada (sem halo)`);
   await page.getByRole("button", { name: "Apagar pesquisa" }).click();
   const ap = page.getByRole("alertdialog");
   ok((await ap.innerText()).includes("Para confirmar, digite APAGAR"), `${L} Painel: apagar pede a palavra APAGAR`);
