@@ -17,6 +17,10 @@ O app `apps/area-restrita/` (Vite, React 18.3 e Tailwind 4.1.12, as versões do 
 
 O app `apps/site/` (site público em React, D-053) recebe os mesmos arquivos de estilo e a mesma pasta `ui` inteira (`apps/site/src/components/ui/`), com a mesma conferência (`npm run conformidade`, base em zero). As fontes entram por `<link>` na cabeça de cada página, com o endereço lido do `fonts.css` sincronizado. Plano e regras em `docs/engineering/SITE_REACT.md`.
 
+## Como as páginas originais em HTML usam (D-064 e D-065)
+
+As páginas originais do site (`index.html`, `projeto-piloto/`, `rede-parceiros/`, cadastro e pesquisa) são montadas pelo `vite.config.ts` da raiz, que lê o `apps/site/src/styles/theme.css` sincronizado: `virtual:cores-ds.css` entrega as cores do DS e `virtual:pecas-ds.css` entrega o bloco "@ds-css-puro" (as peças em CSS puro: `LinkDeRedeSocial`, `PilulaDeDestaque`, `CardDeDepoimento`, `CardDeRedeSocial` e `BotaoWhatsApp`) com os tokens que ele usa. As páginas usam as classes `.ds-…` direto no HTML; o botão do WhatsApp entra no build pelo marcador `<!-- @botao-whatsapp -->` (`src/compartilhado/partes.ts`).
+
 ## Como o app Experience Intelligence usa
 
 O app (Next.js) usa Tailwind v4 com os arquivos do DS, como mandam as páginas Integração e Desenvolvimento do DS:

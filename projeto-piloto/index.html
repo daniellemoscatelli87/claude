@@ -20,7 +20,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
 <script type="module" src="/src/projeto-piloto.ts"></script>
 <script src="/analytics.js" defer></script>
-<script src="/whatsapp.js" defer></script>
 <script src="/privacidade-modal.js" defer></script>
 </head>
 <body class="cabecalho-sobre-hero bg-(color:--card) text-slate-800 antialiased selection:bg-rose-100 selection:text-coral-600">
@@ -454,7 +453,7 @@
 </section>
 </main>
 
-<footer class="relative rodape-escuro overflow-hidden bg-(color:--graphite-950) pt-20 sm:pt-28 lg:pt-32 pb-12"><div aria-hidden="true" class="fundo-gradiente fundo-gradiente-escuro"><span></span><span></span><span></span></div>
+<footer class="relative rodape-escuro overflow-hidden bg-(color:--graphite-950) pt-20 sm:pt-28 lg:pt-32 ds-espaco-botao-whatsapp"><div aria-hidden="true" class="fundo-gradiente fundo-gradiente-escuro"><span></span><span></span><span></span></div>
 <!-- @rodape:escuro -->
 </footer>
 <div class="faixa-flutuante" aria-hidden="true"></div>
@@ -551,7 +550,7 @@
   </div>
   </div>
   <div id="cadastro-rodape" class="cadastro-rodape px-6 sm:px-8 py-4 border-t border-ds-border bg-white">
-    <button class="w-full py-3.5 px-6 bg-coral-600 hover:bg-coral-700 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-coral-600/25 transition-all flex items-center justify-center gap-2 rounded-full focus:outline-none focus-visible:ring-4 focus-visible:ring-coral-200 disabled:opacity-70 disabled:cursor-wait cursor-pointer" id="form-enviar" type="submit" form="form-piloto">
+    <button class="w-full py-3.5 px-6 bg-coral-600 hover:bg-coral-700 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-coral-600/25 transition-all flex items-center justify-center gap-2 rounded-full focus:outline-none focus-visible:ring-4 focus-visible:ring-coral-200 disabled:opacity-80 disabled:cursor-wait cursor-pointer" id="form-enviar" type="submit" form="form-piloto">
         <svg data-estado="enviando" aria-hidden="true" class="hidden animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
         <span id="form-enviar-texto">Enviar cadastro</span>
         <svg data-estado="parado" aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
@@ -559,5 +558,6 @@
   </div>
 </aside>
 <!-- @gaveta -->
+<!-- @botao-whatsapp -->
 </body>
 </html>

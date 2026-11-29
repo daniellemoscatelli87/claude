@@ -1,22 +1,21 @@
 // Página inicial (index.html), em React com o DS (D-053, lote S3). Mesmos textos, endereço, cabeça, formulário
 // "Notificar lançamento" e eventos de medição. Peças do DS em cada seção: ver docs/engineering/SITE_REACT.md, seção 6c.
 import { useEffect, useState, type FormEvent } from "react";
-import { BadgeCheck, Bell, Star, Users } from "lucide-react";
+import { Bell, CircleCheck, Handshake, Users } from "lucide-react";
 import { AvisoProjeto } from "@/components/ui/aviso-projeto";
-import { Badge } from "@/components/ui/badge";
 import { BotaoDeEnvio, type EstadoDoEnvio } from "@/components/ui/botao-de-envio";
-import { Button } from "@/components/ui/button";
 import { linkWhatsApp } from "@/components/ui/botao-whatsapp";
 import { CampoDeEmail } from "@/components/ui/campo-de-email";
-import { Card, CardContent, CardFooter, CardMidia } from "@/components/ui/card";
 import { CardDeArtigo } from "@/components/ui/card-de-artigo";
 import { CardDeDepoimento } from "@/components/ui/card-de-depoimento";
+import { CardDeRedeSocial } from "@/components/ui/card-de-rede-social";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
 import { FaixaDeLogos } from "@/components/ui/faixa-de-logos";
 import { GradeDeCards } from "@/components/ui/grade-de-cards";
 import { Heading } from "@/components/ui/heading";
-import { Instagram, Linkedin } from "@/components/ui/icones-preservados";
+import { GrupoDeRedesSociais, LinkDeRedeSocial } from "@/components/ui/link-de-rede-social";
 import { LinkSaibaMais } from "@/components/ui/link-saiba-mais";
+import { GrupoDePilulasDeDestaque, PilulaDeDestaque } from "@/components/ui/pilula-de-destaque";
 import { LuzesDifusas } from "@/components/ui/luzes-difusas";
 import { Selo } from "@/components/ui/selo";
 import { SurgirAoRolar } from "@/components/ui/surgir-ao-rolar";
@@ -26,10 +25,10 @@ import { registrarEvento } from "@/compartilhado/site/navegacao";
 import { ARTIGOS, DEPOIMENTOS, LOGOS } from "./conteudo";
 import { TEMPO_DO_OBRIGADO, TEXTOS_DO_AVISO, gravarAvisoDeLancamento, validarEmailDoAviso } from "./notificar";
 
-const REDES = [
-  { href: "https://www.linkedin.com/in/danimoscatelli/", rotulo: "Perfil Profissional", rede: "linkedin_perfil", Icone: Linkedin },
-  { href: "https://www.linkedin.com/company/danimoscatellistudio/", rotulo: "Página da Empresa", rede: "linkedin_empresa", Icone: Linkedin },
-  { href: "https://www.instagram.com/danimoscatellistudio", rotulo: "Instagram", rede: "instagram", Icone: Instagram },
+const REDES: { href: string; rotulo: string; rede: string; marca: "linkedin" | "instagram" }[] = [
+  { href: "https://www.linkedin.com/in/danimoscatelli/", rotulo: "Perfil Profissional", rede: "linkedin_perfil", marca: "linkedin" },
+  { href: "https://www.linkedin.com/company/danimoscatellistudio/", rotulo: "Página da Empresa", rede: "linkedin_empresa", marca: "linkedin" },
+  { href: "https://www.instagram.com/danimoscatellistudio", rotulo: "Instagram", rede: "instagram", marca: "instagram" },
 ];
 
 /** Trechos entre ** em negrito (os destaques dos depoimentos, como na página de HTML). */
@@ -194,19 +193,13 @@ export function Inicio() {
 
             <div className="flex flex-col items-start gap-3 xl:col-start-2 xl:row-start-3 xl:items-center">
               <p className="text-body font-semibold text-foreground sm:text-body-lg">Me siga nas redes sociais:</p>
-              <ul className="flex flex-wrap gap-2 xl:justify-center">
-                {REDES.map(({ href, rotulo, rede, Icone }) => (
-                  <li key={rede}>
-                    <Button asChild variant="outline" size="lg">
-                      <a href={href} target="_blank" rel="noopener noreferrer" onClick={() => registrarEvento("clique_rede_social", { rede })}>
-                        <Icone aria-hidden />
-                        {rotulo}
-                        <span className="sr-only"> (abre em nova aba)</span>
-                      </a>
-                    </Button>
-                  </li>
+              <GrupoDeRedesSociais aria-label="Redes sociais" className="xl:justify-center">
+                {REDES.map(({ href, rotulo, rede, marca }) => (
+                  <LinkDeRedeSocial key={rede} rede={marca} href={href} onClick={() => registrarEvento("clique_rede_social", { rede })}>
+                    {rotulo}
+                  </LinkDeRedeSocial>
                 ))}
-              </ul>
+              </GrupoDeRedesSociais>
             </div>
           </div>
           <div className="relative z-[1] mt-10 flex justify-center">
@@ -221,35 +214,22 @@ export function Inicio() {
               <p className="text-body leading-relaxed text-muted-foreground sm:text-body-lg">
                 Recomendações e avaliações registradas publicamente no LinkedIn por líderes, pares e clientes ao longo de mais de 15 anos de trajetória em Design e Inovação.
               </p>
-              <ul className="flex flex-wrap justify-center gap-2">
-                <li><Badge variant="outline" className="px-3 py-1.5 text-body-sm"><Star aria-hidden className="text-primary-text" />35 recomendações</Badge></li>
-                <li><Badge variant="outline" className="px-3 py-1.5 text-body-sm"><Star aria-hidden className="text-primary-text" />Excelência e compromisso</Badge></li>
-                <li><Badge variant="outline" className="px-3 py-1.5 text-body-sm"><Users aria-hidden className="text-primary-text" />Líderes, clientes & pares</Badge></li>
-              </ul>
+              <GrupoDePilulasDeDestaque aria-label="Destaques">
+                <PilulaDeDestaque icone={CircleCheck}>35 recomendações</PilulaDeDestaque>
+                <PilulaDeDestaque icone={Handshake}>Excelência e compromisso</PilulaDeDestaque>
+                <PilulaDeDestaque icone={Users}>Líderes, clientes & pares</PilulaDeDestaque>
+              </GrupoDePilulasDeDestaque>
             </CabecalhoDeSecao>
 
             <Depoimentos />
 
-            <Card orientacao="horizontal" className="mx-auto w-full max-w-5xl">
-              <CardMidia tipo="icone"><BadgeCheck aria-hidden /></CardMidia>
-              <div className="flex min-w-0 flex-1 flex-col">
-                <CardContent className="flex flex-col gap-2 pt-6">
-                  <Heading level={3} size="card">Veja todas as 35 recomendações na íntegra</Heading>
-                  <p className="text-body-sm leading-relaxed text-muted-foreground">
-                    Todas as avaliações acima são verificáveis e foram registradas por profissionais e clientes diretamente no perfil da Dani Moscatelli no LinkedIn.
-                  </p>
-                </CardContent>
-                <CardFooter className="justify-end border-t pt-4">
-                  <Button asChild className="w-full sm:w-auto">
-                    <a href="https://www.linkedin.com/in/danimoscatelli/" target="_blank" rel="noopener noreferrer">
-                      <Linkedin aria-hidden />
-                      Acessar Recomendações no LinkedIn
-                      <span className="sr-only"> (abre em nova aba)</span>
-                    </a>
-                  </Button>
-                </CardFooter>
-              </div>
-            </Card>
+            <CardDeRedeSocial
+              className="mx-auto w-full max-w-5xl"
+              titulo="Veja todas as 35 recomendações na íntegra"
+              descricao="Todas as avaliações acima são verificáveis e foram registradas por profissionais e clientes diretamente no perfil da Dani Moscatelli no LinkedIn."
+              href="https://www.linkedin.com/in/danimoscatelli/"
+              rotuloDoBotao="Acessar Recomendações no LinkedIn"
+            />
           </div>
         </section>
 
