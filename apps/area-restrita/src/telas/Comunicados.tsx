@@ -9,7 +9,7 @@
 // - JanelaDeEmail (Dialog) para escrever; PerguntaDeConfirmacao (AlertDialog) antes de enviar; Toaster no fim.
 import * as React from "react";
 import { toast } from "sonner";
-import { CircleAlert, Eye, Megaphone, Send, Users } from "lucide-react";
+import { BellOff, CircleAlert, Eye, MailX, Megaphone, Send, Users } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -236,7 +236,7 @@ export function Comunicados() {
                       }
                       titulo={r.nome || r.email}
                       descricao={<span className="[overflow-wrap:anywhere]">{[limpa(r.principal_especializacao), r.email].filter(Boolean).join(" · ")}</span>}
-                      fim={!ok ? <ChipDeEstado tom="neutro">{r.email ? "Não recebe comunicados" : "Sem e-mail"}</ChipDeEstado> : undefined}
+                      fim={!ok ? <ChipDeEstado tom="neutro" icone={r.email ? <BellOff /> : <MailX />}>{r.email ? "Não recebe comunicados" : "Sem e-mail"}</ChipDeEstado> : undefined}
                     />
                   </li>
                 );

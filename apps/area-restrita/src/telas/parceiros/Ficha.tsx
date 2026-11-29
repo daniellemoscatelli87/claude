@@ -5,7 +5,7 @@
 // Badge, Button (exclusao-contorno), EstadoVazio, Skeleton e a pergunta de confirmação (AlertDialog).
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, ChevronDown, CircleAlert, Clock, FileText, Image, LoaderCircle, Mail, Send, ShieldCheck, Trash2, UserRound } from "lucide-react";
+import { ArrowLeft, CheckCheck, ChevronDown, CircleAlert, Clock, FileText, Image, LoaderCircle, Mail, MailOpen, MailQuestionMark, MousePointerClick, Send, ShieldCheck, Trash2, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -19,6 +19,7 @@ import { CardComCabecalho } from "@/components/ui/painel-dados";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
+import { EtiquetaDeTema, GrupoDeEtiquetasDeTema } from "@/components/ui/etiqueta";
 import { LinkDaArea } from "@/casca/base";
 import { useNotificacoes } from "@/casca/notificacoes";
 import { registrar, sb } from "@/lib/supabase";
@@ -214,7 +215,7 @@ function GaleriaDoParceiro({ r, mudar }: { r: Parceiro; mudar: (r: Parceiro) => 
               <p className="text-body-lg font-bold text-foreground">{r.nome || "Sem nome"}</p>
               <p className="text-body-sm text-foreground">{espGaleria(r) || "Sem especialidade"}</p>
               {tempoGaleria(r) && <p className="text-body-sm text-muted-foreground">{tempoGaleria(r)}</p>}
-              <ul className="flex flex-wrap gap-1.5">{tagsGaleria(r).map((t) => <li key={t}><ChipDeEstado tom="neutro">{t}</ChipDeEstado></li>)}</ul>
+              <GrupoDeEtiquetasDeTema aria-label="Áreas e segmentos">{tagsGaleria(r).map((t) => <EtiquetaDeTema key={t}>{t}</EtiquetaDeTema>)}</GrupoDeEtiquetasDeTema>
             </div>
             <p className="text-body-sm text-muted-foreground">{info}</p>
           </section>
@@ -326,9 +327,9 @@ function EmailsEnviados({ r }: { r: Parceiro }) {
                       <span className="grid gap-2">
                         <span>{(e.origem === "comunicado" ? "Comunicado" : "Convite da galeria") + " · enviado em " + fmtData(e.created_at)}</span>
                         <span className="flex flex-wrap gap-1.5">
-                          <ChipDeEstado tom="neutro">{e.entregue_em ? "Entregue" : "Enviado"}</ChipDeEstado>
-                          {e.aberto_em ? <ChipDeEstado tom="aviso">{"Aberto" + (e.aberturas > 1 ? " " + e.aberturas + " vezes" : "")}</ChipDeEstado> : <ChipDeEstado tom="neutro">Ainda não aberto</ChipDeEstado>}
-                          {e.clicado_em && <ChipDeEstado tom="sucesso">{"Clicou no link" + (e.cliques > 1 ? " " + e.cliques + " vezes" : "")}</ChipDeEstado>}
+                          {e.entregue_em ? <ChipDeEstado tom="neutro" icone={<CheckCheck />}>Entregue</ChipDeEstado> : <ChipDeEstado tom="sucesso" icone={<Send />}>Enviado</ChipDeEstado>}
+                          {e.aberto_em ? <ChipDeEstado tom="aviso" icone={<MailOpen />}>{"Aberto" + (e.aberturas > 1 ? " " + e.aberturas + " vezes" : "")}</ChipDeEstado> : <ChipDeEstado tom="neutro" icone={<MailQuestionMark />}>Ainda não aberto</ChipDeEstado>}
+                          {e.clicado_em && <ChipDeEstado tom="sucesso" icone={<MousePointerClick />}>{"Clicou no link" + (e.cliques > 1 ? " " + e.cliques + " vezes" : "")}</ChipDeEstado>}
                         </span>
                         {linhas.some(([, v]) => v) && (
                           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1">

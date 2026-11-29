@@ -10,7 +10,7 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router-dom";
-import { ArrowLeft, Check, CircleAlert, ClipboardList, Clock, ExternalLink, FileDown, LoaderCircle, Pause, Play, QrCode, Share2, Trash2 } from "lucide-react";
+import { ArrowLeft, Check, CircleAlert, ClipboardList, Clock, ExternalLink, FileDown, LoaderCircle, Pause, Play, QrCode, Share2, Sparkles, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -65,7 +65,7 @@ function Lista() {
                   fim={
                     <>
                       <ChipDeEstado tom={p.ativa ? "sucesso" : "neutro"} ponto={p.ativa ? "aceso" : "apagado"}>{p.ativa ? "Online" : "Offline"}</ChipDeEstado>
-                      {r.contagem[p.slug] ? <ChipDeEstado tom="marca">{plural(r.contagem[p.slug], "nova", "novas")}</ChipDeEstado> : null}
+                      {r.contagem[p.slug] ? <ChipDeEstado tom="novo" icone={<Sparkles />}>{plural(r.contagem[p.slug], "nova", "novas")}</ChipDeEstado> : null}
                     </>
                   }
                 />

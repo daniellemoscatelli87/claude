@@ -17,7 +17,7 @@ import { GrupoDeRedesSociais, LinkDeRedeSocial } from "@/components/ui/link-de-r
 import { LinkSaibaMais } from "@/components/ui/link-saiba-mais";
 import { GrupoDePilulasDeDestaque, PilulaDeDestaque } from "@/components/ui/pilula-de-destaque";
 import { LuzesDifusas } from "@/components/ui/luzes-difusas";
-import { Selo } from "@/components/ui/selo";
+import { EtiquetaComMarcador, EtiquetaDeSecao } from "@/components/ui/etiqueta";
 import { SurgirAoRolar } from "@/components/ui/surgir-ao-rolar";
 import { CabecalhoDeSecao } from "@/compartilhado/site/CabecalhoDeSecao";
 import { CascaDoSite } from "@/compartilhado/site/CascaDoSite";
@@ -157,8 +157,8 @@ export function Inicio() {
           <LuzesDifusas variante="hero" dissolver />
           <div className="relative z-[1] mx-auto grid max-w-7xl gap-10 xl:grid-cols-2 xl:gap-x-14 xl:gap-y-8">
             <SurgirAoRolar escalonar className="flex flex-col items-start gap-6 xl:col-start-1 xl:row-start-1">
-              <Selo className="lg:hidden">Meaningful Experiences</Selo>
-              <Selo className="hidden lg:inline-flex">Em breve</Selo>
+              <EtiquetaComMarcador className="lg:hidden">Meaningful Experiences</EtiquetaComMarcador>
+              <EtiquetaComMarcador className="hidden lg:inline-flex">Em breve</EtiquetaComMarcador>
               <Heading level={1} id="ih-titulo" size="hero" className="text-balance">
                 Para que a experiência **prometida** seja a experiência **entregue**.
               </Heading>
@@ -184,7 +184,8 @@ export function Inicio() {
             </div>
 
             <SurgirAoRolar escalonar className="flex flex-col items-start gap-6 xl:col-start-1 xl:row-start-2">
-              <Selo className="lg:hidden">Em breve</Selo>
+              {/* no celular, "Em breve" fica abaixo da foto, como etiqueta de seção (como na página original, 29/11/2026) */}
+              <EtiquetaDeSecao className="lg:hidden">Em breve</EtiquetaDeSecao>
               <p className="max-w-xl text-body font-semibold leading-relaxed text-foreground sm:text-body-lg">
                 Enquanto o novo site do estúdio ganha forma, sigo atendendo projetos de experiência digital, física e híbrida. Deixe seu e-mail para acompanhar o lançamento ou vamos conversar sobre os desafios do seu negócio.
               </p>

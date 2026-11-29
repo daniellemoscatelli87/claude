@@ -17,7 +17,7 @@ import { LuzesDifusas } from "@/components/ui/luzes-difusas";
 import { PartnerCard } from "@/components/ui/partner-card";
 import { PilulaDeAcao } from "@/components/ui/pilula-de-acao";
 import { Prosa } from "@/components/ui/prosa";
-import { Selo } from "@/components/ui/selo";
+import { EtiquetaComMarcador } from "@/components/ui/etiqueta";
 import { SidePanel, SidePanelBody, SidePanelContent, SidePanelHeader } from "@/components/ui/side-panel";
 import { Simulacao } from "@/components/ui/simulacao";
 import { SurgirAoRolar } from "@/components/ui/surgir-ao-rolar";
@@ -85,7 +85,7 @@ export function RedeDeParceiros() {
           <LuzesDifusas variante="hero" dissolver />
           <div className="relative z-[1] mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
             <SurgirAoRolar escalonar className="flex flex-col items-start gap-6">
-              <Selo>DM | Partners & Connections</Selo>
+              <EtiquetaComMarcador>DM | Partners & Connections</EtiquetaComMarcador>
               <Heading level={1} id="rp-titulo" size="hero">
                 <span className="block">Conectando competências.</span> <span className="block">Ampliando possibilidades.</span>{" "}
                 <span className="block text-primary-text">Transformando negócios.</span>

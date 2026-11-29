@@ -113,9 +113,9 @@ async function axe(p) {
   {
     const { ctx, p } = await novaPagina(b, 390);
     await p.goto(BASE + "/site/previa/privacidade/", { waitUntil: "networkidle" });
-    const priv = await bordas(p, ["article [data-slot=selo]", "article h1", "article h1 + p", "[data-slot=prosa] > p", "[data-slot=prosa] h2", "[data-slot=prosa] ul"]);
+    const priv = await bordas(p, ["article [data-slot=etiqueta-com-marcador]", "article h1", "article h1 + p", "[data-slot=prosa] > p", "[data-slot=prosa] h2", "[data-slot=prosa] ul"]);
     ok(new Set(priv.map((x) => x.x)).size === 1, "privacidade 390px: selo, título, data, textos e subtítulos na mesma borda " + JSON.stringify(priv));
-    const cab = await bordas(p, ["header [data-slot=logo]", "article [data-slot=selo]"]);
+    const cab = await bordas(p, ["header [data-slot=logo]", "article [data-slot=etiqueta-com-marcador]"]);
     ok(cab[0].x === cab[1].x, "privacidade 390px: logo na mesma borda do texto " + JSON.stringify(cab));
     await p.goto(BASE + "/site/previa/comunicados/descadastro/?t=x", { waitUntil: "networkidle" });
     const desc = await bordas(p, ["main [data-slot=logo]", "main h1", "main h1 + p", "[data-slot=alert]", "[data-slot=botao-de-envio]"]);

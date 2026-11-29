@@ -1,37 +1,24 @@
 import * as React from "react";
-import { cn } from "./utils";
+import { EtiquetaDeSecao } from "./etiqueta";
 
 /**
- * SeloSecao (selo de seção)
+ * SeloSecao (selo de seção): OBSOLETO desde 29/11/2026. Use a EtiquetaDeSecao (ui/etiqueta.tsx).
  *
- * Padrão das seções da página Experience Intelligence 2 do site do estúdio ("Cenário Atual", "O Desafio",
- * "Método"…): pílula preenchida com o tom claro da primária, borda fina na primária, texto na cor primária
- * de texto, em caixa alta com espaçamento largo (0,2em), sem ponto. Fica centralizada acima do título da seção.
- * Diferença para o Selo (tag do hero): o do hero é neutro, com fundo de card e ponto; este é colorido e
- * marca o assunto de cada seção.
+ * Decisão da dona do produto (29/11/2026): a etiqueta de seção tem um desenho só, o de "PROVA SOCIAL &
+ * RECONHECIMENTO" da página inicial, em dois tamanhos (25 px no celular, 30 px a partir de 640 px), sem ponto e sem
+ * ícone. O SeloSecao continua existindo só para quem já o usa não quebrar: ele desenha a EtiquetaDeSecao.
+ * - icon deixa de aparecer (o tipo não tem ícone);
+ * - size deixa de mudar o tamanho: o tamanho segue a largura da tela.
  */
 type SeloSecaoProps = React.ComponentProps<"span"> & {
-  /** Ícone opcional antes do texto (14 px). */
+  /** Obsoleto: a etiqueta de seção não tem ícone. */
   icon?: React.ReactNode;
+  /** Obsoleto: o tamanho segue a largura da tela. */
   size?: "md" | "sm";
 };
 
-function SeloSecao({ className, icon, size = "md", children, ...props }: SeloSecaoProps) {
-  return (
-    <span
-      data-slot="selo-secao"
-      className={cn(
-        "inline-flex w-fit select-none items-center whitespace-nowrap rounded-full border font-bold uppercase tracking-[0.2em] shadow-[var(--shadow-xs)]",
-        "border-primary/25 bg-[var(--primary-muted)] text-[var(--primary-text,var(--primary))] dark:border-primary/30",
-        size === "md" ? "gap-2 px-4 py-1 text-label" : "gap-1 px-3 py-1 text-caption",
-        className,
-      )}
-      {...props}
-    >
-      {icon && <span aria-hidden className="flex h-3.5 w-3.5 shrink-0 items-center justify-center [&>svg]:h-3.5 [&>svg]:w-3.5">{icon}</span>}
-      {children}
-    </span>
-  );
+function SeloSecao({ icon: _icon, size: _size, ...props }: SeloSecaoProps) {
+  return <EtiquetaDeSecao data-obsoleto="selo-secao" {...props} />;
 }
 
 export { SeloSecao };

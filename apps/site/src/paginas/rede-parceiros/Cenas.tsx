@@ -1,7 +1,7 @@
 // Cenas da simulação "Da conexão à colaboração" (as telas de exemplo das etapas do match da página de HTML), feitas só
 // com peças do DS: MockDeCampo (os campos de exemplo, digitados quando a cena aparece), LinhaDeDado, ChipDeEstado,
 // Badge, Avatar, Conversa e Quadro. Tudo é ilustração (pessoas fictícias); não há campos nem botões de verdade.
-import { CheckCircle2, Sparkles } from "lucide-react";
+import { CheckCircle2, Sparkles, Target } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { LinhaDeDado } from "@/components/ui/cadastro-em-etapas";
@@ -10,6 +10,7 @@ import { ChipDeEstado } from "@/components/ui/chip-de-estado";
 import { BalaoDaConversa, Conversa } from "@/components/ui/conversa";
 import { Quadro } from "@/components/ui/quadro";
 import { MockDeCampo } from "@/components/ui/simulacao";
+import { EtiquetaDeTema, GrupoDeEtiquetasDeTema } from "@/components/ui/etiqueta";
 import { AVATAR, QUADRO, RANKING, TALENTOS, type Pessoa } from "./conteudo";
 
 function Foto({ foto, iniciais, nome, tamanho = "size-8" }: { foto?: number; iniciais?: string; nome: string; tamanho?: string }) {
@@ -37,7 +38,7 @@ function TituloDaCena({ titulo, apoio, depois }: { titulo: string; apoio?: strin
 function ListaDeTalentos() {
   return (
     <div className="flex flex-col gap-3">
-      <TituloDaCena titulo="Ecossistema de Talentos" depois={<Badge variant="outline">Novo projeto</Badge>} />
+      <TituloDaCena titulo="Ecossistema de Talentos" depois={<GrupoDeEtiquetasDeTema aria-label="Contexto"><EtiquetaDeTema>Novo projeto</EtiquetaDeTema></GrupoDeEtiquetasDeTema>} />
       <ul className="grid gap-2 @min-[28rem]/cena:grid-cols-2">
         {TALENTOS.map((p: Pessoa) => (
           <li key={p.nome} className="flex items-center gap-3 rounded-lg border bg-card p-2">
@@ -46,7 +47,7 @@ function ListaDeTalentos() {
               <span className="block truncate text-label font-bold text-foreground">{p.nome}</span>
               <span className="block truncate text-label text-muted-foreground">{p.area} · {p.nivel}</span>
             </span>
-            {p.nome === "Marina Alves" && <ChipDeEstado tom="marca">Novo</ChipDeEstado>}
+            {p.nome === "Marina Alves" && <ChipDeEstado tom="novo" icone={<Sparkles />}>Novo</ChipDeEstado>}
           </li>
         ))}
       </ul>
@@ -82,7 +83,7 @@ export function CenaOportunidades() {
         <MockDeCampo rotulo="Briefing do projeto" tipo="area" valor="Um centro médico recebe muitas reclamações no atendimento. Queremos entender a jornada do paciente e propor melhorias no serviço." digitar />
         <div className="flex flex-col gap-1">
           <p className="text-label font-semibold text-muted-foreground">Especialidades desejadas</p>
-          <p className="flex flex-wrap gap-1">{["Pesquisa com usuários", "Jornada do paciente", "Saúde"].map((e) => <Badge key={e} variant="outline">{e}</Badge>)}</p>
+          <GrupoDeEtiquetasDeTema aria-label="Especialidades desejadas">{["Pesquisa com usuários", "Jornada do paciente", "Saúde"].map((e) => <EtiquetaDeTema key={e}>{e}</EtiquetaDeTema>)}</GrupoDeEtiquetasDeTema>
         </div>
         <div className="flex flex-col gap-1">
           <p className="text-label font-semibold text-muted-foreground">Nível de senioridade</p>
@@ -105,7 +106,7 @@ export function CenaOportunidades() {
             <p className="text-body-sm font-bold text-foreground">Marina Alves</p>
             <p className="text-label text-muted-foreground">UX Research · Sênior · 8 anos</p>
           </div>
-          <ChipDeEstado tom="sucesso">94% compatível</ChipDeEstado>
+          <ChipDeEstado tom="sucesso" icone={<Target />}>94% compatível</ChipDeEstado>
         </div>
         <p className="text-label text-muted-foreground">Alta compatibilidade com o desafio.</p>
         <p className="text-label font-semibold text-muted-foreground">Critérios atendidos</p>
@@ -140,7 +141,7 @@ export function CenaConvite() {
         </Conversa>
       </div>
       <div className="flex flex-col gap-3 rounded-lg border bg-card p-4">
-        <TituloDaCena titulo="Ranking de compatibilidade" apoio="Perfis ordenados pela aderência ao desafio" depois={<Badge variant="outline">Projeto · Jornada do Paciente</Badge>} />
+        <TituloDaCena titulo="Ranking de compatibilidade" apoio="Perfis ordenados pela aderência ao desafio" depois={<GrupoDeEtiquetasDeTema aria-label="Projeto"><EtiquetaDeTema>Projeto · Jornada do Paciente</EtiquetaDeTema></GrupoDeEtiquetasDeTema>} />
         <ol className="flex flex-col divide-y">
           {RANKING.map((r) => (
             <li key={r.nome} className="flex flex-wrap items-center gap-3 py-2">
@@ -150,7 +151,7 @@ export function CenaConvite() {
                 <span className="block text-label font-bold text-foreground">{r.nome} · {r.pct}</span>
                 {r.nota && <span className="block text-label text-muted-foreground">{r.nota}</span>}
               </span>
-              <ChipDeEstado tom={r.tom}>{r.estado}</ChipDeEstado>
+              <ChipDeEstado tom={r.tom} icone={<r.icone />}>{r.estado}</ChipDeEstado>
             </li>
           ))}
         </ol>
@@ -180,7 +181,8 @@ export function CenaColaboracao() {
             id: p.nome,
             titulo: p.nome,
             descricao: p.cargo,
-            etiqueta: <ChipDeEstado tom={c.tom === "sucesso" ? "sucesso" : c.tom === "info" ? "info" : "marca"}>{p.tag}</ChipDeEstado>,
+            // a atividade de cada pessoa é um assunto (etiqueta de tema); o estado é a coluna do quadro (29/11/2026)
+            etiqueta: <GrupoDeEtiquetasDeTema aria-label="Atividade"><EtiquetaDeTema>{p.tag}</EtiquetaDeTema></GrupoDeEtiquetasDeTema>,
             pessoa: <Foto foto={"foto" in p ? p.foto : undefined} iniciais={"iniciais" in p ? p.iniciais : undefined} nome={p.nome} />,
           })),
         }))}

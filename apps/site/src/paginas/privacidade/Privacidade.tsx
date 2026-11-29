@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Heading } from "@/components/ui/heading";
 import { Logo } from "@/components/ui/logo";
 import { RodapeSite } from "@/components/ui/rodape-site";
-import { Selo } from "@/components/ui/selo";
+import { EtiquetaComMarcador } from "@/components/ui/etiqueta";
 import { PecasDoSite } from "@/compartilhado/PecasDoSite";
 import { ATUALIZACAO_DA_POLITICA, TextoDaPolitica } from "@/compartilhado/TextoDaPolitica";
 
@@ -26,7 +26,7 @@ export function Privacidade() {
 
       <main className="flex-1">
         <article className="mx-auto max-w-[var(--content-reading)] px-6 pb-16 pt-6 box-content">
-          <Selo tone="primary">LGPD</Selo>
+          <EtiquetaComMarcador>LGPD</EtiquetaComMarcador>
           <Heading level={1} className="mt-4">
             Política de Privacidade
           </Heading>

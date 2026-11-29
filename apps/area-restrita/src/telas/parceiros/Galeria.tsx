@@ -111,12 +111,13 @@ export function AutorizacaoDaGaleria({ todos, aoMudar }: Props) {
             <h3 id="ag-titulo" className="text-body font-semibold text-foreground">Envios agendados</h3>
             <ul className="border-y border-border">
               {agendamentos.map((a) => {
-                const sit = SITUACAO_DO_AGENDAMENTO[a.situacao] || { rotulo: a.situacao, tom: "neutro" as const };
+                const sit = SITUACAO_DO_AGENDAMENTO[a.situacao] || { rotulo: a.situacao, tom: "neutro" as const, icone: CalendarClock };
+                const IconeDaSituacao = sit.icone;
                 return (
                   <LinhaDeLista
                     key={a.id} as="li" className="border-b border-border last:border-b-0" data-agendamento={a.id}
                     inicio={<CalendarClock aria-hidden className="mt-0.5 size-5 text-muted-foreground" />}
-                    titulo={<span className="flex flex-wrap items-center gap-2"><span className="font-semibold">{fmtQuando(a.agendado_para)}</span><ChipDeEstado tom={sit.tom}>{sit.rotulo}</ChipDeEstado></span>}
+                    titulo={<span className="flex flex-wrap items-center gap-2"><span className="font-semibold">{fmtQuando(a.agendado_para)}</span><ChipDeEstado tom={sit.tom} icone={<IconeDaSituacao />}>{sit.rotulo}</ChipDeEstado></span>}
                     descricao={<span className="grid gap-0.5"><span title={paraQuem(a, todos, 1000)}>Para: {paraQuem(a, todos, 6)}</span>{detalheDoAgendamento(a).map((t) => <span key={t}>{t}</span>)}</span>}
                     fim={a.situacao === "agendado" ? (
                       <span className="flex flex-wrap gap-2">

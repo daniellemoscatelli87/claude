@@ -1,5 +1,5 @@
 // Entrar, definir senha, nova senha e sem acesso: os mesmos fluxos das páginas de HTML, montados só com
-// componentes do Design System Dani Moscatelli (Card, Heading, Selo, Label, Input, PasswordInput, PasswordConfirm,
+// componentes do Design System Dani Moscatelli (Card, Heading, EtiquetaComMarcador, Label, Input, PasswordInput, PasswordConfirm,
 // Checkbox, Button, Alert). O DS ainda não tem o template de autenticação importável (AuthTemplate é só
 // demonstração): ver docs/engineering/ADMIN_REACT.md, peças que faltam.
 import * as React from "react";
@@ -10,7 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PasswordConfirm, PasswordInput, type PasswordRule } from "@/components/ui/password-field";
-import { Selo } from "@/components/ui/selo";
+import { EtiquetaComMarcador } from "@/components/ui/etiqueta";
 import { armazenamento, registrar, sb } from "@/lib/supabase";
 import { CHAVE_SESSAO } from "@/lib/armazenamento";
 import { useSessao } from "@/casca/sessao";
@@ -35,7 +35,7 @@ function Moldura({ titulo, descricao, children }: { titulo: string; descricao: R
           <a href="/" aria-label="Ir para a página inicial" className="mx-auto mb-4 block w-fit">
             <img src="/logo-dm.png" alt="Dani Moscatelli | Experience Design Studio" className="block h-16 w-auto" />
           </a>
-          <Selo size="sm" tone="primary" className="w-fit">Área restrita</Selo>
+          <EtiquetaComMarcador className="w-fit">Área restrita</EtiquetaComMarcador>
           <Heading level={1} size="section">{titulo}</Heading>
           <CardDescription>{descricao}</CardDescription>
         </CardHeader>

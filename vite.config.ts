@@ -74,9 +74,26 @@ export function pecasDoTema(css: string): string {
   }
   if (!tokens.has('--space-4') || !tokens.has('--radius')) throw new Error('theme.css do DS sem os tokens de espaço ou raio')
   const linhas = [...tokens].map(([n, v]) => `  ${n}: ${v};`).join('\n')
+  // Fundo escuro (29/11/2026, etiquetas): numa área marcada com a classe "dark" (por exemplo a seção escura "Escopo de
+  // atuação" do Projeto Piloto), as peças usam os valores do tema escuro do DS, como no site do DS. Só os tokens que o
+  // bloco usa (cores incluídas) e que o tema escuro redefine, e só nas peças (elementos com classe ds-…) dentro dessa
+  // área ou com a própria classe: o resto da página não muda. As páginas não usam variantes dark: do Tailwind.
+  const escuro = /(?:^|\n)\.dark\s*\{([\s\S]*?)\n\}/.exec(css)
+  const definicoesEscuras = new Map<string, string>()
+  for (const d of (escuro?.[1] ?? '').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) definicoesEscuras.set(d[1], d[2].trim())
+  const todosUsados = new Set<string>()
+  const fila = usados(bloco)
+  while (fila.length) {
+    const nome = fila.shift()!
+    if (todosUsados.has(nome) || noBloco.has(nome)) continue
+    todosUsados.add(nome)
+    fila.push(...usados(definicoesEscuras.get(nome) ?? definicoes.get(nome) ?? ''))
+  }
+  const linhasEscuras = [...todosUsados].filter((n) => definicoesEscuras.has(n)).map((n) => `  ${n}: ${definicoesEscuras.get(n)};`).join('\n')
+  const blocoEscuro = linhasEscuras ? `.dark${SO_PECAS_DS}, .dark ${SO_PECAS_DS} {\n${linhasEscuras}\n}\n` : ''
   // O bloco fica em @layer components. Este CSS chega à página antes do CSS dela (que abre as camadas do Tailwind):
   // a ordem das camadas é declarada aqui, igual à do Tailwind, para o reset (base) não passar por cima das peças.
-  return `/* Peças do DS Dani Moscatelli em CSS puro (gerado de apps/site/src/styles/theme.css) */\n@layer properties, theme, base, components, utilities;\n${SO_PECAS_DS} {\n${linhas}\n}\n${bloco}\n`
+  return `/* Peças do DS Dani Moscatelli em CSS puro (gerado de apps/site/src/styles/theme.css) */\n@layer properties, theme, base, components, utilities;\n${SO_PECAS_DS} {\n${linhas}\n}\n${blocoEscuro}${bloco}\n`
 }
 function pecasDoDS(): Plugin {
   const arquivo = resolve(import.meta.dirname, 'apps/site/src/styles/theme.css')

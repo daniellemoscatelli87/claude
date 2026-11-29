@@ -99,6 +99,11 @@
   --primary-muted-foreground:  var(--crimson-400);
   --primary-text:              var(--crimson-500);
   --surface-tint:              var(--primary-muted);   /* faixas e cards de apoio */   /* vermelho só para texto: 6,2:1 no branco (decisão de 16/11/2026) */
+  /* Etiqueta de seção (decisão da dona do produto, 29/11/2026; modelo: "PROVA SOCIAL & RECONHECIMENTO" da página
+     inicial): fundo crimson-50 e borda crimson-100, texto --primary-text (5,7:1). Tokens de componente porque a escala
+     da marca tem outro nome em cada DS (crimson aqui, pink no FindLook) e o bloco @ds-css-puro é igual nos dois. */
+  --etiqueta-secao-fundo:      var(--crimson-50);
+  --etiqueta-secao-borda:      var(--crimson-100);
 
   --secondary:            #E4E9F0;
   --secondary-hover:      var(--graphite-100);
@@ -239,6 +244,10 @@
   --primary-muted-foreground:  var(--crimson-300);
   --primary-text:              var(--crimson-300);
   --surface-tint:              var(--primary-muted);
+  /* Etiqueta de seção no escuro (29/11/2026): a cor da marca a 15% no fundo e o tom 300 da marca (--primary-text) a 35%
+     na borda; o texto continua --primary-text. */
+  --etiqueta-secao-fundo:      color-mix(in srgb, var(--primary) 15%, transparent);
+  --etiqueta-secao-borda:      color-mix(in srgb, var(--primary-text) 35%, transparent);
 
   --secondary:            rgba(40, 48, 67, 0.8);
   --secondary-hover:      rgba(40, 48, 67, 1);
@@ -725,7 +734,7 @@
    @ds-css-puro:inicio
    Componentes em CSS puro (28/11/2026, aprovados pela dona do produto). Estas classes são a única fonte do desenho do
    LinkDeRedeSocial (ui/link-de-rede-social.tsx), da PilulaDeDestaque (ui/pilula-de-destaque.tsx), do
-   CardDeDepoimento (ui/card-de-depoimento.tsx) e do BotaoWhatsApp (ui/botao-whatsapp.tsx): o componente em React só
+   CardDeDepoimento (ui/card-de-depoimento.tsx), do BotaoWhatsApp (ui/botao-whatsapp.tsx) e das etiquetas (ui/etiqueta.tsx): o componente em React só
    monta o HTML e aplica estas mesmas classes.
    Páginas em HTML puro (as páginas originais do site) usam as classes direto, com os tokens deste arquivo.
    Bloco igual nos dois design systems (Dani Moscatelli e FindLook), menos o trecho marcado "Só no DS Dani Moscatelli"
@@ -884,6 +893,151 @@
     list-style: none;
   }
   .ds-grupo-pilulas-destaque--inicio { justify-content: flex-start; }
+
+  /* ── Etiquetas: os tipos (decisões da dona do produto, 28 e 29/11/2026: "a gente vai levar tipos ... e explicar em
+     que situações eles são usados"). Uma fonte só: EtiquetaComMarcador, EtiquetaDeSecao e EtiquetaDeTema
+     (ui/etiqueta.tsx) montam o HTML e aplicam estas classes. Celular primeiro; o tamanho de computador vale a partir
+     de 640 px (o mesmo corte do celular no DS). O letter-spacing deixa um espaço depois da última letra: a margem
+     negativa do texto (__texto) devolve esse espaço, para o texto ficar no centro da pílula. ── */
+
+  /* Etiqueta com marcador: a etiqueta de abertura do topo de uma página (hero, uma por página) e o destaque sobre a
+     foto de um card ("Mais recente", uma por card, sempre no tamanho do celular: --pequena).
+     <span class="ds-etiqueta-marcador"><span class="ds-etiqueta-marcador__ponto" aria-hidden="true"></span><span class="ds-etiqueta__texto">Experience Intelligence</span></span>
+     Com ícone no lugar do ponto: <svg class="ds-etiqueta-marcador__icone" aria-hidden="true" …>…</svg>.
+     Fundo branco a 95%, borda graphite-200, sombra pequena, texto graphite-700 em negrito e caixa alta, ponto de 8 px
+     na cor da marca (parado, nunca pisca). Celular: 28 px, texto de 11 px, 0,18em, 12 px de respiro. Computador:
+     32 px, texto de 12 px, 0,2em, 16 px de respiro. ds-etiqueta-marcador--contorno: só borda clara e texto, sem
+     fundo nem sombra, para fundos escuros. */
+  .ds-etiqueta-marcador {
+    --ds-etq-fundo: color-mix(in srgb, var(--card) 95%, transparent);
+    --ds-etq-borda: var(--graphite-200);
+    --ds-etq-texto: var(--graphite-700);
+    --ds-etq-sombra: var(--shadow-sm);
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    max-width: 100%;
+    min-height: 28px;
+    margin: 0;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--ds-etq-borda);
+    border-radius: 9999px;
+    background-color: var(--ds-etq-fundo);
+    box-shadow: var(--ds-etq-sombra);
+    color: var(--ds-etq-texto);
+    font-family: var(--font-sans);
+    font-size: var(--text-caption, 0.6875rem);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.18em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .dark .ds-etiqueta-marcador {
+    --ds-etq-fundo: var(--card);
+    --ds-etq-borda: var(--border-strong);
+    --ds-etq-texto: var(--graphite-200);
+  }
+  .ds-etiqueta-marcador.ds-etiqueta-marcador--contorno {
+    --ds-etq-fundo: transparent;
+    --ds-etq-borda: color-mix(in srgb, var(--graphite-200) 40%, transparent);
+    --ds-etq-texto: var(--graphite-200);
+    --ds-etq-sombra: none;
+  }
+  .ds-etiqueta-marcador__ponto {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: var(--primary);
+  }
+  .ds-etiqueta-marcador__icone { flex: none; width: 14px; height: 14px; color: var(--primary); }
+  /* line-height 1,5 no texto: o overflow (para as reticências, último recurso) não corta o acento das maiúsculas (CENÁRIO). */
+  .ds-etiqueta__texto { min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; margin-inline-end: -0.18em; }
+  @media (min-width: 640px) {
+    .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena) {
+      min-height: 32px;
+      padding: 0 var(--space-4);
+      font-size: var(--text-label, 0.75rem);
+      letter-spacing: 0.2em;
+    }
+    .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena) .ds-etiqueta__texto { margin-inline-end: -0.2em; }
+  }
+
+  /* Etiqueta de seção: acima do título de uma seção, uma por seção, sem ponto e sem clique (modelo: "PROVA SOCIAL &
+     RECONHECIMENTO" da página inicial do site Dani Moscatelli).
+     <span class="ds-etiqueta-secao"><span class="ds-etiqueta__texto">Prova social &amp; reconhecimento</span></span>
+     Fundo --etiqueta-secao-fundo (tom 50 da marca), borda --etiqueta-secao-borda (tom 100), texto --primary-text em
+     negrito e caixa alta, sombra mínima. No escuro, os tokens trocam sozinhos (marca a 15%, tom 300 a 35%). Celular:
+     25 px, texto de 11 px, 0,18em, 12 px de respiro. Computador: 30 px, texto de 12 px, 0,2em, 16 px de respiro. */
+  .ds-etiqueta-secao {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 25px;
+    margin: 0;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--etiqueta-secao-borda);
+    border-radius: 9999px;
+    background-color: var(--etiqueta-secao-fundo);
+    box-shadow: var(--shadow-xs);
+    color: var(--primary-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-caption, 0.6875rem);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.18em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    vertical-align: middle;
+    user-select: none;
+  }
+  @media (min-width: 640px) {
+    .ds-etiqueta-secao {
+      min-height: 30px;
+      padding: 0 var(--space-4);
+      font-size: var(--text-label, 0.75rem);
+      letter-spacing: 0.2em;
+    }
+    .ds-etiqueta-secao .ds-etiqueta__texto { margin-inline-end: -0.2em; }
+  }
+
+  /* Etiqueta de tema: a área, o segmento ou o assunto de um item ("Pesquisa", "Jornadas", "Varejo e comércio"). Várias
+     por item, em lista; não é clicável (para filtrar, use o ChipFiltravel).
+     <ul class="ds-grupo-etiquetas-tema" aria-label="Temas"><li class="ds-etiqueta-tema">Pesquisa</li>…</ul>
+     Retângulo de cantos de 8 px (a pílula fica para estado e filtro), 24 px de altura, fundo --muted, borda --border,
+     texto --foreground de 12 px em peso médio, como escrito (sem caixa alta), 8 px de respiro. */
+  .ds-etiqueta-tema {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 24px;
+    margin: 0;
+    padding: 0 var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 4px);
+    background-color: var(--muted);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-label, 0.75rem);
+    font-weight: var(--font-weight-medium);
+    line-height: 1rem;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .ds-grupo-etiquetas-tema {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
   /* ── CardDeDepoimento: aspas, o depoimento, divisor e a pessoa embaixo (padrão dos dois DS, 28/11/2026) ──
      <figure class="ds-card-depoimento">

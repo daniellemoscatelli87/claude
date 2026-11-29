@@ -3,7 +3,7 @@
 import * as React from "react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "./utils";
-import { Selo } from "./selo";
+import { EtiquetaComMarcador } from "./etiqueta";
 import { withHighlight } from "./heading";
 import { useOrientacaoDoCard } from "./grade-de-cards";
 
@@ -84,11 +84,8 @@ export function PartnerCard({
       <div className={cn("min-w-0", horizontal ? "flex-1" : "flex flex-1 flex-col")}>
         {eyebrow && (
           <div className="mb-3">
-            {dark ? (
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-caption font-semibold uppercase tracking-[0.14em] text-white/85"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" />{eyebrow}</span>
-            ) : (
-              <Selo size="sm">{eyebrow}</Selo>
-            )}
+            {/* Etiqueta com marcador (29/11/2026): a clara no card claro; só o contorno no card escuro. */}
+            <EtiquetaComMarcador tamanho="pequena" variante={dark ? "contorno" : "clara"}>{eyebrow}</EtiquetaComMarcador>
           </div>
         )}
         <h3 className={cn("font-bold [text-wrap:pretty]", titleSize[size], dark ? "text-white" : "text-foreground")} style={{ fontFamily: "var(--font-sans)" }}>

@@ -1,6 +1,7 @@
 import * as React from "react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "./utils";
+import { EtiquetaComMarcador } from "./etiqueta";
 
 /**
  * CardDeArtigo (artigo, insight ou notícia)
@@ -16,7 +17,8 @@ import { cn } from "./utils";
  * O card inteiro é clicável pelo link do título (que se estende sobre o card); "Ler artigo" fica no canto inferior
  * direito, depois do divisor (regra dos cards com ação), e o tempo de leitura à esquerda, na mesma linha.
  * Hover: borda mais forte, título na cor de texto da primária e a foto aproxima um pouco (parada com menos movimento).
- * Selo opcional sobre a foto ("Mais recente"). Links externos abrem em nova aba e avisam leitores de tela.
+ * Etiqueta opcional sobre a foto ("Mais recente"): a EtiquetaComMarcador no tamanho pequeno (29/11/2026; antes um selo
+ * de destaque feito aqui, que saiu). Links externos abrem em nova aba e avisam leitores de tela.
  */
 
 export type CardDeArtigoProps = {
@@ -48,7 +50,7 @@ function CardDeArtigo({ titulo, href, resumo, imagem, alt = "", categoria, data,
         {imagem && (
           <div className={cn("relative overflow-hidden bg-muted", formato === "destaque" ? "aspect-[16/10] @min-[48rem]/artigo:aspect-auto @min-[48rem]/artigo:min-h-80" : formato === "horizontal" ? "aspect-[16/10] @min-[36rem]/artigo:aspect-auto" : "aspect-[16/10]")}>
             <img src={imagem} alt={alt} loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-[var(--duration-xslow)] ease-[var(--ease-out)] group-hover/artigo:scale-105 motion-reduce:transition-none motion-reduce:group-hover/artigo:scale-100" />
-            {selo && <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-label font-bold uppercase tracking-[0.08em] text-primary-text shadow-sm"><span aria-hidden className="size-1.5 rounded-full bg-primary" />{selo}</span>}
+            {selo && <EtiquetaComMarcador tamanho="pequena" className="absolute left-4 top-4 max-w-[calc(100%-2rem)]">{selo}</EtiquetaComMarcador>}
           </div>
         )}
         <div className={cn("flex min-w-0 flex-col p-6", formato === "destaque" && "@min-[48rem]/artigo:p-8")}>

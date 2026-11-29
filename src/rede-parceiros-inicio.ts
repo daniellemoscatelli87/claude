@@ -322,8 +322,8 @@ window.addEventListener('message', (e) => { if (e.origin === location.origin && 
       const borda = el('span', 'rx-gal-borda'); borda.setAttribute('aria-hidden', 'true'); li.appendChild(borda);
     }
     // tags: as aprovadas na prévia (sugeridas pela IA); sem elas, áreas e segmentos do cadastro (no máximo 2 linhas, pelo CSS)
-    const tags = el('ul', 'rx-gal-areas'); tags.setAttribute('aria-label', 'Áreas de atuação e segmentos');
-    [...new Set((p.tags?.length ? p.tags : [...(p.areas || []), ...(p.segmentos || [])]).map(limpa).filter(Boolean))].forEach((a) => tags.appendChild(el('li', undefined, a)));
+    const tags = el('ul', 'ds-grupo-etiquetas-tema rx-gal-areas'); tags.setAttribute('aria-label', 'Áreas de atuação e segmentos');
+    [...new Set((p.tags?.length ? p.tags : [...(p.areas || []), ...(p.segmentos || [])]).map(limpa).filter(Boolean))].forEach((a) => tags.appendChild(el('li', 'ds-etiqueta-tema', a)));
     const nivel = p.tempo ? tempoCarreira(p.tempo) : ''; const tempo = el('p', 'rx-gal-tempo', nivel); tempo.hidden = !nivel;
     li.append(topo, el('h3', undefined, p.nome), el('p', 'rx-gal-esp', limpa(p.cargo || '')), tempo, tags);
     return li;

@@ -6,8 +6,7 @@
 // - conta: DropdownMenu*; notificações: SidePanel* com LinhaDeLista e IconeComBase (painel-dados).
 import * as React from "react";
 import { useLocation } from "react-router-dom";
-import { CalendarCheck, ClipboardList, House, LogOut, Mail, MailCheck, MailOpen, Menu, Rocket, Settings, Users, type LucideIcon } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { CalendarCheck, ClipboardList, House, LogOut, Mail, MailCheck, MailOpen, Menu, Rocket, Settings, Sparkles, Users, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { LinhaDeLista } from "@/components/ui/linha-de-lista";
@@ -17,6 +16,7 @@ import {
 } from "@/components/ui/painel-shell";
 import { Separator } from "@/components/ui/separator";
 import { SidePanel, SidePanelBody, SidePanelContent, SidePanelHeader } from "@/components/ui/side-panel";
+import { ChipDeEstado } from "@/components/ui/chip-de-estado";
 import { diaCurto } from "@/lib/formatar";
 import { PAGINAS, type Pagina } from "@/rotas";
 import type { Aviso, TipoDeAviso } from "@/dados/notificacoes";
@@ -90,7 +90,7 @@ function LinhaDoAviso({ aviso, nova, aoAbrir }: { aviso: Aviso; nova: boolean; a
         inicio={<IconeComBase tom={nova ? "marca" : "neutro"} redonda tamanho="sm"><Icone /></IconeComBase>}
         titulo={aviso.texto}
         descricao={[aviso.detalhe, diaCurto(aviso.quando)].filter(Boolean).join(" · ")}
-        fim={nova ? <Badge variant="outline">Nova</Badge> : undefined}
+        fim={nova ? <ChipDeEstado tom="novo" icone={<Sparkles />}>Nova</ChipDeEstado> : undefined}
         quebraAcoes={false}
       />
     </li>

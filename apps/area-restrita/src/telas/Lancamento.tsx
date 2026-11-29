@@ -8,7 +8,7 @@
 // - Toaster (sonner) com o resultado; Alert no erro; Skeleton no carregamento.
 import * as React from "react";
 import { toast } from "sonner";
-import { CircleAlert, Rocket } from "lucide-react";
+import { BellRing, CircleAlert, Rocket } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -69,7 +69,7 @@ function Linha({ r }: { r: Cadastro }) {
         inicio={<IconeComBase tom={r.avisado_em ? "neutro" : "marca"} redonda><Rocket /></IconeComBase>}
         titulo={<span className="[overflow-wrap:anywhere]">{r.email}</span>}
         descricao={"Cadastrado em " + dataHora(r.created_at)}
-        fim={r.avisado_em ? <ChipDeEstado tom="sucesso">Avisado em {dataHora(r.avisado_em)}</ChipDeEstado> : undefined}
+        fim={r.avisado_em ? <ChipDeEstado tom="sucesso" icone={<BellRing />}>Avisado em {dataHora(r.avisado_em)}</ChipDeEstado> : undefined}
       />
     </li>
   );

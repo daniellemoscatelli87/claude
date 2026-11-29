@@ -136,19 +136,16 @@ html body #ie3-home #depoimentos { border-top: 0 !important; }
   .ih-movel .ih-p3 p { margin: 0; }
 }
 
-/* Tag "Em breve": igual à tag "Prova social & reconhecimento". No computador fica acima do título; no celular desce
-   para a folha, acima do parágrafo "Enquanto o novo site…" */
-.ih-tag { align-self: flex-start; display: inline-flex; align-items: center; margin-bottom: .75rem; padding: 6px 16px; border-radius: 9999px; background: var(--crimson-50); border: 1px solid color-mix(in srgb, var(--crimson-100) 80%, transparent);
-  font-size: 12px; font-weight: 700; line-height: 16px; letter-spacing: .2em; text-transform: uppercase; color: var(--primary-hover); user-select: none; }
+/* Tag "Em breve" (tipos de etiqueta do DS, 29/11/2026): no computador fica acima do título, como etiqueta com marcador
+   (.ds-etiqueta-marcador, a abertura da página); no celular desce para a folha, acima do parágrafo "Enquanto o novo
+   site…", como etiqueta de seção (.ds-etiqueta-secao), que é como ela já aparecia ali. Aqui só o lugar; o desenho é do DS. */
+.ih-tag { align-self: flex-start; display: flex; margin-bottom: .75rem; }
+.ih-tag-movel { display: none; }
+@media (max-width: 1023px) { .ih-tag-pc { display: none; } .ih-tag-movel { display: inline-flex; } }
 .ih-p3 p { margin: 0; }
 /* aviso abaixo do campo de e-mail: só aparece quando há mensagem (erro ou confirmação) */
 #notify-msg:empty { display: none; }
 @media (max-width: 1023px) { .ih-movel .ih-tag { align-self: center; margin-bottom: -.75rem; } }
-/* Celular: tags das seções um pouco menores */
-@media (max-width: 767px) {
-  .ih-tag, html body #ie3-home .ih-secao-tag { padding: 4px 12px !important; }
-  .ih-tag, html body #ie3-home .ih-secao-tag > span { font-size: 11px !important; letter-spacing: .18em !important; line-height: 15px !important; }
-}
 /* Celular: faixa escura com desfoque atrás do botão do WhatsApp e do aviso "Tem um projeto?" (a mesma do Projeto Piloto
    e do Seja Parceiro); aparece enquanto o aviso estiver na tela */
 .faixa-flutuante { display: none; }
@@ -222,19 +219,13 @@ html body #ie3-home .ih-clientes .ih-clientes-card { border-radius: 56px !import
   html body #ie3-home .ih-clientes .ih-clientes-card { box-shadow: 0 2px 8px color-mix(in srgb, var(--graphite-950) 3%, transparent), 0 24px 64px -16px color-mix(in srgb, var(--graphite-950) 14%, transparent) !important; }
 }
 
-/* Celular e tablet: tag "Meaningful Experiences" acima do título, igual à tag "DM | Partners & Connections" do Seja Parceiro */
+/* Celular e tablet: tag "Meaningful Experiences" acima do título (etiqueta com marcador do DS, a abertura da página no
+   celular; aqui só o lugar, 29/11/2026) */
 .ih-selo-movel { display: none; }
 @media (max-width: 1023px) {
-  .ih-selo-movel { display: inline-flex; align-self: center; align-items: center; gap: 8px; margin: 0 0 12px !important; padding: 6px 12px; border-radius: 9999px;
-    border: 1px solid var(--graphite-200); background: color-mix(in srgb, var(--card) 95%, transparent); box-shadow: 0 1px 2px color-mix(in srgb, var(--graphite-950) 5%, transparent); color: var(--graphite-700);
-    font-size: 10px; font-weight: 700; letter-spacing: .2em; line-height: 15px; text-transform: uppercase; }
-  .ih-selo-movel span { position: relative; width: 8px; height: 8px; border-radius: 9999px; background: var(--primary); }
+  .ih-selo-movel { display: flex; align-self: center; margin: 0 0 12px !important; }
   .ih-hero .coluna-inicio > .ih-selo-movel + h1 { margin-top: 0 !important; }
 }
-@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
-  .ih-selo-movel span::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--primary); opacity: .75; animation: ih-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; }
-}
-@keyframes ih-ping { 75%, 100% { transform: scale(2); opacity: 0; } }
 
 /* Celular e tablet: foto vertical própria (post-its), inteira (do alto dos post-its até a base), no espaço que sobra
    até a base do topo, alinhada embaixo */
@@ -263,15 +254,6 @@ html body #ie3-home .ih-clientes .ih-clientes-card { border-radius: 56px !import
 html body #ie3-home h2 { font-size: 1.5rem !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; font-weight: 700 !important; color: var(--foreground) !important; }
 html body #ie3-home h2 span { font-size: inherit !important; letter-spacing: inherit !important; }
 @media (min-width: 768px) { html body #ie3-home h2 { font-size: 2.25rem !important; } }
-/* Computador: tag "Em breve" igual à tag "DM | Partners & Connections" do Seja Parceiro (branca, borda cinza, ponto vermelho) */
-@media (min-width: 1024px) {
-  html body .ih-hero .ih-tag { position: relative; gap: 8px; padding: 6px 16px; border: 1px solid var(--graphite-200); background: color-mix(in srgb, var(--card) 95%, transparent);
-    box-shadow: 0 1px 2px color-mix(in srgb, var(--graphite-950) 5%, transparent); color: var(--graphite-700); font-size: 12px; font-weight: 700; letter-spacing: .2em; line-height: 18px; }
-  html body .ih-hero .ih-tag::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 9999px; background: var(--primary); }
-}
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  html body .ih-hero .ih-tag::after { content: ""; position: absolute; left: 16px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 9999px; background: var(--primary); opacity: .75; animation: ih-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; }
-}
 /* Celular: o "Em breve" começa abaixo da tampa arredondada da folha (28px), sem ser cortado quando a folha cola no topo */
 @media (max-width: 1023px) { html body .ih-movel { padding-top: 2.5rem; } }
 

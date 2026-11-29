@@ -225,7 +225,7 @@ async function configuracoes(page, L, registro) {
   ok(await page.getByRole("button", { name: "Perfil de Dani M. Teste" }).isVisible(), `${L} Configurações: o cabeçalho mostra o nome novo na hora`);
   ok(registro.log.some((l) => l.acao === "Alterou o nome do perfil"), `${L} Configurações: troca do nome registrada no log`);
   // Botão de cada card no canto inferior direito, depois do divisor.
-  const canto = await page.evaluate(() => { const b = [...document.querySelectorAll("main button")].find((x) => x.textContent.trim() === "Salvar nome"); const c = b.closest("[data-slot=card]").getBoundingClientRect(), r = b.getBoundingClientRect(); return Math.round(c.right - r.right); });
+  const canto = await page.evaluate(() => { const b = [...document.querySelectorAll("main button")].find((x) => (x.querySelector("[data-camada]") || x).textContent.trim() === "Salvar nome"); const c = b.closest("[data-slot=card]").getBoundingClientRect(), r = b.getBoundingClientRect(); return Math.round(c.right - r.right); });
   ok(canto >= 16 && canto <= 32, `${L} Configurações: botão do card no canto direito (a ${canto} px da borda)`);
   // E-mail
   await page.getByLabel("Novo e-mail").fill("errado");

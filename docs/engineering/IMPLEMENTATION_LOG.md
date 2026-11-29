@@ -6,6 +6,21 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-11-29 · Tipos de etiqueta do DS no site e na área restrita, DS 0990415 (D-066)
+
+- **Status:** feito e testado localmente; branch `claude/site-admin-ds` (junta `claude/site-pecas-ds` e `claude/pesquisas-card`); não publicado.
+- **Sincronização:** `scripts/sincronizar-design-system.sh` na versão `0990415` (antes `7942645`): `apps/site` e `apps/area-restrita` (estilos e a pasta `ui`, com o novo `etiqueta.tsx`); as cópias do app EI voltaram ao que eram (fora do escopo).
+- **Build da raiz (`vite.config.ts`):** o `virtual:pecas-ds.css` já leva as classes `.ds-etiqueta-…` e os tokens `--etiqueta-secao-fundo`/`--etiqueta-secao-borda` (vêm do bloco "@ds-css-puro"); agora também os valores do tema escuro dos tokens que o bloco usa, presos às peças numa área com a classe `dark`. `src/pesquisa-moda.ts` passa a importar o `virtual:pecas-ds.css`.
+- **Páginas originais:**
+  - `index.html` + `src/em-breve.css`: "Em breve" (marcador no computador, seção no celular), "Meaningful Experiences" (marcador), as 3 etiquetas de seção e "Mais recente" (marcador pequeno); o CSS da página fica só com o lugar; sai o ponto piscando.
+  - `projeto-piloto/index.html` + `src/projeto-piloto.css`: "Programa Projeto Piloto" (duas), "Escopo de atuação" (seção escura com `dark`), "O Projeto" e "Guia de participação" como etiqueta de seção; as 18 frentes como etiqueta de tema (sem o hover colorido); a etiqueta escondida do topo ("PROGRAMA CONTÍNUO") como marcador.
+  - `rede-parceiros/index.html` + `src/rede-parceiros-inicio.css/.ts`: topo como marcador; Sobre a rede, Quem buscamos, Match de parceiros, Ecossistema de Talentos, Dúvidas frequentes e Um convite como seção; as áreas da galeria como tema (limite de 2 linhas mantido).
+  - `rede-parceiros/cadastro/index.html`: "Seção N" como etiqueta de seção; os temas da introdução (escondida) como tema. `pesquisa/moda-curitiba/`: "Pesquisa" como marcador.
+- **Prévia em React (`apps/site`):** `Selo` → `EtiquetaComMarcador` (Início, Rede de Parceiros, Pesquisa, Privacidade, Galeria, Projeto Piloto); `CabecalhoDeSecao` usa `EtiquetaDeSecao` (em `.dark` na seção escura); "Em breve" do celular como seção; cenas da Rede de Parceiros com `EtiquetaDeTema` e `ChipDeEstado` com ícone.
+- **Área restrita:** cada `ChipDeEstado` com o tom e o ícone da tabela do DS (Início, Contato, Leitura, Comunicados, Ficha, Galeria, Lançamento, Parceiros, Pesquisas, Dados, notificações da casca); áreas e segmentos dos perfis em `EtiquetaDeTema`; "Área restrita" do login como `EtiquetaComMarcador`; coluna "Galeria" da tabela de parceiros com `largura: 200` (o chip com ícone encostava em "Publicado").
+- **Testes executados:** build da raiz (`npm run build`, passou); `apps/site`: typecheck, `npm test` (12 arquivos, 66 testes, com o teste novo das etiquetas), conformidade em zero; `apps/area-restrita`: typecheck, `npm test` (6 arquivos, 49), conformidade em zero. Navegador (dist local, as mesmas suítes também no dist do `main`): `apps/site` início 39/0, projeto-piloto 34/0, rede-parceiros 27/0, pesquisa-moda 51/0, cadastro 97/1, páginas 34/3; `apps/area-restrita` início 92/0, páginas 205/0, parceiros-pesquisas 250/0. As falhas que sobram são as mesmas no `main` (Esc na gaveta do cadastro; 404 "Pular para o conteúdo" de 1 px; alinhamento e link inválido do descadastro); `galeria-autorizar.cjs` para no `#tempo` nos dois. Ajustes de teste: `paginas.cjs` do site procura `[data-slot=etiqueta-com-marcador]` (antes `selo`) e `paginas.cjs` da área restrita acha "Salvar nome" pela camada do botão (o `carregando` da D-065 empilha os dois textos). axe nas páginas originais (390 e 1280, antes no ar × depois local): nenhuma violação nova das etiquetas; somem as de contraste das etiquetas antigas da Rede de Parceiros, do Projeto Piloto e do cadastro. Sem rolagem horizontal nova (Projeto Piloto em 390 já tinha 1 px).
+- **Capturas:** pasta de trabalho `site-admin-ds/` (`<pagina>-<peca>-<antes|depois>-<largura>.png` e `resumo.png`).
+
 ## 2026-11-29 · Peças do DS nas páginas originais e DS 7942645 no site e na área restrita (D-065)
 
 - **Status:** feito e testado localmente; branch `claude/site-pecas-ds` (não publicado).

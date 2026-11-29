@@ -106,10 +106,8 @@ html.embutido:not(.modal-direto) .wrap { overflow-x: hidden !important; }
 html.embutido .nav-bar::before { left: calc(50% - 50vw) !important; right: calc(50% - 50vw) !important; }
 html.embutido .nav-bar::after { left: calc(50% - 50vw) !important; width: 100vw !important; }
 html.embutido:not(.modal-direto) .wrap::-webkit-scrollbar-track { margin: 8px 0 28px; }
-/* "Seção N" como selo (mesmo padrão da tag do hero) */
-h2 small { display: flex !important; align-items: center; gap: 8px; width: fit-content; margin-bottom: 12px !important; padding: 4px 12px; border-radius: 9999px;
-  background: var(--primary-suave); border: 1px solid var(--crimson-100); color: var(--primary); font-size: 12px; font-weight: 600; letter-spacing: .08em; line-height: 1.5; }
-h2 small::before { content: ""; width: 6px; height: 6px; border-radius: 9999px; background: var(--primary); flex: none; }
+/* "Seção N": etiqueta de seção do DS (.ds-etiqueta-secao, 29/11/2026); aqui só o lugar */
+h2 small { display: flex !important; width: fit-content; margin-bottom: 12px !important; }
 /* aviso dos campos obrigatórios no rodapé: à esquerda no desktop, centralizado acima do botão no celular */
 html.embutido .nav-bar .modal-obs { margin: 0 0 8px; color: var(--graphite-500); text-align: center; }
 html.embutido .nav-bar .modal-obs span[aria-hidden] { color: var(--primary); }
@@ -177,7 +175,6 @@ html.embutido .nav-bar .modal-obs span[aria-hidden] { color: var(--primary); }
   @media (min-width: 561px) { html.embutido .card { margin-inline: -16px; } html.embutido .nav-bar { margin-left: -16px !important; margin-right: -16px !important; } } /* alinhado ao título e à barra de progresso */
   h1 { font-size: 26px; margin: 0 0 8px; letter-spacing: .02em; }
   h2 { font-size: 20px; margin: 0 0 24px; color: var(--ink); }
-  h2 small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--coral); text-transform: uppercase; margin-bottom: 4px; }
   h3 { font-size: 16px; margin: 28px 0 8px; }
   .subtitle { color: var(--slate); font-weight: 500; margin: 0 0 4px; }
   .tagline { color: var(--coral); font-weight: 600; margin: 0 0 24px; }
@@ -192,9 +189,7 @@ html.embutido .nav-bar .modal-obs span[aria-hidden] { color: var(--primary); }
   .intro .hl.ai { background: var(--coral-tint); }
   .intro .hl-photo { flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
   .intro .mini { font-size: 14px; color: var(--pg-muted); margin: 0 0 8px; }
-  .intro .tags { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .intro .tags li { font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--coral-tint); color: var(--primary); }
-  .intro .tags.alt li { background: var(--bg); color: var(--slate); border: 1px solid var(--line); }
+  .intro .tags { margin: 0 0 14px; } /* etiquetas de tema do DS (29/11/2026) */
   .intro .icon-list { list-style: none; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   @media (max-width: 560px) { .intro .icon-list { grid-template-columns: minmax(0, 1fr); } }
   .intro .icon-list li { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
@@ -402,12 +397,12 @@ topo.addEventListener('focusin',function(){topo.classList.remove('escondido');})
 
       <h3 class="ih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/></svg>Quem buscamos</h3>
       <p class="mini">Profissionais de:</p>
-      <ul class="tags">
-        <li>Design</li><li>UX/UI</li><li>Pesquisa</li><li>Negócios</li><li>Tecnologia</li><li>Desenvolvimento</li><li>Dados</li><li>IA</li><li>Inovação</li>
+      <ul class="ds-grupo-etiquetas-tema tags" aria-label="Profissionais de">
+        <li class="ds-etiqueta-tema">Design</li><li class="ds-etiqueta-tema">UX/UI</li><li class="ds-etiqueta-tema">Pesquisa</li><li class="ds-etiqueta-tema">Negócios</li><li class="ds-etiqueta-tema">Tecnologia</li><li class="ds-etiqueta-tema">Desenvolvimento</li><li class="ds-etiqueta-tema">Dados</li><li class="ds-etiqueta-tema">IA</li><li class="ds-etiqueta-tema">Inovação</li>
       </ul>
       <p class="mini">Especialistas em setores como:</p>
-      <ul class="tags alt">
-        <li>Saúde</li><li>Hospitalidade</li><li>Educação</li><li>Varejo</li><li>Serviços financeiros</li><li>Indústria</li>
+      <ul class="ds-grupo-etiquetas-tema tags" aria-label="Setores">
+        <li class="ds-etiqueta-tema">Saúde</li><li class="ds-etiqueta-tema">Hospitalidade</li><li class="ds-etiqueta-tema">Educação</li><li class="ds-etiqueta-tema">Varejo</li><li class="ds-etiqueta-tema">Serviços financeiros</li><li class="ds-etiqueta-tema">Indústria</li>
       </ul>
 
       <h3 class="ih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Formatos de parceria</h3>
@@ -744,7 +739,7 @@ SECTIONS.forEach((s, i) => {
   const sec = document.createElement("section");
   sec.className = "card step hidden";
   sec.dataset.step = i + 1;
-  sec.innerHTML = `<h2><small>${esc(s.n)}</small>${esc(s.title)}</h2>${s.questions.map(questionHtml).join("")}`;
+  sec.innerHTML = `<h2><small><span class="ds-etiqueta-secao"><span class="ds-etiqueta__texto">${esc(s.n)}</span></span></small>${esc(s.title)}</h2>${s.questions.map(questionHtml).join("")}`;
   form.appendChild(sec);
 });
 

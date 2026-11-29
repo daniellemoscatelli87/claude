@@ -6,7 +6,7 @@ import { cn } from "./utils";
 import { Confete } from "./confete";
 import { IconeComBase } from "./painel-dados";
 import { Card } from "./card";
-import { SeloSecao } from "./selo-secao";
+import { EtiquetaDeSecao } from "./etiqueta";
 
 /**
  * EstadoVazio, EstadoFinal e PaginaDeErro: as três telas "sem conteúdo" do DS. Mesma API nos dois DS (FindLook e
@@ -203,7 +203,7 @@ function PaginaDeErro({ codigo, ilustracao, titulo: t, descricao, acoes, telaChe
           {ilustracao ? (
             <div aria-hidden className="mb-6 w-full max-w-60">{ilustracao}</div>
           ) : textoDoSelo ? (
-            <SeloSecao size="sm" className="mb-4">{textoDoSelo}</SeloSecao>
+            <EtiquetaDeSecao className="mb-4">{textoDoSelo}</EtiquetaDeSecao>
           ) : null}
           {/* Título numa linha só no celular, como na prévia aprovada (28/11/2026): 24 px até 480 px de largura, 32 px até 640 px e 36 px depois. */}
           <h1 className="m-0 text-h3 font-bold leading-tight tracking-[-0.03em] text-foreground text-balance @min-[30rem]/erro:text-h2 @min-[40rem]/erro:text-display-md">{t}</h1>

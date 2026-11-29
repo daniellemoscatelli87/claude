@@ -1,7 +1,6 @@
 import * as React from "react";
 import { Quote } from "lucide-react";
 import { cn } from "./utils";
-import { ChipDeEstado } from "./chip-de-estado";
 import { Avaliacao } from "./avaliacao";
 
 /**
@@ -18,7 +17,7 @@ import { Avaliacao } from "./avaliacao";
  *
  * - Card do DS só com borda (sem sombra parada); altura total da célula, para os vizinhos ficarem iguais.
  * - Depoimento num <blockquote>; trechos em <strong> ficam no texto principal. Pessoa num <figcaption>.
- * - perfil: "consumidor" (selo "Cliente") ou "lojista" (selo "Loja parceira"), no ChipDeEstado neutro.
+ * - perfil: "consumidor" (selo "Cliente") ou "lojista" (selo "Loja parceira"), na etiqueta de tema (.ds-etiqueta-tema).
  * - loja: o nome da loja, na linha do cargo. nota: a nota de 1 a 5 que a pessoa deu, na Avaliacao do DS (estrela e
  *   número), no alto à direita.
  * - Não invente depoimentos nem notas: o conteúdo vem do produto, com autorização de quem escreveu.
@@ -69,7 +68,8 @@ function CardDeDepoimento({ nome, cargo, foto, origem, perfil, loja, nota, child
           {origem && <span className="ds-card-depoimento__origem">{origem}</span>}
           {perfil && (
             <span className="ds-card-depoimento__perfil">
-              <ChipDeEstado tom="neutro">{SELO_DO_PERFIL[perfil]}</ChipDeEstado>
+              {/* Quem escreveu é uma categoria, não um estado: etiqueta de tema (29/11/2026). */}
+              <span className="ds-etiqueta-tema">{SELO_DO_PERFIL[perfil]}</span>
             </span>
           )}
         </span>

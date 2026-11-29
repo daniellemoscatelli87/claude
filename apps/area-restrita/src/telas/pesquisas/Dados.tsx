@@ -3,7 +3,7 @@
 // com o menu "Ações" (DropdownMenu do DS): Exportar respostas, Excluir (o que está marcado) e Apagar tudo. Os mesmos
 // textos, contas e confirmações da página de HTML.
 import * as React from "react";
-import { BellRing, Check, ChevronLeft, ChevronRight, Download, EllipsisVertical, Inbox, LoaderCircle, MessageSquareQuote, Percent, Trash2 } from "lucide-react";
+import { BellRing, Check, ChevronLeft, ChevronRight, CircleCheck, CircleDashed, Download, EllipsisVertical, Gauge, Inbox, Info, LoaderCircle, MapPinOff, MessageSquareQuote, Percent, ShoppingBag, Trash2, type LucideIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -28,7 +28,9 @@ import { GradeDePerguntas } from "./Resultados";
 
 export type AbaDosDados = "respostas" | "relatos" | "interessados";
 const TOM_DA_SITUACAO: Record<string, TomDoChip> = { completa: "sucesso", parcial: "aviso", fora_de_curitiba: "neutro", sem_compras: "neutro" };
-export const ChipDaSituacao = ({ s }: { s: string }) => <ChipDeEstado tom={TOM_DA_SITUACAO[s] || "neutro"}>{SIT_CURTA[s] || s}</ChipDeEstado>;
+/** Ícone de cada situação (tabela de estados do DS, 29/11/2026). */
+const ICONE_DA_SITUACAO: Record<string, LucideIcon> = { completa: CircleCheck, parcial: CircleDashed, fora_de_curitiba: MapPinOff, sem_compras: ShoppingBag };
+export const ChipDaSituacao = ({ s }: { s: string }) => { const I = ICONE_DA_SITUACAO[s] || Info; return <ChipDeEstado tom={TOM_DA_SITUACAO[s] || "neutro"} icone={<I />}>{SIT_CURTA[s] || s}</ChipDeEstado>; };
 
 type Props = {
   d: DadosDoPainel;
@@ -199,7 +201,7 @@ function ValorDaFicha({ p, v }: { p: PerguntaDaPesquisa; v: unknown }) {
     return <dl className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 text-body-sm">{linhas.map(([t, n]) => <React.Fragment key={t}><dt className="text-foreground">{t}</dt><dd className="font-semibold tabular-nums text-foreground">{typeof n === "number" ? `${n} de ${p.max || 10}` : "—"}</dd></React.Fragment>)}</dl>;
   }
   if (p.tipo === "matriz") {
-    return <ul className="grid gap-2 text-body-sm">{(p.linhas || []).map((l) => { const c = (p.colunas || []).find((x) => x.id === vv[l.id]); return <li key={l.id} className="flex flex-wrap items-center justify-between gap-2"><span className="text-foreground">{l.texto}</span><ChipDeEstado tom={c && ["4", "5"].includes(c.id) ? "aviso" : "neutro"}>{c ? c.texto : "—"}</ChipDeEstado></li>; })}</ul>;
+    return <ul className="grid gap-2 text-body-sm">{(p.linhas || []).map((l) => { const c = (p.colunas || []).find((x) => x.id === vv[l.id]); return <li key={l.id} className="flex flex-wrap items-center justify-between gap-2"><span className="text-foreground">{l.texto}</span><ChipDeEstado tom={c && ["4", "5"].includes(c.id) ? "aviso" : "neutro"} icone={<Gauge />}>{c ? c.texto : "—"}</ChipDeEstado></li>; })}</ul>;
   }
   return <ul className="grid gap-1 text-body-sm text-foreground">{valores(v).map((id) => <li key={id} className="flex gap-2"><Check aria-hidden className="mt-0.5 size-4 shrink-0 text-[var(--success-text)]" />{nome(id) + (op(id)?.outro && vv.outro ? `: ${vv.outro}` : "")}</li>)}</ul>;
 }

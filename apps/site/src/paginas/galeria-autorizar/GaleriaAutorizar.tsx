@@ -2,14 +2,13 @@
 // com o DS (D-053, lote S5b). O mesmo fluxo da página de HTML com a função `galeria-autorizacao`: "ver" ao abrir,
 // "ia" quando as sugestões estão pendentes e "decidir" ao enviar, com os mesmos campos (a foto recortada em 600 × 600
 // no aparelho, como data URL JPEG). A galeria em si continua oculta no site (decisão da Dani de 23/11/2026).
-// Peças do DS: Logo, Selo, Heading, Skeleton, Alert, Campo (ajuda, Input prefixo "https://"), Select, RecorteDeFoto
-// (UploadDropzone + recorte), Card, Avatar, Badge, Checkbox, Label, Dialog, BotaoDeEnvio, EstadoFinal (confete), Button.
+// Peças do DS: Logo, EtiquetaComMarcador, Heading, Skeleton, Alert, Campo (ajuda, Input prefixo "https://"), Select, RecorteDeFoto
+// (UploadDropzone + recorte), Card, Avatar, EtiquetaDeTema, Checkbox, Label, Dialog, BotaoDeEnvio, EstadoFinal (confete), Button.
 import { useEffect, useState } from "react";
 import { CheckCircle2, CircleAlert, ImageUp, Info, Trash2 } from "lucide-react";
 import { Linkedin } from "@/components/ui/icones-preservados";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { BotaoDeEnvio, type EstadoDoEnvio } from "@/components/ui/botao-de-envio";
 import { Button } from "@/components/ui/button";
 import { Campo, MensagemDeErro } from "@/components/ui/campo";
@@ -22,7 +21,7 @@ import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/ui/logo";
 import { RecorteDeFoto } from "@/components/ui/recorte-de-foto";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Selo } from "@/components/ui/selo";
+import { EtiquetaComMarcador, EtiquetaDeTema, GrupoDeEtiquetasDeTema } from "@/components/ui/etiqueta";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const API_GALERIA = "https://lipfvnerohkaajegqvwr.supabase.co/functions/v1/galeria-autorizacao";
@@ -101,7 +100,7 @@ export function GaleriaAutorizar() {
         <Logo variante="horizontal" className="h-11" />
       </a>
       <div className="mt-8 flex flex-col items-start gap-3">
-        <Selo>Galeria de profissionais</Selo>
+        <EtiquetaComMarcador>Galeria de profissionais</EtiquetaComMarcador>
         <Heading level={1}>{enviado ? "Perfil enviado com sucesso!" : "Seu perfil na galeria da rede"}</Heading>
         {!enviado && <p className="text-body text-muted-foreground">Veja como o seu perfil profissional vai aparecer no site e decida se autoriza a exibição.</p>}
       </div>
@@ -177,7 +176,7 @@ export function GaleriaAutorizar() {
                 <Heading level={3} size="card" className="mt-3">{d.nome}</Heading>
                 <p className="text-body-sm text-foreground">{esp.trim() || d.cargo || ""}</p>
                 {nivel && <p className="text-body-sm text-muted-foreground">{nivel}</p>}
-                <ul aria-label="Áreas de atuação e segmentos" className="mt-2 flex flex-wrap gap-1.5">{unicas.map((a) => <li key={a}><Badge variant="outline">{a}</Badge></li>)}</ul>
+                <GrupoDeEtiquetasDeTema aria-label="Áreas de atuação e segmentos" className="mt-2">{unicas.map((a) => <EtiquetaDeTema key={a}>{a}</EtiquetaDeTema>)}</GrupoDeEtiquetasDeTema>
               </CardContent>
             </Card>
             <p className="text-body-sm text-muted-foreground">É assim que o seu perfil vai aparecer no site <a href="https://www.danimoscatelli.com.br/rede-parceiros/" target="_blank" rel="noopener" className="font-semibold text-primary-text underline underline-offset-2">www.danimoscatelli.com.br/rede-parceiros</a></p>
