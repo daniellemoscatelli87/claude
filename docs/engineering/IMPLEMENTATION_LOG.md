@@ -6,6 +6,13 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-11-29 · Pesquisas (área restrita em React), aba Resultado: "Resumo" ao lado do gráfico, proposta não publicada
+
+- **Pedido da dona do produto:** no card de cada pergunta, gráfico e legenda à esquerda e o "Resumo" à direita; no celular, o "Resumo" acima.
+- **DS consultado:** `design-system/CATALOGO.md` (Card, Alerta, gráficos). Nenhum componente novo: o mesmo `Card`, o `Alert variant="info"` do "Resumo" e os gráficos do DS, só reorganizados.
+- **O que mudou (`apps/area-restrita/src/telas/pesquisas/Resultados.tsx`):** o conteúdo do card vira um contêiner (`@container`). Quando o card tem 768 px ou mais (cards largos), duas colunas: gráfico, notas e "Ver números" à esquerda; "Resumo" à direita, no topo. Mais estreito (celular e cards lado a lado), o "Resumo" fica em cima, como antes.
+- **Verificação executada:** `tsc --noEmit` sem erros; `npm run build`; teste de navegador `tests/navegador/parceiros-pesquisas.cjs` em 1280 e 390 px: tudo passou. Capturas dos cards das perguntas 1 e 2.
+
 ## 2026-11-28 · Projeto Piloto: novo título em "Para sua empresa"
 
 - **Status:** feito e testado; publicado pelo pull request da branch `claude/piloto-texto-clareza`.

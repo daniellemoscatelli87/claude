@@ -1,5 +1,6 @@
 // Aba Resultado: "Quem chegou até onde" (Funil do DS) e um card por pergunta, agrupado por tema. Cada card: número,
 // pergunta, quantas responderam, "Resumo" (Alert informativo do DS), o gráfico (Graficos.tsx), as notas e "Ver números".
+// Card largo: gráfico e legenda à esquerda, "Resumo" à direita; mais estreito, "Resumo" em cima do gráfico.
 // No celular, o gráfico e os números ficam recolhidos (Collapsible) e abrem pelo botão do card; do tablet em diante,
 // sempre à vista. Cards lado a lado com a mesma altura (GradeDeCards); os largos ocupam a linha inteira.
 import * as React from "react";
@@ -59,16 +60,20 @@ export function CardDaPergunta({ c, imprimir }: { c: CardDeResultado; imprimir?:
         {!c.base ? (
           <EstadoVazio variante="lista" tamanho="sm" icone={<ClipboardList />} titulo="Ainda sem respostas aqui" descricao="O gráfico aparece com a primeira resposta a esta pergunta." />
         ) : (
-          <>
-            {c.leitura && (
-              <Alert variant="info">
-                <Lightbulb aria-hidden />
-                <AlertTitle>Resumo</AlertTitle>
-                <AlertDescription><p><LeituraEmTexto l={c.leitura} /></p></AlertDescription>
-              </Alert>
-            )}
-            {mostrar && <div id={"q-corpo-" + c.id} className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300">{corpo}</div>}
-          </>
+          // Card largo (contêiner a partir de 768 px): gráfico e legenda à esquerda, "Resumo" à direita, no topo.
+          // Mais estreito (celular e cards lado a lado): "Resumo" em cima do gráfico, como antes.
+          <div className="@container">
+            <div className="grid gap-4 @3xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] @3xl:items-start @3xl:gap-8">
+              {c.leitura && (
+                <Alert variant="info" className="@3xl:col-start-2 @3xl:row-start-1">
+                  <Lightbulb aria-hidden />
+                  <AlertTitle>Resumo</AlertTitle>
+                  <AlertDescription><p><LeituraEmTexto l={c.leitura} /></p></AlertDescription>
+                </Alert>
+              )}
+              {mostrar && <div id={"q-corpo-" + c.id} className="min-w-0 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300 @3xl:col-start-1 @3xl:row-start-1">{corpo}</div>}
+            </div>
+          </div>
         )}
       </CardContent>
     </Card>
