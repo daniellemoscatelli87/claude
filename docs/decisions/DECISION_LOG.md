@@ -744,6 +744,7 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
   - a prévia em React recebe o componente e o bloco do DS (só esses dois arquivos, sem a sincronização inteira) e os títulos com as mesmas quebras de linha da página original;
   - animação: luz de 2,8 s e a 2ª ligação 1,1 s depois, como antes; o passo 1 acende quando a luz sai dele, o 2 e o 3 quando a luz chega; com "menos movimento", nada se move e os círculos ficam só com o contorno.
 - **Trade-offs:** a frase dos passos passa a quebrar a linha sem deixar uma palavra sozinha (`text-wrap: pretty`, do DS), o que muda uma quebra no celular ("o Studio." em vez de "Studio."). A prévia da Rede de Parceiros e a da pesquisa também usam a `ListaDePilares` e ganham o mesmo desenho; a página original da Rede de Parceiros (`rx-pilares`) não muda neste corte.
+- **Revisão (30/11/2026):** a dona do produto pediu: "Quero que a animação do círculo do ícone seja igual à animação do círculo menor, ou seja, ele acende por fora ao invés de ficar preenchido." O círculo do ícone deixa de se preencher com o rosa: quando a luz passa, ele pulsa por fora com o mesmo halo do nó (mesma animação e mesma cor, 12 px em volta do círculo de 64 px) e depois apaga; o miolo e o contorno não mudam. Mesmo ritmo de antes; "menos movimento" continua sem animação. Trade-off: o halo some aos poucos até o fim da volta, como o do nó, então fica visível por mais tempo que o fundo rosa de antes.
 
 ## Decisões pendentes
 
