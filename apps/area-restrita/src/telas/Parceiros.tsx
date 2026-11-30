@@ -3,15 +3,13 @@
 // - CabecalhoDaPagina (Opção A) com as abas Dashboard e Parceiros (Tabs; ?aba=candidaturas no endereço);
 // - Dashboard: GradeDeCards + CardIndicador (cinco números), CardComCabecalho "Análise da rede" (Tabs com Pontos
 //   fortes, Lacunas e Recomendações; AlertaComAcao quando desatualizada), perfis em Card (Avatar, ChipDeEstado da
-//   aderência ao desafio, Badge das tags), Select (área de atuação), Dialog + Textarea (desafio do projeto com IA);
+//   aderência ao desafio, EtiquetaDeTema nas áreas e segmentos), Select (área de atuação), Dialog + Textarea (desafio do projeto com IA);
 // - Parceiros: CampoDeBusca, Select (8 filtros), ChipFiltravel (filtros ativos, um toque tira), Autorização da galeria
 //   (parceiros/Galeria.tsx) e TabelaAdaptavel (vira lista no celular);
 // - ?id=: a candidatura (parceiros/Ficha.tsx).
 import * as React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import {
-  CircleAlert, CircleCheck, Clock, Eye, Info, LayoutGrid, LoaderCircle, RefreshCw, SlidersHorizontal, Sparkles, Star, TriangleAlert, Users, X, type LucideIcon,
-} from "lucide-react";
+import { Check, CircleAlert, CircleCheck, CircleX, Clock, Eye, Hourglass, Info, LayoutGrid, LoaderCircle, Minus, RefreshCw, SlidersHorizontal, Sparkles, Star, Target, TriangleAlert, UserX, Users, X, type LucideIcon } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertaComAcao, BotaoDoAlerta } from "@/components/ui/alerta-com-acao";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -35,6 +33,8 @@ import { TabelaAdaptavel, type ColunaDaTabela } from "@/components/ui/tabela-ada
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Linkedin } from "@/components/ui/icones-preservados";
+import { EtiquetaDeTema, GrupoDeEtiquetasDeTema } from "@/components/ui/etiqueta";
+import { Dica } from "@/components/ui/tooltip";
 import { LinkDaArea } from "@/casca/base";
 import { diaCurto, iniciais, plural } from "@/lib/formatar";
 import { registrar, sb } from "@/lib/supabase";
@@ -64,6 +64,8 @@ export function FotoDoParceiro({ r, tamanho = "md" }: { r: Parceiro; tamanho?: "
 }
 
 const TOM_DA_GALERIA: Record<SituacaoDaGaleria, TomDoChip> = { autorizado: "sucesso", recusado: "erro", aguardando: "aviso", "nao-convidado": "neutro" };
+/** Ícone de cada situação da galeria (tabela de estados do DS, 29/11/2026). */
+const ICONE_DA_GALERIA: Record<SituacaoDaGaleria, LucideIcon> = { autorizado: CircleCheck, recusado: CircleX, aguardando: Hourglass, "nao-convidado": UserX };
 const ICONES_DOS_KPIS: Record<string, LucideIcon> = { total: Users, segmentos: LayoutGrid, area: Star, tempo: Clock, galeria: Eye };
 
 export function Parceiros() {
@@ -159,9 +161,9 @@ function Dashboard({ todos, ia, gerando, aoGerar }: { todos: Parceiro[]; ia: Ana
   return (
     <>
       <GradeDeCards larguraMinima="11rem" aria-label="Números da rede">
-        {numeros.map((k, i) => {
+        {numeros.map((k) => {
           const Icone = ICONES_DOS_KPIS[k.chave];
-          return <CardIndicador key={k.chave} compacto icone={<Icone />} tom={i === 0 ? "marca" : "neutro"} valor={k.valor} total={k.total} rotulo={k.rotulo} apoio={k.apoio} />;
+          return <CardIndicador key={k.chave} compacto icone={<Icone />} valor={k.valor} total={k.total} rotulo={k.rotulo} apoio={k.apoio} />;
         })}
       </GradeDeCards>
 
@@ -218,11 +220,13 @@ function CardDoPerfil({ r, desafio }: { r: Parceiro; desafio: Desafio | null; en
       <div className="flex items-start justify-between gap-3">
         <FotoDoParceiro r={r} tamanho="lg" />
         {li && (
-          <Button asChild variant="ghost" size="icon" className="relative z-10">
-            <a href={li} target="_blank" rel="noopener noreferrer" title="Abrir o LinkedIn" aria-label={`LinkedIn de ${r.nome || "parceiro"} (abre em nova aba)`}>
-              <Linkedin aria-hidden />
-            </a>
-          </Button>
+          <Dica texto="Abrir o LinkedIn">
+            <Button asChild variant="ghost" size="icon" className="relative z-10">
+              <a href={li} target="_blank" rel="noopener noreferrer" aria-label={`LinkedIn de ${r.nome || "parceiro"} (abre em nova aba)`}>
+                <Linkedin aria-hidden />
+              </a>
+            </Button>
+          </Dica>
         )}
       </div>
       <div className="grid gap-1">
@@ -232,11 +236,11 @@ function CardDoPerfil({ r, desafio }: { r: Parceiro; desafio: Desafio | null; en
         <p className="text-body-sm text-foreground">{espGaleria(r) || "Especialidade não informada"}</p>
         {tempoGaleria(r) && <p className="text-body-sm text-muted-foreground">{tempoGaleria(r)}</p>}
       </div>
-      {m && <ChipDeEstado tom={TOM_DA_ADERENCIA[nivelAderencia(m.aderencia)]} className="w-fit">Aderência ao desafio: {m.aderencia}%</ChipDeEstado>}
+      {m && <ChipDeEstado tom={TOM_DA_ADERENCIA[nivelAderencia(m.aderencia)]} icone={<Target />} className="w-fit">Aderência ao desafio: {m.aderencia}%</ChipDeEstado>}
       {tags.length > 0 && (
-        <ul className="flex flex-wrap gap-1.5" aria-label="Áreas e segmentos">
-          {tags.map((t) => <li key={t}><Badge variant="outline">{t}</Badge></li>)}
-        </ul>
+        <GrupoDeEtiquetasDeTema aria-label="Áreas e segmentos">
+          {tags.map((t) => <EtiquetaDeTema key={t}>{t}</EtiquetaDeTema>)}
+        </GrupoDeEtiquetasDeTema>
       )}
       {m?.motivo && <p className="text-body-sm text-foreground"><strong>Por que atende: </strong>{m.motivo}</p>}
     </Card>
@@ -403,7 +407,7 @@ function TabelaDeParceiros({ linhas, total }: { linhas: Parceiro[]; total: numbe
           <span className="grid min-w-0">
             <span className="flex flex-wrap items-center gap-2">
               <LinkDaArea href={"/admin/parceiros/?id=" + r.id} aria-label={"Abrir candidatura de " + (r.nome || "parceiro")} className="font-semibold text-foreground underline-offset-4 hover:underline">{r.nome || "Sem nome"}</LinkDaArea>
-              {!r.visualizado_em && <ChipDeEstado tom="marca">Nova</ChipDeEstado>}
+              {!r.visualizado_em && <ChipDeEstado tom="novo" icone={<Sparkles />}>Nova</ChipDeEstado>}
             </span>
             <span className="text-body-sm font-normal text-muted-foreground">{espGaleria(r)}</span>
           </span>
@@ -413,8 +417,8 @@ function TabelaDeParceiros({ linhas, total }: { linhas: Parceiro[]; total: numbe
     { id: "senioridade", titulo: "Senioridade", prioridade: 2, celula: (r) => <span className="grid"><span className="font-medium text-foreground">{NIVEL[r.tempo_especialidade || ""] || "–"}</span><span className="text-body-sm">{r.tempo_especialidade ? limpar(r.tempo_especialidade) : ""}</span></span> },
     { id: "area", titulo: "Área de atuação", prioridade: 3, celula: (r) => areasAtuacao(r).join(" · ") || "–" },
     { id: "disponibilidade", titulo: "Disponibilidade", prioridade: 3, celula: (r) => <span className="grid"><span>{disponibilidade(r)}</span><span className="text-body-sm">{horas(r.horas_semanais)}</span></span> },
-    { id: "galeria", titulo: "Galeria", celula: (r) => { const s = situacaoDaGaleria(r); return <ChipDeEstado tom={TOM_DA_GALERIA[s]}>{ROTULO_DA_GALERIA[s]}</ChipDeEstado>; } },
-    { id: "publicado", titulo: "Publicado", prioridade: 2, celula: (r) => <ChipDeEstado tom={publicado(r) ? "sucesso" : "neutro"}>{publicado(r) ? "Sim" : "Não"}</ChipDeEstado> },
+    { id: "galeria", titulo: "Galeria", largura: 200, /* cabe "Aguardando resposta" com o ícone (29/11/2026) */ celula: (r) => { const s = situacaoDaGaleria(r); const I = ICONE_DA_GALERIA[s]; return <ChipDeEstado tom={TOM_DA_GALERIA[s]} icone={<I />}>{ROTULO_DA_GALERIA[s]}</ChipDeEstado>; } },
+    { id: "publicado", titulo: "Publicado", prioridade: 2, celula: (r) => <ChipDeEstado tom={publicado(r) ? "sucesso" : "neutro"} icone={publicado(r) ? <Check /> : <Minus />}>{publicado(r) ? "Sim" : "Não"}</ChipDeEstado> },
     { id: "cadastro", titulo: "Cadastro", alinhar: "fim", ordenavel: true, valorParaOrdenar: (r) => r.created_at, celula: (r) => diaCurto(r.created_at) },
   ];
   return (

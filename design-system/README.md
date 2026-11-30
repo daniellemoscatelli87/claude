@@ -17,6 +17,10 @@ O app `apps/area-restrita/` (Vite, React 18.3 e Tailwind 4.1.12, as versões do 
 
 O app `apps/site/` (site público em React, D-053) recebe os mesmos arquivos de estilo e a mesma pasta `ui` inteira (`apps/site/src/components/ui/`), com a mesma conferência (`npm run conformidade`, base em zero). As fontes entram por `<link>` na cabeça de cada página, com o endereço lido do `fonts.css` sincronizado. Plano e regras em `docs/engineering/SITE_REACT.md`.
 
+## Como as páginas originais em HTML usam (D-064 e D-065)
+
+As páginas originais do site (`index.html`, `projeto-piloto/`, `rede-parceiros/`, cadastro e pesquisa) são montadas pelo `vite.config.ts` da raiz, que lê o `apps/site/src/styles/theme.css` sincronizado: `virtual:cores-ds.css` entrega as cores do DS e `virtual:pecas-ds.css` entrega o bloco "@ds-css-puro" (as peças em CSS puro: `LinkDeRedeSocial`, `PilulaDeDestaque`, `CardDeDepoimento`, `CardDeRedeSocial`, `BotaoWhatsApp` e, desde 29/11/2026, as etiquetas `.ds-etiqueta-marcador`, `.ds-etiqueta-secao` e `.ds-etiqueta-tema`, e o `CampoComBotao` com `.ds-botao-suave`, D-066) com os tokens que ele usa. Desde 30/11/2026 (D-068), o módulo junta os quatro blocos "@ds-css-puro" do DS: o principal (que agora traz também a dica em HTML puro, `[data-ds-dica]`), "cards-acao" (ação nos cards e card de publicação), "navegacao-landing" (aba "Saiba mais", curva, parallax…) e "beneficios-dos-dois-lados" (`.ds-beneficios-lados`, usado no Projeto Piloto); e o mesmo CSS sai também como `assets/pecas-do-ds.css`, para a página de autorizar a galeria (HTML em `public/`). Numa área com a classe `dark` (fundo escuro), as peças recebem os valores do tema escuro desses tokens. As páginas usam as classes `.ds-…` direto no HTML; o botão do WhatsApp entra no build pelo marcador `<!-- @botao-whatsapp -->` (`src/compartilhado/partes.ts`).
+
 ## Como o app Experience Intelligence usa
 
 O app (Next.js) usa Tailwind v4 com os arquivos do DS, como mandam as páginas Integração e Desenvolvimento do DS:

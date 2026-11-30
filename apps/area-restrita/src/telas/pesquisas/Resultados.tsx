@@ -1,82 +1,55 @@
-// Aba Resultado: "Quem chegou até onde" (Funil do DS) e um card por pergunta, agrupado por tema. Cada card: número,
-// pergunta, quantas responderam, "Resumo" (Alert informativo do DS), o gráfico (Graficos.tsx), as notas e "Ver números".
-// No celular, o gráfico e os números ficam recolhidos (Collapsible) e abrem pelo botão do card; do tablet em diante,
-// sempre à vista. Cards lado a lado com a mesma altura (GradeDeCards); os largos ocupam a linha inteira.
+// Aba Resultado: "Quem chegou até onde" e um card por pergunta, agrupado por tema. Cada card é o CardDeResultado do
+// DS (decisão da dona do produto, 30/11/2026, "Modelo A"): rótulo ("Pergunta 6"), a pergunta, quantos responderam, o
+// resumo em destaque (ResumoDeResultado: o que o número mede, o número e a resposta), o gráfico (Graficos.tsx), as
+// notas, o que escreveram em "outro" e "Ver números". No celular, o gráfico e os números ficam recolhidos e abrem pelo
+// botão do card (recolherNoCelular); o resumo fica à vista. Cards lado a lado com a mesma altura (GradeDeCards); os
+// largos ocupam a linha inteira.
 import * as React from "react";
-import { ChevronDown, ClipboardList, Lightbulb } from "lucide-react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { ClipboardList, MapPin, Recycle, SearchX, Star, Trophy } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { CardDeResultado } from "@/components/ui/card-de-resultado";
 import { EstadoVazio } from "@/components/ui/estado-vazio";
 import { GradeDeCards } from "@/components/ui/grade-de-cards";
-import { TabelaDeDados } from "@/components/ui/graficos-inteligencia";
 import { CardComCabecalho } from "@/components/ui/painel-dados";
-import { useIsMobile } from "@/components/ui/use-mobile";
-import { plural, type DadosDoPainel } from "@/dados/pesquisas";
-import { resultados, type CardDeResultado, type Leitura } from "@/dados/pesquisas-resultados";
-import { GraficoDaPesquisa, VerNumeros } from "./Graficos";
+import { fmt1, type DadosDoPainel } from "@/dados/pesquisas";
+import { resultados, textoDaLeitura, type CardDeResultado as ModeloDoCard, type IconeDoResumo } from "@/dados/pesquisas-resultados";
+import { GraficoDaPesquisa } from "./Graficos";
 
-export const LeituraEmTexto = ({ l }: { l: Leitura }) => <>{l.map((x, i) => (typeof x === "string" ? x : <strong key={i}>{x.b}</strong>))}</>;
+const ICONES: Record<IconeDoResumo, React.ReactNode> = {
+  trofeu: <Trophy />, local: <MapPin />, nota: <Star />, "segunda-mao": <Recycle />, dificuldade: <SearchX />,
+};
 
-export function CardDaPergunta({ c, imprimir }: { c: CardDeResultado; imprimir?: boolean }) {
-  const celular = useIsMobile();
-  const [aberto, setAberto] = React.useState(false);
-  const mostrar = imprimir || !celular || aberto;
-  const idDoTitulo = "q-" + c.id;
-  const corpo = (
-    <div className="grid gap-4">
-      <GraficoDaPesquisa g={c.grafico} rotulo={c.titulo} />
-      {(c.notas.length > 0 || c.outros.length > 0 || c.tabela) && (
-        <div className="grid gap-3 border-t border-border pt-3">
-          {c.notas.map((t) => <p key={t} className="text-body-sm text-muted-foreground">{t}</p>)}
-          {c.outros.length > 0 && (
-            <div className="grid gap-1">
-              <p className="text-body-sm font-semibold text-foreground">O que escreveram em “outro”</p>
-              <ul className="grid list-disc gap-1 pl-5 text-body-sm text-foreground">{c.outros.map((t, i) => <li key={i}>{t}</li>)}</ul>
-            </div>
-          )}
-          {c.tabela && (imprimir ? <TabelaDeDados dados={c.tabela} legenda={"Números: " + c.titulo} /> : <VerNumeros tabela={c.tabela} legenda={"Números: " + c.titulo} />)}
-        </div>
-      )}
-    </div>
-  );
+export function CardDaPergunta({ c, imprimir }: { c: ModeloDoCard; imprimir?: boolean }) {
+  const r = c.resumo;
+  // Sem número para destacar (ninguém marcou ainda), a frase da leitura vira a primeira nota.
+  const notas = [...(!r && c.leitura ? [textoDaLeitura(c.leitura)] : []), ...c.notas];
   return (
-    <Card className="gap-4" aria-labelledby={idDoTitulo} data-q={c.id}>
-      <CardHeader className="flex flex-row items-start gap-3">
-        <Badge variant="outline" className="mt-0.5 shrink-0 tabular-nums">{c.num}</Badge>
-        <div className="grid min-w-0 flex-1 gap-1">
-          <h3 id={idDoTitulo} className="text-body font-semibold text-foreground">{c.titulo}</h3>
-          <p className="text-body-sm text-muted-foreground">{[plural(c.base, "resposta", "respostas"), ...c.meta].join(" · ")}</p>
+    <CardDeResultado
+      data-q={c.id}
+      rotulo={typeof c.num === "number" || /^\d/.test(String(c.num)) ? `Pergunta ${c.num}` : c.num}
+      titulo={c.titulo}
+      respostas={c.base}
+      contexto={c.meta.length ? c.meta.join(" · ") : undefined}
+      resumo={r ? { rotulo: r.rotulo, valor: r.valor, apoio: r.apoio, icone: ICONES[r.icone], ...(r.nota ? { formatar: fmt1 } : {}) } : undefined}
+      notas={notas}
+      extra={c.outros.length > 0 ? (
+        <div className="grid gap-1">
+          <p className="text-body-sm font-semibold text-foreground">O que escreveram em “outro”</p>
+          <ul className="grid list-disc gap-1 pl-5 text-body-sm text-foreground">{c.outros.map((t, i) => <li key={i}>{t}</li>)}</ul>
         </div>
-        {celular && !imprimir && c.base > 0 && (
-          <Button type="button" variant="ghost" size="icon" aria-expanded={aberto} aria-controls={"q-corpo-" + c.id} aria-label={(aberto ? "Esconder gráfico e números: " : "Mostrar gráfico e números: ") + c.titulo} onClick={() => setAberto((v) => !v)}>
-            <ChevronDown aria-hidden className={aberto ? "rotate-180 transition-transform" : "transition-transform"} />
-          </Button>
-        )}
-      </CardHeader>
-      <CardContent className="grid gap-4">
-        {!c.base ? (
-          <EstadoVazio variante="lista" tamanho="sm" icone={<ClipboardList />} titulo="Ainda sem respostas aqui" descricao="O gráfico aparece com a primeira resposta a esta pergunta." />
-        ) : (
-          <>
-            {c.leitura && (
-              <Alert variant="info">
-                <Lightbulb aria-hidden />
-                <AlertTitle>Resumo</AlertTitle>
-                <AlertDescription><p><LeituraEmTexto l={c.leitura} /></p></AlertDescription>
-              </Alert>
-            )}
-            {mostrar && <div id={"q-corpo-" + c.id} className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300">{corpo}</div>}
-          </>
-        )}
-      </CardContent>
-    </Card>
+      ) : undefined}
+      dados={c.tabela ?? undefined}
+      recolherNoCelular
+      expandido={imprimir}
+      rotulos={{ vazioDescricao: "O gráfico aparece com a primeira resposta a esta pergunta." }}
+    >
+      <GraficoDaPesquisa g={c.grafico} rotulo={c.titulo} semNumero={!!r?.nota} destaque={r && r.icone === "trofeu" ? r.apoio : undefined} />
+    </CardDeResultado>
   );
 }
 /** Cards de um tema: os normais lado a lado (mesma altura); um card largo ocupa a linha inteira, na ordem das perguntas. */
-export function GradeDePerguntas({ cards, imprimir }: { cards: CardDeResultado[]; imprimir?: boolean }) {
-  const blocos: CardDeResultado[][] = [];
+export function GradeDePerguntas({ cards, imprimir }: { cards: ModeloDoCard[]; imprimir?: boolean }) {
+  const blocos: ModeloDoCard[][] = [];
   cards.forEach((c) => { const ult = blocos[blocos.length - 1]; if (c.largo || !ult || ult[0].largo) blocos.push([c]); else ult.push(c); });
   return (
     <div className="grid gap-4">

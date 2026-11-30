@@ -21,6 +21,7 @@ import { Label } from "@/components/ui/label";
 import { Prosa } from "@/components/ui/prosa";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { Dica } from "@/components/ui/tooltip";
 import { EmailDoEstudio } from "@/compartilhado/EmailDoEstudio";
 import { JanelaDaPolitica } from "@/compartilhado/TextoDaPolitica";
 import { WHATSAPP_GROUP, type Pergunta } from "./conteudo";
@@ -333,9 +334,11 @@ function Linhas({ q, r, erro, mudar }: Props) {
                 className="min-w-0 flex-1 bg-card"
               />
             )}
-            <Button type="button" variant="ghost" size="icon" aria-label={idiomas ? "Remover idioma" : "Remover item"} onClick={() => tirar(i)}>
-              <X aria-hidden />
-            </Button>
+            <Dica texto="Remover">
+              <Button type="button" variant="ghost" size="icon" aria-label={idiomas ? "Remover idioma" : "Remover item"} onClick={() => tirar(i)}>
+                <X aria-hidden />
+              </Button>
+            </Dica>
           </div>
         ))}
       </div>

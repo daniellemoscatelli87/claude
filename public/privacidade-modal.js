@@ -31,7 +31,7 @@
   dlg.setAttribute("aria-labelledby", "dm-politica-titulo");
   dlg.innerHTML =
     '<div class="dm-pol-topo"><h2 id="dm-politica-titulo">Política de Privacidade</h2>' +
-    '<button type="button" class="dm-pol-fechar" aria-label="Fechar a política de privacidade">' +
+    '<button type="button" class="dm-pol-fechar" aria-label="Fechar a política de privacidade" data-ds-dica="Fechar" data-ds-dica-lado="esquerda">' +
     '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>' +
     '<div class="dm-pol-corpo" tabindex="0"><p>Carregando…</p></div>';
   document.body.appendChild(dlg);

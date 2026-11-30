@@ -1,10 +1,6 @@
 // Conteúdo da Rede de Parceiros (rede-parceiros/index.html e src/rede-parceiros-inicio.ts), com os mesmos textos.
 // Pessoas da simulação: fictícias (fotos geradas por IA), como na página de HTML.
-import {
-  AppWindow, Banknote, Building2, Bus, ChartColumn, CodeXml, Factory, GraduationCap, HandHeart, Heart, HeartPulse, Hotel,
-  Landmark, Laptop, Leaf, Lightbulb, Megaphone, MessageCircle, PenTool, Search, ShoppingBag, ShoppingCart, Sparkle,
-  TrendingUp, UserPlus,
-} from "lucide-react";
+import { AppWindow, Banknote, Building2, Bus, CalendarX, ChartColumn, CodeXml, Factory, GraduationCap, HandHeart, Heart, HeartPulse, Hotel, Landmark, Laptop, Leaf, Lightbulb, ListOrdered, Megaphone, MessageCircle, PenTool, Search, Send, ShoppingBag, ShoppingCart, Sparkle, TrendingUp, UserPlus } from "lucide-react";
 import type { Pilar } from "@/components/ui/lista-de-pilares";
 import { EmailDoEstudio } from "@/compartilhado/EmailDoEstudio";
 
@@ -58,10 +54,10 @@ export const TALENTOS: Pessoa[] = [
 ];
 
 export const RANKING = [
-  { pos: "1º", nome: "Marina Alves", foto: 5, pct: "94%", estado: "Sem disponibilidade no momento", tom: "neutro" as const },
-  { pos: "2º", nome: "Juliana Prado", foto: 3, pct: "81%", estado: "Convite enviado", tom: "sucesso" as const, nota: "Próxima do ranking" },
-  { pos: "3º", nome: "Rafael Costa", foto: 2, pct: "62%", estado: "Na fila", tom: "neutro" as const },
-  { pos: "4º", nome: "Diego Moreira", foto: 4, pct: "54%", estado: "Na fila", tom: "neutro" as const },
+  { pos: "1º", nome: "Marina Alves", foto: 5, pct: "94%", estado: "Sem disponibilidade no momento", tom: "neutro" as const, icone: CalendarX },
+  { pos: "2º", nome: "Juliana Prado", foto: 3, pct: "81%", estado: "Convite enviado", tom: "sucesso" as const, icone: Send, nota: "Próxima do ranking" },
+  { pos: "3º", nome: "Rafael Costa", foto: 2, pct: "62%", estado: "Na fila", tom: "neutro" as const, icone: ListOrdered },
+  { pos: "4º", nome: "Diego Moreira", foto: 4, pct: "54%", estado: "Na fila", tom: "neutro" as const, icone: ListOrdered },
 ];
 
 export const QUADRO = [

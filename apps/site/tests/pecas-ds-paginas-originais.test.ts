@@ -1,0 +1,72 @@
+// Páginas originais em HTML (raiz do repositório, D-064): as peças que o DS tem em CSS puro (bloco "@ds-css-puro" do
+// theme.css) usam as classes .ds-… e o mesmo HTML que as funções do DS montam (uma fonte só do desenho, 28/11/2026).
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { htmlDoBotaoWhatsApp } from "@/components/ui/botao-whatsapp";
+import { svgDaRedeSocial } from "@/components/ui/link-de-rede-social";
+import { htmlDaEtiquetaComMarcador, htmlDaEtiquetaDeSecao } from "@/components/ui/etiqueta";
+import { htmlDoCampoComBotao } from "@/components/ui/campo-com-botao";
+import { BOTAO_WHATSAPP_HTML } from "../../../src/compartilhado/partes";
+
+const raiz = (caminho: string) => readFileSync(new URL(`../../../${caminho}`, import.meta.url), "utf8");
+const inicio = raiz("index.html");
+
+describe("Páginas originais: peças do DS em CSS puro", () => {
+  it("o botão do WhatsApp é o htmlDoBotaoWhatsApp do DS (mais o atributo que o cadastro embutido usa)", () => {
+    const botao = BOTAO_WHATSAPP_HTML.replace(/^<!--[^\n]*-->\n/, "").replace(" data-whatsapp-flutuante", "");
+    expect(botao).toBe(htmlDoBotaoWhatsApp());
+  });
+  it("as páginas com o botão usam o do DS, e não o whatsapp.js", () => {
+    for (const p of ["index.html", "projeto-piloto/index.html", "rede-parceiros/index.html", "rede-parceiros/cadastro/index.html"]) {
+      const html = raiz(p);
+      expect(html.split("<!-- @botao-whatsapp -->").length - 1, p).toBe(1);
+      expect(html, p).not.toContain("/whatsapp.js");
+    }
+  });
+  it("início: links das redes, pílulas, depoimentos e card do LinkedIn com as classes e os ícones do DS", () => {
+    expect(inicio.match(/class="ds-link-rede-social ds-link-rede-social--/g)).toHaveLength(3);
+    expect(inicio).toContain(svgDaRedeSocial("linkedin"));
+    expect(inicio).toContain(svgDaRedeSocial("instagram"));
+    expect(inicio.match(/<li class="ds-pilula-destaque">/g)).toHaveLength(3);
+    expect(inicio).not.toMatch(/★|👥/u);
+    expect(inicio.match(/<figure class="ds-card-depoimento /g)).toHaveLength(21);
+    expect(inicio.match(/class="ds-card-rede-social ds-card-rede-social--linkedin/g)).toHaveLength(1);
+    expect(inicio).toContain(svgDaRedeSocial("linkedin", "ds-card-rede-social__marca"));
+  });
+  it("etiquetas (tipos do DS, 29/11/2026): abertura com marcador, seções e temas com o HTML das funções do DS", () => {
+    // Etiqueta com marcador: a abertura do topo de cada página (e "Mais recente", pequena, sobre a foto do artigo)
+    expect(inicio).toContain(htmlDaEtiquetaComMarcador({ texto: "Meaningful Experiences" }));
+    expect(inicio).toContain(htmlDaEtiquetaComMarcador({ texto: "Mais recente", tamanho: "pequena" }));
+    expect(raiz("rede-parceiros/index.html")).toContain(htmlDaEtiquetaComMarcador({ texto: "DM | Partners & Connections" }));
+    expect(raiz("pesquisa/moda-curitiba/index.html")).toContain(htmlDaEtiquetaComMarcador({ texto: "Pesquisa" }));
+    // Etiqueta de seção: acima do título de cada seção
+    const secoes: [string, string[]][] = [
+      ["index.html", ["Prova Social & Reconhecimento", "INSIGHTS & ARTIGOS", "Clientes atendidos"]],
+      ["projeto-piloto/index.html", ["Programa Projeto Piloto", "Escopo de atuação", "O Projeto", "Guia de participação"]],
+      ["rede-parceiros/index.html", ["Sobre a rede", "Quem buscamos", "Match de parceiros", "Ecossistema de Talentos", "Dúvidas frequentes", "Um convite"]],
+    ];
+    for (const [p, textos] of secoes) for (const texto of textos) expect(raiz(p), `${p}: ${texto}`).toContain(htmlDaEtiquetaDeSecao(texto));
+    expect(raiz("rede-parceiros/cadastro/index.html")).toContain('<span class="ds-etiqueta-secao"><span class="ds-etiqueta__texto">${esc(s.n)}</span></span>');
+    // Etiqueta de tema: as frentes do Projeto Piloto (18) e as áreas da galeria
+    expect(raiz("projeto-piloto/index.html").match(/<li class="tag-frente ds-etiqueta-tema">/g)).toHaveLength(18);
+    expect(raiz("projeto-piloto/index.html").match(/<ul class="ds-grupo-etiquetas-tema" aria-label="Temas">/g)).toHaveLength(6);
+    expect(raiz("src/rede-parceiros-inicio.ts")).toContain("el('li', 'ds-etiqueta-tema', a)");
+    // Nenhuma etiqueta antiga feita à mão (ponto piscando, pílulas próprias)
+    for (const p of ["index.html", "projeto-piloto/index.html", "rede-parceiros/index.html", "pesquisa/moda-curitiba/index.html"]) {
+      expect(raiz(p), p).not.toMatch(/class="(rp-selo|rp-carta-selo|pq-selo|convite-selo)"><span aria-hidden="true"><\/span>/);
+      expect(raiz(p), p).not.toContain("animate-pulse\"></span>PROGRAMA");
+    }
+  });
+  it("início: \"Notificar lançamento\" é o CampoComBotao do DS em HTML puro (mesma marcação, ids de sempre)", () => {
+    // O HTML do DS com os ids da página trocados (o script e a medição usam notify-form, notify-email, notify-btn…)
+    const ds = htmlDoCampoComBotao({ id: "x", rotulo: "Seu e-mail corporativo", textoDoBotao: "Notificar lançamento" });
+    const classes = (s: string) => [...s.matchAll(/class="([^"]+)"/g)].map((m) => m[1].split(" ").filter((c) => c.startsWith("ds-")).join(" "));
+    const trecho = inicio.slice(inicio.indexOf('<div class="ds-campo-com-botao-bloco'), inicio.indexOf('id="notify-msg"') + 80);
+    expect(classes(trecho)).toEqual(classes(ds));
+    expect(trecho).toContain('data-estado="ocioso"');
+    expect(trecho).toMatch(/<div class="ds-campo-com-botao__mensagens" id="notify-msg" aria-live="polite"><\/div>/);
+    for (const id of ["notify-form", "notify-email", "notify-btn", "notify-btn-label", "notify-msg"]) expect(trecho).toContain(`id="${id}"`);
+    expect(raiz("src/em-breve.css")).not.toContain(".notify-btn");
+    expect(inicio).not.toContain("Prometemos");
+  });
+});

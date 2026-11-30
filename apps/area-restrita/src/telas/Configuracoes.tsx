@@ -44,6 +44,16 @@ export function erroAuth(m: string) {
 export const caminhoFoto = (url?: string | null) => ((url || "").includes(BUCKET) ? decodeURIComponent(url!.split(BUCKET)[1].split("?")[0]) : null);
 
 /** Ícone de cada linha do log: o mesmo critério da página de HTML; exclusões na base rosa. */
+/**
+ * Textos antigos do log gravados no banco antes da troca de vocabulário (dona do produto, 29/11/2026: "Online" e
+ * "Offline" no lugar de "no ar" e "fora do ar"). Só a exibição muda; o registro no banco fica como foi gravado.
+ */
+const ACOES_ANTIGAS: Record<string, string> = {
+  "Colocou a pesquisa no ar": "Colocou a pesquisa online",
+  "Tirou a pesquisa do ar": "Deixou a pesquisa offline",
+};
+export const textoDoLog = (acao: string) => ACOES_ANTIGAS[acao] ?? acao;
+
 export function iconeDoLog(acao: string): { icone: LucideIcon; exclusao: boolean } {
   if (/^(Apagou|Excluiu|Cancelou|Descartou)/.test(acao)) return { icone: X, exclusao: true };
   if (/reuni|Meet|Google Agenda/i.test(acao)) return { icone: CalendarCheck, exclusao: false };
@@ -84,9 +94,9 @@ function AcaoDoCard({ children }: { children: React.ReactNode }) {
 
 function BotaoDeEnviar({ ocupado, rotulo, rotuloOcupado }: { ocupado: boolean; rotulo: string; rotuloOcupado: string }) {
   return (
-    <Button type="submit" disabled={ocupado}>
-      {ocupado && <LoaderCircle aria-hidden className="motion-safe:animate-spin" />}
-      {ocupado ? rotuloOcupado : rotulo}
+    // Carregando do DS (28/11/2026): na cor do botão, a 80%, com o giro e o texto de ocupado; sem clique enquanto envia.
+    <Button type="submit" carregando={ocupado} textoCarregando={rotuloOcupado}>
+      {rotulo}
     </Button>
   );
 }
@@ -329,7 +339,7 @@ function GestaoDeDados({ aoApagar }: { aoApagar: () => void }) {
               <li key={a.id}>
                 <LinhaDeLista
                   className="px-5 sm:px-6" alinhar="centro" data-area={a.id}
-                  inicio={<IconeComBase tom="neutro" redonda><Icone /></IconeComBase>}
+                  inicio={<IconeComBase tom="informativo" redonda><Icone /></IconeComBase>}
                   titulo={a.nome} descricao={a.desc(contagem)}
                   fim={
                     // Exclusão em contorno do DS; o vermelho cheio fica na confirmação, que pede a palavra APAGAR.
@@ -386,8 +396,9 @@ function LogDaPlataforma({ versao }: { versao: number }) {
               <li key={r.id}>
                 <LinhaDeLista
                   className="px-5 sm:px-6" data-exclusao={exclusao ? "" : undefined}
-                  inicio={<IconeComBase tom={exclusao ? "marca" : "neutro"} redonda tamanho="sm"><Icone /></IconeComBase>}
-                  titulo={<span className="[overflow-wrap:anywhere]">{r.acao}</span>}
+                  // Linhas do log só informam (não são clicáveis): ícone informativo; a exclusão se distingue pelo ícone e pelo texto.
+                  inicio={<IconeComBase tom="informativo" redonda tamanho="sm"><Icone /></IconeComBase>}
+                  titulo={<span className="[overflow-wrap:anywhere]">{textoDoLog(r.acao)}</span>}
                   descricao={r.detalhe ? <span className="[overflow-wrap:anywhere]">{r.detalhe}</span> : undefined}
                 >
                   <span className="mt-0.5 block text-body-sm text-muted-foreground tabular-nums">{dataHora(r.created_at)}</span>

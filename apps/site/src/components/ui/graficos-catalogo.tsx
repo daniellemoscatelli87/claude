@@ -3,6 +3,7 @@
 import * as React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "./utils";
+import { DicasDoGrafico } from "./dica-de-grafico";
 import {
   COR_NEUTRA, COR_GRADE, coresPorImportancia, coresDasSeries, coresDeFoco, coresDeContexto, corDoTom, ESCALA_SEQUENCIAL, LegendaDoGrafico, LegendaSequencial, PontoDaCor,
   formatarPercentual, fmtPadrao, useLargura, marcasDoEixo, afastar, larguraTexto, soma, arco, faixa,
@@ -261,6 +262,7 @@ export function BarrasEmpilhadas({ categorias, linhas, rotulo, formatar = fmtPad
   const resumo = `${rotulo}: ${linhas.map((l, li) => `${l.rotulo}, total ${formatar(totais[li]!)}: ${l.valores.map((v, i) => `${categorias[i]?.rotulo} ${formatar(v)}`).join(", ")}`).join("; ")}.`;
   return (
     <div className={cn("space-y-4", className)}>
+      <DicasDoGrafico />
       <LegendaDoGrafico itens={categorias.map((c, i) => ({ rotulo: c.rotulo, cor: cores[i]! }))} />
       <div ref={ref} role="img" aria-label={resumo} className="space-y-3">
         {largura > 0 && linhas.map((l, li) => (
@@ -270,7 +272,7 @@ export function BarrasEmpilhadas({ categorias, linhas, rotulo, formatar = fmtPad
               <motion.div className="flex h-4 shrink-0 gap-1 overflow-hidden rounded-sm" style={{ width: (totais[li]! / max) * trilho, originX: 0 }}
                 initial={menos ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: menos ? 0 : 0.08 * li, ease: [0.22, 1, 0.36, 1] }}>
                 {l.valores.map((v, i) => (
-                  <span key={i} title={`${categorias[i]?.rotulo}: ${formatar(v)}`} className="block h-full min-w-0" style={{ flex: `${v} 1 0`, background: cores[i] }} />
+                  <span key={i} data-dica={`${categorias[i]?.rotulo}: ${formatar(v)}`} data-dica-cor={cores[i]} className="block h-full min-w-0" style={{ flex: `${v} 1 0`, background: cores[i] }} />
                 ))}
               </motion.div>
               <span className="shrink-0 text-body-sm font-semibold tabular-nums text-foreground">{formatar(totais[li]!)}</span>
@@ -380,9 +382,9 @@ function DicasPorPeriodo({ rotulosX, series, X, topo, altura, formatar, total }:
   const meia = n > 1 ? (X(1) - X(0)) / 2 : 20;
   return (
     <>
+      <DicasDoGrafico emSvg />
       {rotulosX.map((r, i) => (
-        <rect key={r + i} x={X(i) - meia} y={topo} width={meia * 2} height={altura} fill="transparent">
-          <title>{`${r}: ${series.map(s => `${s.rotulo} ${formatar(s.valores[i] ?? 0)}`).join(", ")}${total ? `; ${total} ${formatar(soma(series.map(s => s.valores[i] ?? 0)))}` : ""}`}</title>
+        <rect key={r + i} x={X(i) - meia} y={topo} width={meia * 2} height={altura} fill="transparent" data-dica={`${r}\n${series.map(s => `${s.rotulo}: ${formatar(s.valores[i] ?? 0)}`).join("\n")}${total ? `\n${total}: ${formatar(soma(series.map(s => s.valores[i] ?? 0)))}` : ""}`}>
         </rect>
       ))}
     </>
@@ -625,6 +627,7 @@ export function CalendarioDeCalor({
       <div ref={ref} className="w-full">
         {largura > 0 && (
           <svg width={Math.min(largura, esq + semanas * passo)} height={altura} role="img" aria-label={resumo} className="block">
+            <DicasDoGrafico emSvg />
             {[0, 2, 4].map(d => <text key={d} x={0} y={topo + d * passo + celula * 0.75} className="fill-muted-foreground text-caption">{rotulosDias[d]}</text>)}
             {lista.map(d => {
               if (d.dt.getUTCDate() > 7) return null;
@@ -642,8 +645,7 @@ export function CalendarioDeCalor({
                 const marcado = d === maior;
                 return (
                   <g key={d.data}>
-                    <rect x={esq + sem * passo} y={topo + dia * passo} width={celula} height={celula} rx={3} fill={d.valor > 0 ? e.cor : "var(--muted)"}>
-                      <title>{`${formatarData(d.dt)}: ${formatar(d.valor)}`}</title>
+                    <rect x={esq + sem * passo} y={topo + dia * passo} width={celula} height={celula} rx={3} fill={d.valor > 0 ? e.cor : "var(--muted)"} data-dica={`${formatarData(d.dt)}: ${formatar(d.valor)}`}>
                     </rect>
                     {/* contorno com respiro na cor do card: aparece sobre qualquer tom da escala */}
                     {marcado && <rect x={esq + sem * passo - 1.5} y={topo + dia * passo - 1.5} width={celula + 3} height={celula + 3} rx={4} fill="none" stroke="var(--foreground)" strokeWidth={2} />}
@@ -698,6 +700,7 @@ export function GraficoDeVelas({ velas, altura = 240, rotulo, formatar = fmtPadr
       <div ref={ref} className="w-full">
         {largura > 0 && (
           <svg width={largura} height={altura} role="img" aria-label={resumo} className="block overflow-visible">
+            <DicasDoGrafico emSvg />
             <GradeY marcas={marcas} Y={Y} x0={m.l} x1={m.l + w} formatar={formatar} />
             <RotulosX rotulos={velas.map(v => v.rotulo)} X={X} y={altura - 6} largura={w} centrado />
             <Entrada>
@@ -705,8 +708,7 @@ export function GraficoDeVelas({ velas, altura = 240, rotulo, formatar = fmtPadr
                 const subiu = v.fechamento >= v.abertura;
                 const y0 = Y(Math.max(v.abertura, v.fechamento)), y1 = Y(Math.min(v.abertura, v.fechamento));
                 return (
-                  <g key={v.rotulo + i}>
-                    <title>{desc(v)}</title>
+                  <g key={v.rotulo + i} data-dica={desc(v)}>
                     <line x1={X(i)} x2={X(i)} y1={Y(v.maxima)} y2={Y(v.minima)} stroke="var(--chart-1)" strokeWidth={1.5} />
                     <rect x={X(i) - corpo / 2} y={y0} width={corpo} height={Math.max(2, y1 - y0)} rx={1.5}
                       fill={subiu ? "var(--chart-1)" : "var(--card)"} stroke="var(--chart-1)" strokeWidth={1.5} />
@@ -889,6 +891,7 @@ export function Dispersao({ pontos, eixoX, eixoY, tendencia, altura = 280, rotul
     <div ref={ref} className={cn("w-full", className)}>
       {largura > 0 && (
         <svg width={largura} height={altura} role="img" aria-label={resumo} className="block overflow-visible">
+            <DicasDoGrafico emSvg />
           <text x={m.l} y={10} className="fill-muted-foreground text-caption font-semibold">{eixoY.rotulo} ↑</text>
           {my.map(v => (
             <g key={"y" + v}>
@@ -908,8 +911,7 @@ export function Dispersao({ pontos, eixoX, eixoY, tendencia, altura = 280, rotul
               const cx = X(p.x), cy = Y(p.y);
               const direita = cx + 10 + larguraTexto(p.rotulo ?? "", 11) < m.l + w + m.r;
               return (
-                <g key={i}>
-                  <title>{`${p.rotulo ? p.rotulo + ": " : ""}${eixoX.rotulo} ${fx(p.x)}, ${eixoY.rotulo} ${fy(p.y)}`}</title>
+                <g key={i} data-dica={`${p.rotulo ? p.rotulo + ": " : ""}${eixoX.rotulo} ${fx(p.x)}, ${eixoY.rotulo} ${fy(p.y)}`}>
                   <circle cx={cx} cy={cy} r={p.destaque ? 5.5 : 4} fill={p.destaque || !temDestaque ? "var(--chart-1)" : "var(--chart-6)"} fillOpacity={p.destaque ? 1 : 0.75} stroke={p.destaque ? "var(--card)" : p.destaque || !temDestaque ? "var(--chart-1)" : "var(--chart-6)"} strokeWidth={p.destaque ? 1.5 : 1} />
                   {p.destaque && p.rotulo && (
                     <text x={direita ? cx + 9 : cx - 9} y={cy + 4} textAnchor={direita ? "start" : "end"} style={HALO} className="fill-foreground text-caption font-semibold">{p.rotulo}</text>
@@ -971,6 +973,7 @@ export function MatrizDeCorrelacao({ variaveis, valores, destaque, localidade = 
   const valorAlvo = valores[alvo[0]]?.[alvo[1]];
   return (
     <div className={cn("space-y-3", className)}>
+      <DicasDoGrafico />
       <table className="w-full table-fixed border-separate border-spacing-[3px] text-body-sm">
         <caption className="sr-only">{rotulo}</caption>
         <thead>
@@ -992,7 +995,7 @@ export function MatrizDeCorrelacao({ variaveis, valores, destaque, localidade = 
                   const marcado = alvo[0] === li && alvo[1] === ci;
                   return (
                     <motion.td key={c} className={cn("h-10 rounded-sm transition-[filter] duration-200 hover:brightness-95 motion-reduce:transition-none", marcado && "outline outline-2 outline-offset-1 outline-foreground")}
-                      style={{ backgroundColor: e.cor, backgroundImage: v < 0 ? LISTRAS_INVERSA : undefined }} title={`${l} × ${c}: ${fmt(v)}`}
+                      style={{ backgroundColor: e.cor, backgroundImage: v < 0 ? LISTRAS_INVERSA : undefined }} data-dica={`${l} × ${c}: ${fmt(v)}`} data-dica-cor={e.cor}
                       initial={menos ? false : { opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.3, delay: menos ? 0 : 0.03 * (li + ci) }}>
                       <span className="sr-only">{fmt(v)}</span>
                     </motion.td>
@@ -1138,6 +1141,7 @@ export function CoordenadasParalelas({ eixos, itens, altura = 280, rotulo, class
     <div ref={ref} className={cn("w-full", className)}>
       {largura > 0 && (
         <svg width={largura} height={altura} role="img" aria-label={resumo} className="block overflow-visible">
+            <DicasDoGrafico emSvg />
           {eixos.map((e, j) => (
             <g key={e.rotulo}>
               <text x={X(j)} y={12} textAnchor={ancora(j)} className="fill-foreground text-caption font-semibold">
@@ -1150,8 +1154,7 @@ export function CoordenadasParalelas({ eixos, itens, altura = 280, rotulo, class
           ))}
           {itens.filter(i => !i.destaque).map((it, i) => (
             <motion.path key={it.rotulo} d={caminho(it.valores)} fill="none" stroke="var(--chart-6)" strokeWidth={1.25} strokeLinejoin="round"
-              initial={menos ? false : { pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: menos ? 0 : 0.03 * i }}>
-              <title>{it.rotulo}</title>
+              initial={menos ? false : { pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: menos ? 0 : 0.03 * i }} data-dica={it.rotulo}>
             </motion.path>
           ))}
           {destaques.map((d, i) => (
@@ -1225,10 +1228,10 @@ export function Sankey({ nos, ligacoes, altura = 280, rotulo, formatar = fmtPadr
     <div ref={ref} className={cn("w-full", className)}>
       {largura > 0 && (
         <svg width={largura} height={altura} role="img" aria-label={resumo} className="block overflow-visible">
+            <DicasDoGrafico emSvg />
           {faixas.map((f, i) => f && (
             <motion.path key={i} d={f.d} fill={f.l.destaque ? "var(--chart-1)" : "var(--chart-6)"} fillOpacity={f.l.destaque ? 0.55 : 0.45}
-              initial={menos ? false : { opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: menos ? 0 : 0.05 * i }}>
-              <title>{`${nome(f.l.de)} → ${nome(f.l.para)}: ${formatar(f.l.valor)}`}</title>
+              initial={menos ? false : { opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: menos ? 0 : 0.05 * i }} data-dica={`${nome(f.l.de)} → ${nome(f.l.para)}: ${formatar(f.l.valor)}`}>
             </motion.path>
           ))}
           {nos.map(n => {
@@ -1286,6 +1289,7 @@ export function RedeDeConexoes({ nos, ligacoes, rotulo, formatar = fmtPadrao, cl
     <div ref={ref} className={cn("w-full", className)} onMouseLeave={() => setAtivo(null)}>
       {largura > 0 && (
         <svg width={largura} height={altura} role="img" aria-label={resumo} className="block overflow-visible">
+            <DicasDoGrafico emSvg />
           {[...ligacoes].sort((a, b) => Number(a.de === foco || a.para === foco) - Number(b.de === foco || b.para === foco)).map((l, i) => {
             const a = pos[l.de], b = pos[l.para];
             if (!a || !b) return null;
@@ -1295,8 +1299,7 @@ export function RedeDeConexoes({ nos, ligacoes, rotulo, formatar = fmtPadrao, cl
               <motion.path key={l.de + l.para} d={`M ${a.x} ${a.y} Q ${qx} ${qy} ${b.x} ${b.y}`} fill="none"
                 stroke={ligado ? "var(--chart-1)" : COR_NEUTRA} strokeOpacity={ligado ? 0.85 : 0.6} strokeWidth={1 + (l.valor / maxV) * 4} strokeLinecap="round"
                 style={{ transition: menos ? undefined : "stroke 200ms, stroke-opacity 200ms" }}
-                initial={menos ? false : { pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: menos ? 0 : 0.03 * i }}>
-                <title>{`${nome(l.de)} e ${nome(l.para)}: ${formatar(l.valor)}`}</title>
+                initial={menos ? false : { pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: menos ? 0 : 0.03 * i }} data-dica={`${nome(l.de)} e ${nome(l.para)}: ${formatar(l.valor)}`}>
               </motion.path>
             );
           })}
@@ -1363,14 +1366,14 @@ export function Histograma({ valores, faixas: quantas = 8, destaque, referencia,
     <div ref={ref} className={cn("w-full", className)}>
       {largura > 0 && (
         <svg width={largura} height={altura} role="img" aria-label={resumo} className="block overflow-visible">
+            <DicasDoGrafico emSvg />
           <line x1={m.l} x2={m.l + w} y1={m.t + h} y2={m.t + h} stroke={COR_GRADE} />
           <Entrada>
             {caixas.map((c, i) => {
               const cor = destaque ? (emDestaque(c) ? "var(--chart-1)" : "var(--chart-6)") : "var(--chart-1)";
               const cabe = slot >= larguraTexto(formatar(c.n), 11) + 4;
               return (
-                <g key={i}>
-                  <title>{`${fx(c.a)} a ${fx(c.b)}: ${formatar(c.n)}`}</title>
+                <g key={i} data-dica={`${fx(c.a)} a ${fx(c.b)}: ${formatar(c.n)}`}>
                   <rect x={X(c.a) + 1} y={Y(c.n)} width={Math.max(1, X(c.b) - X(c.a) - 2)} height={m.t + h - Y(c.n)} rx={2} fill={cor} />
                   {(cabe || c.n === maxN) && c.n > 0 && (
                     <text x={(X(c.a) + X(c.b)) / 2} y={Y(c.n) - 5} textAnchor="middle" style={HALO} className={cn("text-caption tabular-nums", emDestaque(c) || !destaque ? "fill-foreground font-semibold" : "fill-muted-foreground")}>{formatar(c.n)}</text>
@@ -1721,14 +1724,14 @@ export function MapaDePontos({ regioes, colunas, linhas, pontos, tipos = [], alt
       <div ref={ref} className="w-full">
         {largura > 0 && (
           <svg width={largura} height={H} role="img" aria-label={resumo} className="block overflow-visible">
+            <DicasDoGrafico emSvg />
             <FundoDoMapa regioes={regioes} cw={cw} ch={ch} nomes={nomesDasRegioes} />
             <Entrada>
               {[...pontos].sort((a, b) => Number(!!a.destaque) - Number(!!b.destaque)).map((p, i) => {
                 const x = p.x * cw, y = p.y * ch;
                 const direita = x + 10 + larguraTexto(p.rotulo, 11) < largura;
                 return (
-                  <g key={p.rotulo + i}>
-                    <title>{p.rotulo}{tipos[p.tipo ?? 0] ? ` (${tipos[p.tipo ?? 0]})` : ""}</title>
+                  <g key={p.rotulo + i} data-dica={`${p.rotulo}${tipos[p.tipo ?? 0] ? ` (${tipos[p.tipo ?? 0]})` : ""}`}>
                     {p.destaque && <circle cx={x} cy={y} r={9} fill="none" stroke="var(--foreground)" strokeWidth={1.5} />}
                     <MarcaDoTipo tipo={p.tipo ?? 0} x={x} y={y} r={p.destaque ? 5.5 : 4.5} />
                     {p.destaque && <text x={direita ? x + 12 : x - 12} y={y + 4} textAnchor={direita ? "start" : "end"} style={HALO} className="fill-foreground text-caption font-semibold">{p.rotulo}</text>}
@@ -1774,12 +1777,12 @@ export function MapaDeBolhas({ regioes, colunas, linhas, bolhas, rotuloTamanho, 
       <div ref={ref} className="w-full">
         {largura > 0 && (
           <svg width={largura} height={H} role="img" aria-label={resumo} className="block overflow-visible">
+            <DicasDoGrafico emSvg />
             <FundoDoMapa regioes={regioes} cw={cw} ch={ch} nomes={nomesDasRegioes} />
             {[...bolhas].sort((a, b) => b.valor - a.valor).map((b, i) => {
               const x = b.x * cw, y = b.y * ch, rr = raio(b.valor);
               return (
-                <g key={b.rotulo}>
-                  <title>{`${b.rotulo}: ${formatar(b.valor)}`}</title>
+                <g key={b.rotulo} data-dica={`${b.rotulo}: ${formatar(b.valor)}`}>
                   <motion.circle cx={x} cy={y} r={rr} fill={b.destaque || !temDestaque ? "var(--chart-1)" : "var(--chart-6)"} fillOpacity={b.destaque ? 0.38 : 0.2} stroke={b.destaque || !temDestaque ? "var(--chart-1)" : "var(--chart-6)"} strokeWidth={b.destaque ? 2 : 1.25}
                     initial={menos ? false : { scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }}
                     style={{ transformOrigin: `${x}px ${y}px` }} transition={{ duration: 0.45, delay: menos ? 0 : 0.05 * i, ease: [0.22, 1, 0.36, 1] }} />

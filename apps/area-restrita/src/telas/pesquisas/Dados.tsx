@@ -3,7 +3,7 @@
 // com o menu "Ações" (DropdownMenu do DS): Exportar respostas, Excluir (o que está marcado) e Apagar tudo. Os mesmos
 // textos, contas e confirmações da página de HTML.
 import * as React from "react";
-import { BellRing, Check, ChevronLeft, ChevronRight, Download, EllipsisVertical, Inbox, LoaderCircle, MessageSquareQuote, Percent, Trash2 } from "lucide-react";
+import { BellRing, Check, ChevronLeft, ChevronRight, CircleCheck, CircleDashed, Download, EllipsisVertical, Gauge, Inbox, Info, LoaderCircle, MapPinOff, MessageSquareQuote, Percent, ShoppingBag, Trash2, type LucideIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -19,6 +19,7 @@ import { Label } from "@/components/ui/label";
 import { LinhaDeLista } from "@/components/ui/linha-de-lista";
 import { CardIndicador } from "@/components/ui/painel-dados";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dica } from "@/components/ui/tooltip";
 import {
   BLOCOS, completas, FILTROS_DAS_RESPOSTAS, fmtDate, interessados, nomeDe, numeroDe, numerosDasPerguntas, ondeParou, pct, perfilDe, plural, relatosDe, resumoDe, ROTULO,
   ROTULO_PF, SIT_CURTA, telefone, todasR, valores, type DadosDoPainel, type PerguntaDaPesquisa, type Resposta,
@@ -28,7 +29,9 @@ import { GradeDePerguntas } from "./Resultados";
 
 export type AbaDosDados = "respostas" | "relatos" | "interessados";
 const TOM_DA_SITUACAO: Record<string, TomDoChip> = { completa: "sucesso", parcial: "aviso", fora_de_curitiba: "neutro", sem_compras: "neutro" };
-export const ChipDaSituacao = ({ s }: { s: string }) => <ChipDeEstado tom={TOM_DA_SITUACAO[s] || "neutro"}>{SIT_CURTA[s] || s}</ChipDeEstado>;
+/** Ícone de cada situação (tabela de estados do DS, 29/11/2026). */
+const ICONE_DA_SITUACAO: Record<string, LucideIcon> = { completa: CircleCheck, parcial: CircleDashed, fora_de_curitiba: MapPinOff, sem_compras: ShoppingBag };
+export const ChipDaSituacao = ({ s }: { s: string }) => { const I = ICONE_DA_SITUACAO[s] || Info; return <ChipDeEstado tom={TOM_DA_SITUACAO[s] || "neutro"} icone={<I />}>{SIT_CURTA[s] || s}</ChipDeEstado>; };
 
 type Props = {
   d: DadosDoPainel;
@@ -72,11 +75,13 @@ export function Dados({ d, abaInicial, excluir, pedir, exportarRespostas }: Prop
 
   const acoes = (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button type="button" variant="outline" size="icon" aria-label="Ações" title="Ações" disabled={exportando === "gerando"}>
-          {exportando === "gerando" ? <LoaderCircle aria-hidden className="motion-safe:animate-spin" /> : exportando === "ok" ? <Check aria-hidden /> : <EllipsisVertical aria-hidden />}
-        </Button>
-      </DropdownMenuTrigger>
+      <Dica texto="Ações" abrirNoToque={false}>
+        <DropdownMenuTrigger asChild>
+          <Button type="button" variant="outline" size="icon" aria-label="Ações" disabled={exportando === "gerando"}>
+            {exportando === "gerando" ? <LoaderCircle aria-hidden className="motion-safe:animate-spin" /> : exportando === "ok" ? <Check aria-hidden /> : <EllipsisVertical aria-hidden />}
+          </Button>
+        </DropdownMenuTrigger>
+      </Dica>
       <DropdownMenuContent align="end" className="min-w-56">
         <DropdownMenuItem onSelect={() => void exportar()}><Download aria-hidden />Exportar respostas</DropdownMenuItem>
         <DropdownMenuSeparator />
@@ -135,7 +140,7 @@ export function Dados({ d, abaInicial, excluir, pedir, exportarRespostas }: Prop
                     fim={
                       <span className="flex items-center gap-2">
                         {filtro === "todas" && <ChipDaSituacao s={x.situacao} />}
-                        <Button type="button" variant="ghost" size="icon" aria-label={`Excluir a resposta de ${nomeDe(x)}`} title="Excluir resposta" onClick={() => void excluirUma(x)}><Trash2 aria-hidden /></Button>
+                        <Dica texto="Excluir resposta"><Button type="button" variant="ghost" size="icon" aria-label={`Excluir a resposta de ${nomeDe(x)}`} onClick={() => void excluirUma(x)}><Trash2 aria-hidden /></Button></Dica>
                       </span>
                     }
                   />
@@ -199,7 +204,7 @@ function ValorDaFicha({ p, v }: { p: PerguntaDaPesquisa; v: unknown }) {
     return <dl className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 text-body-sm">{linhas.map(([t, n]) => <React.Fragment key={t}><dt className="text-foreground">{t}</dt><dd className="font-semibold tabular-nums text-foreground">{typeof n === "number" ? `${n} de ${p.max || 10}` : "—"}</dd></React.Fragment>)}</dl>;
   }
   if (p.tipo === "matriz") {
-    return <ul className="grid gap-2 text-body-sm">{(p.linhas || []).map((l) => { const c = (p.colunas || []).find((x) => x.id === vv[l.id]); return <li key={l.id} className="flex flex-wrap items-center justify-between gap-2"><span className="text-foreground">{l.texto}</span><ChipDeEstado tom={c && ["4", "5"].includes(c.id) ? "aviso" : "neutro"}>{c ? c.texto : "—"}</ChipDeEstado></li>; })}</ul>;
+    return <ul className="grid gap-2 text-body-sm">{(p.linhas || []).map((l) => { const c = (p.colunas || []).find((x) => x.id === vv[l.id]); return <li key={l.id} className="flex flex-wrap items-center justify-between gap-2"><span className="text-foreground">{l.texto}</span><ChipDeEstado tom={c && ["4", "5"].includes(c.id) ? "aviso" : "neutro"} icone={<Gauge />}>{c ? c.texto : "—"}</ChipDeEstado></li>; })}</ul>;
   }
   return <ul className="grid gap-1 text-body-sm text-foreground">{valores(v).map((id) => <li key={id} className="flex gap-2"><Check aria-hidden className="mt-0.5 size-4 shrink-0 text-[var(--success-text)]" />{nome(id) + (op(id)?.outro && vv.outro ? `: ${vv.outro}` : "")}</li>)}</ul>;
 }
@@ -238,7 +243,14 @@ function FichaDaResposta({ d, lista, inicial, filtroTodas, fechar, excluir }: { 
             <Bloco key={t} t={t}>
               {ps.map((p) => (
                 <div key={p.id} className="grid gap-1.5">
-                  <p className="flex gap-2 text-body-sm font-semibold text-foreground" title={p.texto}><Badge variant="outline" className="shrink-0 tabular-nums">{nums[p.id]}</Badge>{ROTULO[p.id] || p.texto}</p>
+                  {ROTULO[p.id] ? (
+                    // O nome curto da pergunta; a pergunta inteira numa Dica longa (mouse, foco e toque), nunca no title.
+                    <Dica variante="longa" alinhar="start" texto={p.texto}>
+                      <p tabIndex={0} className="flex w-fit gap-2 rounded-sm text-body-sm font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"><Badge variant="outline" className="shrink-0 tabular-nums">{nums[p.id]}</Badge>{ROTULO[p.id]}</p>
+                    </Dica>
+                  ) : (
+                    <p className="flex gap-2 text-body-sm font-semibold text-foreground"><Badge variant="outline" className="shrink-0 tabular-nums">{nums[p.id]}</Badge>{p.texto}</p>
+                  )}
                   <ValorDaFicha p={p} v={x.respostas[p.id]} />
                 </div>
               ))}
@@ -252,7 +264,7 @@ function FichaDaResposta({ d, lista, inicial, filtroTodas, fechar, excluir }: { 
           <Button type="button" variant="outline" onClick={() => ir(k - 1)} disabled={k === 0}><ChevronLeft aria-hidden />Anterior</Button>
           <span className="text-body-sm tabular-nums text-muted-foreground" aria-live="polite">{k + 1} de {lista.length}</span>
           <span className="flex gap-2">
-            <Button type="button" variant="ghost" size="icon" aria-label={`Excluir a resposta de ${nomeDe(x)}`} title="Excluir resposta" onClick={() => { fechar(); void excluir(x); }}><Trash2 aria-hidden /></Button>
+            <Dica texto="Excluir resposta"><Button type="button" variant="ghost" size="icon" aria-label={`Excluir a resposta de ${nomeDe(x)}`} onClick={() => { fechar(); void excluir(x); }}><Trash2 aria-hidden /></Button></Dica>
             <Button type="button" variant="outline" onClick={() => ir(k + 1)} disabled={k === lista.length - 1}>Próxima<ChevronRight aria-hidden /></Button>
           </span>
         </DialogFooter>

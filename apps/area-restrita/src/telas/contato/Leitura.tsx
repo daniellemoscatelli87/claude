@@ -23,6 +23,7 @@ import { DivisorSuave } from "@/components/ui/painel-dados";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Stepper } from "@/components/ui/stepper";
 import { Textarea } from "@/components/ui/textarea";
+import { Dica } from "@/components/ui/tooltip";
 import { registrar, sb } from "@/lib/supabase";
 import { iniciais } from "@/lib/formatar";
 import { mapaDe, quandoDaReuniao, type Reuniao } from "@/dados/reunioes";
@@ -31,7 +32,7 @@ import { usePerguntaDeConfirmacao } from "../comum";
 import { Anexador } from "./Anexador";
 import { detalheDoErro, qtdAnexos, subirAnexos, type Anexo } from "./anexos";
 import { avisarCancelamento, JanelaDeReuniao } from "./JanelaDeReuniao";
-import type { Mensagem } from "../Contatos";
+import { CHIP_DA_ORIGEM, type Mensagem } from "../Contatos";
 
 export const dataCurta = (iso: string) => new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
 const ddmm = (iso: string) => new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
@@ -85,6 +86,8 @@ function Cabecalho({ r }: { r: Mensagem }) {
     : CAMPOS_DO_SITE;
   const dados: Record<string, unknown> = { ...r, _para: paraDe(r).join(", "), _cc: (r.copias || []).join(", "), _cco: (r.copias_ocultas || []).join(", ") };
   const origem = r.origem === "email" ? "E-mail" : r.origem === "enviado" ? "Enviado" : "Site";
+  const chaveDaOrigem = r.origem === "email" ? "email" : r.origem === "enviado" ? "enviado" : "site";
+  const IconeDaOrigem = CHIP_DA_ORIGEM[chaveDaOrigem].icone;
   return (
     <Accordion type="single" collapsible>
       <AccordionItem value="dados" className="border-b-0">
@@ -94,7 +97,7 @@ function Cabecalho({ r }: { r: Mensagem }) {
             <span className="grid min-w-0 gap-0.5">
               <span className="flex flex-wrap items-center gap-2">
                 <span className="text-body font-semibold text-foreground">{r.nome || "Sem nome"}</span>
-                <ChipDeEstado tom="neutro">{origem}</ChipDeEstado>
+                <ChipDeEstado tom={CHIP_DA_ORIGEM[chaveDaOrigem].tom} icone={<IconeDaOrigem />}>{origem}</ChipDeEstado>
               </span>
               <span className="text-body-sm font-normal text-muted-foreground [overflow-wrap:anywhere]">{r.email || "Sem e-mail"} · {dataCurta(r.created_at)}</span>
               <span className="text-body-sm font-normal text-foreground">{r.assunto || "Sem assunto"}</span>
@@ -172,9 +175,11 @@ function Anexos({ anexos, urls }: { anexos: Anexo[]; urls: Record<string, string
       {imagens.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {imagens.map((a) => (
-            <a key={a.path} href={urls[a.path] || "#"} target="_blank" rel="noopener" title={a.name} className="block overflow-hidden rounded-md border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              <img src={urls[a.path] || ""} alt={a.name} loading="lazy" className="size-24 object-cover" />
-            </a>
+            <Dica key={a.path} texto={a.name}>
+              <a href={urls[a.path] || "#"} target="_blank" rel="noopener" className="block overflow-hidden rounded-md border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <img src={urls[a.path] || ""} alt={a.name} loading="lazy" className="size-24 object-cover" />
+              </a>
+            </Dica>
           ))}
         </div>
       )}

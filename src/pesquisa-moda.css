@@ -68,9 +68,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @keyframes pq-entra { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
 
 /* Apresentação */
-.pq-selo { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 5px 12px; border-radius: 999px; background: var(--pq-card); border: 1px solid var(--pq-linha);
-  font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--pq-ink); }
-.pq-selo span { width: 6px; height: 6px; border-radius: 999px; background: var(--pq-red); }
+/* Etiqueta de abertura: etiqueta com marcador do DS (.ds-etiqueta-marcador, 29/11/2026); aqui só o lugar */
+.pq-selo { display: inline-flex; vertical-align: middle; margin: 0 0 18px; }
 .pq-intro h1 { margin: 0 0 18px; font-size: clamp(1.75rem, 7vw, 2.5rem); line-height: 1.15; letter-spacing: -0.025em; font-weight: 800; color: var(--pq-ink); text-wrap: balance; }
 .pq-intro h1 em { font-style: normal; color: var(--pq-red); }
 .pq-texto p { margin: 0 0 12px; font-size: 15px; color: var(--pq-texto); }
@@ -140,7 +139,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .pq-btn-primario:active { transform: scale(.98); }
 .pq-btn-voltar { background: transparent; color: var(--pq-muted); padding: 0 14px; }
 .pq-btn-voltar:hover { color: var(--pq-ink); }
-.pq-btn:disabled { opacity: .7; cursor: wait; }
+.pq-btn:disabled { opacity: .8; cursor: wait; } /* carregando: na cor do botão, a 80% (botão do DS, 28/11/2026) */
 .pq-carregando .pq-seta { display: none; }
 .pq-carregando::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--card) 45%, transparent); border-top-color: var(--card); animation: pq-gira .8s linear infinite; }
 @keyframes pq-gira { to { transform: rotate(360deg); } }

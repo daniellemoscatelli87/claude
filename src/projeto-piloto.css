@@ -172,8 +172,6 @@ html { scroll-padding-top: var(--altura-cabecalho, 96px); }
    background graphite-950, card rgba(19,26,39,.75), border .07/.12, foreground #E4E9F0, muted graphite-300,
    primary crimson-400, primary-muted .15 com crimson-300, muted rgba(40,48,67,.6), sombras escuras do DS. */
 .transicao-escopo.secao-escura { background: var(--graphite-950); }
-.secao-escura .rv-cabecalho > p:first-child { background: transparent; border-color: color-mix(in srgb, var(--crimson-300) 60%, transparent); color: var(--crimson-300); }
-.secao-escura .rv-cabecalho > p:first-child > span { background: var(--crimson-300); }
 .secao-escura .rv-cabecalho h2 { color: var(--secondary); }
 .secao-escura .rv-cabecalho .text-coral-600 { color: var(--crimson-300); }
 .secao-escura .rv-cabecalho > p:last-child { color: var(--graphite-300); }
@@ -187,9 +185,7 @@ html { scroll-padding-top: var(--altura-cabecalho, 96px); }
 .secao-escura .card-frente h3 { color: var(--secondary); }
 .secao-escura .card-frente h3 + p { color: var(--crimson-300); }
 .secao-escura .card-frente h3 + p + p { color: var(--graphite-300); }
-.secao-escura .card-frente ul { border-color: color-mix(in srgb, var(--card) 7%, transparent); }
-.secao-escura .card-frente .tag-frente { background: color-mix(in srgb, var(--graphite-700) 60%, transparent); border-color: color-mix(in srgb, var(--card) 7%, transparent); color: var(--graphite-300); }
-.secao-escura .card-frente:hover .tag-frente { background: color-mix(in srgb, var(--primary) 15%, transparent); border-color: transparent; color: var(--primary); }
+.secao-escura .card-frente .frente-temas { border-color: color-mix(in srgb, var(--card) 7%, transparent); }
 .secao-escura .card-frente .frente-icone { background: color-mix(in srgb, var(--primary) 15%, transparent); border-color: transparent; color: var(--primary); }
 .secao-escura .card-frente:hover .frente-icone { background: color-mix(in srgb, var(--card) 8%, transparent); border-color: color-mix(in srgb, var(--card) 15%, transparent); color: var(--primary-foreground); box-shadow: none; }
 .secao-escura .card-frente .frente-num { color: color-mix(in srgb, var(--primary-foreground) 4%, transparent); }
@@ -211,7 +207,6 @@ main section h2 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.015em
 .lado-troca + .lado-troca p.text-slate-500 { color: var(--graphite-500); }
 
 /* Rótulos (selos e eyebrows) */
-main .rv-cabecalho > p:first-child, .hero-card > p:first-child { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; }
 
 /* Vermelho com contraste AA sobre fundo claro */
 main .text-coral-600:not(.secao-escura *), #hero .text-coral-600 { color: var(--primary); }
@@ -231,11 +226,8 @@ main a.bg-coral-600:hover, main button.bg-coral-600:hover { background-color: va
 .secao-escura .card-frente:hover .frente-num { color: var(--primary); }
 /* Títulos grandes (≥ 24px) podem manter o vermelho primário: 3:1 basta para texto grande */
 main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: var(--primary); }
-/* Cards de vidro: ícone branco em repouso (vermelho só no hover) e tags só com borda */
+/* Cards de vidro: ícone branco em repouso (vermelho só no hover); as tags são a etiqueta de tema do DS, no tema escuro (29/11/2026) */
 .secao-escura .card-frente .frente-icone { background: color-mix(in srgb, var(--card) 8%, transparent); border-color: color-mix(in srgb, var(--card) 15%, transparent); color: var(--primary-foreground); }
-.secao-escura .card-frente .tag-frente { background: transparent; border-color: color-mix(in srgb, var(--card) 20%, transparent); color: var(--graphite-200); }
-/* Card de vidro não é clicável: ícone e tags continuam em vidro no hover (decisão da dona do produto, 19/11/2026) */
-.secao-escura .card-frente:hover .tag-frente { background: transparent; border-color: color-mix(in srgb, var(--card) 20%, transparent); color: var(--graphite-200); }
 /* Vidro mais transparente (acabamento "translúcido" do GlassCard no tema escuro): branco 4%, borda 12%, desfoque menor */
 .secao-escura .card-frente { background: color-mix(in srgb, var(--card) 4%, transparent); border-color: color-mix(in srgb, var(--card) 12%, transparent); -webkit-backdrop-filter: blur(10px) saturate(150%); backdrop-filter: blur(10px) saturate(150%); }
 /* Números dos cards de vidro: mesma cor da base do ícone (branco 8%); no hover continuam em crimson-300 */
@@ -379,7 +371,6 @@ main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: va
 #accordion-group .accordion-trigger:hover .accordion-chevron { color: var(--primary); }
 #accordion-group .accordion-header, #accordion-group .accordion-header > span:first-child { transition: color .2s ease; }
 /* Escopo: tags numa linha só no computador (3 tags por card) */
-@media (min-width: 1280px) { .card-frente ul[aria-label="Temas"] { flex-wrap: nowrap; gap: .25rem; } .card-frente .tag-frente { white-space: nowrap; padding-left: .4375rem; padding-right: .4375rem; } }
 
 /* ---------- Shine Border do DS no hover (card do hero e cards do Escopo) ----------
    Mesma receita do componente do design system: borda de 1px com gradiente radial (primary, chart-2, primary)
@@ -436,8 +427,6 @@ main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: va
   #sobre-o-programa { padding-top: 1rem !important; padding-bottom: 3.5rem !important; overflow: visible; }
   #sobre-o-programa .fundo-gradiente { display: none; }
   #sobre-o-programa .rv-cabecalho { margin-bottom: 2rem; }
-  #sobre-o-programa .rv-cabecalho > p:first-child { background: color-mix(in srgb, var(--card) 10%, transparent); border-color: color-mix(in srgb, var(--card) 15%, transparent); color: color-mix(in srgb, var(--primary-foreground) 85%, transparent); }
-  #sobre-o-programa .rv-cabecalho > p:first-child > span { background: var(--primary); }
   #sobre-o-programa .rv-cabecalho h2 { color: var(--secondary); }
   #sobre-o-programa .rv-cabecalho h2 .text-coral-600 { color: var(--primary); }
   #sobre-o-programa .rv-cabecalho > p:last-child { color: var(--graphite-200); }
@@ -493,9 +482,8 @@ main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: va
 .convite-visual svg { width: 3rem; height: 3rem; }
 @media (min-width: 640px) { .convite-visual { order: 2; } }
 .convite-conteudo { min-width: 0; flex: 1; }
-.convite-selo { display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 .75rem; padding: .375rem .875rem; border-radius: 9999px; border: 1px solid var(--border); background: var(--card);
-  font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--graphite-700); white-space: nowrap; }
-.convite-selo span { width: .5rem; height: .5rem; border-radius: 9999px; background: var(--primary); }
+/* "Programa Projeto Piloto": etiqueta de seção do DS (29/11/2026); aqui só o lugar */
+.convite-selo { display: flex; margin: 0 0 .75rem; }
 .convite-titulo { margin: 0; font-size: 2rem; line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; color: var(--foreground); text-wrap: balance; }
 @media (min-width: 640px) { .convite-titulo { font-size: 2.5rem; } }
 .convite-texto { margin: .5rem 0 0; max-width: 65ch; font-size: 1.0625rem; line-height: 1.625; color: var(--graphite-500); }
@@ -1135,6 +1123,12 @@ main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: va
 .pv-ben strong { display: block; margin: .25rem 0 .25rem; font-size: 1.125rem; font-weight: 700; color: var(--foreground); }
 .pv-ben > span:last-child > span { display: block; font-size: .9375rem; line-height: 1.55; color: var(--graphite-500); }
 
+/* "Para sua empresa" e "Para o Studio": BeneficiosDosDoisLados do DS (.ds-beneficios-lados, virtual:pecas-ds.css,
+   aprovado pela dona do produto em 28/11/2026). Aqui fica só o lugar dele na seção: a mesma distância e a mesma
+   largura máxima do painel de antes. */
+.pz-beneficios { max-width: 74rem; margin: 5rem auto 0; }
+@media (max-width: 767px) { .pz-beneficios { margin-top: 3.5rem; } }
+
 /* faixa de transparência */
 .pv-faixa { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 2.25rem; margin: 4.5rem auto 0; padding: 1.75rem 2.75rem; border-radius: 9999px; background: linear-gradient(90deg, var(--primary-suave), var(--card) 70%); box-shadow: 0 10px 30px -18px color-mix(in srgb, var(--primary) 35%, transparent); }
 .pv-faixa-ic { color: var(--primary); display: flex; padding-right: 2.25rem; border-right: 1px solid var(--graphite-200); }
@@ -1277,15 +1271,8 @@ main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: va
 @keyframes pz-feixe { 0% { left: -55%; } 62%, 100% { left: 100%; } }
 @keyframes pz-no { 0%, 20%, 100% { box-shadow: 0 0 0 0 transparent; } 32% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 18%, transparent); } }
 
-/* painel com os ganhos de cada lado */
-.pz-painel { display: grid; grid-template-columns: 1fr 1fr; margin: 5rem auto 0; padding: 2.75rem 2.5rem; border-radius: 2rem; background: color-mix(in srgb, var(--graphite-50) 55%, transparent); }
-.pz-lado { display: grid; grid-template-columns: 4.75rem 1fr; gap: 1.75rem; align-items: start; padding: 0 2rem; }
-.pz-lado + .pz-lado { border-left: 1px solid var(--graphite-100); }
 .pz-ic-p { width: 4.75rem; height: 4.75rem; border-radius: 1.25rem; }
 .pz-ic-p svg { width: 2.25rem; height: 2.25rem; }
-.pz-eyebrow { margin: 0 0 .75rem; font-size: .8125rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--primary); }
-.pz-lado h3 { margin: 0 0 .75rem; font-size: 1.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; color: var(--foreground); }
-.pz-lado p:last-child { margin: 0; font-size: .9375rem; line-height: 1.6; color: var(--graphite-500); }
 
 /* faixa de transparência */
 .pz-faixa { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2.75rem; max-width: 60rem; margin: 4.5rem auto 0; }
@@ -1301,8 +1288,6 @@ main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: va
   .pz-lig { margin-top: calc(2.25rem - 1px); }
   .pz-passo h3 { font-size: 1.1875rem; }
   .pz-passo p { font-size: .9375rem; }
-  .pz-painel { padding: 2rem 1.25rem; }
-  .pz-lado { grid-template-columns: 1fr; gap: 1rem; padding: 0 1.5rem; }
   .pz-faixa-titulo { font-size: 1.5rem; }
 }
 /* celular: passos em sequência vertical, painel e faixa empilhados */
@@ -1312,12 +1297,8 @@ main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: va
   .pz-feixe::after { width: auto; left: 0; right: 0; height: 55%; top: -55%; bottom: auto; background: linear-gradient(180deg, transparent, var(--crimson-200) 30%, var(--primary) 85%, transparent); }
   @media (prefers-reduced-motion: no-preference) { .pz-feixe::after { animation-name: pz-feixe-v; } }
   .pz-passo h3 br { display: none; }
-  .pz-painel { grid-template-columns: 1fr; gap: 2rem; margin-top: 3.5rem; padding: 2rem 1.5rem; border-radius: 1.5rem; }
-  .pz-lado { grid-template-columns: 3.75rem 1fr; gap: 1.125rem; padding: 0; }
-  .pz-lado + .pz-lado { border-left: 0; border-top: 1px solid var(--graphite-100); padding-top: 2rem; }
   .pz-ic-p { width: 3.75rem; height: 3.75rem; border-radius: 1rem; }
   .pz-ic-p svg { width: 1.75rem; height: 1.75rem; }
-  .pz-lado h3 { font-size: 1.25rem; }
   .pz-faixa { grid-template-columns: 1fr; gap: 1rem; margin-top: 3rem; }
   .pz-faixa-titulo { font-size: 1.5rem; padding-left: 1.25rem; }
   .pz-faixa-titulo br { display: none; }
@@ -1329,7 +1310,6 @@ main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: va
 @media (min-width: 1024px) {
   .pz-passos { grid-template-columns: 1.5fr minmax(60px, .8fr) 1.5fr minmax(60px, .8fr) 1.5fr; max-width: 72rem; }
   .pz-passo p { max-width: 20rem; }
-  .pz-painel { max-width: 74rem; padding: 2.75rem 1.5rem; }
   .pz-faixa { max-width: 62rem; }
 }
 /* ícones no padrão "Icon Container" do DS: fundo --primary-muted (vermelho a 10%), sem sombra nem degradê,
@@ -1337,9 +1317,7 @@ main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: va
 .pz-ic, .pz-ic-p { width: 4rem !important; height: 4rem !important; border-radius: 20px !important; background: var(--primary-muted) !important; box-shadow: none !important; }
 .pz-ic svg, .pz-ic-p svg { width: 2rem !important; height: 2rem !important; stroke-width: 1.75 !important; }
 .pz-lig { margin-top: calc(2rem - 1px); }
-.pz-lado { grid-template-columns: 4rem 1fr; }
 @media (max-width: 767px) {
-  .pz-lado { grid-template-columns: 3.5rem 1fr; }
   .pz-ic-p { width: 3.5rem !important; height: 3.5rem !important; border-radius: 16px !important; }
   .pz-ic-p svg { width: 1.75rem !important; height: 1.75rem !important; }
   .pz-lig { margin-top: 1.5rem; }
@@ -1365,12 +1343,6 @@ main + footer.relative { margin-top: 0; padding-top: 4rem !important; }
 @media (max-width: 767px) { #inscricao { background: linear-gradient(to bottom, transparent calc(100% - 6rem), var(--graphite-950) calc(100% - 6rem)), var(--graphite-50) !important; } }
 /* painel de ganhos: ícones neutros (grafite em quadrado branco) e texto em lista com checks discretos */
 .pz-ic-p { background: var(--card) !important; color: var(--graphite-500) !important; box-shadow: 0 0 0 1px var(--border) !important; }
-.pz-lista { list-style: none; margin: 1.125rem 0 0; padding: 0; display: grid; gap: .75rem; }
-.pz-lista li { display: grid; grid-template-columns: 1.25rem 1fr; gap: .625rem; align-items: start; font-size: .9375rem; line-height: 1.5; color: var(--graphite-700); }
-.pz-lista svg { width: 1rem; height: 1rem; margin-top: .2rem; color: var(--graphite-300); stroke-width: 2.25; }
-/* painel de ganhos sem ícones: só a tag, o título e os checks */
-.pz-lado { grid-template-columns: 1fr !important; padding: 0 2.5rem; }
-@media (max-width: 767px) { .pz-lado { padding: 0; } }
 /* card de convite ~20px mais para cima */
 #inscricao { padding-top: calc(4rem - 20px) !important; }
 @media (min-width: 640px) { #inscricao { padding-top: calc(6rem - 20px) !important; } }
@@ -1389,8 +1361,6 @@ main + footer.relative { padding-top: 6rem !important; }
 @media (max-width: 639px) { #inscricao .convite-card { margin-inline: .5rem; } }
 @media (min-width: 640px) and (max-width: 1023px) { #inscricao .convite-card { margin-inline: 1rem; } }
 /* Títulos dos lados do painel um pouco menores */
-.pz-painel .pz-lado h3 { font-size: 1.3125rem !important; }
-@media (max-width: 639px) { .pz-painel .pz-lado h3 { font-size: 1.125rem !important; } }
 
 /* =========================================================================
    Celular e tablet: hero no mesmo estilo do computador — painel arredondado com a foto, 8 px de respiro nas bordas
@@ -1465,7 +1435,6 @@ main + footer.relative { padding-top: 6rem !important; }
   main .sobre-intro-sub { font-size: 1rem !important; }
 }
 @media (max-width: 767px) { html body main h3 { font-size: 1rem !important; } html body main h2 { font-size: 1.5rem !important; } }
-@media (max-width: 767px) { html body .pz-painel .pz-lado h3 { font-size: 1rem !important; } }
 /* celular e tablet: menu sempre transparente sobre a foto fixa; card com a tampa arredondada presa abaixo do menu */
 .pp-tampa { display: none; }
 @media (max-width: 1023px) {
@@ -1487,8 +1456,8 @@ main + footer.relative { padding-top: 6rem !important; }
 
 /* Celular: tags das seções um pouco menores */
 @media (max-width: 767px) {
-  main p.rounded-full.bg-coral-50, .convite-selo, .depois-convite-selo { padding: .25rem .75rem !important; font-size: 11px !important; line-height: 15px !important; }
-  main p.rounded-full.bg-coral-50 > span, .convite-selo span, .depois-convite-selo span { width: .375rem !important; height: .375rem !important; }
+  .depois-convite-selo { padding: .25rem .75rem !important; font-size: 11px !important; line-height: 15px !important; }
+  .depois-convite-selo span { width: .375rem !important; height: .375rem !important; }
 }
 
 /* Celular e tablet: a foto do topo ocupa a tela até a mesma altura da Home e do Seja Parceiro, deixando só o filete do

@@ -11,7 +11,7 @@
 // - LinhaDeLista + IconeComBase + ChipDeEstado: cada linha com o estado em texto, na coluna do fim;
 // - Skeleton no carregamento e Alert no erro.
 import * as React from "react";
-import { CalendarCheck, CircleAlert, Mail, MailCheck, MailOpen, Rocket, Users, type LucideIcon } from "lucide-react";
+import { CalendarCheck, CircleAlert, Eye, EyeOff, Mail, MailCheck, MailOpen, Rocket, Users, type LucideIcon } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertaComAcao, BotaoDoAlerta, LinkDoAlerta } from "@/components/ui/alerta-com-acao";
 import { BarraDeComposicao } from "@/components/ui/barra-de-composicao";
@@ -32,14 +32,16 @@ import { Vazio } from "./comum";
 const LINHAS_NA_INICIO = 5;
 
 /**
- * Estado de cada mensagem: o mesmo sinal em toda a tela. Pendentes (não lida, sem resposta) no tom da marca e nos tons
- * 1 e 2 do gráfico; resolvidas (respondida, reunião marcada) no tom neutro e nos tons de contexto do gráfico.
+ * Estado de cada mensagem: o mesmo sinal em toda a tela. Pendentes (não lida, sem resposta) nos tons 1 e 2 do gráfico;
+ * resolvidas (respondida, reunião marcada) nos tons de contexto do gráfico. O estado vem escrito na etiqueta; o ícone com
+ * base das linhas é sempre o clicável (a linha é um link), pela regra do ícone com base de 28/11/2026.
  */
-const ESTADO_DA_MENSAGEM: Record<SituacaoDaMensagem, { rotulo: string; icone: LucideIcon; tom: TomDoChip & ("marca" | "neutro"); tomDoGrafico: number }> = {
-  "nao-lida": { rotulo: "Não lida", icone: Mail, tom: "marca", tomDoGrafico: 1 },
-  lida: { rotulo: "Lida, sem resposta", icone: MailOpen, tom: "marca", tomDoGrafico: 2 },
-  respondida: { rotulo: "Respondida", icone: MailCheck, tom: "neutro", tomDoGrafico: 6 },
-  reuniao: { rotulo: "Reunião marcada", icone: CalendarCheck, tom: "neutro", tomDoGrafico: 5 },
+const ESTADO_DA_MENSAGEM: Record<SituacaoDaMensagem, { rotulo: string; icone: LucideIcon; chip: TomDoChip; tomDoGrafico: number }> = {
+  // chip: tom e ícone da tabela de estados do DS (Rótulos › Etiquetas, 29/11/2026)
+  "nao-lida": { rotulo: "Não lida", icone: Mail, chip: "novo", tomDoGrafico: 1 },
+  lida: { rotulo: "Lida, sem resposta", icone: MailOpen, chip: "aviso", tomDoGrafico: 2 },
+  respondida: { rotulo: "Respondida", icone: MailCheck, chip: "neutro", tomDoGrafico: 6 },
+  reuniao: { rotulo: "Reunião marcada", icone: CalendarCheck, chip: "neutro", tomDoGrafico: 5 },
 };
 const ORDEM_DAS_SITUACOES: SituacaoDaMensagem[] = ["nao-lida", "lida", "respondida", "reuniao"];
 
@@ -216,10 +218,10 @@ export function Inicio() {
                     <li key={r.id}>
                       <LinhaDeLista
                         as="a" href={"/admin/contatos/?id=" + r.id} data-situacao={s} className="px-5 sm:px-6"
-                        inicio={<IconeComBase tom={e.tom} redonda><Icone /></IconeComBase>}
+                        inicio={<IconeComBase tom="clicavel" redonda><Icone /></IconeComBase>}
                         titulo={r.nome || "Sem nome"}
                         descricao={juntar(r.empresa, r.cargo) || undefined}
-                        fim={<FimDaLinha iso={r.created_at} estado={<ChipDeEstado tom={e.tom}>{e.rotulo}</ChipDeEstado>} />}
+                        fim={<FimDaLinha iso={r.created_at} estado={<ChipDeEstado tom={e.chip} icone={<Icone />}>{e.rotulo}</ChipDeEstado>} />}
                       >
                         {r.assunto && <span className="mt-0.5 line-clamp-2 block text-body-sm text-foreground">{r.assunto}</span>}
                       </LinhaDeLista>
@@ -250,10 +252,10 @@ export function Inicio() {
                     <li key={r.id}>
                       <LinhaDeLista
                         as="a" href={"/admin/parceiros/?id=" + r.id} className="px-5 sm:px-6"
-                        inicio={<IconeComBase tom={nova ? "marca" : "neutro"} redonda><Users /></IconeComBase>}
+                        inicio={<IconeComBase tom="clicavel" redonda><Users /></IconeComBase>}
                         titulo={r.nome || "Sem nome"}
                         descricao={juntar(r.empresa, r.principal_especializacao) || undefined}
-                        fim={<FimDaLinha iso={r.created_at} estado={<ChipDeEstado tom={nova ? "marca" : "neutro"}>{nova ? "Não vista" : "Vista"}</ChipDeEstado>} />}
+                        fim={<FimDaLinha iso={r.created_at} estado={<ChipDeEstado tom={nova ? "novo" : "neutro"} icone={nova ? <EyeOff /> : <Eye />}>{nova ? "Não vista" : "Vista"}</ChipDeEstado>} />}
                       >
                         {segmentos(r.segmentos) && <span className="mt-0.5 block text-body-sm text-foreground">{segmentos(r.segmentos)}</span>}
                       </LinhaDeLista>
@@ -277,7 +279,7 @@ export function Inicio() {
                   <li key={r.id}>
                     <LinhaDeLista
                       as="a" href="/admin/lancamento/" alinhar="centro" className="px-5 sm:px-6"
-                      inicio={<IconeComBase tom="neutro" redonda><Rocket /></IconeComBase>}
+                      inicio={<IconeComBase tom="clicavel" redonda><Rocket /></IconeComBase>}
                       titulo={r.email}
                       descricao={diaCurto(r.created_at)}
                     />

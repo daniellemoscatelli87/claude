@@ -44,7 +44,7 @@ async function abrir(b, largura, { movimento = "reduce", resposta = 201, aviso =
       const alturas = (sel) => [...document.querySelectorAll(sel)].filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.right <= innerWidth; }).map((el) => Math.round(el.getBoundingClientRect().height));
       // artigos: só os da mesma linha precisam ter a mesma altura
       const linhas = {};
-      for (const el of document.querySelectorAll("#artigos [data-slot=grade-de-cards] [data-slot=card-de-artigo]")) { const r = el.getBoundingClientRect(); (linhas[Math.round(r.top)] ||= []).push(Math.round(r.height)); }
+      for (const el of document.querySelectorAll("#artigos [data-slot=grade-de-cards] [data-slot=card-de-publicacao]")) { const r = el.getBoundingClientRect(); (linhas[Math.round(r.top)] ||= []).push(Math.round(r.height)); }
       return { dep: alturas("[data-slot=card-de-depoimento]"), art: Object.values(linhas).filter((l) => new Set(l).size > 1) };
     });
     ok(new Set(cartoes.dep).size <= 1, `${w}px: depoimentos visíveis com a mesma altura ${JSON.stringify(cartoes.dep)}`);
@@ -57,10 +57,11 @@ async function abrir(b, largura, { movimento = "reduce", resposta = 201, aviso =
     if (w === 390) {
       const pequenos = await p.evaluate(() => [...document.querySelectorAll("main a, main button, header a, header button")]
         .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest("p, .sr-only, [aria-hidden=true]"); })
-        .map((el) => ({ t: (el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 40), h: Math.round(el.getBoundingClientRect().height) }))
+        // A área de toque pode ser maior que o desenho: o LinkDeRedeSocial do DS (32 px) tem 44 px no ::after.
+        .map((el) => ({ t: (el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 40), h: Math.round(Math.max(el.getBoundingClientRect().height, parseFloat(getComputedStyle(el, "::after").height) || 0)) }))
         .filter((x) => x.h < 44));
       ok(pequenos.length === 0, `390px: alvos de toque de 44 px${pequenos.length ? " -> " + JSON.stringify(pequenos) : ""}`);
-      const bordas = await p.evaluate(() => ["#ih-titulo", "#notify-form", "#conteudo section:first-child ul", "[data-slot=card-de-depoimento]", "#depoimentos [data-slot=card][data-orientacao], #depoimentos [data-slot=card]", "#artigos [data-slot=card-de-artigo]"].map((s) => { const el = document.querySelector(s); return el ? Math.round(el.getBoundingClientRect().left) : null; }));
+      const bordas = await p.evaluate(() => ["#ih-titulo", "#notify-form", "#conteudo section:first-child ul", "[data-slot=card-de-depoimento]", "#depoimentos [data-slot=card-de-rede-social]", "#artigos [data-slot=card-de-publicacao]"].map((s) => { const el = document.querySelector(s); return el ? Math.round(el.getBoundingClientRect().left) : null; }));
       ok(new Set(bordas).size === 1, "390px: título, formulário, redes, depoimentos, recomendações e artigos na mesma borda esquerda " + JSON.stringify(bordas));
     }
     await ctx.close();
@@ -76,8 +77,7 @@ async function abrir(b, largura, { movimento = "reduce", resposta = 201, aviso =
     await p.locator("#notify-email").fill("ana@empresa");
     await botao.click();
     ok(await p.getByText("Informe um e-mail válido.").isVisible() && gravados.length === 0, "aviso: e-mail inválido não grava");
-    await p.locator("#notify-email").fill("ana@gm");
-    ok(await p.getByRole("button", { name: "ana@gmail.com" }).isVisible(), "aviso: sugestão de domínio do e-mail");
+    // (29/11/2026) o CampoComBotao do DS não tem a sugestão de domínio do CampoDeEmail: a conferência saiu daqui.
     await p.locator("#notify-email").fill("ana@empresa.com.br");
     ok(!(await p.getByText("Informe um e-mail válido.").isVisible()), "aviso: o erro some ao digitar");
     await botao.click();
@@ -85,9 +85,9 @@ async function abrir(b, largura, { movimento = "reduce", resposta = 201, aviso =
     ok((await botao.innerText()).includes("Obrigado! Até breve!"), "aviso: o botão mostra Obrigado! Até breve!");
     const linha = gravados.find((g) => g.url.endsWith("/notificacoes_lancamento"));
     ok(!!linha && JSON.stringify(linha.corpo) === '{"email":"ana@empresa.com.br"}', "aviso: grava só o e-mail em notificacoes_lancamento " + JSON.stringify(linha && linha.corpo));
-    ok((await p.locator("#notify-email").inputValue()) === "" && await p.locator("#notify-email").isDisabled(), "aviso: campo limpo e travado durante o obrigado");
+    ok((await p.locator("#notify-email").inputValue()) === "" && !(await p.locator("#notify-email").isEditable()), "aviso: campo limpo e só de leitura durante o obrigado");
     await p.waitForTimeout(4600);
-    ok((await p.locator("#notify-form [data-estado=parado]").count()) === 1 && !(await p.locator("#notify-email").isDisabled()), "aviso: volta ao estado inicial depois de 4 s");
+    ok((await p.locator("#notify-form [data-estado=parado]").count()) === 1 && await p.locator("#notify-email").isEditable(), "aviso: volta ao estado inicial depois de 4 s");
     ok(erros.length === 0, "aviso: sem erros no console " + erros.join(" / "));
     await ctx.close();
   }

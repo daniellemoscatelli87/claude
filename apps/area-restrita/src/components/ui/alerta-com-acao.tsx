@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
-import { AlertCircle, CheckCircle2, Info, X, XCircle } from "lucide-react";
+import { AlertCircle, Check, CheckCircle2, Clock, Info, X, XCircle } from "lucide-react";
 
 import { cn } from "./utils";
 
@@ -71,6 +71,12 @@ type AlertaComAcaoProps = Omit<React.ComponentProps<"div">, "title"> & {
   /** Mostra o botão Fechar no canto (32 px). */
   onFechar?: () => void;
   rotuloFechar?: string;
+  /** Destaque: título maior e um divisor entre o ícone e o texto (para um aviso que abre ou resume uma seção). */
+  destaque?: boolean;
+  /** Lista de condições embaixo do texto, em cartões brancos, cada uma marcada como cumprida (check verde) ou não. */
+  itens?: { texto: React.ReactNode; cumprido: boolean }[];
+  /** Prefixos lidos pelos leitores de tela antes de cada condição. */
+  rotulosDosItens?: { cumprido: string; pendente: string };
 };
 
 function AlertaComAcao({
@@ -80,6 +86,9 @@ function AlertaComAcao({
   acoes,
   onFechar,
   rotuloFechar = "Fechar",
+  destaque = false,
+  itens,
+  rotulosDosItens = { cumprido: "Cumprido: ", pendente: "Ainda não cumprido: " },
   className,
   children,
   ...props
@@ -107,18 +116,45 @@ function AlertaComAcao({
         >
           {icone ?? <Icone />}
         </span>
-        {/* Celular: título ao lado do ícone, centralizado com ele. Computador: título no alto da coluna do texto. */}
-        <div data-slot="alerta-com-acao-titulo" className="col-start-2 row-start-1 min-w-0 self-center text-body font-bold leading-[1.35] text-foreground sm:self-start sm:pt-1">
+        {/* Celular: título ao lado do ícone, centralizado com ele. Computador: título no alto da coluna do texto.
+            Destaque: título maior e um divisor entre o ícone e o texto (do computador em diante). */}
+        <div data-slot="alerta-com-acao-titulo" className={cn("col-start-2 row-start-1 min-w-0 self-center font-bold text-foreground sm:self-start", destaque ? "font-[family-name:var(--font-display)] text-h4 leading-tight tracking-[-0.01em] sm:border-l sm:border-[color:color-mix(in_oklab,var(--alerta-cor)_30%,transparent)] sm:pl-4 sm:pt-0.5" : "text-body leading-[1.35] sm:pt-1")}>
           {titulo}
         </div>
         {/* Celular: descrição na largura toda, a partir da borda do respiro (alinhada com a base do ícone). */}
         {children != null && (
           <div
             data-slot="alerta-com-acao-descricao"
-            className="col-span-2 col-start-1 row-start-2 mt-3 min-w-0 text-body-sm leading-[1.6] text-[color:color-mix(in_oklab,var(--muted-foreground)_85%,var(--foreground))] sm:col-span-1 sm:col-start-2 sm:mt-1 [&_strong]:font-semibold [&_strong]:text-foreground [&>p+p]:mt-1"
+            className={cn("col-span-2 col-start-1 row-start-2 mt-3 min-w-0 leading-[1.6] text-[color:color-mix(in_oklab,var(--muted-foreground)_85%,var(--foreground))] sm:col-span-1 sm:col-start-2 sm:mt-1 [&_strong]:font-semibold [&_strong]:text-foreground [&>p+p]:mt-1", destaque ? "text-body sm:border-l sm:border-[color:color-mix(in_oklab,var(--alerta-cor)_30%,transparent)] sm:pl-4" : "text-body-sm")}
           >
             {children}
           </div>
+        )}
+        {/* Condições embaixo do texto, em cartões brancos (cumprida: check verde; pendente: relógio). */}
+        {itens && itens.length > 0 && (
+          <ul
+            data-slot="alerta-com-acao-itens"
+            className={cn("col-span-2 col-start-1 row-start-3 m-0 mt-4 flex min-w-0 list-none flex-wrap gap-3 p-0 sm:col-span-1 sm:col-start-2 sm:@max-[30rem]/alerta:col-span-2 sm:@max-[30rem]/alerta:col-start-1", destaque && "sm:pl-4 sm:@max-[30rem]/alerta:pl-0")}
+          >
+            {itens.map((it, i) => (
+              <li
+                key={i}
+                data-cumprido={it.cumprido}
+                className="flex min-w-0 items-center gap-3 rounded-lg border border-[color:color-mix(in_oklab,var(--alerta-cor)_12%,transparent)] bg-card px-3 py-2 text-body-sm text-foreground shadow-[var(--shadow-xs)] @max-[30rem]/alerta:w-full"
+              >
+                <span
+                  aria-hidden
+                  className={cn("flex size-8 shrink-0 items-center justify-center rounded-full [&>svg]:size-4", it.cumprido ? "bg-[color:color-mix(in_oklab,var(--success)_16%,var(--card))] text-[color:var(--success-text,var(--success))]" : "bg-muted text-muted-foreground")}
+                >
+                  {it.cumprido ? <Check strokeWidth={3} /> : <Clock />}
+                </span>
+                <span className="min-w-0">
+                  <span className="sr-only">{it.cumprido ? rotulosDosItens.cumprido : rotulosDosItens.pendente}</span>
+                  {it.texto}
+                </span>
+              </li>
+            ))}
+          </ul>
         )}
         {/* Ações sempre embaixo do texto, lado a lado e centralizadas na altura uma da outra; quebram só se não couberem.
             Celular: começam na mesma borda da descrição. Computador: na coluna do texto (em alerta estreito, a menos de
@@ -126,7 +162,7 @@ function AlertaComAcao({
         {acoes != null && (
           <div
             data-slot="alerta-com-acao-acoes"
-            className="col-span-2 col-start-1 row-start-3 mt-4 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 sm:col-span-1 sm:col-start-2 sm:mt-3 sm:gap-x-2 sm:@max-[22rem]/alerta:col-span-2 sm:@max-[22rem]/alerta:col-start-1 max-sm:[&>[data-slot=link-do-alerta]]:px-0"
+            className="col-span-2 col-start-1 row-start-4 mt-4 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 sm:col-span-1 sm:col-start-2 sm:mt-3 sm:gap-x-2 sm:@max-[22rem]/alerta:col-span-2 sm:@max-[22rem]/alerta:col-start-1 max-sm:[&>[data-slot=link-do-alerta]]:px-0"
           >
             {acoes}
           </div>
@@ -170,6 +206,8 @@ function BotaoDoAlerta({ tom, asChild = false, className, ...props }: BotaoDoAle
         "inline-flex min-h-10 max-w-full items-center justify-center gap-2 rounded-full toque:min-h-11 border-[length:1.5px] border-[color:var(--alerta-cor)] bg-transparent px-4 py-1 text-left text-body-sm font-semibold leading-snug text-[color:var(--alerta-texto)]",
         "hover:bg-[color:color-mix(in_oklab,var(--alerta-cor)_8%,transparent)] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
         "disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled disabled:text-disabled-foreground aria-disabled:pointer-events-none aria-disabled:border-transparent aria-disabled:bg-disabled aria-disabled:text-disabled-foreground",
+        // Ocupado (aria-busy, 28/11/2026): como o Button carregando, fica na cor do tom, um pouco esmaecido e sem clique.
+        "aria-busy:pointer-events-none aria-busy:opacity-80",
         transicao,
         foco,
         className,

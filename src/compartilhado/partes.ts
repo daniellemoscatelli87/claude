@@ -27,7 +27,7 @@ const AVISO = `
             <span class="mt-0.5 block text-[13px] sm:text-sm leading-relaxed text-ds-muted-fg">Vamos conversar sobre ele.</span>
           </span>
         </button>
-        <button type="button" id="cta-contato-fechar" aria-label="Fechar aviso" class="absolute top-2 right-2 w-8 h-8 flex items-center justify-center rounded-full text-ds-muted-fg hover:text-ds-fg hover:bg-ds-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-ring cursor-pointer">
+        <button type="button" id="cta-contato-fechar" aria-label="Fechar aviso" data-ds-dica="Fechar" data-ds-dica-lado="esquerda" class="absolute top-2 right-2 w-8 h-8 flex items-center justify-center rounded-full text-ds-muted-fg hover:text-ds-fg hover:bg-ds-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-ring cursor-pointer">
           <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
@@ -50,14 +50,14 @@ export function cabecalhoHtml(pagina: Pagina): string {
   <div class="relative hidden md:block">
   <button type="button" data-open-contact${pagina === 'inicio' ? ' aria-describedby="cta-contato-texto"' : ''} class="btn-contato inline-flex items-center justify-center px-4 sm:px-6 py-2.5 rounded-full border text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer">Contato</button>${pagina === 'inicio' ? AVISO : ''}
   </div>
-  <button type="button" id="menu-botao" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu" class="md:hidden -mr-1 w-11 h-11 flex items-center justify-center rounded-full text-ds-fg hover:bg-ds-muted transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ds-ring">
+  <button type="button" id="menu-botao" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu" data-ds-dica="Abrir menu" data-ds-dica-lado="esquerda" class="md:hidden -mr-1 w-11 h-11 flex items-center justify-center rounded-full text-ds-fg hover:bg-ds-muted transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ds-ring">
     <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path data-menu="aberto" d="M4 7h16M4 12h16M4 17h16"/><path data-menu="fechado" class="hidden" d="M18 6 6 18M6 6l12 12"/></svg>
   </button>
   </div>
 </header>
 <div id="menu-fundo" class="menu-fundo md:hidden" aria-hidden="true"></div>
 <nav id="menu-mobile" aria-label="Menu" class="menu-sheet md:hidden bg-white text-ds-fg">
-  <div class="menu-sheet-topo"><span class="menu-sheet-alca" aria-hidden="true"></span><button type="button" id="menu-fechar" aria-label="Fechar menu" class="menu-sheet-fechar"><svg aria-hidden="true" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="menu-sheet-topo"><span class="menu-sheet-alca" aria-hidden="true"></span><button type="button" id="menu-fechar" aria-label="Fechar menu" data-ds-dica="Fechar menu" data-ds-dica-lado="esquerda" class="menu-sheet-fechar"><svg aria-hidden="true" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   ${linksMobile}
   <button type="button" data-open-contact class="mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-(color:--primary) hover:bg-(color:--primary-hover) text-white text-[15px] font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ds-ring"><svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Contato</button>
 </nav>
@@ -73,7 +73,7 @@ export const GAVETA_HTML = `<!-- Gaveta de contato -->
       <h2 id="drawer-title" class="text-[1.5rem] sm:text-[1.875rem] font-extrabold text-ds-fg tracking-[-0.025em] leading-tight">Inicie uma conversa</h2>
       <p class="text-[0.75rem] sm:text-[0.875rem] text-ds-muted-fg mt-1 leading-snug pr-6">Preencha os dados abaixo que em breve entrarei em contato para agendar uma conversa e apresentar uma proposta para o seu desafio.</p>
     </div>
-    <button type="button" id="btn-close-drawer" aria-label="Fechar formulário de contato" class="flex-shrink-0 -mr-2 -mt-1 w-9 h-9 flex items-center justify-center rounded-full text-ds-muted-fg hover:text-ds-fg hover:bg-ds-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ds-ring cursor-pointer">
+    <button type="button" id="btn-close-drawer" aria-label="Fechar formulário de contato" data-ds-dica="Fechar" data-ds-dica-lado="esquerda" class="flex-shrink-0 -mr-2 -mt-1 w-9 h-9 flex items-center justify-center rounded-full text-ds-muted-fg hover:text-ds-fg hover:bg-ds-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ds-ring cursor-pointer">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"></path></svg>
     </button>
   </div>
@@ -169,7 +169,7 @@ export const GAVETA_HTML = `<!-- Gaveta de contato -->
   </div>
 
   <div id="drawer-submit-bar" class="px-6 sm:px-8 py-3 bg-white border-t border-ds-border flex-shrink-0 z-10">
-    <button type="submit" form="contact-form" id="btn-submit-contact" class="w-full min-h-[44px] py-3 px-6 rounded-full bg-ds-primary text-white text-[0.875rem] font-semibold tracking-wide shadow-ds-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-ds-ring flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-wait">
+    <button type="submit" form="contact-form" id="btn-submit-contact" class="w-full min-h-[44px] py-3 px-6 rounded-full bg-ds-primary text-white text-[0.875rem] font-semibold tracking-wide shadow-ds-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-ds-ring flex items-center justify-center gap-2 cursor-pointer disabled:opacity-80 disabled:cursor-wait">
       <span id="btn-submit-label">Solicitar reunião</span>
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
     </button>
@@ -227,3 +227,13 @@ export function rodapeCompactoHtml(): string {
     </div>
   </div>`;
 }
+
+// Botão flutuante do WhatsApp: o BotaoWhatsApp do design system em HTML puro (o mesmo que htmlDoBotaoWhatsApp, de
+// apps/site/src/components/ui/botao-whatsapp.tsx, monta), com as classes .ds-botao-whatsapp do bloco "@ds-css-puro"
+// (virtual:pecas-ds.css, importado em menu.ts). Inserido no build no comentário <!-- @botao-whatsapp -->.
+// data-whatsapp-flutuante: o cadastro embutido (modal) esconde o botão por esse atributo. O último bloco da página (o
+// rodapé) leva .ds-espaco-botao-whatsapp, para o botão não cobrir o fim do conteúdo.
+const MENSAGEM_WHATSAPP = 'Olá, Dani! Vim pelo site danimoscatelli.com.br e gostaria de conversar sobre um projeto.';
+const ICONE_WHATSAPP = '<svg class="ds-botao-whatsapp__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.5 9.5 0 0 1-4.84-1.33l-.35-.21-3.6.94.96-3.5-.23-.36a9.46 9.46 0 0 1-1.45-5.04c0-5.24 4.27-9.5 9.52-9.5a9.44 9.44 0 0 1 6.72 2.79 9.43 9.43 0 0 1 2.78 6.72c0 5.24-4.27 9.5-9.5 9.5zm8.09-17.59A11.36 11.36 0 0 0 12.05.56C5.75.56.62 5.68.62 11.98c0 2.01.53 3.98 1.53 5.71L.53 23.6l6.06-1.59a11.4 11.4 0 0 0 5.45 1.39h.01c6.3 0 11.43-5.13 11.43-11.43 0-3.05-1.19-5.92-3.35-8.08z"/></svg>';
+export const BOTAO_WHATSAPP_HTML = `<!-- Botão flutuante do WhatsApp (BotaoWhatsApp do design system; src/compartilhado/partes.ts) -->
+<a class="ds-botao-whatsapp" data-whatsapp-flutuante href="https://wa.me/5541997485414?text=${encodeURIComponent(MENSAGEM_WHATSAPP)}" target="_blank" rel="noopener" aria-label="Conversar com a Dani no WhatsApp (abre em nova aba)" data-ds-dica="Conversar no WhatsApp" data-ds-dica-lado="esquerda">${ICONE_WHATSAPP}</a>`;

@@ -1,14 +1,14 @@
 // Programa Projeto Piloto (projeto-piloto/index.html), em React com o DS (D-053, lote S2). Mesmos textos, endereço,
 // cabeça e formulário. Peças do DS em cada seção: ver docs/engineering/SITE_REACT.md, seção 6.
 import { useEffect, useRef, useState } from "react";
-import { Building2, Check, TrendingUp } from "lucide-react";
+import { Building2, TrendingUp } from "lucide-react";
+import { BeneficiosDosDoisLados } from "@/components/ui/beneficios-dos-dois-lados";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BotaoSubir } from "@/components/ui/botao-subir";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardMidia } from "@/components/ui/card";
 import { CardDeFrente, GradeDeFrentes } from "@/components/ui/card-frente";
 import { CurvaSecao } from "@/components/ui/curva-secao";
-import { GradeDeCards } from "@/components/ui/grade-de-cards";
 import { Heading } from "@/components/ui/heading";
 import { LinkSaibaMais } from "@/components/ui/link-saiba-mais";
 import { ListaDePilares } from "@/components/ui/lista-de-pilares";
@@ -16,7 +16,7 @@ import { LuzesDifusas } from "@/components/ui/luzes-difusas";
 import { PartnerCard } from "@/components/ui/partner-card";
 import { PilulaDeAcao } from "@/components/ui/pilula-de-acao";
 import { Prosa } from "@/components/ui/prosa";
-import { Selo } from "@/components/ui/selo";
+import { EtiquetaComMarcador } from "@/components/ui/etiqueta";
 import { SurgirAoRolar } from "@/components/ui/surgir-ao-rolar";
 import { Timeline } from "@/components/ui/timeline";
 import { CabecalhoDeSecao } from "@/compartilhado/site/CabecalhoDeSecao";
@@ -97,24 +97,7 @@ export function ProjetoPiloto() {
 
             <ListaDePilares rotulo="Como funciona a parceria" ordenada pilares={PILARES} />
 
-            <GradeDeCards colunas={{ base: 1, md: 2 }}>
-              {LADOS.map((l) => (
-                <Card key={l.rotulo}>
-                  <CardContent className="flex flex-col gap-4 py-6">
-                    <p className="text-caption font-bold uppercase tracking-[0.14em] text-primary-text">{l.rotulo}</p>
-                    <Heading level={3} size="card">{l.titulo}</Heading>
-                    <ul className="flex flex-col gap-3">
-                      {l.itens.map((i) => (
-                        <li key={i} className="flex items-start gap-3 text-body-sm text-foreground">
-                          <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-primary-text" />
-                          <span>{i}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              ))}
-            </GradeDeCards>
+            <BeneficiosDosDoisLados lados={LADOS} />
 
             <SurgirAoRolar className="grid gap-4 border-l-4 border-primary pl-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-center md:gap-10">
               <Heading level={3} size="card" className="sm:text-h3">Uma parceria com transparência.</Heading>
@@ -181,7 +164,7 @@ export function ProjetoPiloto() {
             <Card orientacao="horizontal">
               <CardMidia tipo="icone"><TrendingUp aria-hidden /></CardMidia>
               <CardContent className="flex flex-col gap-3 py-6">
-                <Selo size="sm">Projeto Piloto</Selo>
+                <EtiquetaComMarcador tamanho="pequena">Projeto Piloto</EtiquetaComMarcador>
                 <Heading level={3} size="card">E depois do **projeto-piloto**?</Heading>
                 <p className="text-body-sm leading-relaxed text-muted-foreground">Com o diagnóstico concluído, sua empresa pode implementar as recomendações de forma independente ou avaliar a continuidade do trabalho com o Studio, por meio de uma contratação específica.</p>
               </CardContent>

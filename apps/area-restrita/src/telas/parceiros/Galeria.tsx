@@ -18,7 +18,9 @@ import { Label } from "@/components/ui/label";
 import { LinhaDeLista } from "@/components/ui/linha-de-lista";
 import { CardComCabecalho, Explicacao } from "@/components/ui/painel-dados";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Separator } from "@/components/ui/separator";
+import { Dica } from "@/components/ui/tooltip";
+import { AcoesDoCard } from "@/components/ui/acoes-do-card";
+import { BotaoDeAcoes } from "@/components/ui/botao-de-acoes";
 import { plural } from "@/lib/formatar";
 import { registrar, sb } from "@/lib/supabase";
 import {
@@ -26,6 +28,21 @@ import {
 } from "@/dados/parceiros";
 import { chamarFuncao, Mensagem, PreviaDoEmail, usePerguntaDeConfirmacao, type Aviso } from "../comum";
 import { JANELA_GRANDE } from "../email";
+
+/**
+ * "Para: …" de um envio agendado: até 6 nomes na linha; com mais gente, a lista inteira numa Dica longa do DS (mouse,
+ * foco e toque), no lugar do title do navegador. Para ver e mudar a lista, "Alterar" abre o agendamento.
+ */
+function ParaQuem({ a, todos }: { a: Agendamento; todos: Parceiro[] }) {
+  const curto = paraQuem(a, todos, 6);
+  const inteiro = paraQuem(a, todos, 1000);
+  if (curto === inteiro) return <span>Para: {curto}</span>;
+  return (
+    <Dica variante="longa" alinhar="start" texto={<>Para: {inteiro}</>}>
+      <span tabIndex={0} className="w-fit rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">Para: {curto}</span>
+    </Dica>
+  );
+}
 
 const doisDig = (n: number) => String(n).padStart(2, "0");
 const diaLocal = (d: Date) => `${d.getFullYear()}-${doisDig(d.getMonth() + 1)}-${doisDig(d.getDate())}`;
@@ -111,13 +128,14 @@ export function AutorizacaoDaGaleria({ todos, aoMudar }: Props) {
             <h3 id="ag-titulo" className="text-body font-semibold text-foreground">Envios agendados</h3>
             <ul className="border-y border-border">
               {agendamentos.map((a) => {
-                const sit = SITUACAO_DO_AGENDAMENTO[a.situacao] || { rotulo: a.situacao, tom: "neutro" as const };
+                const sit = SITUACAO_DO_AGENDAMENTO[a.situacao] || { rotulo: a.situacao, tom: "neutro" as const, icone: CalendarClock };
+                const IconeDaSituacao = sit.icone;
                 return (
                   <LinhaDeLista
                     key={a.id} as="li" className="border-b border-border last:border-b-0" data-agendamento={a.id}
                     inicio={<CalendarClock aria-hidden className="mt-0.5 size-5 text-muted-foreground" />}
-                    titulo={<span className="flex flex-wrap items-center gap-2"><span className="font-semibold">{fmtQuando(a.agendado_para)}</span><ChipDeEstado tom={sit.tom}>{sit.rotulo}</ChipDeEstado></span>}
-                    descricao={<span className="grid gap-0.5"><span title={paraQuem(a, todos, 1000)}>Para: {paraQuem(a, todos, 6)}</span>{detalheDoAgendamento(a).map((t) => <span key={t}>{t}</span>)}</span>}
+                    titulo={<span className="flex flex-wrap items-center gap-2"><span className="font-semibold">{fmtQuando(a.agendado_para)}</span><ChipDeEstado tom={sit.tom} icone={<IconeDaSituacao />}>{sit.rotulo}</ChipDeEstado></span>}
+                    descricao={<span className="grid gap-0.5"><ParaQuem a={a} todos={todos} />{detalheDoAgendamento(a).map((t) => <span key={t}>{t}</span>)}</span>}
                     fim={a.situacao === "agendado" ? (
                       <span className="flex flex-wrap gap-2">
                         <Button type="button" variant="outline" size="sm" onClick={() => setJanela({ aberta: true, editando: a })}><Pencil aria-hidden />Alterar</Button>
@@ -130,19 +148,19 @@ export function AutorizacaoDaGaleria({ todos, aoMudar }: Props) {
             </ul>
           </section>
         )}
-        <Separator />
-        <div className="grid gap-2 sm:flex sm:flex-wrap sm:justify-end [&>button]:w-full sm:[&>button]:w-auto" data-galeria-acoes="">
-          <Button type="button" variant="ghost" onClick={() => void verEmail()} disabled={ocupado === "previa"}>
-            {ocupado === "previa" ? <LoaderCircle aria-hidden className="motion-safe:animate-spin" /> : previa ? <EyeOff aria-hidden /> : <Eye aria-hidden />}{previa ? "Fechar o e-mail" : "Ver o e-mail"}
-          </Button>
-          <Button type="button" variant="outline" onClick={() => void disparar(true)} disabled={!r.aguardando || !!ocupado}>
-            {ocupado === "reenviar" ? <LoaderCircle aria-hidden className="motion-safe:animate-spin" /> : <RefreshCw aria-hidden />}Reenviar a quem não respondeu
-          </Button>
-          <Button type="button" variant="outline" onClick={() => setJanela({ aberta: true, editando: null })}><CalendarClock aria-hidden />Agendar envio</Button>
+        {/* Ação no card (DS, 28/11/2026): mais de 2 ações = a principal à vista e as outras no botão Ações. */}
+        <AcoesDoCard data-galeria-acoes="">
+          <BotaoDeAcoes
+            opcoes={[
+              { rotulo: ocupado === "previa" ? "Gerando o e-mail…" : previa ? "Fechar o e-mail" : "Ver o e-mail", icone: previa ? <EyeOff aria-hidden /> : <Eye aria-hidden />, onSelect: () => void verEmail(), desabilitada: ocupado === "previa" },
+              { rotulo: ocupado === "reenviar" ? "Reenviando…" : "Reenviar a quem não respondeu", icone: <RefreshCw aria-hidden />, onSelect: () => void disparar(true), desabilitada: !r.aguardando || !!ocupado },
+              { rotulo: "Agendar envio", icone: <CalendarClock aria-hidden />, onSelect: () => setJanela({ aberta: true, editando: null }) },
+            ]}
+          />
           <Button type="button" onClick={() => void disparar(false)} disabled={!r.naoConvidados || !!ocupado}>
             {ocupado === "enviar" ? <LoaderCircle aria-hidden className="motion-safe:animate-spin" /> : <Send aria-hidden />}Enviar aos não convidados
           </Button>
-        </div>
+        </AcoesDoCard>
       </div>
       <JanelaDeAgendamento {...janela} todos={todos} mudar={(v) => setJanela((j) => ({ ...j, aberta: v }))} aoSalvar={carregarAgendamentos} />
       {elemento}

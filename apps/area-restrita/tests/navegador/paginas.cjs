@@ -225,7 +225,7 @@ async function configuracoes(page, L, registro) {
   ok(await page.getByRole("button", { name: "Perfil de Dani M. Teste" }).isVisible(), `${L} Configurações: o cabeçalho mostra o nome novo na hora`);
   ok(registro.log.some((l) => l.acao === "Alterou o nome do perfil"), `${L} Configurações: troca do nome registrada no log`);
   // Botão de cada card no canto inferior direito, depois do divisor.
-  const canto = await page.evaluate(() => { const b = [...document.querySelectorAll("main button")].find((x) => x.textContent.trim() === "Salvar nome"); const c = b.closest("[data-slot=card]").getBoundingClientRect(), r = b.getBoundingClientRect(); return Math.round(c.right - r.right); });
+  const canto = await page.evaluate(() => { const b = [...document.querySelectorAll("main button")].find((x) => (x.querySelector("[data-camada]") || x).textContent.trim() === "Salvar nome"); const c = b.closest("[data-slot=card]").getBoundingClientRect(), r = b.getBoundingClientRect(); return Math.round(c.right - r.right); });
   ok(canto >= 16 && canto <= 32, `${L} Configurações: botão do card no canto direito (a ${canto} px da borda)`);
   // E-mail
   await page.getByLabel("Novo e-mail").fill("errado");
@@ -254,9 +254,12 @@ async function configuracoes(page, L, registro) {
   const conf = page.getByRole("alertdialog", { name: "Apagar todos os dados de Lançamento?" });
   await conf.waitFor();
   const apagar = conf.getByRole("button", { name: "Apagar tudo" });
-  ok(await apagar.isDisabled(), `${L} Configurações: "Apagar tudo" só libera depois de digitar APAGAR`);
+  // Padrão de validação do DS (30/11/2026): o botão fica ativo; sem a palavra, a mensagem aparece embaixo e nada é apagado.
+  ok(!(await apagar.isDisabled()), `${L} Configurações: "Apagar tudo" fica ativo (padrão de validação do DS)`);
+  await apagar.click();
+  ok(await conf.getByText("Digite APAGAR para confirmar.").isVisible() && await conf.isVisible() && await page.evaluate(() => document.activeElement?.id === "confirmar-palavra"), `${L} Configurações: sem a palavra, mensagem embaixo do campo, foco no campo e nada apagado`);
   await page.getByLabel("Para confirmar, digite APAGAR").fill("apagar");
-  ok(!(await apagar.isDisabled()), `${L} Configurações: a palavra libera o botão`);
+  ok(!(await conf.getByText("Digite APAGAR para confirmar.").count()), `${L} Configurações: a mensagem some quando a palavra é digitada`);
   await page.screenshot({ path: `${S}/a3-configuracoes-apagar-${L}.png`, animations: "disabled" });
   await apagar.click();
   await page.getByText("Dados de Lançamento apagados (3 registros).").waitFor({ timeout: 4000 });
@@ -265,7 +268,8 @@ async function configuracoes(page, L, registro) {
   ok(await page.getByRole("button", { name: "Apagar todos os dados de Lançamento" }).isDisabled(), `${L} Configurações: área vazia fica sem o botão ativo`);
   // Log
   ok(await page.locator("[data-lista=log] li").count() === 30 && await page.getByRole("button", { name: "Carregar mais" }).isVisible(), `${L} Configurações: log com 30 por vez e "Carregar mais"`);
-  ok(await page.locator("[data-lista=log] [data-exclusao] [data-tom=marca]").count() >= 1, `${L} Configurações: exclusões no log com a base rosa`);
+  // Regra do ícone com base (DS, 28/11/2026): a linha do log não é clicável, então o ícone é informativo (colorido na base cinza).
+  ok(await page.locator("[data-lista=log] [data-exclusao] [data-tom=informativo]").count() >= 1, `${L} Configurações: exclusões no log com o ícone informativo (linha não clicável)`);
   await page.getByRole("button", { name: "Carregar mais" }).click();
   await espera(500);
   ok(await page.locator("[data-lista=log] li").count() === 31 && !(await page.getByRole("button", { name: "Carregar mais" }).isVisible()), `${L} Configurações: "Carregar mais" traz o resto e some`);
@@ -281,7 +285,10 @@ async function comunicados(page, L, registro) {
   ok(await page.locator("[data-parceiro]").count() === 4, `${L} Comunicados: os 4 parceiros na lista`);
   ok((await page.locator("[data-parceiro=p3]").innerText()).includes("Não recebe comunicados") && (await page.locator("[data-parceiro=p4]").innerText()).includes("Sem e-mail"), `${L} Comunicados: quem não recebe aparece com o motivo em texto`);
   ok(await page.locator("[data-parceiro=p3] [role=checkbox]").isDisabled(), `${L} Comunicados: quem não recebe não pode ser escolhido`);
-  ok(await page.getByRole("button", { name: "Escrever comunicado" }).isDisabled(), `${L} Comunicados: sem ninguém escolhido, não dá para escrever`);
+  const escrever = page.getByRole("button", { name: "Escrever comunicado" });
+  await escrever.click({ force: true });
+  ok(await escrever.getAttribute("aria-disabled") === "true" && !(await page.getByRole("dialog", { name: "Escrever comunicado" }).count()) && await page.getByRole("tooltip").filter({ hasText: "Marque na lista quem vai receber o comunicado." }).isVisible(), `${L} Comunicados: sem ninguém escolhido, não dá para escrever (botão cinza com o motivo na dica)`);
+  await page.keyboard.press("Escape");
   const nav = page.getByRole("navigation", { name: "Páginas da área restrita" });
   if (L === "1280") ok(await nav.getByRole("link", { name: "Comunicados" }).getAttribute("aria-current") === "page", `${L} Comunicados: item do menu marcado (Parceiros > Comunicados)`);
   ok(await semRolagem(page) && await cardsSemRolagem(page), `${L} Comunicados: sem rolagem horizontal na página e nos cards`);
@@ -530,6 +537,9 @@ async function rodar(browser, largura) {
   await page.getByLabel("E-mail").fill("admin@exemplo.com");
   await page.locator("#entrar-senha").fill("senha-de-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
+  // A tela de login também tem "main h1" (Entrar): esperar o formulário sumir, senão o teste segue antes do login
+  // terminar e o painel volta para o login (corrida que fazia o teste falhar às vezes).
+  await page.locator("#entrar-senha").waitFor({ state: "detached" });
   await page.locator("main h1").waitFor();
   for (const [nome, f] of [["Lançamento", lancamento], ["Configurações", configuracoes], ["Comunicados", comunicados], ["Reuniões", reunioes], ["Contato", contato]]) {
     try { await f(page, L, registro); } catch (e) { ok(false, `${L} ${nome}: parou com erro: ${e.message.split("\n")[0]}`); await page.screenshot({ path: `${S}/erro-${nome}-${L}.png` }).catch(() => {}); }

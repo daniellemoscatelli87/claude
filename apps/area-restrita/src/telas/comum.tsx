@@ -13,7 +13,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Campo } from "@/components/ui/campo";
 import { Textarea } from "@/components/ui/textarea";
 import { sb } from "@/lib/supabase";
@@ -83,7 +82,8 @@ export function usePerguntaDeConfirmacao() {
   const [digitado, setDigitado] = React.useState("");
   const [texto, setTexto] = React.useState("");
   const [faltaTexto, setFaltaTexto] = React.useState(false);
-  const pedir = React.useCallback((c: Confirmacao) => new Promise<boolean | string>((responder) => { setDigitado(""); setTexto(""); setFaltaTexto(false); setPergunta({ ...c, responder }); }), []);
+  const [faltaPalavra, setFaltaPalavra] = React.useState(false);
+  const pedir = React.useCallback((c: Confirmacao) => new Promise<boolean | string>((responder) => { setDigitado(""); setTexto(""); setFaltaTexto(false); setFaltaPalavra(false); setPergunta({ ...c, responder }); }), []);
   const fechar = (v: boolean | string) => { pergunta?.responder(v); setPergunta(null); };
   const liberado = !pergunta?.palavra || digitado.trim().toUpperCase() === pergunta.palavra;
   const elemento = (
@@ -98,19 +98,18 @@ export function usePerguntaDeConfirmacao() {
             {(p) => <Textarea {...p} rows={3} maxLength={1000} placeholder={pergunta.campo?.placeholder} value={texto} onChange={(e) => { setTexto(e.target.value); setFaltaTexto(false); }} />}
           </Campo>
         )}
+        {/* Padrão de validação do DS (30/11/2026): o botão fica ativo; sem a palavra, a mensagem aparece embaixo do campo. */}
         {pergunta?.palavra && (
-          <div className="grid gap-2">
-            <Label htmlFor="confirmar-palavra">Para confirmar, digite {pergunta.palavra}</Label>
-            <Input id="confirmar-palavra" autoComplete="off" value={digitado} onChange={(e) => setDigitado(e.target.value)} />
-          </div>
+          <Campo id="confirmar-palavra" rotulo={`Para confirmar, digite ${pergunta.palavra}`} erro={faltaPalavra ? `Digite ${pergunta.palavra} para confirmar.` : null}>
+            {(p) => <Input {...p} autoComplete="off" value={digitado} onChange={(e) => { setDigitado(e.target.value); setFaltaPalavra(false); }} />}
+          </Campo>
         )}
         <AlertDialogFooter>
           <AlertDialogCancel>Cancelar</AlertDialogCancel>
           <AlertDialogAction
-            disabled={!liberado}
             className={pergunta?.destrutiva ? buttonVariants({ variant: "destructive" }) : undefined}
             onClick={(e) => {
-              if (!liberado) { e.preventDefault(); return; }
+              if (!liberado) { e.preventDefault(); setFaltaPalavra(true); document.getElementById("confirmar-palavra")?.focus(); return; }
               if (pergunta?.campo) {
                 if (!texto.trim()) { e.preventDefault(); setFaltaTexto(true); document.getElementById("confirmar-campo")?.focus(); return; }
                 return fechar(texto.trim());

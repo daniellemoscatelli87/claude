@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "./utils";
 import { Logo } from "./logo";
-import { Selo } from "./selo";
+import { EtiquetaComMarcador } from "./etiqueta";
 
 /**
  * MolduraDeConta (telas de acesso)
@@ -77,7 +77,7 @@ function MolduraDeConta({
         </Link>
         {selo && (
           <div className="mb-3">
-            {typeof selo === "string" ? <Selo size="sm" tone="primary">{selo}</Selo> : selo}
+            {typeof selo === "string" ? <EtiquetaComMarcador>{selo}</EtiquetaComMarcador> : selo}
           </div>
         )}
         <h1 className="text-h3 font-bold leading-tight tracking-[-0.02em] text-foreground text-balance">{titulo}</h1>

@@ -18,6 +18,7 @@ import { Prosa } from "@/components/ui/prosa";
 import { PecasDoSite } from "@/compartilhado/PecasDoSite";
 import { instalarEventos, ligarMedicao } from "@/compartilhado/medicao";
 import { lerEscolhaCookies } from "@/components/ui/aviso-cookies";
+import { Dica } from "@/components/ui/tooltip";
 import { registrarEvento } from "@/compartilhado/site/navegacao";
 import { SUPABASE_CHAVE, SUPABASE_URL } from "@/compartilhado/site/supabase";
 import { PJ_NO, SECTIONS, SUPABASE_TABELA } from "./conteudo";
@@ -232,9 +233,11 @@ export function CadastroDeParceiro() {
               Cadastro na <span className="text-primary-text">Rede de Parceiros</span>
             </Heading>
             {direto && (
-              <Button variant="ghost" size="icon" aria-label="Fechar cadastro" onClick={fechar}>
-                <X aria-hidden />
-              </Button>
+              <Dica texto="Fechar" lado="left">
+                <Button variant="ghost" size="icon" aria-label="Fechar cadastro" onClick={fechar}>
+                  <X aria-hidden />
+                </Button>
+              </Dica>
             )}
           </div>
 

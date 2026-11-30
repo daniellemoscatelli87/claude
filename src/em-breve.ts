@@ -10,52 +10,69 @@ textosSurgem({
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
-/* ---------- Notificar lançamento ---------- */
+/* ---------- Notificar lançamento ----------
+   CampoComBotao do DS em HTML puro (29/11/2026): o script só troca data-estado do botão ("ocioso" | "enviando" |
+   "sucesso" | "erro"), o texto do rótulo, aria-invalid do campo e a mensagem embaixo da cápsula; o desenho de cada
+   estado vem das classes .ds-campo-com-botao do DS. */
 const notifyForm = $<HTMLFormElement>('notify-form');
 const notifyEmail = $<HTMLInputElement>('notify-email');
 const notifyBtn = $<HTMLButtonElement>('notify-btn');
 const notifyLabel = $('notify-btn-label');
 const notifyMsg = $('notify-msg');
-const notifyDefaultMsg = notifyMsg.textContent;
+
+const NOTIFY_SUCCESS_MS = 4000;
+type EstadoDoAviso = 'ocioso' | 'enviando' | 'sucesso' | 'erro';
+const NOTIFY_LABELS: Record<EstadoDoAviso, string> = { ocioso: 'Notificar lançamento', enviando: 'Enviando…', sucesso: 'Obrigado! Até breve!', erro: 'Notificar lançamento' };
+// Ícone de erro da mensagem (CircleX, da biblioteca de ícones do DS)
+const SVG_ERRO = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>';
+
+function setNotifyState(state: EstadoDoAviso) {
+  notifyBtn.dataset.estado = state;
+  notifyLabel.textContent = NOTIFY_LABELS[state];
+  // enviando e obrigado: o campo fica só de leitura (como no CampoComBotao do DS)
+  notifyEmail.readOnly = state === 'enviando' || state === 'sucesso';
+}
+function mostrarErro(texto: string, campoInvalido: boolean) {
+  const p = document.createElement('p');
+  p.className = 'ds-campo-com-botao__mensagem ds-campo-com-botao__mensagem--erro';
+  p.innerHTML = SVG_ERRO;
+  p.append(texto);
+  notifyMsg.replaceChildren(p);
+  if (campoInvalido) notifyEmail.setAttribute('aria-invalid', 'true');
+}
+function limparErro() {
+  notifyMsg.replaceChildren();
+  notifyEmail.removeAttribute('aria-invalid');
+}
 
 notifyForm.addEventListener('submit', async (e) => {
   e.preventDefault();
+  const estado = notifyBtn.dataset.estado;
+  if (estado === 'enviando' || estado === 'sucesso') return;
   const email = notifyEmail.value.trim();
   if (!EMAIL_RE.test(email)) {
-    notifyMsg.textContent = 'Informe um e-mail válido.';
-    notifyMsg.classList.add('text-brand-red');
+    mostrarErro('Informe um e-mail válido.', true);
     notifyEmail.focus();
     return;
   }
-  setNotifyState('sending');
+  limparErro();
+  setNotifyState('enviando');
   try {
     await insert('notificacoes_lancamento', { email });
     notifyForm.reset();
-    setNotifyState('success');
+    setNotifyState('sucesso');
     (window as any).dmEvento?.('cadastro_lancamento', { origem: 'pagina_inicial' });
-    setTimeout(() => setNotifyState('idle'), NOTIFY_SUCCESS_MS);
+    setTimeout(() => setNotifyState('ocioso'), NOTIFY_SUCCESS_MS);
   } catch (err) {
     console.error(err);
-    setNotifyState('idle');
-    notifyMsg.textContent = 'Não foi possível enviar. Tente novamente.';
-    notifyMsg.classList.add('text-brand-red');
+    setNotifyState('erro');
+    mostrarErro('Não foi possível enviar. Tente novamente.', false);
   }
 });
 
-const NOTIFY_SUCCESS_MS = 4000;
-const NOTIFY_LABELS = { idle: 'Notificar lançamento', sending: 'Enviando…', success: 'Obrigado! Até breve!' };
-
-function setNotifyState(state: keyof typeof NOTIFY_LABELS) {
-  notifyBtn.dataset.state = state;
-  notifyBtn.disabled = state !== 'idle';
-  notifyEmail.disabled = state !== 'idle';
-  notifyLabel.textContent = NOTIFY_LABELS[state];
-}
 notifyEmail.addEventListener('input', () => {
-  if (notifyMsg.classList.contains('text-brand-red')) {
-    notifyMsg.textContent = notifyDefaultMsg;
-    notifyMsg.classList.remove('text-brand-red');
-  }
+  if (notifyMsg.childElementCount) limparErro();
+  if (notifyBtn.dataset.estado === 'erro') setNotifyState('ocioso');
 });
 
 sugerirEmail(notifyEmail, true);

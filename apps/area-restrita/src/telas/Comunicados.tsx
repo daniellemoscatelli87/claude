@@ -9,7 +9,7 @@
 // - JanelaDeEmail (Dialog) para escrever; PerguntaDeConfirmacao (AlertDialog) antes de enviar; Toaster no fim.
 import * as React from "react";
 import { toast } from "sonner";
-import { CircleAlert, Eye, Megaphone, Send, Users } from "lucide-react";
+import { BellOff, CircleAlert, Eye, MailX, Megaphone, Send, Users } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,7 @@ import { CardComCabecalho } from "@/components/ui/painel-dados";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { BotaoComMotivo } from "@/components/ui/tooltip";
 import { registrar, sb } from "@/lib/supabase";
 import { iniciais } from "@/lib/formatar";
 import { chamarFuncao, dataHora, Mensagem, PreviaDoEmail, usePerguntaDeConfirmacao, Vazio, type Aviso } from "./comum";
@@ -203,10 +204,11 @@ export function Comunicados() {
           idDoTitulo="h-parceiros" icone={<Users />} titulo="Parceiros" sangria
           descricao={<span aria-live="polite" data-selecao="">{resumoDaSelecao}</span>}
           acao={
-            <Button type="button" disabled={!sel.size} onClick={() => setAberto(true)}>
+            // Sem ninguém marcado: botão cinza com o motivo numa dica (BotaoComMotivo do DS, padrão de 30/11/2026).
+            <BotaoComMotivo type="button" motivo={sel.size ? null : "Marque na lista quem vai receber o comunicado."} onClick={() => setAberto(true)}>
               <Send aria-hidden />
               Escrever comunicado
-            </Button>
+            </BotaoComMotivo>
           }
           className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300"
         >
@@ -236,7 +238,7 @@ export function Comunicados() {
                       }
                       titulo={r.nome || r.email}
                       descricao={<span className="[overflow-wrap:anywhere]">{[limpa(r.principal_especializacao), r.email].filter(Boolean).join(" · ")}</span>}
-                      fim={!ok ? <ChipDeEstado tom="neutro">{r.email ? "Não recebe comunicados" : "Sem e-mail"}</ChipDeEstado> : undefined}
+                      fim={!ok ? <ChipDeEstado tom="neutro" icone={r.email ? <BellOff /> : <MailX />}>{r.email ? "Não recebe comunicados" : "Sem e-mail"}</ChipDeEstado> : undefined}
                     />
                   </li>
                 );

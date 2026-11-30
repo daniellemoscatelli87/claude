@@ -9,7 +9,7 @@
 // - Leitura (contato/Leitura.tsx): dados, situação, conversa, responder, reunião e excluir; NovoEmail
 //   (contato/NovoEmail.tsx).
 import * as React from "react";
-import { CalendarCheck, CircleAlert, Mail, MailCheck, MailOpen, PenLine, Send, type LucideIcon } from "lucide-react";
+import { AtSign, CalendarCheck, CircleAlert, Globe, Mail, MailCheck, MailOpen, PenLine, Send, type LucideIcon } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { ChipDeEstado, type TomDoChip } from "@/components/ui/chip-de-estado";
@@ -40,13 +40,16 @@ export type Situacao = "" | "pendentes" | "respondidas" | "reunioes";
 export function estadoDaMensagem(r: Pick<Mensagem, "visualizado_em" | "respondido_em" | "reuniao_em">): "" | "lida" | "respondida" | "reuniao" {
   return !r.visualizado_em ? "" : r.reuniao_em ? "reuniao" : r.respondido_em ? "respondida" : "lida";
 }
-const ESTADOS: Record<ReturnType<typeof estadoDaMensagem>, { rotulo: string; icone: LucideIcon; tom: TomDoChip & ("marca" | "neutro") }> = {
-  "": { rotulo: "Não lida", icone: Mail, tom: "marca" },
-  lida: { rotulo: "Lida", icone: MailOpen, tom: "neutro" },
-  respondida: { rotulo: "Respondida", icone: MailCheck, tom: "neutro" },
-  reuniao: { rotulo: "Reunião agendada", icone: CalendarCheck, tom: "neutro" },
+const ESTADOS: Record<ReturnType<typeof estadoDaMensagem>, { rotulo: string; icone: LucideIcon; chip: TomDoChip }> = {
+  // chip: tom da tabela de estados do DS (29/11/2026); o ícone é o mesmo da base
+  "": { rotulo: "Não lida", icone: Mail, chip: "novo" },
+  lida: { rotulo: "Lida", icone: MailOpen, chip: "neutro" },
+  respondida: { rotulo: "Respondida", icone: MailCheck, chip: "neutro" },
+  reuniao: { rotulo: "Reunião agendada", icone: CalendarCheck, chip: "neutro" },
 };
 export const ORIGENS = { site: ["Site", "Enviado pelo formulário do site"], email: ["E-mail", "Enviado direto para contato@danimoscatelli.com.br"], enviado: ["Enviado", "E-mail novo enviado por você"] } as const;
+/** Etiqueta de estado da origem (tabela de estados do DS, 29/11/2026): Site e E-mail neutros; Enviado em sucesso. */
+export const CHIP_DA_ORIGEM: Record<keyof typeof ORIGENS, { tom: TomDoChip; icone: LucideIcon }> = { site: { tom: "neutro", icone: Globe }, email: { tom: "neutro", icone: AtSign }, enviado: { tom: "sucesso", icone: Send } };
 const origemDe = (r: Pick<Mensagem, "origem">) => (r.origem && r.origem in ORIGENS ? r.origem : "site");
 const SITUACOES: { valor: Situacao; rotulo: string }[] = [
   { valor: "", rotulo: "Todas as mensagens" },
@@ -83,17 +86,21 @@ function itemDaCaixa(r: Mensagem): ItemDaCaixa {
   const e = ESTADOS[estadoDaMensagem(r)];
   const Icone = r.origem === "enviado" ? Send : e.icone;
   const origem = ORIGENS[origemDe(r)];
+  const chipDaOrigem = CHIP_DA_ORIGEM[origemDe(r)];
+  const IconeDaOrigem = chipDaOrigem.icone;
+  const IconeDoEstado = e.icone;
   return {
     id: r.id,
     titulo: r.nome || "Sem nome",
     resumo: r.assunto || "Sem assunto",
     quando: diaCurto(r.created_at),
     lida: r.origem === "enviado" || !!r.visualizado_em,
-    inicio: <IconeComBase tom={e.tom} redonda tamanho="sm"><Icone /></IconeComBase>,
+    // A linha da caixa de entrada é clicável: ícone clicável em qualquer estado (regra de 28/11/2026); o estado vem escrito.
+    inicio: <IconeComBase tom="clicavel" redonda tamanho="sm"><Icone /></IconeComBase>,
     etiqueta: (
       <span className="flex flex-wrap items-center gap-1.5" data-mensagem={r.id}>
-        <ChipDeEstado tom="neutro" title={origem[1]}>{origem[0]}</ChipDeEstado>
-        {r.origem !== "enviado" && <ChipDeEstado tom={e.tom}>{e.rotulo}</ChipDeEstado>}
+        <ChipDeEstado tom={chipDaOrigem.tom} icone={<IconeDaOrigem />}>{origem[0]}</ChipDeEstado>
+        {r.origem !== "enviado" && <ChipDeEstado tom={e.chip} icone={<IconeDoEstado />}>{e.rotulo}</ChipDeEstado>}
       </span>
     ),
   };

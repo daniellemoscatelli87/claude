@@ -53,8 +53,8 @@ async function abrir(b, largura, { movimento = "reduce" } = {}) {
         .filter((x) => x.h < 44));
       ok(pequenos.length === 0, `390px: alvos de toque de 44 px${pequenos.length ? " -> " + JSON.stringify(pequenos) : ""}`);
       // alinhamento: título, texto e pilares do "sobre" e cards dos dois lados na mesma coluna
-      const bordas = await p.evaluate(() => ["#sobre-o-programa [data-slot=card]", "#sobre-o-programa ol", "#guia [data-orientation]", "#inscricao [data-slot]"].map((s) => { const el = document.querySelector(s); return el ? Math.round(el.getBoundingClientRect().left) : null; }));
-      ok(new Set(bordas).size === 1, "390px: cards, pilares, guia e convite na mesma borda esquerda " + JSON.stringify(bordas));
+      const bordas = await p.evaluate(() => ["#sobre-o-programa [data-slot=beneficios-dos-dois-lados]", "#sobre-o-programa ol", "#guia [data-orientation]", "#inscricao [data-slot]"].map((s) => { const el = document.querySelector(s); return el ? Math.round(el.getBoundingClientRect().left) : null; }));
+      ok(new Set(bordas).size === 1, "390px: benefícios dos dois lados, pilares, guia e convite na mesma borda esquerda " + JSON.stringify(bordas));
     }
     await ctx.close();
   }

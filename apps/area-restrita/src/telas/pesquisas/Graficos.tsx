@@ -5,33 +5,20 @@
 // - notas de 1 a 10 (pergunta 4) → número da nota geral + Pirulito com máximo 10 e a nota geral como referência;
 // - fácil x difícil → BarrasEmpilhadas100 (Difícil, Médio, Fácil; legenda e percentuais do DS);
 // - funil → BarrasOrdenadas (o Funil do DS falha no axe, ver ADMIN_REACT.md 7.3); dois grupos → GraficoDeHalteres; base própria por item → BarrasOrdenadas com "k de n".
-import * as React from "react";
-import { ChevronDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { BarrasAgrupadas, Pirulito } from "@/components/ui/graficos-catalogo";
-import { BarrasEmpilhadas100, BarrasOrdenadas, GraficoDeHalteres, GraficoDeRosca, TabelaDeDados } from "@/components/ui/graficos-inteligencia";
+import { BarrasEmpilhadas100, BarrasOrdenadas, GraficoDeHalteres, GraficoDeRosca } from "@/components/ui/graficos-inteligencia";
 import { fmt1, pct, semOutro, type Item } from "@/dados/pesquisas";
-import type { Grafico, Tabela } from "@/dados/pesquisas-resultados";
-
-/** "Ver números": a tabela do gráfico, recolhida (TabelaDeDados do DS dentro de um Collapsible). */
-export function VerNumeros({ tabela, rotulo = "Ver números", legenda }: { tabela: Tabela; rotulo?: string; legenda: string }) {
-  const [aberto, setAberto] = React.useState(false);
-  return (
-    <Collapsible open={aberto} onOpenChange={setAberto} className="grid gap-2" data-ver-numeros="">
-      <CollapsibleTrigger asChild>
-        <Button type="button" variant="ghost" size="sm" className="w-fit px-2"><ChevronDown aria-hidden className={aberto ? "rotate-180 transition-transform" : "transition-transform"} />{rotulo}</Button>
-      </CollapsibleTrigger>
-      <CollapsibleContent><TabelaDeDados dados={tabela} legenda={legenda} /></CollapsibleContent>
-    </Collapsible>
-  );
-}
+import type { Grafico } from "@/dados/pesquisas-resultados";
 
 const ordenarItens = (itens: Item[], ordem: "valor" | "natural" | "fixa") =>
   ordem === "valor" ? [...itens].sort((a, b) => (a.fixo ? 1 : 0) - (b.fixo ? 1 : 0) || b.v - a.v) : itens;
 const quantasPessoas = (v: number) => `${v} ${v === 1 ? "pessoa" : "pessoas"}`;
 
-export function GraficoDaPesquisa({ g, rotulo }: { g: Grafico; rotulo: string }) {
+/**
+ * semNumero: sem o número da nota geral em cima do gráfico de notas (quando o card já mostra a nota no resumo).
+ * destaque: a resposta do resumo; nas barras em ordem natural (escalas), ela fica em destaque, como a 1ª das ordenadas.
+ */
+export function GraficoDaPesquisa({ g, rotulo, semNumero, destaque }: { g: Grafico; rotulo: string; semNumero?: boolean; destaque?: string }) {
   switch (g.tipo) {
     case "rosca": {
       const partes = g.itens.filter((i) => i.v).map((i) => ({ rotulo: semOutro(i.rotulo), valor: i.v, neutro: !!i.fixo }));
@@ -49,6 +36,7 @@ export function GraficoDaPesquisa({ g, rotulo }: { g: Grafico; rotulo: string })
       return (
         <BarrasOrdenadas
           rotulo={rotulo} ordenar={false} posicao={false} destaques={g.ordem === "valor" && max > 0 ? 1 : 0}
+          destaque={g.ordem !== "valor" && destaque && itens.some((i) => semOutro(i.rotulo) === destaque) ? destaque : undefined}
           itens={itens.map((i) => ({ rotulo: semOutro(i.rotulo), valor: i.v }))}
           formatar={(v) => `${pct(v, g.total)}% · ${v}`}
         />
@@ -57,7 +45,7 @@ export function GraficoDaPesquisa({ g, rotulo }: { g: Grafico; rotulo: string })
     case "notas":
       return (
         <div className="grid gap-4">
-          <p className="flex flex-wrap items-baseline gap-x-3"><span className="text-h2 font-bold tabular-nums text-foreground">{fmt1(g.media)}</span><span className="text-body-sm text-muted-foreground">nota geral (média dos aspectos), de 1 a 10</span></p>
+          {!semNumero && <p className="flex flex-wrap items-baseline gap-x-3"><span className="text-h2 font-bold tabular-nums text-foreground">{fmt1(g.media)}</span><span className="text-body-sm text-muted-foreground">nota geral (média dos aspectos), de 1 a 10</span></p>}
           <Pirulito
             rotulo={rotulo} ordenar={false} destaques={1} maximo={10} formatar={(v) => fmt1(v) + " de 10"}
             referencia={{ valor: g.media, rotulo: "Nota geral" }}

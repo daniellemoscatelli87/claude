@@ -7,6 +7,7 @@
    (opcional) e convite para receber novidades (avisos só com autorização). O envio usa um identificador gerado
    aqui, então atualizar a página ou tocar de novo no botão não duplica a participação. */
 import 'virtual:cores-ds.css'; // cores do DS Dani Moscatelli (D-064)
+import 'virtual:pecas-ds.css'; // peças do DS em CSS puro (a etiqueta com marcador do topo, 29/11/2026)
 import './pesquisa-moda.css';
 import Q from '../supabase/functions/pesquisa/questionario.json';
 

@@ -322,8 +322,8 @@ window.addEventListener('message', (e) => { if (e.origin === location.origin && 
       const borda = el('span', 'rx-gal-borda'); borda.setAttribute('aria-hidden', 'true'); li.appendChild(borda);
     }
     // tags: as aprovadas na prévia (sugeridas pela IA); sem elas, áreas e segmentos do cadastro (no máximo 2 linhas, pelo CSS)
-    const tags = el('ul', 'rx-gal-areas'); tags.setAttribute('aria-label', 'Áreas de atuação e segmentos');
-    [...new Set((p.tags?.length ? p.tags : [...(p.areas || []), ...(p.segmentos || [])]).map(limpa).filter(Boolean))].forEach((a) => tags.appendChild(el('li', undefined, a)));
+    const tags = el('ul', 'ds-grupo-etiquetas-tema rx-gal-areas'); tags.setAttribute('aria-label', 'Áreas de atuação e segmentos');
+    [...new Set((p.tags?.length ? p.tags : [...(p.areas || []), ...(p.segmentos || [])]).map(limpa).filter(Boolean))].forEach((a) => tags.appendChild(el('li', 'ds-etiqueta-tema', a)));
     const nivel = p.tempo ? tempoCarreira(p.tempo) : ''; const tempo = el('p', 'rx-gal-tempo', nivel); tempo.hidden = !nivel;
     li.append(topo, el('h3', undefined, p.nome), el('p', 'rx-gal-esp', limpa(p.cargo || '')), tempo, tags);
     return li;
@@ -835,7 +835,7 @@ document.querySelectorAll<HTMLElement>('.rx-pilares .rx-pilar').forEach((li, i, 
     janela.setAttribute('aria-modal', 'true');
     janela.setAttribute('aria-label', 'Simulação do Match de parceiros');
     janela.hidden = true;
-    janela.innerHTML = '<div class="rx-mt-jcab"><strong>Simulação</strong><button type="button" class="rx-mt-jfechar" aria-label="Fechar simulação"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>';
+    janela.innerHTML = '<div class="rx-mt-jcab"><strong>Simulação</strong><button type="button" class="rx-mt-jfechar" aria-label="Fechar simulação" data-ds-dica="Fechar" data-ds-dica-lado="esquerda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>';
     document.body.appendChild(janela);
     const fecharBtn = janela.querySelector<HTMLButtonElement>('.rx-mt-jfechar')!;
     const fechar = () => {

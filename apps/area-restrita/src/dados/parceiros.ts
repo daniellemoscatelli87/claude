@@ -1,5 +1,6 @@
 // Parceiros: as mesmas regras, textos e consultas de public/admin/parceiros/index.html (A7), sem interface.
 // O formulário (seções, perguntas e opções) vem de form-parceiros.json, gerado de public/admin/form-parceiros.js.
+import { CalendarClock, CircleAlert, Loader, Send, type LucideIcon } from "lucide-react";
 import FORM from "./form-parceiros.json";
 import { plural } from "@/lib/formatar";
 
@@ -130,7 +131,7 @@ export function kpis(rows: Parceiro[], totalGeral: number): Kpi[] {
     tempo
       ? { chave: "tempo", valor: tempo[1], total: t, rotulo: "Têm " + tempoTxt + " de carreira", apoio: pct(tempo[1], t) + "% dos parceiros, na principal especialidade" }
       : { chave: "tempo", valor: null, rotulo: "Tempo de carreira", apoio: "Sem dados" },
-    { chave: "galeria", valor: vis, rotulo: vis === 1 ? "Perfil visível na galeria" : "Perfis visíveis na galeria", apoio: vis >= 3 ? "Galeria no ar no site" : "A galeria aparece no site a partir de 3" },
+    { chave: "galeria", valor: vis, rotulo: vis === 1 ? "Perfil visível na galeria" : "Perfis visíveis na galeria", apoio: vis >= 3 ? "Galeria online no site" : "A galeria aparece no site a partir de 3" },
   ];
 }
 
@@ -187,8 +188,9 @@ export function paraQuem(a: Agendamento, todos: Parceiro[], max = 3) {
   const nomes = (a.destinatarios || []).map((id) => todos.find((r) => r.id === id)?.nome || "Parceiro excluído");
   return (nomes.length === 1 ? "1 pessoa: " : nomes.length + " pessoas: ") + juntaNomes(nomes, max);
 }
-export const SITUACAO_DO_AGENDAMENTO: Record<string, { rotulo: string; tom: "aviso" | "sucesso" | "erro" }> = {
-  agendado: { rotulo: "Agendado", tom: "aviso" }, enviando: { rotulo: "Enviando", tom: "aviso" }, enviado: { rotulo: "Enviado", tom: "sucesso" }, falhou: { rotulo: "Não enviado", tom: "erro" },
+/** Situação de um envio agendado: tom e ícone da tabela de estados do DS (29/11/2026). */
+export const SITUACAO_DO_AGENDAMENTO: Record<string, { rotulo: string; tom: "aviso" | "sucesso" | "erro"; icone: LucideIcon }> = {
+  agendado: { rotulo: "Agendado", tom: "aviso", icone: CalendarClock }, enviando: { rotulo: "Enviando", tom: "aviso", icone: Loader }, enviado: { rotulo: "Enviado", tom: "sucesso", icone: Send }, falhou: { rotulo: "Não enviado", tom: "erro", icone: CircleAlert },
 };
 export function detalheDoAgendamento(a: Agendamento): string[] {
   const l: string[] = [];
