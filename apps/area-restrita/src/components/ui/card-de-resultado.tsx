@@ -18,7 +18,7 @@ import { useIsMobile } from "./use-mobile";
  * distribuição com uma resposta que se destaca, sempre na mesma ordem:
  *   1. cabeçalho: rótulo pequeno ("Pergunta 6"), o título (a pergunta) e a linha de contexto ("48 responderam");
  *   2. o resumo (ResumoDeResultado): o número em destaque num CardIndicador, com o que ele mede em cima ("Resposta mais
- *      escolhida") e a resposta embaixo ("Preços mais atrativos");
+ *      escolhida") e a resposta embaixo ("Preços mais atrativos"), com o ícone informativo (colorido na base cinza);
  *   3. o gráfico: barras (BarrasOrdenadas, a 1ª na cor da marca e as outras em cinza, valor escrito no fim) ou outro
  *      gráfico do DS em children;
  *   4. notas, um conteúdo extra (por exemplo, o que escreveram em "outro") e "Ver números" (a tabela, recolhida).
@@ -42,20 +42,26 @@ export type ResumoDeResultadoProps = {
   formatar?: (n: number) => string;
   /** A resposta que o número descreve ("Preços mais atrativos"), em destaque embaixo do número. */
   apoio?: React.ReactNode;
-  /** Ícone Lucide que identifica o tipo de informação (padrão: Trophy), na base cinza do CardIndicador. */
+  /**
+   * Ícone Lucide que identifica o tipo de informação (padrão: Trophy). Regra dos três estados da dona do produto
+   * (28/11/2026): o resumo informa e não se toca, então o ícone é colorido (--primary-text) na base cinza clara (--muted).
+   */
   icone?: React.ReactNode;
   className?: string;
 };
 
 /**
  * Resumo de resultado: o CardIndicador do DS com o recheio do "resumo" (rótulo do que se mede, o número grande e a
- * resposta). Existe como peça própria só para fixar esse uso (rótulo, ícone de troféu e percentual por padrão, resposta
- * em destaque) e para ser usado também fora do CardDeResultado (num painel, ao lado de outros indicadores).
+ * resposta). Existe como peça própria só para fixar esse uso (rótulo, ícone de troféu colorido na base cinza, percentual
+ * por padrão, resposta em destaque) e para ser usado também fora do CardDeResultado (num painel, ao lado de outros indicadores).
  */
 export function ResumoDeResultado({ rotulo = "Resposta mais escolhida", valor, formato = "percentual", formatar, apoio, icone, className }: ResumoDeResultadoProps) {
+  const base = React.isValidElement<{ className?: string }>(icone) ? icone : <Trophy />;
+  // Ícone informativo: colorido na base cinza (a base cinza vem do CardIndicador; a cor vai no próprio ícone).
+  const informativo = React.cloneElement(base, { className: cn(base.props.className, "text-[var(--primary-text,var(--primary))]"), "data-icone-informativo": "" } as { className?: string });
   return (
     <CardIndicador
-      icone={icone ?? <Trophy />}
+      icone={informativo}
       rotulo={rotulo}
       valor={valor}
       formato={formato}

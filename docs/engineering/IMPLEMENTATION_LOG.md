@@ -6,10 +6,10 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
-## 2026-11-30 · Resultado das pesquisas no Card de resultado do DS, DS 1d18217 (D-067)
+## 2026-11-30 · Resultado das pesquisas no Card de resultado do DS, DS 1cb34cc (D-067)
 
-- **Status:** feito e testado localmente; branch `claude/inteligencia-card-resultado` (a partir de `claude/site-admin-ds`); não publicado. O DS `1d18217` está na branch `claude/card-de-resultado` do DS, ainda não publicada.
-- **Sincronização:** `scripts/sincronizar-design-system.sh` com o DS `1d18217`: entra `card-de-resultado.tsx` em `apps/area-restrita` e `apps/site`; as cópias do EI ficaram como estavam (a sincronização as atualizaria, e foram devolvidas: o EI está fora deste trabalho).
+- **Status:** feito e testado localmente; branch `claude/inteligencia-card-resultado` (a partir de `claude/site-admin-ds`); não publicado. O DS `1cb34cc` está na branch `claude/card-de-resultado` do DS, ainda não publicada.
+- **Sincronização:** `scripts/sincronizar-design-system.sh` com o DS `1cb34cc` (ícone do resumo colorido na base cinza, regra dos três estados): entra `card-de-resultado.tsx` em `apps/area-restrita` e `apps/site`; as cópias do EI ficaram como estavam (a sincronização as atualizaria, e foram devolvidas: o EI está fora deste trabalho).
 - **Área restrita:** `src/dados/pesquisas-resultados.ts` (campo `resumo` com rótulo, número, resposta e ícone, dos mesmos cálculos da `leitura`); `src/telas/pesquisas/Resultados.tsx` (`CardDaPergunta` com o `CardDeResultado` do DS; sai o `Alert` "Resumo"); `src/telas/pesquisas/Graficos.tsx` (sai o `VerNumeros` local, que agora é do DS; `semNumero` e `destaque` no gráfico); `tests/navegador/parceiros-pesquisas.cjs` (confere o grupo "Resumo" e a ausência do aviso antigo; no celular, confere o gráfico e o "Ver números" no lugar do texto da nota geral, que saiu de cima do gráfico).
 - **Testes executados:** `apps/area-restrita` typecheck sem erro, `npm test` 49/49, conformidade em zero, build; `apps/site` typecheck, `npm test` 67/67, conformidade em zero. Suítes de navegador (dist local montado com `montar-saida.mjs` e `public/`): início 92/0, páginas 205/0, parceiros-pesquisas 254/0 (base `claude/site-admin-ds`: 92/0, 205/0, 250/0; as 4 a mais são as conferências novas).
 
