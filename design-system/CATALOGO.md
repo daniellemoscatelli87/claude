@@ -213,7 +213,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Componentes:**
   - `IconeWhatsApp` (props: `className`): O ícone do WhatsApp (o mesmo do LinkDeRedeSocial).
   - `BotaoWhatsApp` (props: `numero`, `mensagem`, `rotulo`, `titulo`, `fixo`, `className`)
-  - `AvisoDoWhatsApp` (props: `titulo`, `texto`, `destino`, `rotuloFechar`, `href`, `numero`, `mensagem`, `icone`, `onAcao`, `onFechar`, `fixo`, `compacto`, `lembrarFechado`, `chaveDaSessao`, `animar`, `className`): Aviso ao lado do botão do WhatsApp: balão branco do padrão de balões (fundo --popover, borda fina --border-strong, cantos --radius, sombra --shadow-md e a seta com a mesma borda), à esquerda do botão, centralizado na altura dele.
+  - `AvisoDoWhatsApp` (props: `titulo`, `texto`, `destino`, `rotuloFechar`, `href`, `numero`, `mensagem`, `icone`, `onAcao`, `onFechar`, `fixo`, `compacto`, `lembrarFechado`, `chaveDaSessao`, `animar`, `className`): Aviso ao lado do botão do WhatsApp. A partir de 640 px: balão branco do padrão de balões (fundo --popover, borda fina --border-strong, cantos --radius, sombra --shadow-md e a seta com a mesma borda), à esquerda do botão, centralizado na …
 - **Funções e constantes:** `VERDE_WHATSAPP`, `linkWhatsApp`, `CHAVE_DO_AVISO_DO_WHATSAPP`, `htmlDoBotaoWhatsApp`, `htmlDoAvisoDoWhatsApp`
 - **Onde ver:** Seções do site › Botão do WhatsApp (`secoes-site#secoes-botao-whatsapp`) · Padrões do site › Elementos flutuantes (`site#site-flutuantes`)
 

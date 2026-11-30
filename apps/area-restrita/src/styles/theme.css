@@ -1819,13 +1819,13 @@
        </a>
        <button type="button" class="ds-aviso-whatsapp__fechar" aria-label="Fechar aviso"><svg…/></button>
      </div>
-     O desenho dos balões do DS (Tooltip informacional): fundo --popover, borda de 1 px --border-strong, cantos --radius
-     (12 px), sombra --shadow-md e a seta com a mesma borda fina. Sempre à esquerda do botão, centralizado na altura dele,
-     com a seta apontando para o botão e 12 px entre os dois; largura do conteúdo, até 320 px e nunca além da tela (no
-     celular, a largura que sobra à esquerda do botão, com 20 px da borda). Até 639 px, ícone de 32 px e textos de 14 e
-     12 px. Camada 44 (abaixo do botão, 45). O X tem 32 px de desenho e 44 px de toque. Entra 0,6 s depois de a página
-     abrir, deslizando a partir do botão, e balança 3 vezes em direção a ele; parado com "menos movimento" ou --parado.
-     O nome do link começa pelo texto visível (regra 2.5.3 da WCAG); o destino vai no .ds-so-leitor.
+     A partir de 640 px, o desenho dos balões do DS (Tooltip informacional): fundo --popover, borda de 1 px
+     --border-strong, cantos --radius (12 px), sombra --shadow-md e a seta com a mesma borda fina. À esquerda do botão,
+     centralizado na altura dele, com a seta apontando para o botão e 12 px entre os dois; largura do conteúdo, até 320 px
+     e nunca além da tela. Até 639 px, o aviso de sempre do site (ver o bloco "Celular" abaixo). Camada 44 (abaixo do
+     botão, 45). O X tem 32 px de desenho e 44 px de toque. Entra 0,6 s depois de a página
+     abrir, deslizando a partir do botão, e balança 3 vezes em direção a ele (no celular, para baixo); parado com "menos
+     movimento" ou --parado. O nome do link começa pelo texto visível (regra 2.5.3 da WCAG); o destino vai no .ds-so-leitor.
      Fechar: atributo hidden (no HTML puro, o script da página põe o hidden e guarda na sessão). */
   .ds-aviso-whatsapp {
     position: fixed;
@@ -1935,25 +1935,82 @@
       max-width: min(20rem, calc(100% - var(--space-6) - var(--space-6) - 56px - var(--space-3)));
     }
   }
-  /* Celular (até 639 px) e --compacto (o tamanho do celular em qualquer largura, para demonstrações) */
+  /* Celular (até 639 px) e --compacto: o aviso de sempre do site, como estava no ar (decisão da dona do
+     produto, 30/11/2026: "No desktop aprovado a mudança, no mobile deixar como está hj com 390px"). Ocupa a largura à
+     esquerda do botão (da margem de 20 px até 12 px antes do botão), embaixo, na altura do
+     botão; cantos de 16 px, borda --border, sombra --shadow-xl, ícone de 32 px na cor --primary, título de 13 px, texto
+     de 12 px, respiros de 10 px e a seta de 14 px de cantos arredondados; balança para baixo. Os 13 px e os 10 px não são
+     tokens: são os valores do site, mantidos de propósito por essa decisão. */
   @media (max-width: 639px) {
-    .ds-aviso-whatsapp__acao { gap: var(--space-2); padding: var(--space-2) 0 var(--space-2) var(--space-3); }
-    .ds-aviso-whatsapp__icone { width: 32px; height: 32px; }
-    .ds-aviso-whatsapp__titulo { font-size: var(--text-body-sm, 0.875rem); line-height: 1.43; }
-    .ds-aviso-whatsapp__texto { margin-top: 0; font-size: var(--text-label, 0.75rem); line-height: 1.33; }
-    .ds-aviso-whatsapp__fechar { margin: var(--space-1) var(--space-1) 0 var(--space-1); }
+    .ds-aviso-whatsapp {
+      left: calc(var(--space-5) + env(safe-area-inset-left, 0px));
+      right: calc(var(--space-5) + 56px + var(--space-3) + env(safe-area-inset-right, 0px));
+      bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+      width: auto;
+      max-width: none;
+      min-height: 56px;
+      translate: none;
+      transform-origin: center;
+      border-color: var(--border);
+      border-radius: calc(var(--radius) + 4px);
+      box-shadow: var(--shadow-xl);
+      animation: ds-aviso-whatsapp-entra-celular var(--duration-slow) var(--ease-out) var(--duration-xslow) both, ds-aviso-whatsapp-balanca-celular 2.6s var(--ease-in-out) 1.2s 3;
+    }
+    .ds-aviso-whatsapp::after {
+      top: calc(50% - 7px);
+      right: -8px;
+      width: 14px;
+      height: 14px;
+      translate: none;
+      rotate: 135deg;
+      border-top: 1px solid var(--border);
+      border-right: 0;
+      border-left: 1px solid var(--border);
+      border-radius: 3px;
+    }
+    .ds-aviso-whatsapp .ds-aviso-whatsapp__acao { gap: 10px; padding: 10px 0 10px var(--space-3); border-radius: calc(var(--radius) + 4px); }
+    .ds-aviso-whatsapp .ds-aviso-whatsapp__icone { width: 32px; height: 32px; color: var(--primary); }
+    .ds-aviso-whatsapp .ds-aviso-whatsapp__titulo { font-size: 13px; line-height: 1.375; }
+    .ds-aviso-whatsapp .ds-aviso-whatsapp__texto { margin-top: 2px; font-size: var(--text-label, 0.75rem); line-height: 1.625; }
+    .ds-aviso-whatsapp .ds-aviso-whatsapp__fechar { margin: var(--space-2) var(--space-2) 0 0; }
   }
-  .ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__acao { gap: var(--space-2); padding: var(--space-2) 0 var(--space-2) var(--space-3); }
-  .ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__icone { width: 32px; height: 32px; }
-  .ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__titulo { font-size: var(--text-body-sm, 0.875rem); line-height: 1.43; }
-  .ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__texto { margin-top: 0; font-size: var(--text-label, 0.75rem); line-height: 1.33; }
-  .ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__fechar { margin: var(--space-1) var(--space-1) 0 var(--space-1); }
-  .ds-aviso-whatsapp--compacto.ds-aviso-whatsapp--na-caixa {
-    right: calc(var(--space-5) + 56px + var(--space-3));
-    bottom: calc(var(--space-5) + 28px);
-    max-width: min(20rem, calc(100% - var(--space-5) - var(--space-5) - 56px - var(--space-3)));
+  /* --compacto: o desenho do celular em qualquer largura (demonstrações) */
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto {
+    left: calc(var(--space-5) + env(safe-area-inset-left, 0px));
+    right: calc(var(--space-5) + 56px + var(--space-3) + env(safe-area-inset-right, 0px));
+    bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-width: none;
+    min-height: 56px;
+    translate: none;
+    transform-origin: center;
+    border-color: var(--border);
+    border-radius: calc(var(--radius) + 4px);
+    box-shadow: var(--shadow-xl);
+    animation: ds-aviso-whatsapp-entra-celular var(--duration-slow) var(--ease-out) var(--duration-xslow) both, ds-aviso-whatsapp-balanca-celular 2.6s var(--ease-in-out) 1.2s 3;
   }
-  .ds-aviso-whatsapp--parado { animation: none; }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto::after {
+    top: calc(50% - 7px);
+    right: -8px;
+    width: 14px;
+    height: 14px;
+    translate: none;
+    rotate: 135deg;
+    border-top: 1px solid var(--border);
+    border-right: 0;
+    border-left: 1px solid var(--border);
+    border-radius: 3px;
+  }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__acao { gap: 10px; padding: 10px 0 10px var(--space-3); border-radius: calc(var(--radius) + 4px); }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__icone { width: 32px; height: 32px; color: var(--primary); }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__titulo { font-size: 13px; line-height: 1.375; }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__texto { margin-top: 2px; font-size: var(--text-label, 0.75rem); line-height: 1.625; }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__fechar { margin: var(--space-2) var(--space-2) 0 0; }
+  .ds-aviso-whatsapp--na-caixa.ds-aviso-whatsapp--compacto { left: var(--space-5); right: calc(var(--space-5) + 56px + var(--space-3)); bottom: var(--space-5); }
+  @media (max-width: 639px) {
+    .ds-aviso-whatsapp.ds-aviso-whatsapp--na-caixa { left: var(--space-5); right: calc(var(--space-5) + 56px + var(--space-3)); bottom: var(--space-5); }
+  }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--parado { animation: none; }
   @keyframes ds-aviso-whatsapp-entra {
     from { opacity: 0; transform: translateX(8px) scale(0.97); }
     to { opacity: 1; transform: none; }
@@ -1962,8 +2019,16 @@
     0%, 100% { transform: translateX(0); }
     50% { transform: translateX(4px); }
   }
+  @keyframes ds-aviso-whatsapp-entra-celular {
+    from { opacity: 0; transform: translateY(8px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes ds-aviso-whatsapp-balanca-celular {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .ds-aviso-whatsapp { animation: none; }
+    .ds-aviso-whatsapp, .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto { animation: none; }
     .ds-aviso-whatsapp__icone, .ds-aviso-whatsapp__fechar { transition: none; }
     .ds-aviso-whatsapp__acao:hover .ds-aviso-whatsapp__icone { scale: none; }
   }

@@ -119,7 +119,7 @@ export type AvisoDoWhatsAppProps = {
   onFechar?: () => void;
   /** true (padrão): fixo na página, ao lado do BotaoWhatsApp fixo. false: dentro de uma caixa (demonstrações). */
   fixo?: boolean;
-  /** Tamanho do celular em qualquer largura (demonstração do celular dentro de uma caixa larga). */
+  /** O desenho do celular (o aviso de sempre do site, até 639 px) em qualquer largura: demonstração do celular numa caixa larga. */
   compacto?: boolean;
   /** Guarda o fechamento na sessão (sessionStorage). Desligue em demonstrações. */
   lembrarFechado?: boolean;
@@ -130,8 +130,10 @@ export type AvisoDoWhatsAppProps = {
 };
 
 /**
- * Aviso ao lado do botão do WhatsApp: balão branco do padrão de balões (fundo --popover, borda fina --border-strong,
- * cantos --radius, sombra --shadow-md e a seta com a mesma borda), à esquerda do botão, centralizado na altura dele.
+ * Aviso ao lado do botão do WhatsApp. A partir de 640 px: balão branco do padrão de balões (fundo --popover, borda fina
+ * --border-strong, cantos --radius, sombra --shadow-md e a seta com a mesma borda), à esquerda do botão, centralizado
+ * na altura dele. Até 639 px: o aviso de sempre do site, da margem esquerda até o botão (decisão da dona do produto,
+ * 30/11/2026: "No desktop aprovado a mudança, no mobile deixar como está hj com 390px").
  * O balão todo abre a conversa; o X fecha. Fechado, não volta na mesma sessão; também some quando a pessoa clica nele.
  * Use junto de um BotaoWhatsApp com os mesmos `fixo` e o mesmo canto; um aviso por página.
  */

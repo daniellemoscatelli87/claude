@@ -10,7 +10,7 @@ import { AvisoDoWhatsApp } from "./botao-whatsapp";
  * produto, 30/11/2026: "Pode atualizar para o modelo do tooltip do DS e fazer ele abrir do lado esquerdo pra não ficar
  * acima dos ícones de redes sociais." O aviso agora é o balão do padrão de balões, sempre à esquerda do botão do
  * WhatsApp. Este atalho monta o AvisoDoWhatsApp com os textos do site; `posicao` deixou de existir ("ao-lado" vira
- * `compacto`, o tamanho do celular; "acima" e "auto" abrem à esquerda, como o resto).
+ * `compacto`, o desenho do celular; "acima" e "auto" abrem à esquerda, como o resto).
  */
 
 export type AvisoProjetoProps = {
