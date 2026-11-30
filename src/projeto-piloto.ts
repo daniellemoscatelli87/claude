@@ -1,5 +1,6 @@
 import './projeto-piloto.css';
 import './compartilhado/menu';
+import { ligarLuzDoCursor } from '../apps/site/src/components/ui/ligar-luz-do-cursor';
 
 /* Mesmo projeto Supabase e mesma chave publicável já usados no formulário de contato da página inicial.
    A tabela parceiro_piloto só aceita inserção pelo site (RLS); a leitura é restrita ao admin. */
@@ -234,18 +235,16 @@ form.addEventListener('change', (e) => {
 
 
 
-/* ---------- Escopo: luz que segue o cursor e ordem da cascata ---------- */
+/* ---------- Escopo: card com luz do DS (luz que segue o cursor) e ordem da cascata ----------
+   A luz e o desenho dos cards vêm do design system (.ds-card-frente / .ds-com-luz, virtual:pecas-ds.css); o script da
+   luz é o ligarLuzDoCursor do DS (só com mouse e sem "menos movimento"). Aqui só a ordem da entrada em cascata. */
 (() => {
-  const cards = Array.from(document.querySelectorAll<HTMLElement>('.card-frente'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#atuacao .ds-card-frente'));
   cards.forEach((card, i) => {
     card.style.setProperty('--i', String(i));
-    card.querySelectorAll<HTMLElement>('.tag-frente').forEach((t, j) => t.style.setProperty('--t', String(j)));
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
+    card.querySelectorAll<HTMLElement>('.ds-etiqueta-tema').forEach((t, j) => t.style.setProperty('--ds-tema-i', String(j)));
   });
+  ligarLuzDoCursor(document.getElementById('atuacao') ?? document);
 })();
 
 /* ---------- Botão flutuante "Cadastrar empresa" ---------- */

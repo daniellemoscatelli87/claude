@@ -127,34 +127,15 @@ html { scroll-padding-top: var(--altura-cabecalho, 96px); }
 .cabecalho-sobre-hero .site-header:not(.is-scrolled) nav[aria-label="Principal"] a:hover { color: var(--crimson-100); }
 .cabecalho-sobre-hero .site-header:not(.is-scrolled) #menu-botao { color: var(--primary-foreground); }
 .cabecalho-sobre-hero .site-header:not(.is-scrolled) #menu-botao:hover { background: color-mix(in srgb, var(--card) 15%, transparent); }
-
-
-
-
-/* ---------- Escopo de atuação: mais vida (Motion do design system) ---------- */
-/* Luz que segue o cursor dentro do card */
-.frente-luz { opacity: 0; transition: opacity .3s ease; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--primary) 8%, transparent), transparent 70%); }
-.card-frente:hover .frente-luz { opacity: 1; }
-/* Barra vermelha que cresce no topo */
-.frente-barra { width: 0; transition: width .5s cubic-bezier(0.16, 1, 0.3, 1); }
-.card-frente:hover .frente-barra { width: 100%; }
-/* Número grande decorativo desliza levemente */
-.frente-num { transition: color .3s ease, transform .5s cubic-bezier(0.16, 1, 0.3, 1); }
-.card-frente:hover .frente-num { transform: translateY(4px) scale(1.06); }
-/* Ícone: pequeno balanço no hover (Back easing) */
-@keyframes frente-balanco { 0% { transform: rotate(0) scale(1); } 30% { transform: rotate(-8deg) scale(1.12); } 60% { transform: rotate(5deg) scale(1.1); } 100% { transform: rotate(0) scale(1.08); } }
-.card-frente:hover .frente-icone { animation: frente-balanco .6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-/* Entrada: ícone "salta" e tags aparecem em cascata depois do card */
-@keyframes frente-pop { from { opacity: 0; transform: scale(.6) rotate(-10deg); } to { opacity: 1; transform: none; } }
-@keyframes tag-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.anima-pronto .rv-grupo:not(.visivel) .frente-icone, .anima-pronto .rv-grupo:not(.visivel) .tag-frente { opacity: 0; }
-.anima-pronto .rv-grupo.visivel .frente-icone { animation: frente-pop .55s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(var(--i, 0) * .07s + .2s); }
-.anima-pronto .rv-grupo.visivel .tag-frente { animation: tag-entra .45s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i, 0) * .07s + .35s + var(--t, 0) * .06s); }
-.anima-pronto .rv-grupo.visivel .card-frente:hover .frente-icone { animation: frente-balanco .6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-@media (prefers-reduced-motion: reduce) {
-  .frente-luz, .frente-barra, .frente-num { transition: none; }
-  .card-frente:hover .frente-icone, .anima-pronto .rv-grupo .frente-icone, .anima-pronto .rv-grupo .tag-frente { animation: none !important; opacity: 1 !important; }
-}
+/* ---------- Escopo de atuação: card com luz do design system (30/11/2026, opção A da dona do produto) ----------
+   O desenho dos cards, a luz suave que segue o cursor e o hover vêm do DS (.ds-card-frente, .ds-com-luz e
+   .ds-grade-frentes, bloco @ds-css-puro:card-com-luz via virtual:pecas-ds.css; a luz é ligada por ligarLuzDoCursor em
+   projeto-piloto.ts). Aqui só a entrada em cascata desta página: o ícone "salta" e as etiquetas entram depois do card,
+   com os movimentos do DS. Com "menos movimento", o DS desliga tudo. */
+.anima-pronto .rv-grupo:not(.visivel) .ds-card-frente__icone, .anima-pronto .rv-grupo:not(.visivel) .ds-card-frente .ds-etiqueta-tema { opacity: 0; }
+.anima-pronto .rv-grupo.visivel .ds-card-frente__icone { animation: ds-card-frente-surge .55s var(--ease-back) both; animation-delay: calc(var(--i, 0) * .03s + .1s); }
+.anima-pronto .rv-grupo.visivel .ds-card-frente .ds-etiqueta-tema { animation: ds-card-frente-tema .45s var(--ease-snappy) both; animation-delay: calc(var(--i, 0) * .03s + .2s + var(--ds-tema-i, 0) * .04s); }
+@media (hover: hover) and (pointer: fine) { .anima-pronto .rv-grupo.visivel .ds-card-frente:hover .ds-card-frente__icone { animation: ds-card-frente-balanco .6s var(--ease-back) both; } }
 
 /* ---------- Passagem entre as seções ----------
    Fundos alternados (branco, G-50, grafite, branco, G-50) para nunca repetir a cor em seções seguidas; onde o fundo fica escuro (Como funciona e rodapé), a borda é uma curva suave. */
@@ -176,21 +157,6 @@ html { scroll-padding-top: var(--altura-cabecalho, 96px); }
 .secao-escura .rv-cabecalho .text-coral-600 { color: var(--crimson-300); }
 .secao-escura .rv-cabecalho > p:last-child { color: var(--graphite-300); }
 .secao-escura > .relative > p.rv { color: var(--muted-foreground); }
-/* Cards em vidro (GlassCard do DS, tom claro no tema escuro, intensidade leve):
-   branco 8%, borda branca 15%, desfoque xl com saturação, filete de luz no topo e sombra suave. */
-.secao-escura .card-frente { background: color-mix(in srgb, var(--card) 8%, transparent); border-color: color-mix(in srgb, var(--card) 15%, transparent); -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%); box-shadow: 0 8px 32px color-mix(in srgb, var(--graphite-950) 8%, transparent); isolation: isolate; }
-.secao-escura .card-frente::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(to right, transparent, color-mix(in srgb, var(--card) 30%, transparent), transparent); pointer-events: none; }
-.secao-escura .card-frente:hover { border-color: color-mix(in srgb, var(--card) 22%, transparent); box-shadow: 0 16px 40px color-mix(in srgb, var(--graphite-950) 16%, transparent); }
-@media (prefers-reduced-transparency: reduce) { .secao-escura .card-frente { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--graphite-800); } }
-.secao-escura .card-frente h3 { color: var(--secondary); }
-.secao-escura .card-frente h3 + p { color: var(--crimson-300); }
-.secao-escura .card-frente h3 + p + p { color: var(--graphite-300); }
-.secao-escura .card-frente .frente-temas { border-color: color-mix(in srgb, var(--card) 7%, transparent); }
-.secao-escura .card-frente .frente-icone { background: color-mix(in srgb, var(--primary) 15%, transparent); border-color: transparent; color: var(--primary); }
-.secao-escura .card-frente:hover .frente-icone { background: color-mix(in srgb, var(--card) 8%, transparent); border-color: color-mix(in srgb, var(--card) 15%, transparent); color: var(--primary-foreground); box-shadow: none; }
-.secao-escura .card-frente .frente-num { color: color-mix(in srgb, var(--primary-foreground) 4%, transparent); }
-.secao-escura .card-frente:hover .frente-num { color: color-mix(in srgb, var(--primary) 15%, transparent); }
-.secao-escura .frente-luz { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--primary-muted), transparent 70%); }
 
 /* ---------- Tipografia e contraste (escala do design system + WCAG AA) ----------
    Escala DS: H1 2.5rem/700, H2 2rem/700, H3 1.5rem/600, H4 1.25rem/600, Subtítulo 1.125rem/500,
@@ -201,7 +167,7 @@ html { scroll-padding-top: var(--altura-cabecalho, 96px); }
 main section h2 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
 @media (min-width: 640px) { #hero-titulo { font-size: 2.5rem; } main section h2 { font-size: 2rem; } }
 .lado-troca h3 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
-.card-frente h3, .cf-cartao h3, #como-funciona .rv h3 { font-size: 1.25rem; font-weight: 600; }
+.cf-cartao h3, #como-funciona .rv h3 { font-size: 1.25rem; font-weight: 600; }
 .accordion-header { font-size: 1.125rem; font-weight: 600; }
 .rv-cabecalho > p.text-coral-600 { font-size: 1.125rem; font-weight: 500; }
 .lado-troca + .lado-troca p.text-slate-500 { color: var(--graphite-500); }
@@ -219,22 +185,9 @@ main a.bg-coral-600:hover, main button.bg-coral-600:hover { background-color: va
 
 /* Fundo escuro: vermelho claro (crimson-300) para texto pequeno e cinzas do tema escuro */
 .secao-escura .rv-cabecalho > p.text-coral-600 { color: var(--crimson-300); }
-.secao-escura .card-frente h3 + p { color: var(--crimson-300); }
 .secao-escura > .relative > p.rv { color: var(--graphite-300); }
-/* Números dos cards: decorativos, mas legíveis (≥ 3:1 para texto grande) */
-.secao-escura .card-frente .frente-num { color: var(--muted-foreground); font-weight: 700; font-size: 48px; }
-.secao-escura .card-frente:hover .frente-num { color: var(--primary); }
 /* Títulos grandes (≥ 24px) podem manter o vermelho primário: 3:1 basta para texto grande */
 main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: var(--primary); }
-/* Cards de vidro: ícone branco em repouso (vermelho só no hover); as tags são a etiqueta de tema do DS, no tema escuro (29/11/2026) */
-.secao-escura .card-frente .frente-icone { background: color-mix(in srgb, var(--card) 8%, transparent); border-color: color-mix(in srgb, var(--card) 15%, transparent); color: var(--primary-foreground); }
-/* Vidro mais transparente (acabamento "translúcido" do GlassCard no tema escuro): branco 4%, borda 12%, desfoque menor */
-.secao-escura .card-frente { background: color-mix(in srgb, var(--card) 4%, transparent); border-color: color-mix(in srgb, var(--card) 12%, transparent); -webkit-backdrop-filter: blur(10px) saturate(150%); backdrop-filter: blur(10px) saturate(150%); }
-/* Números dos cards de vidro: mesma cor da base do ícone (branco 8%); no hover continuam em crimson-300 */
-.secao-escura .card-frente .frente-num { color: color-mix(in srgb, var(--primary-foreground) 8%, transparent); }
-/* Ícones e tags dos cards aparecem quase juntos (cascata curta) */
-.anima-pronto .rv-grupo.visivel .frente-icone { animation-delay: calc(var(--i, 0) * .03s + .1s); }
-.anima-pronto .rv-grupo.visivel .tag-frente { animation-delay: calc(var(--i, 0) * .03s + .2s + var(--t, 0) * .04s); }
 
 
 /* Botão flutuante "Cadastrar minha empresa": ao lado do WhatsApp depois que o hero sai da tela; some no formulário */
@@ -313,7 +266,6 @@ main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: va
 /* Cards do Sobre: topo reto (sem cantos arredondados), base arredondada */
 #sobre-o-programa .lado-troca { border-radius: 0 0 16px 16px; }
 /* Escopo: sem numeração nos cards */
-.card-frente .frente-num { display: none; }
 
 /* ---------- Botão "subir": aparece ao chegar no rodapé, ao lado do WhatsApp ---------- */
 .botao-subir { right: 88px; bottom: 28px; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .3s ease, transform .4s cubic-bezier(0.16, 1, 0.3, 1), background-color .2s ease; }
@@ -372,13 +324,13 @@ main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: va
 #accordion-group .accordion-header, #accordion-group .accordion-header > span:first-child { transition: color .2s ease; }
 /* Escopo: tags numa linha só no computador (3 tags por card) */
 
-/* ---------- Shine Border do DS no hover (card do hero e cards do Escopo) ----------
+/* ---------- Shine Border do DS no hover (card do hero; os cards do Escopo usam a luz do DS desde 30/11/2026) ----------
    Mesma receita do componente do design system: borda de 1px com gradiente radial (primary, chart-2, primary)
    que percorre o contorno (keyframes "shine", 12s), máscara recortando só a borda, decorativa (sem eventos de ponteiro).
    Aparece só no hover; com movimento reduzido a borda aparece parada. */
 @keyframes ds-shine { 0% { background-position: 0 0; } 50% { background-position: 100% 100%; } 100% { background-position: 0 0; } }
-.hero-card, .card-frente { position: relative; }
-.hero-card::after, .card-frente::after {
+.hero-card { position: relative; }
+.hero-card::after {
   content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 1px; pointer-events: none;
   background-image: radial-gradient(transparent, transparent, var(--primary), var(--graphite-500), var(--primary), transparent, transparent);
   background-size: 300% 300%;
@@ -386,21 +338,13 @@ main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: va
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude;
   opacity: 0; transition: opacity .3s ease;
 }
-.secao-escura .card-frente::after { background-image: radial-gradient(transparent, transparent, var(--primary), var(--graphite-400), var(--primary), transparent, transparent); }
-.hero-card:hover::after, .card-frente:hover::after { opacity: 1; }
-@media (prefers-reduced-motion: no-preference) { .hero-card:hover::after, .card-frente:hover::after { animation: ds-shine 12s linear infinite; } }
-/* Escopo: sem a barra vermelha do topo no hover (a Shine Border já marca o hover) */
-.card-frente .frente-barra { display: none; }
+.hero-card:hover::after { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { .hero-card:hover::after { animation: ds-shine 12s linear infinite; } }
 /* Hero: Shine Border mais visível (2px, parâmetro borderWidth do componente do DS) */
 .hero-card::after { padding: 2px; }
 /* Hero: brilho mais concentrado e rápido, para aparecer no card grande sobre a foto */
 .hero-card::after { padding: 2px; background-image: radial-gradient(transparent, var(--primary), var(--primary), var(--primary), transparent); background-size: 250% 250%; }
 @media (prefers-reduced-motion: no-preference) { .hero-card:hover::after { animation-duration: 6s; } }
-/* Escopo: mesma Shine Border do hero (2px, brilho vermelho concentrado, 6s), em tons para fundo escuro */
-.secao-escura .card-frente::after { padding: 2px; background-image: radial-gradient(transparent, var(--primary), var(--primary), var(--primary), transparent); background-size: 250% 250%; }
-@media (prefers-reduced-motion: no-preference) { .card-frente:hover::after { animation-duration: 6s; } }
-/* Escopo: borda animada mais refinada, vermelho com grafite claro (receita do DS: primary, chart-2, primary), 1.5px */
-.secao-escura .card-frente::after { padding: 1.5px; background-image: radial-gradient(transparent, var(--primary), var(--graphite-200), var(--primary), transparent); }
 
 /* ---------- Guia: tipografia única dentro das respostas do accordion ----------
    Corpo: 13px/400 --muted-foreground (#627288). Ênfases (frases de abertura, "Não.", negritos): 13px/600 --foreground (#131A27).
@@ -444,16 +388,6 @@ main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: va
   #sobre-o-programa .citacao-equilibrio blockquote p { color: var(--secondary); }
   #sobre-o-programa .citacao-equilibrio blockquote p .text-coral-600 { color: var(--primary); }
   #sobre-o-programa .citacao-aspas { color: var(--primary); }
-}
-
-/* ---------- Celular: Escopo como carrossel (rolagem lateral com encaixe), sempre mostrando parte do próximo card ---------- */
-@media (max-width: 767px) {
-  .escopo-carrossel { display: flex; gap: 1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
-    margin-left: -1rem; margin-right: -1rem; padding: .25rem 1rem 1rem; scroll-padding-inline: 1rem; scrollbar-width: none; }
-  .escopo-carrossel::-webkit-scrollbar { display: none; }
-  .escopo-carrossel { align-items: stretch !important; }
-  .escopo-carrossel > .card-frente { flex: 0 0 84%; scroll-snap-align: start; height: auto !important; align-self: stretch !important; }
-  .escopo-carrossel:focus-visible { outline: none; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--crimson-300) 60%, transparent); border-radius: 1.5rem; }
 }
 /* Celular: "E depois do projeto-piloto?" centralizado e sem o botão (o botão flutuante já está sempre na tela) */
 @media (max-width: 767px) {
@@ -1488,6 +1422,5 @@ html body #accordion-group .accordion-item.active .accordion-chevron { transform
 
 /* ---------- Regra dos cards do DS (D-064): cards só com borda, sem sombra parada. A sombra do passar do mouse
    continua; quem não tinha borda ganha o contorno do DS (--border) por dentro, sem mudar o tamanho do card. ---------- */
-html body .card-frente:not(:hover),
 html body .convite-card:not(:hover),
 html body .depois-convite { box-shadow: none !important; }

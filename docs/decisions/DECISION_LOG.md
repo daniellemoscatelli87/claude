@@ -735,7 +735,7 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
 - **Origem:** conferência do site no ar depois da D-069: na primeira visita, a faixa de cookies cobria metade do aviso (a 1280 px). Pergunta à dona do produto ("Quer que o aviso só apareça depois que a pessoa responder sobre os cookies?"), resposta: "Sim" (30/11/2026).
 - **Decisão:** enquanto a pessoa não responde à faixa de cookies, o aviso fica escondido; ao tocar em Aceitar ou Recusar, ele aparece com a animação de entrada de sempre. Com a resposta já guardada no navegador, o aviso aparece direto, como antes. Fechado no X, continua sem voltar na sessão. `public/analytics.js` avisa a página (evento `dm-cookies-respondido`); `src/compartilhado/menu.ts` espera por ele.
 - **Trade-offs:** quem nunca responde à faixa não vê o aviso (o botão do WhatsApp continua à vista); sem armazenamento no navegador, a faixa aparece a cada visita e o aviso, depois de cada resposta.
-## D-071 · 30/11/2026 · Passos "Como funciona a parceria" com a ListaDePilares do DS: círculo só com contorno que acende quando a luz passa
+## D-072 · 30/11/2026 · Passos "Como funciona a parceria" com a ListaDePilares do DS: círculo só com contorno que acende quando a luz passa
 
 - **Origem:** decisões da dona do produto (30/11/2026): "no site ainda é diferente e eu quero que o modelo siga o do site que tem animação" (o componente `ListaDePilares` do DS passa a seguir os passos do Projeto Piloto, com a luz) e "Eu queria que o ícone ficasse dentro de um círculo que só tem contorno... aí quando a animação passa o círculo fica com fundo rosa, depois volta a ficar só o contorno". A `ListaDePilares` é exceção à regra do ícone com base (decisão do mesmo dia).
 - **Decisão:**
@@ -745,6 +745,19 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
   - animação: luz de 2,8 s e a 2ª ligação 1,1 s depois, como antes; o passo 1 acende quando a luz sai dele, o 2 e o 3 quando a luz chega; com "menos movimento", nada se move e os círculos ficam só com o contorno.
 - **Trade-offs:** a frase dos passos passa a quebrar a linha sem deixar uma palavra sozinha (`text-wrap: pretty`, do DS), o que muda uma quebra no celular ("o Studio." em vez de "Studio."). A prévia da Rede de Parceiros e a da pesquisa também usam a `ListaDePilares` e ganham o mesmo desenho; a página original da Rede de Parceiros (`rx-pilares`) não muda neste corte.
 - **Revisão (30/11/2026):** a dona do produto pediu: "Quero que a animação do círculo do ícone seja igual à animação do círculo menor, ou seja, ele acende por fora ao invés de ficar preenchido." O círculo do ícone deixa de se preencher com o rosa: quando a luz passa, ele pulsa por fora com o mesmo halo do nó (mesma animação e mesma cor, 12 px em volta do círculo de 64 px) e depois apaga; o miolo e o contorno não mudam. Mesmo ritmo de antes; "menos movimento" continua sem animação. Trade-off: o halo some aos poucos até o fim da volta, como o do nó, então fica visível por mais tempo que o fundo rosa de antes.
+
+## D-071 · 30/11/2026 · Card com luz (opção A) no DS e no Projeto Piloto
+
+- **Origem:** nos cards do "Escopo de atuação" do Projeto Piloto, a luz que segue o mouse usava `--primary-muted`, um rosa muito claro que, na seção escura, parecia branco e apagava o texto. A dona do produto viu três propostas e escolheu a A, "Luz vermelha suave": "Opção A.. torne padrão no DS esse modelo de card tanto para dark quanto light mode em ambos os DS... e atualize a página no site de Dani Moscatelli" (30/11/2026).
+- **Decisão:**
+  - DS (os dois, branch `claude/card-com-luz`: Dani Moscatelli `b8fe21f`, FindLook `25e1ea1`): o card de frente vira o card com luz (`CardDeFrente`, `GradeDeFrentes`), com a luz sozinha para qualquer card (`LuzDoCursor`, `useLuzDoCursor`) e o script para HTML puro (`ligarLuzDoCursor`); desenho só nas classes do bloco `@ds-css-puro:card-com-luz` do `theme.css` (`.ds-card-frente`, `.ds-com-luz`, `.ds-luz-cursor`, `.ds-grade-frentes`);
+  - luz: `--primary` a 22% no escuro (valor do modelo A) e a 8% no claro; contorno no hover `--primary-text` a 35% (no escuro do DM, rgba(232,128,128,.35), o valor do modelo); só com mouse (nada no toque); com "menos movimento", a luz fica parada e o card não sobe;
+  - no escuro, o subtítulo e o texto corrido do card ficam um pouco mais claros que o padrão do tema (mistura dos tokens), porque a luz de 22% sobre as manchas vermelhas da seção derrubava o texto corrido para 3,8:1; agora o pior ponto medido nos 6 cards é 5,3:1;
+  - página original: os 6 cards usam as classes do DS (mesmos textos, ordem, ícones e etiquetas); o CSS próprio dos cards e o script da luz saem; a luz é ligada por `ligarLuzDoCursor` (importado de `apps/site/src/components/ui/`); `vite.config.ts` leva o bloco novo em `virtual:pecas-ds.css`.
+- **Trade-offs:**
+  - a luz que dava a volta na borda (Shine Border) saiu dos cards: o modelo A troca essa borda pelo contorno que acende de leve;
+  - no celular, a grade do DS põe um card embaixo do outro (regra do DS de 27/11/2026, sem rolagem lateral), no lugar do carrossel da página;
+  - os números 01 a 06 e a barra do topo continuam sem aparecer, como hoje (no DS são opcionais).
 
 ## Decisões pendentes
 

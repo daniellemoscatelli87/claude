@@ -1,96 +1,54 @@
 "use client";
 
 import * as React from "react";
-import { ShineBorder } from "./shine-border";
+import { EtiquetaDeTema, GrupoDeEtiquetasDeTema, htmlDasEtiquetasDeTema } from "./etiqueta";
+import { LuzDoCursor, useLuzDoCursor } from "./luz-do-cursor";
 import { cn } from "./utils";
 
 /**
- * CardDeFrente e GradeDeFrentes (frentes de atuação)
+ * CardDeFrente e GradeDeFrentes (card com luz: frentes de atuação, serviços, eixos de um programa)
  *
- * Cards da seção "Onde podemos atuar" do Projeto Piloto (article.card-frente de projeto-piloto/index.html e
- * src/projeto-piloto.css). Ícone num quadro de 56 px, título, subtítulo em vermelho, descrição e os temas em
- * pílulas, separados por uma linha. No hover: o card sobe 6 px, a borda ganha a luz que dá a volta (Shine Border do
- * DS, 1,5 px, 6 s), uma luz suave segue o cursor, o ícone fica sólido na primária com um pequeno balanço e os temas
- * ficam vermelhos. Com movimento reduzido: sem subir, sem balanço e a borda de luz fica parada.
+ * O card da seção "Escopo de atuação" do Projeto Piloto do site Dani Moscatelli, padrão dos dois DS desde 30/11/2026
+ * (decisão da dona do produto: "Opção A.. torne padrão no DS esse modelo de card tanto para dark quanto light mode em
+ * ambos os DS"). Ícone na base, título, subtítulo na cor da marca, texto e, depois de um divisor, as etiquetas de tema
+ * (EtiquetaDeTema). Opcionais: o número grande no canto e a barra que cresce no topo.
  *
- * tom — "escuro" (padrão, como no site): vidro claro sobre a seção escura (graphite-950).
- *       "claro": card branco do DS, para seções claras (a marcação original do site, antes da seção escura).
- * numero / barra — o número grande no fundo e a barra vermelha que cresce no topo existem na marcação do site, mas
- *       hoje estão escondidos lá (a Shine Border marca o hover). Ficam desligados por padrão; ligue se quiser.
+ * Hover (só com mouse): a luz suave na cor da marca segue o cursor por dentro do card e o contorno acende de leve
+ * (LuzDoCursor: --primary a 8% no claro e a 22% no escuro; contorno --primary-text a 35%); o card sobe 6 px com a
+ * sombra --shadow-xl; o ícone dá um pequeno balanço; o número ganha a cor de destaque e a barra cresce. No claro, a
+ * base do ícone fica cheia na cor da marca; no escuro, o ícone continua no vidro (o card não é clicável: decisão de
+ * 19/11/2026). No toque, nada disso. Com "menos movimento": sem subir, sem balanço, e a luz fica parada.
  *
- * Dentro de um SurgirAoRolar escalonado, o ícone "salta" e os temas entram em cascata depois do card, como no site.
+ * Uma fonte só do desenho: as classes .ds-card-frente, .ds-com-luz, .ds-luz-cursor e .ds-grade-frentes do theme.css
+ * (bloco "@ds-css-puro:card-com-luz"). Este componente só monta o HTML com elas; as páginas em HTML puro usam as mesmas
+ * classes (htmlDoCardDeFrente monta o HTML) e ligam a luz com ligarLuzDoCursor() (ui/ligar-luz-do-cursor.ts).
  *
- * Temas numa linha só quando o card tem largura para isso (o conteúdo do card a partir de 320 px, consulta de
- * contêiner); abaixo disso, quebram em mais linhas. No site, a regra era pela tela (a partir de 1280 px).
+ * tom — "auto" (padrão): segue o tema de onde o card está (card branco no claro; vidro claro dentro de .dark, a página
+ *       ou só uma seção). "escuro": sempre o vidro do tema escuro (põe a classe dark no próprio card), para uma seção
+ *       escura numa página clara.
  *
- * GradeDeFrentes: 1 coluna até 767 px, um card embaixo do outro (sem rolagem lateral: regra do DS de 27/11/2026, que
- * trocou o carrossel do celular), 2 colunas a partir de 768 px e 3 a partir de 1024 px, 24 px entre os cards. Cards
- * lado a lado sempre com a mesma altura.
+ * Dentro de um SurgirAoRolar escalonado, o ícone "salta" e as etiquetas entram em cascata depois do card.
+ *
+ * GradeDeFrentes: 1 coluna até 767 px, um card embaixo do outro (sem rolagem lateral: regra do DS de 27/11/2026),
+ * 2 colunas a partir de 768 px e 3 a partir de 1024 px. Cards lado a lado sempre com a mesma altura.
  */
 
-const CSS = `
-@keyframes frente-balanco { 0% { transform: rotate(0) scale(1); } 30% { transform: rotate(-8deg) scale(1.12); } 60% { transform: rotate(5deg) scale(1.1); } 100% { transform: rotate(0) scale(1.08); } }
-@keyframes frente-pop { from { opacity: 0; transform: scale(.6) rotate(-10deg); } to { opacity: 1; transform: none; } }
-@keyframes frente-tag { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-[data-slot="card-frente"]:hover [data-frente-icone] { animation: frente-balanco .6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-[data-surgir][data-estado="oculto"] [data-frente-icone], [data-surgir][data-estado="oculto"] [data-frente-tag] { opacity: 0; }
-[data-surgir][data-estado="visto"] [data-frente-icone] { animation: frente-pop .55s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(var(--surgir-i, 0) * .03s + .1s); }
-[data-surgir][data-estado="visto"] [data-frente-tag] { animation: frente-tag .45s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--surgir-i, 0) * .03s + .2s + var(--frente-t, 0) * .04s); }
-[data-surgir][data-estado="visto"] [data-slot="card-frente"]:hover [data-frente-icone] { animation: frente-balanco .6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-@media (prefers-reduced-motion: reduce) {
-  [data-slot="card-frente"] [data-frente-icone], [data-slot="card-frente"] [data-frente-tag] { animation: none !important; opacity: 1 !important; }
-}
-`;
-
-function useEstiloFrente() {
-  React.useInsertionEffect(() => {
-    if (document.getElementById("dm-card-frente")) return;
-    const el = document.createElement("style");
-    el.id = "dm-card-frente";
-    el.textContent = CSS;
-    document.head.appendChild(el);
-  }, []);
-}
-
-const TONS = {
-  escuro: {
-    card: "border-white/12 bg-white/[0.04] shadow-lg backdrop-blur-[10px] backdrop-saturate-150 hover:border-white/[0.22] hover:shadow-xl",
-    brilhoTopo: true,
-    luz: "color-mix(in srgb, var(--primary) 10%, transparent)",
-    numero: "text-white/[0.08] group-hover:text-crimson-400",
-    // card de vidro não é clicável: ícone e temas continuam em vidro no hover (decisão da dona do produto, 19/11/2026)
-    icone: "border-white/15 bg-white/[0.08] text-white",
-    titulo: "text-graphite-50",
-    subtitulo: "text-crimson-300",
-    descricao: "text-graphite-300",
-    divisor: "border-white/[0.07]",
-    tema: "border-white/20 bg-transparent text-graphite-200",
-  },
-  claro: {
-    card: "border-border bg-card shadow-sm hover:border-[var(--border-strong)] hover:shadow-xl",
-    brilhoTopo: false,
-    luz: "color-mix(in srgb, var(--primary) 8%, transparent)",
-    numero: "text-graphite-100 group-hover:text-crimson-50",
-    icone: "border-crimson-100 bg-crimson-50 text-[var(--primary-text)] group-hover:border-primary group-hover:bg-primary group-hover:text-white group-hover:shadow-lg group-hover:shadow-primary/25",
-    titulo: "text-foreground",
-    subtitulo: "text-[var(--primary-text)]",
-    descricao: "text-graphite-500",
-    divisor: "border-border",
-    tema: "border-border bg-graphite-50 text-graphite-500 group-hover:border-crimson-100 group-hover:bg-crimson-50 group-hover:text-[var(--primary-text)]",
-  },
-};
-
 export type CardDeFrenteProps = Omit<React.ComponentProps<"article">, "children"> & {
-  /** Número decorativo ("01"), lido só visualmente. */
+  /** Número decorativo ("01"), lido só visualmente. Aparece com mostrarNumero. */
   numero?: string;
+  /** Ícone (Lucide ou SVG de traço 2), decorativo. */
   icone: React.ReactNode;
   titulo: string;
   subtitulo: string;
   descricao: string;
-  temas: string[];
+  /** Temas curtos (1 ou 2 palavras), em EtiquetaDeTema. Vazio: sem temas e sem divisor. */
+  temas?: string[];
+  /** Nome da lista de temas para leitores de tela (padrão "Temas"). */
   rotuloTemas?: string;
-  tom?: "escuro" | "claro";
+  /** "auto" (padrão): segue o tema; "escuro": sempre o vidro do tema escuro. */
+  tom?: "auto" | "escuro";
   mostrarNumero?: boolean;
+  /** Barra na cor da marca que cresce no topo no hover. */
   barra?: boolean;
   nivelTitulo?: "h2" | "h3" | "h4";
 };
@@ -101,99 +59,50 @@ function CardDeFrente({
   titulo,
   subtitulo,
   descricao,
-  temas,
+  temas = [],
   rotuloTemas = "Temas",
-  tom = "escuro",
+  tom = "auto",
   mostrarNumero = false,
   barra = false,
   nivelTitulo: Titulo = "h3",
   className,
-  style,
   onPointerMove,
   ...props
 }: CardDeFrenteProps) {
-  useEstiloFrente();
   const id = React.useId();
-  const c = TONS[tom];
-  const mover = (e: React.PointerEvent<HTMLElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-    onPointerMove?.(e as React.PointerEvent<HTMLElement & HTMLDivElement>);
-  };
+  const luz = useLuzDoCursor<HTMLElement>(onPointerMove as React.PointerEventHandler<HTMLElement> | undefined);
   return (
     <article
       data-slot="card-frente"
       aria-labelledby={id}
-      onPointerMove={mover}
-      className={cn(
-        "@container group relative isolate flex h-full flex-col justify-between overflow-hidden rounded-xl border p-6 font-sans sm:p-8",
-        "transition-all duration-300 motion-safe:hover:-translate-y-1.5",
-        c.card,
-        className,
-      )}
-      style={style}
       {...props}
+      onPointerMove={luz.onPointerMove}
+      className={cn("ds-card-frente", luz.className, tom === "escuro" && "dark", className)}
     >
-      {c.brilhoTopo && <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none"
-        style={{ background: `radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), ${c.luz}, transparent 70%)` }}
-      />
-      {barra && (
-        <span aria-hidden className="pointer-events-none absolute left-0 top-0 h-1 w-0 bg-gradient-to-r from-crimson-500 to-crimson-400 transition-[width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full motion-reduce:transition-none" />
-      )}
-      {mostrarNumero && numero && (
-        <span
-          aria-hidden
-          className={cn(
-            "pointer-events-none absolute right-5 top-3 select-none text-display-lg font-bold leading-none transition-[color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-1 group-hover:scale-[1.06] motion-reduce:transition-none",
-            c.numero,
-          )}
-        >
-          {numero}
-        </span>
-      )}
-      <ShineBorder
-        borderWidth={1.5}
-        duration={6}
-        shineColor={["var(--primary)", "var(--graphite-200)", "var(--primary)"]}
-        className="z-[3] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-      />
-      <div className="relative">
-        <span
-          aria-hidden
-          data-frente-icone=""
-          className={cn(
-            "mb-6 flex size-14 items-center justify-center rounded-lg border transition-all duration-300 [&>svg]:size-7",
-            c.icone,
-          )}
-        >
-          {icone}
-        </span>
-        <Titulo id={id} className={cn("mb-1 text-xl font-semibold leading-7", c.titulo)}>{titulo}</Titulo>
-        <p className={cn("mb-3 text-sm font-semibold", c.subtitulo)}>{subtitulo}</p>
-        <p className={cn("mb-6 text-sm leading-relaxed", c.descricao)}>{descricao}</p>
+      <LuzDoCursor />
+      {barra && <span aria-hidden className="ds-card-frente__barra" />}
+      {mostrarNumero && numero && <span aria-hidden className="ds-card-frente__numero">{numero}</span>}
+      <div className="ds-card-frente__corpo">
+        <span aria-hidden className="ds-card-frente__icone">{icone}</span>
+        <Titulo id={id} className="ds-card-frente__titulo">{titulo}</Titulo>
+        <p className="ds-card-frente__subtitulo">{subtitulo}</p>
+        <p className="ds-card-frente__texto">{descricao}</p>
       </div>
-      <ul aria-label={rotuloTemas} className={cn("relative flex flex-wrap gap-1 border-t pt-4 @min-[20rem]:flex-nowrap @min-[20rem]:gap-1", c.divisor)}>
-        {temas.map((tema, j) => (
-          <li
-            key={tema}
-            data-frente-tag=""
-            style={{ "--frente-t": j } as React.CSSProperties}
-            className={cn("rounded-full border px-2 py-1 text-xs font-medium transition-colors duration-200 @min-[20rem]:whitespace-nowrap @min-[20rem]:px-2", c.tema)}
-          >
-            {tema}
-          </li>
-        ))}
-      </ul>
+      {temas.length > 0 && (
+        <div className="ds-card-frente__temas">
+          <GrupoDeEtiquetasDeTema aria-label={rotuloTemas}>
+            {temas.map((tema, j) => (
+              <EtiquetaDeTema key={tema} style={{ "--ds-tema-i": j } as React.CSSProperties}>{tema}</EtiquetaDeTema>
+            ))}
+          </GrupoDeEtiquetasDeTema>
+        </div>
+      )}
     </article>
   );
 }
 
 export type GradeDeFrentesProps = React.HTMLAttributes<HTMLDivElement> & {
-  /** Nome da região do carrossel, para leitores de tela. */
+  /** Nome da região, para leitores de tela. */
   rotulo?: string;
 };
 
@@ -203,24 +112,56 @@ const GradeDeFrentes = React.forwardRef<HTMLDivElement, GradeDeFrentesProps>(fun
   { rotulo = "Frentes de atuação", className, children, ...props },
   ref,
 ) {
-  useEstiloFrente();
   return (
-    <div
-      ref={ref}
-      role="region"
-      aria-label={rotulo}
-      data-slot="grade-frentes"
-      className={cn(
-        "grid grid-cols-1 items-stretch gap-4 [&>*]:h-full",
-        "md:mx-auto md:max-w-5xl md:grid-cols-2 md:gap-6 lg:max-w-7xl lg:grid-cols-3",
-        "rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-        className,
-      )}
-      {...props}
-    >
+    <div ref={ref} role="region" aria-label={rotulo} data-slot="grade-frentes" className={cn("ds-grade-frentes", className)} {...props}>
       {children}
     </div>
   );
 });
+
+function escapar(texto: string) {
+  return texto.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/** HTML do card para páginas em HTML puro (as mesmas classes do componente). `svgDoIcone`: o <svg> do ícone, com
+ *  aria-hidden. Depois de pôr os cards na página, chame ligarLuzDoCursor() (ui/ligar-luz-do-cursor.ts). */
+export function htmlDoCardDeFrente({
+  id,
+  svgDoIcone,
+  titulo,
+  subtitulo,
+  descricao,
+  temas = [],
+  rotuloTemas = "Temas",
+  numero,
+  barra = false,
+  nivelTitulo = "h3",
+}: {
+  id: string;
+  svgDoIcone: string;
+  titulo: string;
+  subtitulo: string;
+  descricao: string;
+  temas?: string[];
+  rotuloTemas?: string;
+  numero?: string;
+  barra?: boolean;
+  nivelTitulo?: "h2" | "h3" | "h4";
+}) {
+  return [
+    `<article class="ds-card-frente ds-com-luz" aria-labelledby="${escapar(id)}">`,
+    `  <span class="ds-luz-cursor" aria-hidden="true"></span>`,
+    ...(barra ? [`  <span class="ds-card-frente__barra" aria-hidden="true"></span>`] : []),
+    ...(numero ? [`  <span class="ds-card-frente__numero" aria-hidden="true">${escapar(numero)}</span>`] : []),
+    `  <div class="ds-card-frente__corpo">`,
+    `    <span class="ds-card-frente__icone" aria-hidden="true">${svgDoIcone}</span>`,
+    `    <${nivelTitulo} class="ds-card-frente__titulo" id="${escapar(id)}">${escapar(titulo)}</${nivelTitulo}>`,
+    `    <p class="ds-card-frente__subtitulo">${escapar(subtitulo)}</p>`,
+    `    <p class="ds-card-frente__texto">${escapar(descricao)}</p>`,
+    `  </div>`,
+    ...(temas.length ? [`  <div class="ds-card-frente__temas">${htmlDasEtiquetasDeTema(temas, rotuloTemas)}</div>`] : []),
+    `</article>`,
+  ].join("\n");
+}
 
 export { CardDeFrente, GradeDeFrentes };
