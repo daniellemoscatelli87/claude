@@ -30,7 +30,7 @@ import { Logo } from "@/components/ui/logo";
 import { Progress } from "@/components/ui/progress";
 import { Prosa } from "@/components/ui/prosa";
 import { RodapeSite } from "@/components/ui/rodape-site";
-import { Selo } from "@/components/ui/selo";
+import { EtiquetaComMarcador } from "@/components/ui/etiqueta";
 import { Textarea } from "@/components/ui/textarea";
 import { AvisoDeCookiesComMedicao } from "@/compartilhado/PecasDoSite";
 import { JanelaDaPolitica } from "@/compartilhado/TextoDaPolitica";
@@ -425,7 +425,7 @@ export function PesquisaModa() {
         {tela === "intro" && (
           <section aria-labelledby="pq-intro-titulo" className="flex flex-col gap-8">
             <div className="flex flex-col items-start gap-4">
-              <Selo>Pesquisa</Selo>
+              <EtiquetaComMarcador>Pesquisa</EtiquetaComMarcador>
               <Heading level={1} id="pq-intro-titulo" size="hero" className="text-balance">Vamos conversar sobre <span className="text-primary-text">moda em Curitiba</span>?</Heading>
               <Prosa>
                 <p>Queremos entender como é procurar e comprar <strong>roupas, calçados e acessórios</strong> em Curitiba e Região Metropolitana.</p>

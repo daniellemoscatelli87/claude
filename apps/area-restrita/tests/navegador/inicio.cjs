@@ -232,9 +232,11 @@ async function rodar(browser, largura) {
     const b = document.querySelector('[data-slot="notificacoes"]');
     const c = b.querySelector('[data-slot="contador-do-painel"]');
     const i = b.querySelector("svg").getBoundingClientRect(), r = c.getBoundingClientRect(), cs = getComputedStyle(c);
-    return { alto: r.height, largo: r.width, raio: parseFloat(cs.borderRadius), fundo: cs.backgroundColor, cor: cs.color, dx: Math.round(r.left + r.height / 2 - i.right), dy: Math.round(r.top + r.height / 2 - i.top), botao: b.getBoundingClientRect().height };
+    const B = b.getBoundingClientRect();
+    return { alto: r.height, largo: r.width, raio: parseFloat(cs.borderRadius), fundo: cs.backgroundColor, cor: cs.color, esq: Math.round(r.left - B.left), topo: Math.round(r.top - B.top), acimaDoIcone: r.top < i.top, aDireita: r.left + r.width / 2 > i.left + i.width / 2, botao: B.height };
   });
-  ok(sino.alto === 20 && sino.largo >= 20 && sino.raio >= 10 && sino.fundo === "rgb(204, 69, 69)" && sino.cor === "rgb(255, 255, 255)" && Math.abs(sino.dx) <= 1 && Math.abs(sino.dy) <= 1 && sino.botao >= 44, `${L}: contador do sino redondo, vermelho (--primary, 4,66:1), no canto do ícone, botão de 44 px (${JSON.stringify(sino)})`);
+  // DS (29/11/2026, "o contador não esconde mais o ícone"): acima e à direita do sino, esquerda 24 px e topo -2 px no botão de 44 px
+  ok(sino.alto === 20 && sino.largo >= 20 && sino.raio >= 10 && sino.fundo === "rgb(204, 69, 69)" && sino.cor === "rgb(255, 255, 255)" && sino.esq === 24 && sino.topo === -2 && sino.acimaDoIcone && sino.aDireita && sino.botao >= 44, `${L}: contador do sino redondo, vermelho (--primary, 4,66:1), acima e à direita do ícone sem escondê-lo, botão de 44 px (${JSON.stringify(sino)})`);
   ok(await page.locator('section[aria-labelledby=h-contato] [role=img]').count() === 1, `${L}: barra com a situação das últimas mensagens`);
   ok(await page.locator("section[aria-labelledby=h-contato] [data-slot=linha-de-lista]").count() === 5, `${L}: lista Contato com as 5 mensagens mais recentes (das 6)`);
   ok(await page.locator("section[aria-labelledby=h-parceiros] [data-slot=linha-de-lista]").count() === 2, `${L}: lista Parceiros com 2 candidaturas`);
@@ -262,7 +264,7 @@ async function rodar(browser, largura) {
     await page.getByRole("button", { name: "Expandir menu" }).click();
     await espera(400);
   } else {
-    await page.getByRole("button", { name: "Abrir menu" }).click();
+    await page.getByRole("button", { name: "Abrir menu", exact: true }).click();
     await page.getByRole("dialog").waitFor();
     await espera(400);
     ok(await page.getByRole("link", { name: /Lançamento/ }).isVisible(), `${L}: menu abre em painel no celular`);
@@ -285,7 +287,7 @@ async function rodar(browser, largura) {
   ok(!(await painel.isVisible()), `${L}: Esc fecha as notificações`);
 
   // Perfil
-  await page.getByRole("button", { name: "Perfil de Dani Moscatelli" }).click();
+  await page.getByRole("button", { name: /^Conta de Dani Moscatelli/ }).click();
   ok(await page.getByRole("menuitem", { name: "Configurações" }).isVisible() && await page.getByRole("menuitem", { name: "Sair" }).isVisible(), `${L}: perfil com Configurações e Sair`);
   await page.keyboard.press("Escape");
   await espera(400); // o menu da conta fecha com animação; só depois o resto da página volta a ser lido

@@ -386,7 +386,9 @@ function LogDaPlataforma({ versao }: { versao: number }) {
               <li key={r.id}>
                 <LinhaDeLista
                   className="px-5 sm:px-6" data-exclusao={exclusao ? "" : undefined}
-                  inicio={<IconeComBase tom={exclusao ? "marca" : "neutro"} redonda tamanho="sm"><Icone /></IconeComBase>}
+                  // regra dos três estados do DS (28/11/2026): a linha do log só informa, então o ícone fica na base cinza;
+                  // a exclusão se reconhece pelo próprio ícone (lixeira), não pela cor da base
+                  inicio={<IconeComBase tom="informativo" redonda tamanho="sm"><Icone /></IconeComBase>}
                   titulo={<span className="[overflow-wrap:anywhere]">{r.acao}</span>}
                   descricao={r.detalhe ? <span className="[overflow-wrap:anywhere]">{r.detalhe}</span> : undefined}
                 >

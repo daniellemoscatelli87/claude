@@ -1,44 +1,37 @@
 import * as React from "react";
-import { cn } from "./utils";
+import { EtiquetaComMarcador } from "./etiqueta";
 
 /**
- * Selo (tag do hero)
+ * Selo (tag do hero): OBSOLETO desde 29/11/2026. Use a EtiquetaComMarcador (ui/etiqueta.tsx).
  *
- * Padrão da página Experience Intelligence do site do estúdio (`.selo`):
- * pílula com fundo de card, borda fina, texto em caixa alta pequena com espaçamento
- * largo e um ponto na cor primária. Serve para situar a pessoa no topo de uma página
- * ou seção (nome do produto, contexto, local), nunca para status ou contagem.
+ * Decisão da dona do produto (29/11/2026): as etiquetas viram tipos com um desenho só ("Padronize as etiquetas do Hero
+ * para que todas tenham o mesmo tamanho de tipografia altura cor"). O Selo continua existindo só para quem já o usa
+ * não quebrar: ele desenha a EtiquetaComMarcador, com o mesmo tamanho, cor e altura.
+ * - dot e icon viram o marcador (o ponto ou o ícone); dot={false} sem ícone continua com o ponto, porque o tipo sempre
+ *   tem marcador;
+ * - size="sm" vira tamanho="pequena" (sempre 28 px); "md" vira o tamanho automático (28 px no celular, 32 px a partir
+ *   de 640 px);
+ * - tone deixa de mudar a cor: o texto do tipo é sempre graphite-700.
  */
 type SeloProps = React.ComponentProps<"span"> & {
-  /** Mostra o ponto na cor primária antes do texto (padrão). */
+  /** Obsoleto: o tipo sempre tem marcador (o ponto, se não houver ícone). */
   dot?: boolean;
-  /** Ícone opcional no lugar do ponto (16 px). */
+  /** Ícone no lugar do ponto: vira o marcador da EtiquetaComMarcador. */
   icon?: React.ReactNode;
-  /** Tom do texto: neutro (grafite) ou primário. */
+  /** Obsoleto: o texto é sempre graphite-700. */
   tone?: "neutral" | "primary";
-  /** Versão compacta para espaços menores. */
+  /** "md" (padrão): tamanho automático. "sm": sempre o tamanho do celular. */
   size?: "md" | "sm";
 };
 
-function Selo({ className, dot = true, icon, tone = "neutral", size = "md", children, ...props }: SeloProps) {
+function Selo({ dot: _dot, icon, tone: _tone, size = "md", ...props }: SeloProps) {
   return (
-    <span
-      data-slot="selo"
-      className={cn(
-        "inline-flex w-fit items-center whitespace-nowrap rounded-full border border-border bg-card font-semibold uppercase",
-        size === "md" ? "gap-2 px-3 py-1 text-label tracking-[0.14em]" : "gap-1 px-3 py-1 text-caption tracking-[0.12em]",
-        tone === "primary" ? "text-primary-text" : "text-graphite-700 dark:text-graphite-300",
-        className,
-      )}
+    <EtiquetaComMarcador
+      data-obsoleto="selo"
+      marcador={React.isValidElement(icon) ? icon : "ponto"}
+      tamanho={size === "sm" ? "pequena" : "auto"}
       {...props}
-    >
-      {icon ? (
-        <span aria-hidden className="flex h-4 w-4 shrink-0 items-center justify-center text-primary-text [&>svg]:h-4 [&>svg]:w-4">{icon}</span>
-      ) : dot ? (
-        <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-primary" />
-      ) : null}
-      {children}
-    </span>
+    />
   );
 }
 

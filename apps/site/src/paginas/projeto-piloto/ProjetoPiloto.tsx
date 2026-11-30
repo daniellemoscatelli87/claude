@@ -16,7 +16,7 @@ import { LuzesDifusas } from "@/components/ui/luzes-difusas";
 import { PartnerCard } from "@/components/ui/partner-card";
 import { PilulaDeAcao } from "@/components/ui/pilula-de-acao";
 import { Prosa } from "@/components/ui/prosa";
-import { Selo } from "@/components/ui/selo";
+import { EtiquetaComMarcador } from "@/components/ui/etiqueta";
 import { SurgirAoRolar } from "@/components/ui/surgir-ao-rolar";
 import { Timeline } from "@/components/ui/timeline";
 import { CabecalhoDeSecao } from "@/compartilhado/site/CabecalhoDeSecao";
@@ -181,7 +181,7 @@ export function ProjetoPiloto() {
             <Card orientacao="horizontal">
               <CardMidia tipo="icone"><TrendingUp aria-hidden /></CardMidia>
               <CardContent className="flex flex-col gap-3 py-6">
-                <Selo size="sm">Projeto Piloto</Selo>
+                <EtiquetaComMarcador tamanho="pequena">Projeto Piloto</EtiquetaComMarcador>
                 <Heading level={3} size="card">E depois do **projeto-piloto**?</Heading>
                 <p className="text-body-sm leading-relaxed text-muted-foreground">Com o diagnóstico concluído, sua empresa pode implementar as recomendações de forma independente ou avaliar a continuidade do trabalho com o Studio, por meio de uma contratação específica.</p>
               </CardContent>

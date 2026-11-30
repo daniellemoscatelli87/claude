@@ -222,7 +222,7 @@ async function configuracoes(page, L, registro) {
   await page.getByRole("button", { name: "Salvar nome" }).click();
   await page.getByText("Nome atualizado.").waitFor();
   ok(registro.usuario.some((u) => u.data && u.data.nome === "Dani M. Teste"), `${L} Configurações: nome salvo na conta`);
-  ok(await page.getByRole("button", { name: "Perfil de Dani M. Teste" }).isVisible(), `${L} Configurações: o cabeçalho mostra o nome novo na hora`);
+  ok(await page.getByRole("button", { name: /^Conta de Dani M\. Teste/ }).isVisible(), `${L} Configurações: o cabeçalho mostra o nome novo na hora`);
   ok(registro.log.some((l) => l.acao === "Alterou o nome do perfil"), `${L} Configurações: troca do nome registrada no log`);
   // Botão de cada card no canto inferior direito, depois do divisor.
   const canto = await page.evaluate(() => { const b = [...document.querySelectorAll("main button")].find((x) => x.textContent.trim() === "Salvar nome"); const c = b.closest("[data-slot=card]").getBoundingClientRect(), r = b.getBoundingClientRect(); return Math.round(c.right - r.right); });
@@ -265,7 +265,7 @@ async function configuracoes(page, L, registro) {
   ok(await page.getByRole("button", { name: "Apagar todos os dados de Lançamento" }).isDisabled(), `${L} Configurações: área vazia fica sem o botão ativo`);
   // Log
   ok(await page.locator("[data-lista=log] li").count() === 30 && await page.getByRole("button", { name: "Carregar mais" }).isVisible(), `${L} Configurações: log com 30 por vez e "Carregar mais"`);
-  ok(await page.locator("[data-lista=log] [data-exclusao] [data-tom=marca]").count() >= 1, `${L} Configurações: exclusões no log com a base rosa`);
+  ok(await page.locator("[data-lista=log] [data-exclusao]").count() >= 1 && await page.locator("[data-lista=log] [data-tom=clicavel]").count() === 0, `${L} Configurações: exclusões no log marcadas pelo ícone, todas na base cinza (o log só informa: regra dos três estados do DS)`);
   await page.getByRole("button", { name: "Carregar mais" }).click();
   await espera(500);
   ok(await page.locator("[data-lista=log] li").count() === 31 && !(await page.getByRole("button", { name: "Carregar mais" }).isVisible()), `${L} Configurações: "Carregar mais" traz o resto e some`);

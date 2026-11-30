@@ -1,19 +1,19 @@
 // Casca do painel: a casca aprovada (D-039, D-041), só com componentes do Design System Dani Moscatelli:
 // - painel-shell: MenuLateralProvider, BarraSuperiorDoPainel (branca, na largura toda), MenuLateral (240/64 px, empurra
 //   o conteúdo, "≡ MENU" no topo com TopoDoMenu), NavDoMenu, ItemDoMenu e GrupoDoMenu (contadores redondos do DS),
-//   BotaoDeNotificacoes (contador redondo vermelho no sino) e GatilhoDaConta;
+//   BotaoDeNotificacoes (contador redondo vermelho no sino);
 // - celular e tablet (abaixo de 1024 px): os mesmos itens num SidePanel side="left";
-// - conta: DropdownMenu*; notificações: SidePanel* com LinhaDeLista e IconeComBase (painel-dados).
+// - conta: MenuDaConta e ItemDaConta do DS; notificações: SidePanel* com LinhaDeLista e IconeComBase (painel-dados).
 import * as React from "react";
 import { useLocation } from "react-router-dom";
 import { CalendarCheck, ClipboardList, House, LogOut, Mail, MailCheck, MailOpen, Menu, Rocket, Settings, Users, type LucideIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { LinhaDeLista } from "@/components/ui/linha-de-lista";
+import { ItemDaConta, MenuDaConta } from "@/components/ui/menu-da-conta";
 import { IconeComBase } from "@/components/ui/painel-dados";
 import {
-  BarraSuperiorDoPainel, BotaoDeNotificacoes, GatilhoDaConta, GrupoDoMenu, ItemDoMenu, MenuLateral, MenuLateralProvider, NavDoMenu, TopoDoMenu,
+  BarraSuperiorDoPainel, BotaoDeNotificacoes, GrupoDoMenu, ItemDoMenu, MenuLateral, MenuLateralProvider, NavDoMenu, TopoDoMenu,
 } from "@/components/ui/painel-shell";
 import { Separator } from "@/components/ui/separator";
 import { SidePanel, SidePanelBody, SidePanelContent, SidePanelHeader } from "@/components/ui/side-panel";
@@ -126,31 +126,16 @@ function PainelDeNotificacoes({ aberto, mudar }: { aberto: boolean; mudar: (v: b
   );
 }
 
-function MenuDaConta() {
+// Menu do perfil no cabeçalho: o MenuDaConta do DS (nome e e-mail como texto, Configurações e Sair com ícone).
+function MenuDaContaDoPainel() {
   const { perfil, sair } = useSessao();
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <GatilhoDaConta nome={perfil.nome} foto={perfil.foto} aria-label={`Perfil de ${perfil.nome}`} />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-56">
-        <DropdownMenuLabel>
-          <span className="block">{perfil.nome}</span>
-          <span className="block text-label font-normal text-muted-foreground">{perfil.email}</span>
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <LinkDaArea href="/admin/configuracoes/">
-            <Settings aria-hidden />
-            Configurações
-          </LinkDaArea>
-        </DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => void sair()}>
-          <LogOut aria-hidden />
-          Sair
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <MenuDaConta nome={perfil.nome} email={perfil.email} foto={perfil.foto}>
+      <ItemDaConta asChild icone={<Settings aria-hidden />}>
+        <LinkDaArea href="/admin/configuracoes/">Configurações</LinkDaArea>
+      </ItemDaConta>
+      <ItemDaConta icone={<LogOut aria-hidden />} onSelect={() => void sair()}>Sair</ItemDaConta>
+    </MenuDaConta>
   );
 }
 
@@ -192,7 +177,7 @@ export function Casca({ children }: { children: React.ReactNode }) {
           </LinkDaArea>
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
             <BotaoDeNotificacoes naoLidas={dados.total} aria-haspopup="dialog" onClick={() => setAvisosAbertos(true)} />
-            <MenuDaConta />
+            <MenuDaContaDoPainel />
           </div>
         </BarraSuperiorDoPainel>
 

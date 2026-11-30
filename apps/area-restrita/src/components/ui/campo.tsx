@@ -76,7 +76,7 @@ function Campo({
   return (
     <div data-slot="campo" className={cn("min-w-0 space-y-2", inteiro && "col-span-full", classeDoBloco)}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <Label htmlFor={id} className="inline text-body-sm font-semibold leading-snug">
+        <Label htmlFor={id} className={cn("inline text-body-sm font-semibold leading-snug", erro && "text-error-text")}>
           {rotulo}
           {obrigatorio && <span aria-hidden className="text-primary-text"> *</span>}
           {opcional && <span className="font-normal text-muted-foreground"> (opcional)</span>}
@@ -115,13 +115,54 @@ function Campo({
   );
 }
 
-/** Texto de erro de um campo ou grupo: ícone + texto na cor de texto do erro (nunca só a cor). */
+/**
+ * Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório da pesquisa do site Dani
+ * Moscatelli (decisão da dona do produto, 30/11/2026, nos dois DS): caixa clara no tom do erro (--error-muted), cantos
+ * de 12 px, texto de 14 px seminegrito em --error-text e um círculo cheio na cor do erro com "!" (nunca só a cor).
+ * Fica logo abaixo do campo, aparece depois que a pessoa toca no botão (que continua ativo) e some quando ela corrige.
+ */
 function MensagemDeErro({ id, children, className }: { id?: string; children: React.ReactNode; className?: string }) {
   return (
-    <p id={id} data-slot="mensagem-de-erro" className={cn("m-0 flex items-start gap-2 text-body-sm leading-5 font-medium text-error-text motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1", className)}>
-      <XCircle className="mt-0.5 size-4 shrink-0" aria-hidden /> <span className="min-w-0">{children}</span>
+    <p id={id} data-slot="mensagem-de-erro" className={cn("m-0 flex items-start gap-2 rounded-md bg-error-muted px-3 py-2 text-body-sm leading-5 font-semibold text-error-text motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1", className)}>
+      <span aria-hidden className="mt-px flex size-[18px] shrink-0 items-center justify-center rounded-full bg-error text-caption font-extrabold leading-none text-error-foreground">!</span>
+      <span className="min-w-0">{children}</span>
     </p>
   );
+}
+
+/**
+ * Depois do toque no botão: leva a tela e o foco ao primeiro campo com erro (aria-invalid) dentro de `raiz` (o
+ * formulário). Sem rolagem suave com "menos movimento". Devolve o campo encontrado.
+ */
+function irAoPrimeiroErro(raiz?: ParentNode | null) {
+  const base = raiz ?? (typeof document !== "undefined" ? document : null);
+  if (!base) return null;
+  const campos = Array.from(base.querySelectorAll<HTMLElement>('[aria-invalid="true"]'));
+  const campo = campos.find((el) => el.getClientRects().length > 0) ?? null;
+  if (!campo) return null;
+  const reduzir = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const caixa = campo.closest<HTMLElement>('[data-slot="campo"]') ?? campo;
+  caixa.scrollIntoView({ block: "center", behavior: reduzir ? "auto" : "smooth" });
+  campo.focus({ preventScroll: true });
+  return campo;
+}
+
+/**
+ * Aviso para o leitor de tela quando a pessoa toca no botão e há campos a corrigir ("Confira 2 campos marcados em
+ * vermelho."). Invisível na tela (as mensagens já estão embaixo de cada campo). Mude `vez` a cada toque para o aviso
+ * ser lido de novo.
+ */
+function AnuncioDeErros({ quantidade, vez = 0, textos }: { quantidade: number; vez?: number; textos?: { um: string; varios: (n: number) => string } }) {
+  const tx = textos ?? { um: "Confira o campo marcado em vermelho.", varios: (n: number) => `Confira ${n} campos marcados em vermelho.` };
+  const [texto, setTexto] = React.useState("");
+  React.useEffect(() => {
+    setTexto("");
+    if (quantidade <= 0) return;
+    const r = requestAnimationFrame(() => setTexto(quantidade === 1 ? tx.um : tx.varios(quantidade)));
+    return () => cancelAnimationFrame(r);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quantidade, vez]);
+  return <p data-slot="anuncio-de-erros" role="status" aria-live="assertive" className="sr-only">{texto}</p>;
 }
 
 /** Grade dos campos: um por linha; dois por linha só a partir de 31rem (cada campo com 240 px ou mais). */
@@ -210,5 +251,5 @@ function CampoDeCnpj({ valor, onValorChange, placeholder = "00.000.000/0000-00",
   return <Campo inputMode="numeric" autoComplete="off" placeholder={placeholder} value={valor} onChange={(e) => onValorChange(mascaraCnpj(e.target.value))} {...props} />;
 }
 
-export { Campo, MensagemDeErro, GradeDeCampos, ResumoDeErros, CampoDeTelefone, CampoDeCnpj, mascaraTelefone, mascaraCnpj, cnpjValido };
+export { Campo, MensagemDeErro, irAoPrimeiroErro, AnuncioDeErros, GradeDeCampos, ResumoDeErros, CampoDeTelefone, CampoDeCnpj, mascaraTelefone, mascaraCnpj, cnpjValido };
 export type { ErroDoResumo, PropsDoControle as PropsDoControleDoCampo };

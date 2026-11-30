@@ -6,6 +6,18 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-11-30 · Design system d4bbcec no site, na área restrita e no app, com a biblioteca de datas atualizada, não publicado
+
+- **Pedido da dona do produto:** "tudo tem que seguir fielmente o DS, e tudo tem que estar atualizado de acordo com o DS".
+- **Sincronização:** `scripts/sincronizar-design-system.sh` na versão d4bbcec (catálogo, tokens e a pasta `ui` inteira na área restrita e no site; os arquivos listados no app).
+- **Biblioteca de datas:** `react-day-picker` 8.10.1 → 9.14.0 em `apps/area-restrita` e `apps/site` (a mesma do DS; o calendário novo do DS não compila com a 8). Telas com calendário conferidas: Reuniões, Início, Contato (agendar reunião), Galeria.
+- **App em stand-by:** `design-system/arquivos.txt` passa a copiar `etiqueta.tsx` para o app (o `selo.tsx` do DS agora depende dele; sem isso a sincronização diária falhava). Nenhuma outra mudança no app.
+- **Peças do DS que o produto passou a usar (conformidade):** `MenuDaConta`/`ItemDaConta` no lugar do menu da conta feito à mão (`casca/Casca.tsx`), com a meta `format-detection` pedida pelo DS; `EtiquetaComMarcador` no lugar do `Selo` (obsoleto) nos topos de página e no Acesso; `EtiquetaDeSecao` nos cabeçalhos de seção do site (`CabecalhoDeSecao`).
+- **Regra dos três estados do ícone (DS, 28/11/2026):** no log de Configurações, as exclusões tinham a base rosa (agora significa "clicável"); a linha do log só informa, então todas ficam na base cinza e a exclusão se reconhece pela lixeira.
+- **Testes ajustados às decisões novas do DS:** posição do contador do sino (acima e à direita do ícone), nome do gatilho do menu da conta ("Conta de …"), card de artigo (`card-de-publicacao`), etiqueta do topo (`etiqueta-com-marcador`), log de Configurações.
+- **Verificação executada:** área restrita e site: tipos, testes, conformidade com o DS (zero desvios) e build; app: tipos, testes e build (o build para uma vez no aviso de segurança do Next.js, pendência já registrada do app, e passa na segunda execução). Testes de navegador em 1280 e 390 px: área restrita inteira passou; no site, as únicas falhas são as que já existem na versão publicada (conferido rodando os mesmos testes na versão publicada): atalho "Pular para o conteúdo" na 404, página de descadastro, Esc no formulário de cadastro e galeria de autorização.
+- **Achado, sem mudança:** em Reuniões (computador), a lista do dia ao lado do calendário fica espremida (o nome sai uma letra por linha). Já acontece na versão publicada; o problema está no componente de agenda do DS (`AgendaDoMes`), então a correção precisa ser feita no DS.
+
 ## 2026-11-28 · Projeto Piloto: novo título em "Para sua empresa"
 
 - **Status:** feito e testado; publicado pelo pull request da branch `claude/piloto-texto-clareza`.

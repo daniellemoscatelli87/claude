@@ -555,8 +555,10 @@ type BotaoDeNotificacoesProps = React.ComponentProps<"button"> & {
 };
 
 /**
- * Sino de notificações (botão redondo de 44 px, o alvo de toque mínimo). Com não lidas, o ContadorDoPainel fica sobre o
- * canto superior direito do sino (centro do contador no canto do ícone), com anel de 2 px na cor do cabeçalho. O nome acessível diz quantas
+ * Sino de notificações (botão redondo de 44 px, o alvo de toque mínimo). Com não lidas, o ContadorDoPainel fica acima e à
+ * direita do sino, encostado no canto superior direito do ícone e cobrindo só uma ponta dele (cerca de 12% do desenho), com anel
+ * de 2 px na cor do cabeçalho; com dois algarismos ou 99+, cresce para a direita, nunca por cima do sino (29/11/2026: antes o
+ * contador ficava centrado no canto do ícone e escondia a cúpula do sino). O nome acessível diz quantas
  * ("Notificações, 7 não lidas"); o número visível é decorativo para leitores de tela.
  */
 const BotaoDeNotificacoes = React.forwardRef<HTMLButtonElement, BotaoDeNotificacoesProps>(function BotaoDeNotificacoes({ naoLidas = 0, indicador = "numero", className, ...props }, ref) {
@@ -575,22 +577,28 @@ const BotaoDeNotificacoes = React.forwardRef<HTMLButtonElement, BotaoDeNotificac
     >
       <Bell aria-hidden className="h-5 w-5" />
       {naoLidas > 0 && (indicador === "ponto"
-        ? <span aria-hidden data-slot="ponto-do-contador" className="absolute right-2.5 top-2.5 h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-card" />
-        // Sino de 20 px centralizado no botão de 44 px: o canto superior direito do ícone fica em (32, 12). O contador
-        // (20 px de altura) tem o centro do círculo nesse ponto (esquerda 22 px, topo 2 px) e, com dois algarismos, cresce para a direita.
-        : <ContadorDoPainel aria-hidden valor={naoLidas} anel className="absolute left-[22px] top-0.5" />)}
+        // Sino de 20 px centralizado no botão de 44 px: o ícone ocupa de 12 a 32 px nos dois eixos.
+        // Ponto (10 px): esquerda 28 px, topo 8 px; encosta no canto do ícone sem cobrir a cúpula do sino.
+        ? <span aria-hidden data-slot="ponto-do-contador" className="absolute right-1.5 top-2 h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-card" />
+        // Contador (20 px de altura): esquerda 24 px, topo -2 px (sai 2 px do botão, 4 px com o anel). Cobre só a ponta de cima
+        // à direita da cúpula e, com dois algarismos ou 99+, cresce para a direita, para longe do sino (29/11/2026).
+        : <ContadorDoPainel aria-hidden valor={naoLidas} anel className="absolute left-6 -top-0.5" />)}
     </button>
   );
 });
 
-type GatilhoDaContaProps = React.ComponentProps<"button"> & { nome: string; papel?: string; foto?: string };
+type GatilhoDaContaProps = React.ComponentProps<"button"> & {
+  nome: string; papel?: string; foto?: string;
+  /** Nome do botão para o leitor de tela (padrão: "Conta de <nome>. Abrir menu da conta"). Vai como texto escondido, e não como
+   *  aria-label, para o nome visível continuar dentro do nome lido (WCAG 2.5.3). */
+  rotulo?: string;
+};
 
-const GatilhoDaConta = React.forwardRef<HTMLButtonElement, GatilhoDaContaProps>(function GatilhoDaConta({ nome, papel, foto, className, ...props }, ref) {
+const GatilhoDaConta = React.forwardRef<HTMLButtonElement, GatilhoDaContaProps>(function GatilhoDaConta({ nome, papel, foto, rotulo, className, ...props }, ref) {
   return (
     <button
       ref={ref}
       type="button"
-      aria-label={`Conta de ${nome}${papel ? `, ${papel}` : ""}. Abrir menu da conta`}
       className={cn(
         "flex min-w-0 items-center gap-2 rounded-md px-2 py-1 text-left transition-colors hover:bg-accent",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
@@ -600,7 +608,8 @@ const GatilhoDaConta = React.forwardRef<HTMLButtonElement, GatilhoDaContaProps>(
       data-slot="gatilho-da-conta"
     >
       <AvatarPainel nome={nome} foto={foto} />
-      <span className="hidden min-w-0 sm:block">
+      <span className="sr-only">{rotulo ?? `Conta de ${nome}${papel ? `, ${papel}` : ""}. Abrir menu da conta`}</span>
+      <span aria-hidden className="hidden min-w-0 sm:block">
         <span className="block truncate text-body-sm font-semibold text-foreground">{nome}</span>
         {papel && <span className="block truncate text-label text-muted-foreground">{papel}</span>}
       </span>

@@ -2,7 +2,7 @@
 // com o DS (D-053, lote S5b). O mesmo fluxo da página de HTML com a função `galeria-autorizacao`: "ver" ao abrir,
 // "ia" quando as sugestões estão pendentes e "decidir" ao enviar, com os mesmos campos (a foto recortada em 600 × 600
 // no aparelho, como data URL JPEG). A galeria em si continua oculta no site (decisão da Dani de 23/11/2026).
-// Peças do DS: Logo, Selo, Heading, Skeleton, Alert, Campo (ajuda, Input prefixo "https://"), Select, RecorteDeFoto
+// Peças do DS: Logo, EtiquetaComMarcador, Heading, Skeleton, Alert, Campo (ajuda, Input prefixo "https://"), Select, RecorteDeFoto
 // (UploadDropzone + recorte), Card, Avatar, Badge, Checkbox, Label, Dialog, BotaoDeEnvio, EstadoFinal (confete), Button.
 import { useEffect, useState } from "react";
 import { CheckCircle2, CircleAlert, ImageUp, Info, Trash2 } from "lucide-react";
@@ -22,7 +22,7 @@ import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/ui/logo";
 import { RecorteDeFoto } from "@/components/ui/recorte-de-foto";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Selo } from "@/components/ui/selo";
+import { EtiquetaComMarcador } from "@/components/ui/etiqueta";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const API_GALERIA = "https://lipfvnerohkaajegqvwr.supabase.co/functions/v1/galeria-autorizacao";
@@ -101,7 +101,7 @@ export function GaleriaAutorizar() {
         <Logo variante="horizontal" className="h-11" />
       </a>
       <div className="mt-8 flex flex-col items-start gap-3">
-        <Selo>Galeria de profissionais</Selo>
+        <EtiquetaComMarcador>Galeria de profissionais</EtiquetaComMarcador>
         <Heading level={1}>{enviado ? "Perfil enviado com sucesso!" : "Seu perfil na galeria da rede"}</Heading>
         {!enviado && <p className="text-body text-muted-foreground">Veja como o seu perfil profissional vai aparecer no site e decida se autoriza a exibição.</p>}
       </div>
