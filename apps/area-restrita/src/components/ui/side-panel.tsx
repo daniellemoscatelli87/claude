@@ -14,6 +14,8 @@ import { EtiquetaComMarcador } from "./etiqueta";
  * - abre pela direita; largura total no celular, 500 px no tablet e 540 px no desktop;
  * - fundo escurecido com desfoque; cantos arredondados à esquerda a partir do tablet;
  * - três zonas: cabeçalho fixo, corpo rolável e barra de ação fixa (mais um rodapé opcional);
+ * - cabeçalho e barra de ação numa faixa clara que se dissolve em degradê no conteúdo, sem linha divisória; o
+ *   conteúdo rola por baixo do degradê da barra de ação (classes .ds-painel-lateral__… do theme.css);
  * - fecha por Esc, clique fora ou botão; prende o foco, trava a rolagem da página e devolve
  *   o foco ao elemento que abriu (tudo pelo Radix Dialog).
  */
@@ -86,7 +88,7 @@ function SidePanelContent({
   );
 }
 
-/** Cabeçalho fixo: rótulo pequeno (eyebrow), título e texto de apoio. */
+/** Cabeçalho fixo: rótulo pequeno (eyebrow), título e texto de apoio, numa faixa que se dissolve em degradê no corpo. */
 function SidePanelHeader({
   eyebrow,
   title,
@@ -99,10 +101,10 @@ function SidePanelHeader({
   className?: string;
 }) {
   return (
-    <div data-slot="side-panel-header" className={cn("relative z-10 shrink-0 border-b border-border bg-card px-6 pb-3 pt-5 pr-14 sm:px-8 sm:pr-16", className)}>
+    <div data-slot="side-panel-header" className={cn("ds-painel-lateral__topo relative z-10 shrink-0 px-6 pt-5 pr-14 sm:px-8 sm:pr-16", className)}>
       {eyebrow && (
         <div className="mb-2">
-          {/* Etiqueta de abertura do painel: EtiquetaComMarcador no tamanho pequeno (29/11/2026). */}
+          {/* Etiqueta de abertura do painel: EtiquetaComMarcador no tamanho pequeno. */}
           <EtiquetaComMarcador tamanho="pequena">{eyebrow}</EtiquetaComMarcador>
         </div>
       )}
@@ -120,14 +122,17 @@ function SidePanelHeader({
   );
 }
 
-/** Corpo rolável. */
+/** Corpo rolável. Com a barra de ação depois dele, ganha respiro embaixo para o último campo sair de baixo do degradê. */
 function SidePanelBody({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="side-panel-body" className={cn("flex-1 overflow-y-auto px-6 py-4 sm:px-8", className)} {...props} />;
+  return <div data-slot="side-panel-body" className={cn("ds-painel-lateral__corpo flex-1 overflow-y-auto px-6 pt-4 sm:px-8", className)} {...props} />;
 }
 
-/** Barra de ação fixa na base (botão principal). */
+/**
+ * Barra de ação fixa na base (botão principal), sem linha em cima: a faixa espelha o cabeçalho, do transparente à cor
+ * cheia, e o conteúdo rola por baixo do degradê. Só o botão recebe o clique; o degradê deixa passar rolagem e toque.
+ */
 function SidePanelActions({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="side-panel-actions" className={cn("relative z-10 shrink-0 border-t border-border bg-card px-6 py-3 sm:px-8", className)} {...props} />;
+  return <div data-slot="side-panel-actions" className={cn("ds-painel-lateral__acoes shrink-0 px-6 sm:px-8", className)} {...props} />;
 }
 
 /** Rodapé discreto abaixo da barra de ação (nota de segurança, assinatura). */

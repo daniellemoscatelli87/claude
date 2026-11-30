@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-11-30 · Gaveta de contato sem a linha acima do botão, faixas do painel lateral do DS (D-074)
+
+- **Status:** feito e testado localmente; branch `claude/modal-contato`; não publicado. DS: commit `001083f` da branch `claude/modal-contato` do DS Dani Moscatelli (e `4489c21` no DS FindLook), não publicados. O build da raiz depende do bloco `@ds-css-puro:painel-lateral`, que só existe nessa branch do DS: publicar o DS junto.
+- **Arquivos:** `src/compartilhado/partes.ts` (cabeçalho, corpo e barra de ação da gaveta com `.ds-painel-lateral__topo`, `__corpo` e `__acoes`; sem `border-t` e sem fundo na barra; contêiner `<div>`; etiqueta em `text-ds-primary-text`); `src/compartilhado/menu.css` (`--color-ds-primary-text`; a regra `.gaveta-topo` fica só para a gaveta do Projeto Piloto); `vite.config.ts` (sétimo bloco no `virtual:pecas-ds.css`); `side-panel.tsx` e `styles/theme.css` de `apps/site` e `apps/area-restrita` (cópia do DS `001083f`).
+- **Testes executados:** build da raiz (`tsc -b` + `vite build`) sem erro; `apps/site` typecheck sem erro, `vitest` 69/69, conformidade em zero; `apps/area-restrita` tsc sem erro e conformidade em zero; navegador na página inicial (Contato) a 390 × 844 e 1280 × 720: barra sem linha, degradê presente, formulário por baixo do degradê, botão visível e clicável, último campo sai inteiro de baixo do degradê ao rolar até o fim, sem erros no console, axe sem violações na gaveta (antes: 2, `aria-allowed-role` e contraste da etiqueta).
+
 ## 2026-11-30 · Pilares: o círculo do ícone acende por fora, como o nó (revisão do D-072)
 
 - **Status:** feito e testado localmente; branch `claude/pilares-site`; não publicado. DS: commit `cafcd7d` da branch `claude/pilares-site` do DS, não publicada.

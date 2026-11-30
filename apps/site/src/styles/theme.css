@@ -2743,6 +2743,48 @@
 /* @ds-css-puro:lista-de-pilares:fim */
 
 /* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   @ds-css-puro:painel-lateral:inicio
+   Faixas do painel lateral (SidePanel, ui/side-panel.tsx): o cabeçalho e a barra de ação ficam numa faixa clara que
+   se dissolve em degradê no conteúdo, sem linha divisória. Em cima, a faixa vai da cor cheia (na borda do painel) ao
+   transparente; embaixo, o espelho: do transparente à cor cheia, e o conteúdo rola por baixo do degradê, que o
+   apaga aos poucos antes do botão. Estas classes são a única fonte desse desenho: o SidePanel em React aplica as
+   mesmas classes, e páginas em HTML puro (as páginas originais do site) usam as classes direto. Também servem para
+   montar a mesma moldura num Sheet (ui/sheet.tsx). Bloco igual nos dois design systems (Dani Moscatelli e FindLook).
+   - .ds-painel-lateral__topo: no cabeçalho. 32 px de respiro embaixo, onde fica o degradê.
+   - .ds-painel-lateral__corpo: no corpo rolável. Quando há barra de ação depois dele, ganha 32 px a mais embaixo,
+     para o último campo sair inteiro de baixo do degradê ao rolar até o fim.
+   - .ds-painel-lateral__acoes: na barra de ação. Sobe 32 px sobre o corpo (o degradê); só o botão recebe o clique,
+     então a rolagem e o toque no degradê continuam chegando ao conteúdo.
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Cor da faixa: cinza azulado claro no tema claro; no escuro, um grafite um tom acima do fundo do painel. */
+  --painel-lateral-faixa: var(--graphite-50);
+}
+.dark {
+  --painel-lateral-faixa: var(--graphite-800);
+}
+
+@layer components {
+  .ds-painel-lateral__topo {
+    padding-bottom: var(--space-8);
+    background: linear-gradient(to bottom, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%);
+  }
+  .ds-painel-lateral__corpo { padding-bottom: var(--space-4); }
+  .ds-painel-lateral__corpo:has(~ .ds-painel-lateral__acoes) { padding-bottom: calc(var(--space-4) + var(--space-8)); }
+  .ds-painel-lateral__acoes {
+    position: relative;
+    z-index: 10;
+    margin-top: calc(-1 * var(--space-8));
+    padding-top: calc(var(--space-8) + var(--space-3));
+    padding-bottom: var(--space-3);
+    background: linear-gradient(to top, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%);
+    pointer-events: none;
+  }
+  .ds-painel-lateral__acoes > * { pointer-events: auto; }
+}
+/* @ds-css-puro:painel-lateral:fim */
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
    @ds-css-puro:beneficios-dos-dois-lados
    BeneficiosDosDoisLados: o que cada lado ganha, num card só.
    Estas classes são a única fonte do desenho: o componente em React (ui/beneficios-dos-dois-lados.tsx) só monta o
