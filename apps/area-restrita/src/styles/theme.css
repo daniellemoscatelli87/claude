@@ -1321,6 +1321,12 @@
   --marca-tiktok: #000000;
   --marca-behance: #1769FF;
 }
+/* Ângulo do brilho na borda do CardDeDepoimento (o mesmo feixe do Shine Border): registrado para poder ser animado. */
+@property --ds-card-depoimento-angulo {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
 .dark {
   --shadow-suave: 0 10px 30px -5px rgba(0, 0, 0, 0.45), 0 4px 12px -2px rgba(0, 0, 0, 0.3);
   --marca-tiktok: #FFFFFF;
@@ -1616,16 +1622,26 @@
          </span>
        </figcaption>
      </figure>
-     Card só de borda (sem sombra parada), cantos de 24 px, 24 px de respiro, altura total da célula. Texto de 14 px em
-     --muted-foreground (o <strong> em --foreground); aspas de 20 px em --primary-text; foto de 48 px com anel
-     --primary-muted. Hover: só a borda fica mais forte (--border-strong). O selo do perfil e a nota (FindLook) são o
-     ChipDeEstado e a Avaliacao do DS, no componente em React. */
+     Card só de borda (sem sombra parada), cantos de 24 px, 24 px de respiro. Texto de 14 px em --muted-foreground (o
+     <strong> em --foreground); aspas de 20 px em cinza (--muted-foreground: ícone decorativo); foto de 48 px com anel
+     --primary-muted. O selo do perfil e a nota (FindLook) são a etiqueta de tema e a Avaliacao do DS, no componente em
+     React.
+     Mesma altura: os cards lado a lado (grade, trilha ou carrossel) têm sempre a altura do maior depoimento. O card
+     estica na célula (min-height: 100% dentro de um item; como item direto de uma grade ou trilha flex, o esticar
+     padrão, align-items: stretch) e a pessoa fica presa embaixo, então os divisores ficam na mesma linha.
+     Cargo: no máximo uma linha, com reticências. Quando o cargo não cabe, o texto inteiro aparece na dica do DS: em
+     React, a Dica; em HTML puro, ligarCargoDoDepoimento() de ui/ligar-cargo-do-depoimento.ts põe data-ds-dica e
+     tabindex="0" só nos cargos cortados (mouse, teclado e toque). O texto inteiro continua no HTML (leitores de tela).
+     Hover (só com mouse) e foco pelo teclado dentro do card: a borda fica mais forte e um brilho na cor da marca corre
+     por ela (o feixe do Shine Border do DS: 2 px, uma volta a cada 6 s). No toque, nada. Com "menos movimento", sem
+     brilho: a borda fica parada na cor da marca. */
   .ds-card-depoimento {
     box-sizing: border-box;
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
-    height: 100%;
+    min-height: 100%;
     margin: 0;
     padding: var(--space-6);
     border: 1px solid var(--border);
@@ -1636,7 +1652,42 @@
     text-align: left;
     transition: border-color var(--duration-normal) var(--ease-out);
   }
-  .ds-card-depoimento:hover { border-color: var(--border-strong); }
+  /* O brilho que corre pela borda: o feixe do Shine Border (cor da marca num arco de 30% da volta), 2 px a partir da
+     borda de fora (cobre a borda de 1 px). Aparece no hover (só com mouse) e no foco pelo teclado dentro do card. */
+  .ds-card-depoimento::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    box-sizing: border-box;
+    padding: 2px;
+    border-radius: inherit;
+    background-image: conic-gradient(from var(--ds-card-depoimento-angulo), transparent 0%, var(--primary) 6%, transparent 30%, transparent 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-normal) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ds-card-depoimento:hover { border-color: var(--border-strong); }
+    .ds-card-depoimento:hover::before { opacity: 1; animation: ds-card-depoimento-borda 6s linear infinite; }
+  }
+  .ds-card-depoimento:focus-within { border-color: var(--border-strong); }
+  .ds-card-depoimento:focus-within::before { opacity: 1; animation: ds-card-depoimento-borda 6s linear infinite; }
+  @keyframes ds-card-depoimento-borda {
+    from { --ds-card-depoimento-angulo: 0deg; }
+    to { --ds-card-depoimento-angulo: 360deg; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-card-depoimento { transition: none; }
+    .ds-card-depoimento::before { display: none; }
+    .ds-card-depoimento:focus-within { border-color: var(--primary); }
+  }
+  @media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+    .ds-card-depoimento:hover { border-color: var(--primary); }
+  }
   .ds-card-depoimento__texto {
     position: relative;
     flex: 1 1 auto;
@@ -1654,7 +1705,7 @@
     gap: var(--space-3);
     margin-bottom: var(--space-2);
   }
-  .ds-card-depoimento__aspas { display: block; flex: none; width: 20px; height: 20px; color: var(--primary-text); }
+  .ds-card-depoimento__aspas { display: block; flex: none; width: 20px; height: 20px; color: var(--muted-foreground); }
   .ds-card-depoimento__pessoa {
     display: flex;
     align-items: center;
@@ -1681,18 +1732,32 @@
     font-size: var(--text-body-sm, 0.875rem);
     font-weight: var(--font-weight-bold);
   }
-  .ds-card-depoimento__quem { display: block; flex: 1 1 auto; min-width: 0; }
+  /* A pessoa tem sempre a altura de um nome em duas linhas mais o cargo (o nome nunca é cortado): assim um nome
+     comprido não sobe o divisor e os divisores dos cards lado a lado ficam na mesma linha. */
+  .ds-card-depoimento__quem {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: calc(var(--text-body-sm, 0.875rem) * 1.43 * 2 + var(--text-label, 0.75rem) * 1.33);
+  }
   .ds-card-depoimento__nome { display: block; color: var(--foreground); font-size: var(--text-body-sm, 0.875rem); font-weight: var(--font-weight-bold); line-height: 1.43; }
-  /* Cargo inteiro, quebrando a linha: texto cortado com reticências escondia o resto num title do
-     navegador, que não abre no toque nem no teclado. Regra: texto cortado quebra e aparece inteiro. */
+  /* Cargo em uma linha, com reticências. O texto inteiro fica na dica do DS (nunca no title do navegador, que não
+     abre no toque nem no teclado): o cargo cortado recebe data-ds-dica e tabindex="0" (script ou componente). A dica
+     se posiciona pela pessoa (__quem), para não ser cortada junto com o texto. */
   .ds-card-depoimento__cargo {
     display: block;
+    overflow: hidden;
     color: var(--muted-foreground);
     font-size: var(--text-label, 0.75rem);
     line-height: 1.33;
-    overflow-wrap: anywhere;
-    text-wrap: pretty;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
+  .ds-card-depoimento__cargo[data-ds-dica] { position: static; }
+  .ds-card-depoimento__cargo:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: var(--radius-sm, 4px); }
   .ds-card-depoimento__origem { display: block; margin-top: var(--space-1); color: var(--primary-text); font-size: var(--text-label, 0.75rem); font-weight: var(--font-weight-medium); line-height: 1.33; }
   .ds-card-depoimento__perfil { display: flex; margin-top: var(--space-2); }
 

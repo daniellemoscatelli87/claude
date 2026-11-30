@@ -1,12 +1,17 @@
 import './em-breve.css';
 import { insert, sugerirEmail, EMAIL_RE } from './compartilhado/menu';
 import { textosSurgem } from './compartilhado/textos-surgem';
+import { ligarCargoDoDepoimento } from '../apps/site/src/components/ui/ligar-cargo-do-depoimento';
 
 textosSurgem({
   titulos: 'main h1, main h2',
   cards: ['#artigos .grid > *'],
   blocos: ['.coluna-inicio > *', '.ih-movel > *', '#depoimentos > div > *', '.ih-logos'],
 });
+
+/* Depoimentos (CardDeDepoimento do DS em HTML puro, D-074): o cargo ocupa uma linha, com reticências; quando não
+   cabe, o script do DS põe a dica com o texto inteiro (data-ds-dica) e o foco (tabindex) só nesse cargo. */
+ligarCargoDoDepoimento(document.getElementById('depoimentos') ?? document);
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 

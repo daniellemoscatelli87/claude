@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-11-30 · Card de depoimento: borda animada, aspas em cinza, mesma altura e cargo em uma linha (D-074)
+
+- **Status:** feito e testado localmente; branch `claude/depoimento` (a partir do `main` `29ef33c`); não publicado. DS: commit `de2b009` da branch `claude/depoimento` do DS Dani Moscatelli (`34c0fcf` no FindLook), não publicada.
+- **Arquivos:** `card-de-depoimento.tsx`, `ligar-cargo-do-depoimento.ts` (novo) e `styles/theme.css` de `apps/site` e `apps/area-restrita` (cópia do DS `de2b009`: só o bloco do CardDeDepoimento e o `@property` do ângulo da borda mudam no theme.css); `src/em-breve.ts` chama `ligarCargoDoDepoimento()` na seção de depoimentos. A página original recebe o desenho pelo `virtual:pecas-ds.css`, sem mudar o HTML dos cards.
+- **Testes executados:** build da raiz (`npm run build`, com `apps/area-restrita` e `apps/site`) sem erro; `apps/site`: typecheck sem erro, `vitest` 69/69, conformidade em zero; navegador na página original (390, 768 e 1280 px, com e sem "menos movimento"): 21 cards com a mesma altura, divisores alinhados, cargo em uma linha, dica e foco só nos cargos cortados, brilho da borda no hover (`ds-card-depoimento-borda`) e borda parada com "menos movimento", nada no toque, sem erros no console e sem rolagem horizontal; prévia em React (390, 768 e 1280 px): mesmas conferências e a `Dica` abre no mouse e no teclado; axe sem violações na trilha de depoimentos (original e prévia, 390 e 1280 px).
+
 ## 2026-11-30 · Pilares: o círculo do ícone acende por fora, como o nó (revisão do D-072)
 
 - **Status:** feito e testado localmente; branch `claude/pilares-site`; não publicado. DS: commit `cafcd7d` da branch `claude/pilares-site` do DS, não publicada.
