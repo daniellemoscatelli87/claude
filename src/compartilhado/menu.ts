@@ -118,35 +118,40 @@ function travarFoco(painel: HTMLElement, aberto: () => boolean) {
 })();
 
 /* ---------- Aviso "Tem um projeto?" (só na página inicial) ---------- */
+// O AvisoDoWhatsApp do DS em HTML puro (src/compartilhado/partes.ts), à esquerda do botão do WhatsApp. O balão todo abre
+// a conversa (é um link); o X fecha. Fechado (no X, no clique do aviso, no botão do WhatsApp ou no Contato), não volta
+// na mesma sessão. Na primeira visita, só aparece depois que a pessoa responde ao aviso de cookies (public/analytics.js),
+// para a faixa de cookies não ficar por cima dele (decisão da dona do produto, 30/11/2026).
 (() => {
-  const c = document.getElementById('cta-contato');
-  if (!c) return;
+  const aviso = document.querySelector<HTMLElement>('.ds-aviso-whatsapp');
+  if (!aviso) return;
+  const CHAVE = 'cta-contato-fechado';
   let fechado = false;
-  try { fechado = sessionStorage.getItem('cta-contato-fechado') === '1'; } catch { /* sem armazenamento */ }
-  const esconder = () => { c.classList.add('is-oculto'); try { sessionStorage.setItem('cta-contato-fechado', '1'); } catch { /* sem armazenamento */ } };
-  if (fechado) c.classList.add('is-oculto');
-  document.getElementById('cta-contato-fechar')?.addEventListener('click', esconder);
-  document.querySelectorAll('[data-open-contact]').forEach((b) => b.addEventListener('click', esconder));
-  // O aviso aponta para o botão do WhatsApp (no computador, acima dele; no celular, ao lado) e o clique abre a conversa por lá
-  const whats = document.querySelector<HTMLAnchorElement>('a[href^="https://wa.me/"]');
-  if (whats) {
-    document.querySelector('[aria-describedby="cta-contato-texto"]')?.removeAttribute('aria-describedby');
-    document.body.appendChild(c);
-    c.classList.add('cta-whats');
-    const acao = c.querySelector<HTMLElement>('[data-open-contact]');
-    if (acao) {
-      const novo = acao.cloneNode(true) as HTMLElement;
-      novo.removeAttribute('data-open-contact');
-      novo.setAttribute('aria-label', 'Tem um projeto? Conversar com a Dani no WhatsApp');
-      acao.replaceWith(novo);
-      novo.addEventListener('click', () => {
-        (window as any).dmEvento?.('clique_aviso_whatsapp');
-        window.open(whats.href, '_blank', 'noopener');
-        esconder();
-      });
-    }
-    whats.addEventListener('click', esconder);
+  try { fechado = sessionStorage.getItem(CHAVE) === '1'; } catch { /* sem armazenamento */ }
+  if (fechado) { aviso.hidden = true; return; }
+  let respondeuCookies = true;
+  try { respondeuCookies = localStorage.getItem('dm-cookies') !== null; } catch { respondeuCookies = false; }
+  if (!respondeuCookies) {
+    aviso.hidden = true;
+    // Ao reaparecer, a animação de entrada do DS roda de novo (o elemento sai de display: none)
+    document.addEventListener('dm-cookies-respondido', () => {
+      let jaFechou = false;
+      try { jaFechou = sessionStorage.getItem(CHAVE) === '1'; } catch { /* sem armazenamento */ }
+      if (!jaFechou) aviso.hidden = false;
+    }, { once: true });
   }
+  const whats = document.querySelector<HTMLAnchorElement>('a.ds-botao-whatsapp');
+  const esconder = () => { aviso.hidden = true; try { sessionStorage.setItem(CHAVE, '1'); } catch { /* sem armazenamento */ } };
+  const fechar = aviso.querySelector<HTMLButtonElement>('.ds-aviso-whatsapp__fechar');
+  fechar?.addEventListener('click', () => {
+    // Pelo teclado, o foco não se perde: vai para o botão do WhatsApp, logo ao lado
+    const tinhaFoco = document.activeElement === fechar;
+    esconder();
+    if (tinhaFoco) whats?.focus();
+  });
+  aviso.querySelector('.ds-aviso-whatsapp__acao')?.addEventListener('click', () => { (window as any).dmEvento?.('clique_aviso_whatsapp'); esconder(); });
+  whats?.addEventListener('click', esconder);
+  document.querySelectorAll('[data-open-contact]').forEach((b) => b.addEventListener('click', esconder));
 })();
 
 /* ---------- Gaveta de contato ---------- */

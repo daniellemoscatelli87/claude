@@ -363,20 +363,9 @@
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
   --animate-shine: shine var(--duration) infinite linear;
-  /* AvisoProjeto (28/11/2026): entra com um leve deslize 0,6 s depois de a página abrir e flutua 3 vezes. Antes era um
-     <style> dentro do componente, que quebrava a hidratação no servidor (as aspas viravam &quot;). Use com motion-safe:. */
-  --animate-aviso-projeto: aviso-projeto-entra 0.45s var(--ease-out) 0.6s both, aviso-projeto-flutua 2.6s var(--ease-in-out) 1.2s 3;
   /* FaixaDeLogos: a faixa anda metade da largura (a cópia fecha o laço). A duração vem de --duracao no próprio elemento. */
   --animate-faixa-de-logos: faixa-de-logos var(--duracao, 48s) linear infinite;
 
-  @keyframes aviso-projeto-entra {
-    from { opacity: 0; transform: translateY(8px) scale(0.97); }
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes aviso-projeto-flutua {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(5px); }
-  }
   @keyframes faixa-de-logos {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
@@ -1818,6 +1807,232 @@
   }
   .ds-espaco-botao-whatsapp { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 
+  /* ── AvisoDoWhatsApp: o balão ao lado do botão do WhatsApp (30/11/2026, igual nos dois DS) ──
+     Decisão da dona do produto, 30/11/2026: "Pode atualizar para o modelo do tooltip do DS e fazer ele abrir do lado
+     esquerdo pra não ficar acima dos ícones de redes sociais."
+     <div class="ds-aviso-whatsapp">
+       <a class="ds-aviso-whatsapp__acao" href="https://wa.me/…" target="_blank" rel="noopener">
+         <span class="ds-aviso-whatsapp__icone" aria-hidden="true"><svg…/></span>
+         <span class="ds-aviso-whatsapp__textos"><span class="ds-aviso-whatsapp__titulo">Tem um projeto?</span>
+           <span class="ds-aviso-whatsapp__texto">Vamos conversar sobre ele.</span>
+           <span class="ds-so-leitor"> Conversar com a Dani no WhatsApp (abre em nova aba)</span></span>
+       </a>
+       <button type="button" class="ds-aviso-whatsapp__fechar" aria-label="Fechar aviso"><svg…/></button>
+     </div>
+     A partir de 640 px, o desenho dos balões do DS (Tooltip informacional): fundo --popover, borda de 1 px
+     --border-strong, cantos --radius (12 px), sombra --shadow-md e a seta com a mesma borda fina. À esquerda do botão,
+     centralizado na altura dele, com a seta apontando para o botão e 12 px entre os dois; largura do conteúdo, até 320 px
+     e nunca além da tela. Até 639 px, o aviso de sempre do site (ver o bloco "Celular" abaixo). Camada 44 (abaixo do
+     botão, 45). O X tem 32 px de desenho e 44 px de toque. Entra 0,6 s depois de a página
+     abrir, deslizando a partir do botão, e balança 3 vezes em direção a ele (no celular, para baixo); parado com "menos
+     movimento" ou --parado. O nome do link começa pelo texto visível (regra 2.5.3 da WCAG); o destino vai no .ds-so-leitor.
+     Fechar: atributo hidden (no HTML puro, o script da página põe o hidden e guarda na sessão). */
+  .ds-aviso-whatsapp {
+    position: fixed;
+    right: calc(var(--space-5) + 56px + var(--space-3) + env(safe-area-inset-right, 0px));
+    bottom: calc(var(--space-5) + 28px + env(safe-area-inset-bottom, 0px));
+    z-index: 44;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    width: max-content;
+    max-width: min(20rem, calc(100vw - var(--space-5) - var(--space-5) - 56px - var(--space-3) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+    translate: 0 50%;
+    transform-origin: right center;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: var(--shadow-md);
+    font-family: var(--font-sans, inherit);
+    text-align: left;
+    animation: ds-aviso-whatsapp-entra var(--duration-slow) var(--ease-out) var(--duration-xslow) both, ds-aviso-whatsapp-balanca 2.6s var(--ease-in-out) 1.2s 3;
+  }
+  .ds-aviso-whatsapp[hidden] { display: none; }
+  /* A seta: o mesmo losango de 11 px com a borda fina da dica, na borda direita, apontando para o botão. */
+  .ds-aviso-whatsapp::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -6.5px;
+    width: 11px;
+    height: 11px;
+    translate: 0 -50%;
+    rotate: 45deg;
+    box-sizing: border-box;
+    background: var(--popover);
+    border-top: 1px solid var(--border-strong);
+    border-right: 1px solid var(--border-strong);
+    pointer-events: none;
+  }
+  .ds-aviso-whatsapp__acao {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) 0 var(--space-3) var(--space-4);
+    border-radius: var(--radius);
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ds-aviso-whatsapp__acao:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-aviso-whatsapp__icone {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    background: var(--primary-muted);
+    color: var(--primary-text);
+    transition: scale var(--duration-normal) var(--ease-out);
+  }
+  .ds-aviso-whatsapp__icone svg { display: block; width: 20px; height: 20px; }
+  .ds-aviso-whatsapp__acao:hover .ds-aviso-whatsapp__icone { scale: 1.05; }
+  .ds-aviso-whatsapp__textos { display: block; min-width: 0; }
+  .ds-aviso-whatsapp__titulo { display: block; color: var(--foreground); font-size: var(--text-body, 1rem); font-weight: var(--font-weight-bold); line-height: 1.375; }
+  .ds-aviso-whatsapp__texto { display: block; margin-top: var(--space-1); color: var(--muted-foreground); font-size: var(--text-body-sm, 0.875rem); line-height: 1.43; }
+  .ds-aviso-whatsapp__fechar {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: var(--space-2) var(--space-2) 0 var(--space-1);
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+  .ds-aviso-whatsapp__fechar::before { content: ""; position: absolute; inset: -6px; }
+  .ds-aviso-whatsapp__fechar svg { display: block; width: 16px; height: 16px; }
+  .ds-aviso-whatsapp__fechar:hover { background: var(--muted); color: var(--foreground); }
+  .ds-aviso-whatsapp__fechar:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-aviso-whatsapp--na-caixa {
+    position: absolute;
+    right: calc(var(--space-5) + 56px + var(--space-3));
+    bottom: calc(var(--space-5) + 28px);
+    max-width: min(20rem, calc(100% - var(--space-5) - var(--space-5) - 56px - var(--space-3)));
+  }
+  @media (min-width: 640px) {
+    .ds-aviso-whatsapp {
+      right: calc(var(--space-6) + 56px + var(--space-3) + env(safe-area-inset-right, 0px));
+      bottom: calc(var(--space-6) + 28px + env(safe-area-inset-bottom, 0px));
+      max-width: min(20rem, calc(100vw - var(--space-6) - var(--space-6) - 56px - var(--space-3) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+    }
+    .ds-aviso-whatsapp--na-caixa {
+      right: calc(var(--space-6) + 56px + var(--space-3));
+      bottom: calc(var(--space-6) + 28px);
+      max-width: min(20rem, calc(100% - var(--space-6) - var(--space-6) - 56px - var(--space-3)));
+    }
+  }
+  /* Celular (até 639 px) e --compacto: o aviso de sempre do site, como estava no ar (decisão da dona do
+     produto, 30/11/2026: "No desktop aprovado a mudança, no mobile deixar como está hj com 390px"). Ocupa a largura à
+     esquerda do botão (da margem de 20 px até 12 px antes do botão), embaixo, na altura do
+     botão; cantos de 16 px, borda --border, sombra --shadow-xl, ícone de 32 px na cor --primary, título de 13 px, texto
+     de 12 px, respiros de 10 px e a seta de 14 px de cantos arredondados; balança para baixo. Os 13 px e os 10 px não são
+     tokens: são os valores do site, mantidos de propósito por essa decisão. */
+  @media (max-width: 639px) {
+    .ds-aviso-whatsapp {
+      left: calc(var(--space-5) + env(safe-area-inset-left, 0px));
+      right: calc(var(--space-5) + 56px + var(--space-3) + env(safe-area-inset-right, 0px));
+      bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+      width: auto;
+      max-width: none;
+      min-height: 56px;
+      translate: none;
+      transform-origin: center;
+      border-color: var(--border);
+      border-radius: calc(var(--radius) + 4px);
+      box-shadow: var(--shadow-xl);
+      animation: ds-aviso-whatsapp-entra-celular var(--duration-slow) var(--ease-out) var(--duration-xslow) both, ds-aviso-whatsapp-balanca-celular 2.6s var(--ease-in-out) 1.2s 3;
+    }
+    .ds-aviso-whatsapp::after {
+      top: calc(50% - 7px);
+      right: -8px;
+      width: 14px;
+      height: 14px;
+      translate: none;
+      rotate: 135deg;
+      border-top: 1px solid var(--border);
+      border-right: 0;
+      border-left: 1px solid var(--border);
+      border-radius: 3px;
+    }
+    .ds-aviso-whatsapp .ds-aviso-whatsapp__acao { gap: 10px; padding: 10px 0 10px var(--space-3); border-radius: calc(var(--radius) + 4px); }
+    .ds-aviso-whatsapp .ds-aviso-whatsapp__icone { width: 32px; height: 32px; color: var(--primary); }
+    .ds-aviso-whatsapp .ds-aviso-whatsapp__titulo { font-size: 13px; line-height: 1.375; }
+    .ds-aviso-whatsapp .ds-aviso-whatsapp__texto { margin-top: 2px; font-size: var(--text-label, 0.75rem); line-height: 1.625; }
+    .ds-aviso-whatsapp .ds-aviso-whatsapp__fechar { margin: var(--space-2) var(--space-2) 0 0; }
+  }
+  /* --compacto: o desenho do celular em qualquer largura (demonstrações) */
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto {
+    left: calc(var(--space-5) + env(safe-area-inset-left, 0px));
+    right: calc(var(--space-5) + 56px + var(--space-3) + env(safe-area-inset-right, 0px));
+    bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-width: none;
+    min-height: 56px;
+    translate: none;
+    transform-origin: center;
+    border-color: var(--border);
+    border-radius: calc(var(--radius) + 4px);
+    box-shadow: var(--shadow-xl);
+    animation: ds-aviso-whatsapp-entra-celular var(--duration-slow) var(--ease-out) var(--duration-xslow) both, ds-aviso-whatsapp-balanca-celular 2.6s var(--ease-in-out) 1.2s 3;
+  }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto::after {
+    top: calc(50% - 7px);
+    right: -8px;
+    width: 14px;
+    height: 14px;
+    translate: none;
+    rotate: 135deg;
+    border-top: 1px solid var(--border);
+    border-right: 0;
+    border-left: 1px solid var(--border);
+    border-radius: 3px;
+  }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__acao { gap: 10px; padding: 10px 0 10px var(--space-3); border-radius: calc(var(--radius) + 4px); }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__icone { width: 32px; height: 32px; color: var(--primary); }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__titulo { font-size: 13px; line-height: 1.375; }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__texto { margin-top: 2px; font-size: var(--text-label, 0.75rem); line-height: 1.625; }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__fechar { margin: var(--space-2) var(--space-2) 0 0; }
+  .ds-aviso-whatsapp--na-caixa.ds-aviso-whatsapp--compacto { left: var(--space-5); right: calc(var(--space-5) + 56px + var(--space-3)); bottom: var(--space-5); }
+  @media (max-width: 639px) {
+    .ds-aviso-whatsapp.ds-aviso-whatsapp--na-caixa { left: var(--space-5); right: calc(var(--space-5) + 56px + var(--space-3)); bottom: var(--space-5); }
+  }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--parado { animation: none; }
+  @keyframes ds-aviso-whatsapp-entra {
+    from { opacity: 0; transform: translateX(8px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes ds-aviso-whatsapp-balanca {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(4px); }
+  }
+  @keyframes ds-aviso-whatsapp-entra-celular {
+    from { opacity: 0; transform: translateY(8px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes ds-aviso-whatsapp-balanca-celular {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-aviso-whatsapp, .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto { animation: none; }
+    .ds-aviso-whatsapp__icone, .ds-aviso-whatsapp__fechar { transition: none; }
+    .ds-aviso-whatsapp__acao:hover .ds-aviso-whatsapp__icone { scale: none; }
+  }
+
   /* ── CampoComBotao: um campo e um botão numa cápsula branca flutuante (29/11/2026, "Opção B" da dona do produto) ──
      <div class="ds-campo-com-botao-bloco">
        <form class="ds-campo-com-botao" novalidate>
@@ -2087,6 +2302,184 @@
   /* fim do trecho só do DS Dani Moscatelli */
 }
 /* @ds-css-puro:fim */
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   @ds-css-puro:lista-de-pilares:inicio
+   Só no DS Dani Moscatelli (o FindLook não tem a ListaDePilares). ListaDePilares (30/11/2026, decisão da dona do
+   produto): o modelo dos passos "Como funciona a parceria" do Projeto Piloto do site, com a animação. Estas classes são
+   a única fonte do desenho: o componente em React (ui/lista-de-pilares.tsx) só monta o HTML e aplica estas mesmas
+   classes; as páginas em HTML puro (as páginas originais do site) usam as classes direto.
+
+   <div class="ds-pilares">                    (ds-pilares--compacto: ícone menor · ds-pilares--sem-linha · ds-pilares--parado)
+     <ol class="ds-pilares__lista" aria-label="Como funciona a parceria">
+       <li class="ds-pilares__passo">
+         <span class="ds-pilares__icone" aria-hidden="true"><svg>…</svg></span>
+         <h3 class="ds-pilares__titulo">Compartilhe<br> o seu desafio.</h3>
+         <p class="ds-pilares__texto">O seu contexto e as necessidades do negócio orientam a investigação.</p>
+       </li>
+       <li class="ds-pilares__ligacao" aria-hidden="true"><span class="ds-pilares__feixe"></span><span class="ds-pilares__no"></span></li>
+       <li class="ds-pilares__passo">…</li>
+     </ol>
+   </div>
+
+   Ícone num círculo só com contorno (pedido da dona do produto, 30/11/2026): quando a luz passa, o círculo ganha o
+   fundo rosa e depois volta a ser só o contorno. O passo 1 acende quando a luz sai dele; os outros, quando a luz chega.
+   Exceção à regra do ícone com base: os passos são um componente à parte e mantêm a cor da marca, mesmo sem clique.
+   Responsiva pela largura do próprio bloco (contêiner), com os mesmos pontos do site: um embaixo do outro, com a
+   linha vertical, abaixo de 45rem (720 px); lado a lado de 45rem a 60rem; maior a partir de 60rem (960 px).
+   Medidas do site que não são tokens ficam em variáveis do próprio bloco (--ds-pilares-*). Até 5 passos.
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+@layer components {
+  .ds-pilares { container: ds-pilares / inline-size; }
+  .ds-pilares__lista {
+    --ds-pilares-icone: 4rem;               /* círculo do ícone: 64 px */
+    --ds-pilares-icone-svg: 2rem;           /* ícone: 32 px, traço 1,75 */
+    --ds-pilares-contorno: 2px;
+    --ds-pilares-cor: var(--primary);       /* contorno e ícone: 4,6:1 no branco e 3,8:1 no rosa */
+    --ds-pilares-texto-cor: var(--graphite-500);
+    --ds-pilares-titulo: var(--text-body, 1rem);
+    --ds-pilares-titulo-altura: 1.3;
+    --ds-pilares-texto: 0.9375rem;          /* 15 px (o site; sem token) */
+    --ds-pilares-texto-largura: 18rem;
+    --ds-pilares-ligacao: 3.5rem;           /* linha vertical no celular */
+    --ds-pilares-ciclo: 2.8s;               /* uma volta da luz */
+    --ds-pilares-pulso: color-mix(in srgb, var(--primary) 18%, transparent); /* anel do nó quando a luz passa */
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 72rem;
+    font-family: var(--font-sans);
+  }
+  .ds-pilares--compacto .ds-pilares__lista { --ds-pilares-icone: 3.5rem; --ds-pilares-icone-svg: 1.75rem; }
+  .dark .ds-pilares__lista { --ds-pilares-cor: var(--primary-text); --ds-pilares-texto-cor: var(--muted-foreground); }
+  .ds-pilares__passo { text-align: center; }
+  .ds-pilares__icone {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ds-pilares-icone);
+    height: var(--ds-pilares-icone);
+    margin: 0 auto;
+    border: var(--ds-pilares-contorno) solid var(--ds-pilares-cor);
+    border-radius: 9999px;
+    color: var(--ds-pilares-cor);
+  }
+  /* o fundo rosa que acende quando a luz passa (opacidade 0 em repouso: só o contorno) */
+  .ds-pilares__icone::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--primary-muted);
+    opacity: 0;
+  }
+  .ds-pilares__icone svg { width: var(--ds-pilares-icone-svg); height: var(--ds-pilares-icone-svg); stroke-width: 1.75; }
+  .ds-pilares__titulo {
+    margin: var(--space-6) 0 var(--space-3);
+    font-size: var(--ds-pilares-titulo);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--ds-pilares-titulo-altura);
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+  .ds-pilares__titulo br { display: none; }
+  .ds-pilares__texto {
+    margin: 0 auto;
+    max-width: var(--ds-pilares-texto-largura);
+    font-size: var(--ds-pilares-texto);
+    line-height: 1.6;
+    color: var(--ds-pilares-texto-cor);
+    text-wrap: pretty;
+  }
+  /* ligação entre os passos: linha fina, um nó no meio e a luz que percorre a linha */
+  .ds-pilares__ligacao { position: relative; flex: none; width: 2px; height: var(--ds-pilares-ligacao); margin: var(--space-6) 0; }
+  .ds-pilares__feixe { position: absolute; inset: 0; overflow: hidden; background: color-mix(in srgb, var(--primary) 30%, transparent); }
+  .ds-pilares__feixe::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 55%;
+    transform: translateY(-100%);
+    background: linear-gradient(180deg, transparent, var(--crimson-200) 30%, var(--primary) 85%, transparent);
+  }
+  .ds-pilares__no {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: var(--card);
+    border: 2px solid var(--primary);
+    translate: -50% -50%;
+  }
+  .ds-pilares--sem-linha .ds-pilares__ligacao { visibility: hidden; }
+
+  /* lado a lado (a partir de 45rem de largura) */
+  @container ds-pilares (width >= 45rem) {
+    .ds-pilares__lista {
+      --ds-pilares-titulo: 1.1875rem;       /* 19 px (o site; sem token) */
+      --ds-pilares-titulo-altura: 1.25;
+      flex-direction: row;
+      align-items: flex-start;
+      max-width: 64rem;
+    }
+    .ds-pilares__passo { flex: 1 1 0; }
+    .ds-pilares__titulo br { display: inline; }
+    .ds-pilares__ligacao { flex: 0.5 1 0; min-width: 24px; width: auto; height: 2px; margin: calc(var(--ds-pilares-icone) / 2 - 1px) 0 0; }
+    .ds-pilares__feixe { inset: 0 -0.5rem; }
+    .ds-pilares__feixe::after {
+      bottom: 0;
+      right: auto;
+      width: 55%;
+      height: auto;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, var(--crimson-200) 30%, var(--primary) 85%, transparent);
+    }
+  }
+  @container ds-pilares (width >= 60rem) {
+    .ds-pilares__lista {
+      --ds-pilares-titulo: var(--text-h3, 1.5rem);
+      --ds-pilares-texto: var(--text-body, 1rem);
+      --ds-pilares-texto-largura: 20rem;
+      max-width: 72rem;
+    }
+    .ds-pilares__passo { flex: 1.5 1 0; }
+    .ds-pilares__ligacao { flex: 0.8 1 0; min-width: 60px; }
+  }
+
+  /* ── Movimento (só sem "menos movimento" e sem ds-pilares--parado) ──
+     A luz atravessa cada ligação em 62% da volta (2,8 s); a 2ª ligação sai 1,1 s depois da 1ª. O círculo acende em
+     0,3 s, fica aceso 0,4 s e apaga em 0,4 s: o 1º quando a luz sai dele, os outros quando a luz chega neles. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__feixe::after { animation: ds-pilares-feixe-v var(--ds-pilares-ciclo) cubic-bezier(0.33, 0.1, 0.25, 1) infinite; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__no { animation: ds-pilares-no var(--ds-pilares-ciclo) ease-in-out infinite; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__icone::before { animation: ds-pilares-acende var(--ds-pilares-ciclo) ease-in-out -0.3s infinite; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__ligacao:nth-child(4) .ds-pilares__feixe::after, .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__ligacao:nth-child(4) .ds-pilares__no { animation-delay: 1.1s; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__ligacao:nth-child(6) .ds-pilares__feixe::after, .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__ligacao:nth-child(6) .ds-pilares__no { animation-delay: 2.2s; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__ligacao:nth-child(8) .ds-pilares__feixe::after, .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__ligacao:nth-child(8) .ds-pilares__no { animation-delay: 3.3s; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__passo:nth-child(3) .ds-pilares__icone::before { animation-delay: 0.75s; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__passo:nth-child(5) .ds-pilares__icone::before { animation-delay: 1.85s; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__passo:nth-child(7) .ds-pilares__icone::before { animation-delay: 2.95s; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__passo:nth-child(9) .ds-pilares__icone::before { animation-delay: 4.05s; }
+    @container ds-pilares (width >= 45rem) {
+      .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__feixe::after { animation-name: ds-pilares-feixe; }
+    }
+  }
+}
+@keyframes ds-pilares-feixe { 0% { transform: translateX(-100%); } 62%, 100% { transform: translateX(181.82%); } }
+@keyframes ds-pilares-feixe-v { 0% { transform: translateY(-100%); } 62%, 100% { transform: translateY(181.82%); } }
+@keyframes ds-pilares-no { 0%, 20%, 100% { box-shadow: 0 0 0 0 transparent; } 32% { box-shadow: 0 0 0 6px var(--ds-pilares-pulso); } }
+@keyframes ds-pilares-acende { 0% { opacity: 0; } 11%, 25% { opacity: 1; } 39%, 100% { opacity: 0; } }
+/* @ds-css-puro:lista-de-pilares:fim */
 
 /* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
    @ds-css-puro:beneficios-dos-dois-lados

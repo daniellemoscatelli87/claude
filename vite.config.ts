@@ -2,7 +2,7 @@ import { defineConfig, type Plugin } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { BOTAO_WHATSAPP_HTML, cabecalhoHtml, GAVETA_HTML, rodapeHtml, rodapeCompactoHtml } from './src/compartilhado/partes.ts'
+import { AVISO_WHATSAPP_HTML, BOTAO_WHATSAPP_HTML, cabecalhoHtml, GAVETA_HTML, rodapeHtml, rodapeCompactoHtml } from './src/compartilhado/partes.ts'
 
 // Cores do design system Dani Moscatelli (D-064): as páginas originais em HTML mantêm a estrutura de antes, mas as
 // cores vêm do DS. Este módulo lê o theme.css sincronizado (apps/site/src/styles/theme.css, nunca editado aqui) e
@@ -129,7 +129,7 @@ function pecasDoDS(): Plugin {
   }
 }
 
-// Insere o cabeçalho, a gaveta de contato, o rodapé e o botão do WhatsApp compartilhados em cada página (mesmo HTML no site todo).
+// Insere o cabeçalho, a gaveta de contato, o rodapé, o botão do WhatsApp e (na página inicial) o aviso ao lado dele, compartilhados em cada página (mesmo HTML no site todo).
 function partesCompartilhadas(): Plugin {
   return {
     name: 'partes-compartilhadas',
@@ -139,6 +139,7 @@ function partesCompartilhadas(): Plugin {
         return html
           .replace(/<!-- @cabecalho:(inicio|projeto|parceiros) -->/g, (_, p) => cabecalhoHtml(p))
           .replace('<!-- @gaveta -->', GAVETA_HTML)
+          .replace('<!-- @aviso-whatsapp -->', AVISO_WHATSAPP_HTML)
           .replace('<!-- @botao-whatsapp -->', BOTAO_WHATSAPP_HTML)
           .replace('<!-- @rodape:compacto -->', rodapeCompactoHtml())
           .replace(/<!-- @rodape:(claro|escuro) -->/g, (_, v) => rodapeHtml(v))
