@@ -6,6 +6,14 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-11-30 · Card do Programa Projeto Piloto no tipo do "Seja Parceiro": CardDeConvite do DS (D-073)
+
+- **Status:** feito e testado localmente; branch `claude/card-convite-pp` (a partir do `main` `29ef33c`); não publicado. DS: branch `claude/card-convite-pp` do DS Dani Moscatelli (a partir do `main` `46368a3`, commit `973e3d4`), não publicada.
+- **Cópia do DS (só desta peça, o EI fica como está):** `apps/site` e `apps/area-restrita`: `styles/theme.css` (o do DS `main` + o bloco `@ds-css-puro:card-convite`) e `components/ui/card-de-convite.tsx`; `design-system/CATALOGO.md`.
+- **Páginas originais:** `rede-parceiros/index.html` (o `.rp-carta` vira `.ds-card-convite`, igual ao `htmlDoCardDeConvite`) e `projeto-piloto/index.html` (o `.convite-card` vira `.ds-card-convite`, com o link do Guia e o botão que abre a gaveta); `src/rede-parceiros-inicio.css` (saem todas as regras `.rp-carta`; ficam só o lugar do card na seção: largura no computador e o card emendado na folha de cima no celular); `src/projeto-piloto.css` (saem as regras `.convite-*`; o título do card fica fora da regra que pinta os títulos da página); `src/rede-parceiros-inicio.ts` e `src/projeto-piloto.ts` (seletores novos para a entrada dos textos e para esconder o botão flutuante); `vite.config.ts` (bloco novo em `virtual:pecas-ds.css`).
+- **Prévia em React:** `RedeDeParceiros.tsx` e `ProjetoPiloto.tsx` com o `CardDeConvite`; teste novo em `pecas-ds-paginas-originais.test.ts` (o card das duas páginas igual ao `htmlDoCardDeConvite`, sem as classes antigas).
+- **Testes executados:** `npm run build` da raiz sem erro; `apps/site` typecheck sem erro, `npm test` 70/70, conformidade em zero; navegador (dist local) nas duas páginas a 390, 768 e 1280 px, com e sem "menos movimento": axe 0 no card, nenhum erro no console, sem rolagem lateral (o 1 px do Projeto Piloto a 390 e 768 px já existe no ar); Rede de Parceiros: posição e tamanho de cada peça do card iguais ao site no ar nas três larguras, e as capturas local × no ar a 1280 e 390 px diferem em só 60 e 44 pixels (borda do botão).
+
 ## 2026-11-30 · Pilares: o círculo do ícone acende por fora, como o nó (revisão do D-072)
 
 - **Status:** feito e testado localmente; branch `claude/pilares-site`; não publicado. DS: commit `cafcd7d` da branch `claude/pilares-site` do DS, não publicada.

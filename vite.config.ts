@@ -49,7 +49,7 @@ function coresDoDS(): Plugin {
 const PECAS_DS = 'virtual:pecas-ds.css'
 // Peças do DS: elementos com classe ds-… e, desde 30/11/2026, a dica em HTML puro ([data-ds-dica], padrão de tooltips).
 const SO_PECAS_DS = ':where([class^="ds-"], [class*=" ds-"], [data-ds-dica])'
-// Blocos "@ds-css-puro" do theme.css (desde 30/11/2026 são cinco): [início, fim]. O fim é o fechamento do comentário
+// Blocos "@ds-css-puro" do theme.css (desde 30/11/2026 são sete): [início, fim]. O fim é o fechamento do comentário
 // que tem o marcador de fim; sem marcador de fim (benefícios, o último bloco do arquivo), vai até o fim do arquivo.
 const BLOCOS_CSS_PURO: [string, string | null][] = [
   ['@ds-css-puro:inicio', '@ds-css-puro:fim'], // redes sociais, pílula, depoimento, WhatsApp, etiquetas, CampoComBotao e a dica [data-ds-dica]
@@ -57,6 +57,7 @@ const BLOCOS_CSS_PURO: [string, string | null][] = [
   ['@ds-css-puro:navegacao-landing — início', '@ds-css-puro:navegacao-landing — fim'], // aba "Saiba mais", curva, parallax…
   ['@ds-css-puro:card-com-luz:inicio', '@ds-css-puro:card-com-luz:fim'], // card com luz (frentes do Projeto Piloto) e a luz que segue o cursor (30/11/2026)
   ['@ds-css-puro:lista-de-pilares:inicio', '@ds-css-puro:lista-de-pilares:fim'], // passos com a luz (ListaDePilares, 30/11/2026)
+  ['@ds-css-puro:card-convite:inicio', '@ds-css-puro:card-convite:fim'], // convite assinado (CardDeConvite: Rede de Parceiros e Projeto Piloto, 30/11/2026)
   ['@ds-css-puro:beneficios-dos-dois-lados', null], // benefícios dos dois lados
 ]
 function blocoCssPuro(css: string, inicio: string, fim: string | null): string {

@@ -265,7 +265,7 @@ form.addEventListener('change', (e) => {
   };
   new IntersectionObserver(([e]) => { heroVisivel = e.isIntersecting; atualizar(); }, { threshold: 0.15 }).observe(hero);
   // o flutuante só sai quando o próprio botão "Cadastrar empresa" do convite aparece na tela (não basta a seção começar a aparecer)
-  const formBotao = form.querySelector<HTMLElement>('.convite-cta') ?? form;
+  const formBotao = form.querySelector<HTMLElement>('.ds-card-convite__botao') ?? form;
   new IntersectionObserver(([e]) => { formVisivel = e.isIntersecting; atualizar(); }, { threshold: 0 }).observe(formBotao);
   if (ctaSecao) new IntersectionObserver(([e]) => { ctaSecaoVisivel = e.isIntersecting; atualizar(); }, { threshold: 0 }).observe(ctaSecao);
   celular.addEventListener('change', atualizar);

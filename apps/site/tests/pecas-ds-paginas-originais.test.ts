@@ -7,6 +7,7 @@ import { svgDaRedeSocial } from "@/components/ui/link-de-rede-social";
 import { htmlDaEtiquetaComMarcador, htmlDaEtiquetaDeSecao } from "@/components/ui/etiqueta";
 import { htmlDoCampoComBotao } from "@/components/ui/campo-com-botao";
 import { htmlDoCardDeFrente } from "@/components/ui/card-frente";
+import { htmlDoCardDeConvite } from "@/components/ui/card-de-convite";
 import { AVISO_WHATSAPP_HTML, BOTAO_WHATSAPP_HTML } from "../../../src/compartilhado/partes";
 
 const raiz = (caminho: string) => readFileSync(new URL(`../../../${caminho}`, import.meta.url), "utf8");
@@ -99,5 +100,40 @@ describe("Páginas originais: peças do DS em CSS puro", () => {
     const css = raiz("src/projeto-piloto.css");
     expect(css).not.toMatch(/\.card-frente|\.frente-luz|\.frente-icone|\.tag-frente|\.escopo-carrossel/);
     expect(raiz("src/projeto-piloto.ts")).toContain("ligarLuzDoCursor(");
+  });
+  it("Rede de Parceiros e Projeto Piloto: o convite do fim da página é o card de convite do DS (htmlDoCardDeConvite), o mesmo tipo nas duas (30/11/2026)", () => {
+    const junto = (s: string) => s.replace(/>\s+</g, "><").trim();
+    const doCard = (pagina: string) => {
+      const html = raiz(pagina);
+      const de = html.search(/<article class="(?:rv )?ds-card-convite"/);
+      expect(de, pagina).toBeGreaterThan(-1);
+      return html.slice(de, html.indexOf("</article>", de) + "</article>".length);
+    };
+    const assinatura = { nome: "Dani Moscatelli", descricao: "Experience Design Studio" };
+    expect(junto(doCard("rede-parceiros/index.html"))).toBe(junto(htmlDoCardDeConvite({
+      id: "carta-titulo",
+      foto: "/dani-assinatura.webp",
+      selo: "Um convite",
+      titulo: "Vamos construir juntos?",
+      textoHtml: "São mais de 20 anos em Design e Service Design, conectando estratégia, pesquisa e tecnologia. Agora, quero reunir <strong>profissionais com competências complementares</strong> para colaborar em projetos, da pesquisa à implementação.",
+      assinatura,
+      acao: { rotulo: "Quero ser parceiro", href: "/rede-parceiros/cadastro/", atributos: "onclick=\"window.dmEvento &amp;&amp; window.dmEvento('clique_quero_ser_parceiro')\"" },
+    })));
+    expect(junto(doCard("projeto-piloto/index.html"))).toBe(junto(htmlDoCardDeConvite({
+      id: "convite-titulo",
+      classe: "rv",
+      foto: "/dani-assinatura.webp",
+      selo: "Programa Projeto Piloto",
+      titulo: "Sua empresa pode ser o próximo projeto piloto.",
+      textoHtml: "Conte qual experiência você quer melhorar. Se o desafio tiver aderência ao programa, o Studio entra em contato para alinhar escopo, acessos e condições, sem custos de honorários profissionais.",
+      assinatura,
+      acao: { rotulo: "Cadastrar minha empresa", atributos: "data-abrir-cadastro" },
+      secundaria: { rotulo: "Tirar dúvidas no Guia", href: "#guia" },
+    })));
+    // Sem o card feito à mão de antes
+    expect(raiz("rede-parceiros/index.html")).not.toContain("rp-carta");
+    expect(raiz("src/rede-parceiros-inicio.css")).not.toContain(".rp-carta");
+    expect(raiz("projeto-piloto/index.html")).not.toMatch(/convite-(card|visual|cta|link)/);
+    expect(raiz("src/projeto-piloto.css")).not.toMatch(/\.convite-(card|visual|cta|link|titulo)/);
   });
 });
