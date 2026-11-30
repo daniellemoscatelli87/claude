@@ -6,6 +6,15 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-11-30 · Aviso "Tem um projeto?" à esquerda do botão do WhatsApp, DS f883b66 (D-069)
+
+- **Status:** feito e testado localmente; branch `claude/whatsapp-aviso` (a partir do `main` `4491e09`); não publicado. DS: branch `claude/whatsapp-aviso` nos dois DS (Dani Moscatelli `f883b66`, FindLook `7abbae5`), não publicada. Revisão da dona do produto no mesmo dia: no celular (até 639 px), o aviso continua como está no ar.
+- **Sincronização:** `scripts/sincronizar-design-system.sh` com `DS_REPO` local e `DS_REF=f883b66` (antes `24ce727`; entram também os dois commits do `main` do DS: "use client" no AvatarCircles e no BotaoWhatsApp); cópias do EI desfeitas; `lista-de-pilares.tsx` de `0f3b6e0` (branch `claude/pilares-excecao` do DS) em `apps/site` e `apps/area-restrita`.
+- **Páginas originais:** `src/compartilhado/partes.ts` (sai o aviso feito à mão do cabeçalho e o `aria-describedby` do Contato; entra `AVISO_WHATSAPP_HTML`, igual ao `htmlDoAvisoDoWhatsApp`); `index.html` (marcador `<!-- @aviso-whatsapp -->`); `vite.config.ts` (troca o marcador); `src/compartilhado/menu.ts` (fechar no X, na ação, no botão do WhatsApp e no Contato, com o atributo `hidden` e a sessão); `src/compartilhado/menu.css` (sai o CSS do aviso antigo); `src/em-breve.css` (faixa do celular acompanha `.ds-aviso-whatsapp`).
+- **Prévia em React:** `apps/site/src/paginas/inicio/Inicio.tsx` com `AvisoDoWhatsApp`; testes `pecas-ds-paginas-originais.test.ts` (aviso igual ao do DS, só na página inicial) e `navegador/inicio.cjs` (novo nome do link).
+- **Testes executados:** `npm run build` da raiz sem erro; `apps/site` typecheck, `npm test` 68/68, conformidade em zero; `apps/area-restrita` typecheck, `npm test` 49/49, conformidade em zero; navegador (dist local): início 38/0, Projeto Piloto 34/0, Rede de Parceiros 27/0. Conferência própria (Playwright, escala 2): no ar, a 1280 e 1440 o aviso cobre "Página da Empresa" e "Instagram"; no build novo, a 1280, 1440 e 390 (iPhone 13) os links ficam livres (elementFromPoint), o aviso fica à esquerda do botão (12 px, centralizado), com a seta, sem rolagem horizontal, sem cobrir botões ou links; fecha no X e continua fechado ao recarregar. Celular, depois da revisão: aviso medido e capturado sem animação no ar e no build novo a 360, 390 e 430 px: mesma posição e tamanho (20, 582,6, 282 × 61,4 a 390), mesmas fontes, ícone, X, cantos, borda e sombra; diferença de pixels no máximo 12/255 em até 25 pixels de borda (suavização).
+- **Pendência:** prévia em React da página inicial a 1280 × 900: os links das redes ficam na altura do botão na primeira tela e o aviso ainda encosta em dois deles (a página no ar é a original, livre).
+
 ## 2026-11-30 · Últimas peças do DS no site e na área restrita, DS 24ce727 (D-068)
 
 - **Status:** feito e testado localmente; branch `claude/ds-tudo-dm` (a partir de `claude/inteligencia-card-resultado`, que já tinha o `main` `09c9f05`); não publicado.

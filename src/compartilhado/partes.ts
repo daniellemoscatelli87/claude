@@ -13,26 +13,6 @@ const ITENS: { id: Pagina; href: string; texto: string; evento: string }[] = [
 const evento = (nome: string) => `onclick="window.dmEvento &amp;&amp; window.dmEvento('${nome}')"`;
 const atual = (id: Pagina, pagina: Pagina) => (id === pagina ? ' aria-current="page"' : '');
 
-const AVISO = `
-    <!-- Chamada para ação apontando para o botão Contato -->
-    <div id="cta-contato" class="cta-contato absolute -right-[52px] md:right-0 top-full mt-4 z-20 w-max max-w-[calc(100vw-2rem)]">
-      <span aria-hidden="true" class="absolute -top-[7px] right-[89px] sm:right-[97px] md:right-[45px] w-3.5 h-3.5 rotate-45 rounded-[3px] bg-white border-l border-t border-ds-border"></span>
-      <div class="relative rounded-2xl bg-white text-ds-fg border border-ds-border shadow-ds-xl">
-        <button type="button" data-open-contact class="flex w-full items-center gap-3 text-left py-3.5 pl-4 pr-11 rounded-2xl cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ds-ring">
-          <span aria-hidden="true" class="shrink-0 w-10 h-10 rounded-full bg-ds-primary-muted text-ds-primary flex items-center justify-center">
-            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
-          </span>
-          <span id="cta-contato-texto" class="block">
-            <span class="block text-sm sm:text-[15px] font-bold leading-snug text-ds-fg">Tem um projeto?</span>
-            <span class="mt-0.5 block text-[13px] sm:text-sm leading-relaxed text-ds-muted-fg">Vamos conversar sobre ele.</span>
-          </span>
-        </button>
-        <button type="button" id="cta-contato-fechar" aria-label="Fechar aviso" data-ds-dica="Fechar" data-ds-dica-lado="esquerda" class="absolute top-2 right-2 w-8 h-8 flex items-center justify-center rounded-full text-ds-muted-fg hover:text-ds-fg hover:bg-ds-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-ring cursor-pointer">
-          <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-    </div>`;
-
 export function cabecalhoHtml(pagina: Pagina): string {
   const links = ITENS.map((i) => `<a href="${i.href}"${atual(i.id, pagina)} ${evento(i.evento)} class="text-sm font-semibold text-ds-fg no-underline underline-offset-[6px] decoration-2 whitespace-nowrap transition-colors hover:text-brand-red aria-[current=page]:text-brand-red aria-[current=page]:underline">${i.texto}</a>`).join('\n    ');
   const linksMobile = ITENS.map((i) => `<a href="${i.href}"${atual(i.id, pagina)} ${evento(i.evento)} class="flex items-center justify-between px-4 py-3.5 rounded-xl text-[15px] font-semibold text-ds-fg hover:bg-ds-muted aria-[current=page]:bg-ds-primary-muted aria-[current=page]:text-ds-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ds-ring">${i.texto}<svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 text-ds-primary" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>`).join('\n  ');
@@ -48,7 +28,7 @@ export function cabecalhoHtml(pagina: Pagina): string {
     ${links}
   </nav>
   <div class="relative hidden md:block">
-  <button type="button" data-open-contact${pagina === 'inicio' ? ' aria-describedby="cta-contato-texto"' : ''} class="btn-contato inline-flex items-center justify-center px-4 sm:px-6 py-2.5 rounded-full border text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer">Contato</button>${pagina === 'inicio' ? AVISO : ''}
+  <button type="button" data-open-contact class="btn-contato inline-flex items-center justify-center px-4 sm:px-6 py-2.5 rounded-full border text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer">Contato</button>
   </div>
   <button type="button" id="menu-botao" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu" data-ds-dica="Abrir menu" data-ds-dica-lado="esquerda" class="md:hidden -mr-1 w-11 h-11 flex items-center justify-center rounded-full text-ds-fg hover:bg-ds-muted transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ds-ring">
     <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path data-menu="aberto" d="M4 7h16M4 12h16M4 17h16"/><path data-menu="fechado" class="hidden" d="M18 6 6 18M6 6l12 12"/></svg>
@@ -237,3 +217,13 @@ const MENSAGEM_WHATSAPP = 'Olá, Dani! Vim pelo site danimoscatelli.com.br e gos
 const ICONE_WHATSAPP = '<svg class="ds-botao-whatsapp__icone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.5 9.5 0 0 1-4.84-1.33l-.35-.21-3.6.94.96-3.5-.23-.36a9.46 9.46 0 0 1-1.45-5.04c0-5.24 4.27-9.5 9.52-9.5a9.44 9.44 0 0 1 6.72 2.79 9.43 9.43 0 0 1 2.78 6.72c0 5.24-4.27 9.5-9.5 9.5zm8.09-17.59A11.36 11.36 0 0 0 12.05.56C5.75.56.62 5.68.62 11.98c0 2.01.53 3.98 1.53 5.71L.53 23.6l6.06-1.59a11.4 11.4 0 0 0 5.45 1.39h.01c6.3 0 11.43-5.13 11.43-11.43 0-3.05-1.19-5.92-3.35-8.08z"/></svg>';
 export const BOTAO_WHATSAPP_HTML = `<!-- Botão flutuante do WhatsApp (BotaoWhatsApp do design system; src/compartilhado/partes.ts) -->
 <a class="ds-botao-whatsapp" data-whatsapp-flutuante href="https://wa.me/5541997485414?text=${encodeURIComponent(MENSAGEM_WHATSAPP)}" target="_blank" rel="noopener" aria-label="Conversar com a Dani no WhatsApp (abre em nova aba)" data-ds-dica="Conversar no WhatsApp" data-ds-dica-lado="esquerda">${ICONE_WHATSAPP}</a>`;
+
+// Aviso "Tem um projeto?" ao lado do botão do WhatsApp (só na página inicial): o AvisoDoWhatsApp do design system em
+// HTML puro (o mesmo que htmlDoAvisoDoWhatsApp monta), com as classes .ds-aviso-whatsapp do bloco "@ds-css-puro". Desde
+// 30/11/2026 (decisão da dona do produto: "Pode atualizar para o modelo do tooltip do DS e fazer ele abrir do lado
+// esquerdo pra não ficar acima dos ícones de redes sociais"), é o balão do DS à esquerda do botão. Inserido no build no
+// comentário <!-- @aviso-whatsapp -->; fechar e lembrar na sessão ficam em menu.ts.
+const ICONE_LAMPADA = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>';
+const ICONE_FECHAR = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+export const AVISO_WHATSAPP_HTML = `<!-- Aviso "Tem um projeto?" (AvisoDoWhatsApp do design system; src/compartilhado/partes.ts) -->
+<div class="ds-aviso-whatsapp"><a class="ds-aviso-whatsapp__acao" href="https://wa.me/5541997485414?text=${encodeURIComponent(MENSAGEM_WHATSAPP)}" target="_blank" rel="noopener"><span class="ds-aviso-whatsapp__icone" aria-hidden="true">${ICONE_LAMPADA}</span><span class="ds-aviso-whatsapp__textos"><span class="ds-aviso-whatsapp__titulo">Tem um projeto?</span> <span class="ds-aviso-whatsapp__texto">Vamos conversar sobre ele.</span><span class="ds-so-leitor"> Conversar com a Dani no WhatsApp (abre em nova aba)</span></span></a><button type="button" class="ds-aviso-whatsapp__fechar" aria-label="Fechar aviso">${ICONE_FECHAR}</button></div>`;
