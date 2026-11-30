@@ -4,8 +4,7 @@ import { cn } from "./utils";
 /**
  * ListaDePilares (3 a 5 ideias com ícone, em sequência)
  *
- * O modelo dos passos "Como funciona a parceria" do Projeto Piloto do site (decisão da dona do produto, 30/11/2026),
- * com a animação: cada passo tem o ícone num círculo só com contorno, título e uma frase; entre os passos, uma linha
+ * Passos em sequência com animação (o modelo dos passos "Como funciona a parceria" do Projeto Piloto): cada passo tem o ícone num círculo só com contorno, título e uma frase; entre os passos, uma linha
  * fina com um nó no meio e uma luz que percorre a linha. Quando a luz passa, o círculo ganha o fundo rosa e depois
  * volta a ser só o contorno (o passo 1 acende quando a luz sai dele; os outros, quando a luz chega).
  * Usada também nos pilares "Contato · Relacionamento · Indicação" da Rede de Parceiros.
@@ -18,8 +17,8 @@ import { cn } from "./utils";
  * (`ordenada`, padrão); as ligações são só decorativas (aria-hidden). Com "menos movimento", tudo fica parado e os
  * círculos ficam só com o contorno.
  *
- * Exceção à regra do ícone com base (decisão da dona do produto, 30/11/2026): os passos são um componente à parte e
- * mantêm a cor da marca no ícone, mesmo sem clique.
+ * Exceção à regra do ícone com base: o ícone marca cada etapa da sequência e por isso fica num círculo com o contorno
+ * da cor da marca, mesmo sem clique; o fundo rosa só aparece quando a luz passa.
  */
 
 export type Pilar = {

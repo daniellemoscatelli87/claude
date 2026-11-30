@@ -2305,8 +2305,8 @@
 
 /* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
    @ds-css-puro:lista-de-pilares:inicio
-   Só no DS Dani Moscatelli (o FindLook não tem a ListaDePilares). ListaDePilares (30/11/2026, decisão da dona do
-   produto): o modelo dos passos "Como funciona a parceria" do Projeto Piloto do site, com a animação. Estas classes são
+   Só no DS Dani Moscatelli (o FindLook não tem a ListaDePilares). ListaDePilares: passos em sequência com a luz entre
+   eles (o modelo dos passos "Como funciona a parceria" do Projeto Piloto). Estas classes são
    a única fonte do desenho: o componente em React (ui/lista-de-pilares.tsx) só monta o HTML e aplica estas mesmas
    classes; as páginas em HTML puro (as páginas originais do site) usam as classes direto.
 
@@ -2322,9 +2322,9 @@
      </ol>
    </div>
 
-   Ícone num círculo só com contorno (pedido da dona do produto, 30/11/2026): quando a luz passa, o círculo ganha o
+   Ícone num círculo só com contorno: quando a luz passa, o círculo ganha o
    fundo rosa e depois volta a ser só o contorno. O passo 1 acende quando a luz sai dele; os outros, quando a luz chega.
-   Exceção à regra do ícone com base: os passos são um componente à parte e mantêm a cor da marca, mesmo sem clique.
+   Exceção à regra do ícone com base: o ícone marca cada etapa da sequência e fica na cor da marca, mesmo sem clique.
    Responsiva pela largura do próprio bloco (contêiner), com os mesmos pontos do site: um embaixo do outro, com a
    linha vertical, abaixo de 45rem (720 px); lado a lado de 45rem a 60rem; maior a partir de 60rem (960 px).
    Medidas do site que não são tokens ficam em variáveis do próprio bloco (--ds-pilares-*). Até 5 passos.
