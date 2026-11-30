@@ -114,7 +114,7 @@ export function Lancamento() {
   };
 
   const abas = (
-    <TabsList aria-label="Cadastros do lançamento">
+    <TabsList estilo="sublinhado" aria-label="Cadastros do lançamento">
       <TabsTrigger value="novas">Novas <Badge variant="outline" data-n="novas">{pendentes}</Badge></TabsTrigger>
       <TabsTrigger value="avisadas">Notificadas <Badge variant="outline" data-n="avisadas">{avisadas}</Badge></TabsTrigger>
     </TabsList>

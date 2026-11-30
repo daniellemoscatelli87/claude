@@ -118,7 +118,7 @@ function ListaDeParceiros() {
         titulo="Parceiros"
         descricao="Métricas, habilidades disponíveis e candidaturas à Rede de Parceiros."
         abas={
-          <TabsList aria-label="Seções de parceiros">
+          <TabsList estilo="sublinhado" aria-label="Seções de parceiros">
             <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
             <TabsTrigger value="candidaturas">Parceiros <Badge variant="outline" data-contagem="">{linhas.length}</Badge></TabsTrigger>
           </TabsList>

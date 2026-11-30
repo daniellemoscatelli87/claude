@@ -115,7 +115,7 @@ export function Inteligencia({ d, imprimir }: { d: DadosDoPainel; imprimir?: boo
   if (imprimir) return <div className="grid gap-8">{achados}<h3 className="text-h4 font-bold text-foreground">Oportunidades</h3>{oportunidades}</div>;
   return (
     <Tabs value={aba} onValueChange={setAba} className="grid gap-6 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300">
-      <TabsList aria-label="Inteligência">
+      <TabsList estilo="sublinhado" aria-label="Inteligência">
         <TabsTrigger value="achados">Achados</TabsTrigger>
         <TabsTrigger value="oportunidades">Oportunidades <Badge variant="outline">{ops.length}</Badge></TabsTrigger>
       </TabsList>

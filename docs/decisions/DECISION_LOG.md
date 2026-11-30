@@ -759,6 +759,16 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
   - no celular, a grade do DS põe um card embaixo do outro (regra do DS de 27/11/2026, sem rolagem lateral), no lugar do carrossel da página;
   - os números 01 a 06 e a barra do topo continuam sem aparecer, como hoje (no DS são opcionais).
 
+## D-073 · 30/11/2026 · Abas: pílula só dentro de cards, sublinhadas no fundo da página (DS `claude/regra-abas` c6895dd)
+
+- **Origem:** regra da dona do produto (30/11/2026, card "Mudança na regra do uso das abas"): "Esse modelo de aba só deve ser usado dentro de cards. Quando se trata de colocar abas fora de cards, direto no background, você vai usar as abas sublinhadas. Essa regra deve estar nos DS. Efetuar troca em todos os lugares onde o uso está errado."
+- **Decisão:**
+  - os dois DS ganham a variante `TabsList estilo="sublinhado"` do componente Tabs (sem linha de base de ponta a ponta; só a aba escolhida sublinhada, em `--primary-text` e seminegrito) e a seção Abas passa a ensinar a regra (quando usar cada estilo, página de exemplo, faça e não faça, e a diferença para o Controle segmentado, que é campo e não aba);
+  - na área restrita, as abas que ficavam em pílula direto no fundo passam a sublinhadas: Pesquisas (Resultado · Inteligência · Dados), Inteligência da pesquisa (Achados · Oportunidades), Dados da pesquisa (Respostas · Relatos · Interessados), Parceiros (Dashboard · Parceiros), Contato (Recebidos · Enviados) e Lançamento (Novas · Notificadas);
+  - continuam em pílula as abas dentro de cards: Análise da rede (Parceiros) e a troca "Para sua empresa / Para o Studio" do Projeto Piloto no celular (dentro do card branco);
+  - cópia do DS: só `tabs.tsx` de `apps/site` e `apps/area-restrita` e o `design-system/CATALOGO.md` (o app EI não usa Tabs e não muda).
+- **Trade-offs:** na pesquisa, as abas de segundo nível (Achados · Oportunidades; Respostas · Relatos · Interessados) ficam com o mesmo desenho das de primeiro nível, separadas só pela posição; no celular, abas que não cabem quebram de linha (Interessados desce).
+
 ## Decisões pendentes
 
 - **P-006 · 21/10/2026 · Cruzar o cadastro com o formulário de contato do site.** Pedido da dona do produto: se o e-mail já enviou contato pelo site, mostrar se a pessoa já relatou o desafio e o que ficou registrado. Proposta do Claude:

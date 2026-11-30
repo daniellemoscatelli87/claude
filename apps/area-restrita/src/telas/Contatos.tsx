@@ -158,7 +158,7 @@ export function Contatos() {
         descricao={todas ? <span data-resumo="">{resumo}</span> : undefined}
         acoes={<Button type="button" onClick={() => setNovo(true)}><PenLine aria-hidden />Novo e-mail</Button>}
         abas={
-          <TabsList aria-label="Mensagens">
+          <TabsList estilo="sublinhado" aria-label="Mensagens">
             <TabsTrigger value="recebidos">Recebidos <Badge variant="outline">{nRecebidos}</Badge></TabsTrigger>
             <TabsTrigger value="enviados">Enviados <Badge variant="outline">{lista.length - nRecebidos}</Badge></TabsTrigger>
           </TabsList>

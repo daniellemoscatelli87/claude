@@ -260,7 +260,7 @@ function Painel({ slug }: { slug: string }) {
       </Card>
 
       <Tabs value={aba} onValueChange={(v) => mudarAba(v as Aba)} className="grid gap-6">
-        <TabsList aria-label="Seções da pesquisa">
+        <TabsList estilo="sublinhado" aria-label="Seções da pesquisa">
           <TabsTrigger value="resultados">Resultado</TabsTrigger>
           <TabsTrigger value="inteligencia">Inteligência</TabsTrigger>
           <TabsTrigger value="respostas">Dados</TabsTrigger>
