@@ -4,6 +4,7 @@ import * as React from "react";
 import * as RechartsPrimitive from "recharts";
 
 import { cn } from "./utils";
+import { classeDoBalao } from "./tooltip";
 
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: "", dark: ".dark" } as const;
@@ -102,6 +103,9 @@ ${colorConfig
   );
 };
 
+// Balão do gráfico (30/11/2026): o mesmo desenho do padrão de tooltips do DS (branco, borda fina, cantos de 12 px,
+// sombra média). Para o balão com a seta apontando para o ponto, use ConteudoDaDicaDeGrafico + propsDaDicaDeGrafico
+// (dica-de-grafico.tsx): <ChartTooltip {...propsDaDicaDeGrafico} content={<ConteudoDaDicaDeGrafico />} />.
 const ChartTooltip = RechartsPrimitive.Tooltip;
 
 function ChartTooltipContent({
@@ -173,7 +177,7 @@ function ChartTooltipContent({
   return (
     <div
       className={cn(
-        "border-border/50 bg-background grid min-w-[8rem] items-start gap-1 rounded-lg border px-2 py-1 text-xs shadow-xl",
+        classeDoBalao, "grid min-w-32 items-start gap-1 px-3 py-2 text-label",
         className,
       )}
     >

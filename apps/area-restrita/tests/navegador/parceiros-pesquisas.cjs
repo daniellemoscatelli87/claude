@@ -333,13 +333,15 @@ async function pesquisas(page, L, reg, celular) {
   ok(ordemQ.indexOf("q1_1") === ordemQ.indexOf("q1") + 1, `${L} Resultado: a 1.1 logo depois da 1 (${ordemQ.slice(0, 4).join(",")})`);
   ok(await page.getByRole("heading", { name: "Notas das compras" }).isVisible() && (celular || await page.locator("[data-q=q4]").getByText(/Correspondência/).first().count() === 1), `${L} Resultado: nota de 1 a 10 por aspecto`);
   ok(await page.getByRole("heading", { name: "Quem respondeu" }).isVisible() && await page.locator("[data-q=perfil-bairro]").count() === 1, `${L} Resultado: cards de perfil (bairro por regional)`);
-  if (!celular) {
-    await page.locator("[data-q=q4]").getByRole("button", { name: "Ver números" }).click();
-    ok(await page.locator("[data-q=q4] table").getByText("9 e 10").isVisible(), `${L} Resultado: Ver números com as três faixas (1 a 6, 7 e 8, 9 e 10)`);
-  } else {
-    await page.locator("[data-q=q4]").getByRole("button", { name: /Mostrar gráfico e números/ }).click();
-    ok(await page.locator("[data-q=q4]").getByText("nota geral (média dos aspectos), de 1 a 10").isVisible(), `${L} Resultado: no celular, gráfico e números abrem pelo botão do card`);
-  }
+  await page.locator("[data-q=q4]").getByRole("button", { name: "Ver números" }).click();
+  ok(await page.locator("[data-q=q4] table").getByText("9 e 10").isVisible(), `${L} Resultado: Ver números com as três faixas (1 a 6, 7 e 8, 9 e 10)`);
+  // Desdobramentos (30/11/2026): a 2.1 fica dentro do card da 2, num accordion aberto; o card fecha e abre pelo cabeçalho
+  ok(await page.locator("[data-q=q2] [data-q=q2_1]").count() === 1 && await page.locator("[data-q=q2]").getByText(/1 desdobramento/).isVisible(), `${L} Resultado: a 2.1 dentro do card da 2, com o aviso de 1 desdobramento`);
+  ok(await page.locator("[data-q=q2_1]").getByText(/Só para quem marcou .Marketplaces. na pergunta 2/).isVisible(), `${L} Resultado: o desdobramento diz para quem foi feito`);
+  await page.locator("[data-q=q3]").getByRole("button", { name: /^Fechar: / }).click(); await espera(400);
+  ok(await page.locator("[data-q=q3]").getByText("Resumo").count() === 0, `${L} Resultado: o card fecha pelo cabeçalho`);
+  await page.locator("[data-q=q3]").getByRole("button", { name: /^Abrir: / }).click(); await espera(400);
+  ok(await page.locator("[data-q=q3]").getByText("Resumo").first().isVisible(), `${L} Resultado: e abre de novo`);
   await foto(page, "pesquisas-resultado", L);
   await geral(page, L, "Pesquisas Resultado", celular);
   // Link, copiar, QR, compartilhar

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { ArrowUp } from "lucide-react";
 import { cn } from "./utils";
+import { Dica } from "./tooltip";
 
 /**
  * BotaoSubir (voltar ao topo)
@@ -68,13 +69,14 @@ function BotaoSubir({
     }
   };
 
+  // O nome aparece na dica do DS (mouse, foco e toque), nunca no balão do navegador (title).
   return (
+    <Dica texto={rotulo} lado="left">
     <button
       type="button"
       data-slot="botao-subir"
       data-visivel={visivel ? "sim" : "nao"}
       aria-label={rotulo}
-      title={rotulo}
       aria-hidden={visivel ? undefined : true}
       tabIndex={visivel ? undefined : -1}
       onClick={subir}
@@ -90,6 +92,7 @@ function BotaoSubir({
     >
       <ArrowUp aria-hidden className="size-6" />
     </button>
+    </Dica>
   );
 }
 

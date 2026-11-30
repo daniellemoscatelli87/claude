@@ -18,14 +18,21 @@ export function linhasDoRelatorio(d: DadosDoPainel, aba: "resultados" | "intelig
     rows.push(...tabela(["Etapa", "Pessoas"], m.funil.etapas.map((e) => [e.rotulo, e.v]))); rows.push([m.funil.nota]);
     for (const t of m.temas) {
       if (t.nome) { titulo(t.nome); rows.push([t.sub]); }
-      for (const c of t.cards) {
-        titulo(`${c.num}. ${c.titulo}`); rows.push([[plural(c.base, "resposta", "respostas"), ...c.meta].join(" · ")]);
-        if (!c.base) { rows.push(["Ainda sem respostas aqui"]); continue; }
-        if (c.leitura) rows.push(["Resumo: " + textoDaLeitura(c.leitura)]);
-        c.notas.forEach((n) => rows.push([n]));
-        if (c.outros.length) { rows.push(["O que escreveram em “outro”"]); c.outros.forEach((o) => rows.push([o])); }
-        if (c.tabela) rows.push(...tabela(c.tabela.colunas, c.tabela.linhas));
-      }
+      // cada pergunta seguida dos seus desdobramentos (e dos desdobramentos deles), com para quem foi feita
+      const pergunta = (c: (typeof t.cards)[number]) => {
+        titulo(`${c.num}. ${c.titulo}`);
+        if (c.condicao) rows.push([c.condicao + "."]);
+        rows.push([[plural(c.base, "resposta", "respostas"), ...c.meta].join(" · ")]);
+        if (!c.base) rows.push(["Ainda sem respostas aqui"]);
+        else {
+          if (c.leitura) rows.push(["Resumo: " + textoDaLeitura(c.leitura)]);
+          c.notas.forEach((n) => rows.push([n]));
+          if (c.outros.length) { rows.push(["O que escreveram em “outro”"]); c.outros.forEach((o) => rows.push([o])); }
+          if (c.tabela) rows.push(...tabela(c.tabela.colunas, c.tabela.linhas));
+        }
+        c.filhos.forEach(pergunta);
+      };
+      t.cards.forEach(pergunta);
     }
     rows.push([m.notaFinal]);
     return rows;

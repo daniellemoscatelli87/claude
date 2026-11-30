@@ -1,0 +1,128 @@
+"use client";
+
+import * as React from "react";
+import * as PopoverPrimitive from "@radix-ui/react-popover";
+import { X } from "lucide-react";
+
+import { Button } from "./button";
+import { classeDoBalao, SetaDoBalao } from "./tooltip";
+import { cn } from "./utils";
+
+/**
+ * TooltipInformacional (tipo 3 do padrão de balões, decisão da dona do produto, 29 e 30/11/2026): um cartão pequeno com
+ * título, números e uma ação, preso ao que foi escolhido por uma seta. O modelo é o bairro escolhido no mapa do
+ * Mapeamento da FindLook ("Bairro selecionado / Hauer / Regional Boqueirão / 410 lojas no bairro / +11 para conferir /
+ * Ver lojas do Hauer"). Mesmo desenho dos outros balões (branco, borda fina, cantos de 12 px, sombra média, seta com
+ * borda); diferente da Dica, abre no clique ou no toque e só fecha no X, no Esc ou num toque fora, porque tem ações.
+ *
+ * Gatilho: `gatilho` (um botão; abre e fecha ao clicar) ou `ancora` (o elemento escolhido, por exemplo o bairro do
+ * mapa, quando quem abre e fecha é o próprio produto, com `aberto` e `onAbertoChange`).
+ * Acessibilidade: é uma janela não modal (role="dialog") com o nome do título; ao abrir, o foco vai para o cartão; ao
+ * fechar, volta ao gatilho. A informação também precisa existir fora do balão (por exemplo, a vista em lista do mapa).
+ */
+
+type NumeroDoTooltip = {
+  valor: React.ReactNode;
+  rotulo: React.ReactNode;
+  /** Número em destaque (fundo --primary-muted, valor em --primary-text), como o "+11 para conferir". */
+  destaque?: boolean;
+};
+
+type TooltipInformacionalProps = {
+  /** Linha pequena acima do título ("Bairro selecionado"). */
+  rotulo?: React.ReactNode;
+  titulo: React.ReactNode;
+  /** Linha abaixo do título ("Regional Boqueirão"). */
+  descricao?: React.ReactNode;
+  /** Até dois números lado a lado. */
+  numeros?: NumeroDoTooltip[];
+  /** Ações no fim do cartão: um botão principal e, se preciso, um link. */
+  acoes?: React.ReactNode;
+  /** Conteúdo livre entre os números e as ações. */
+  children?: React.ReactNode;
+  /** O botão que abre o cartão. */
+  gatilho?: React.ReactElement;
+  /** Ou o elemento em que a seta aponta, quando o produto controla a abertura (`aberto`). */
+  ancora?: Element | null | React.RefObject<Element | null>;
+  aberto?: boolean;
+  abertoInicial?: boolean;
+  onAbertoChange?: (aberto: boolean) => void;
+  lado?: "top" | "right" | "bottom" | "left";
+  alinhar?: "start" | "center" | "end";
+  textoFechar?: string;
+  className?: string;
+};
+
+function TooltipInformacional({
+  rotulo, titulo, descricao, numeros, acoes, children, gatilho, ancora, aberto, abertoInicial, onAbertoChange,
+  lado = "top", alinhar = "center", textoFechar = "Fechar", className,
+}: TooltipInformacionalProps) {
+  const idDoTitulo = React.useId();
+  const conteudo = React.useRef<HTMLDivElement>(null);
+  const referenciaVirtual = React.useMemo(() => {
+    if (!ancora) return null;
+    return { current: { getBoundingClientRect: () => ("current" in ancora ? ancora.current : ancora)?.getBoundingClientRect() ?? new DOMRect() } };
+  }, [ancora]);
+  return (
+    <PopoverPrimitive.Root open={aberto} defaultOpen={abertoInicial} onOpenChange={onAbertoChange}>
+      {gatilho && <PopoverPrimitive.Trigger asChild>{gatilho}</PopoverPrimitive.Trigger>}
+      {!gatilho && referenciaVirtual && <PopoverPrimitive.Anchor virtualRef={referenciaVirtual} />}
+      <PopoverPrimitive.Portal>
+        <PopoverPrimitive.Content
+          ref={conteudo}
+          data-slot="tooltip-informacional"
+          side={lado}
+          align={alinhar}
+          sideOffset={4}
+          collisionPadding={8}
+          aria-labelledby={idDoTitulo}
+          tabIndex={-1}
+          onOpenAutoFocus={(e) => { e.preventDefault(); conteudo.current?.focus({ preventScroll: true }); }}
+          className={cn(
+            classeDoBalao,
+            "z-50 w-[min(18.5rem,calc(100vw-1rem))] origin-(--radix-popover-content-transform-origin) p-4 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 motion-reduce:animate-none",
+            className,
+          )}
+        >
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              {rotulo && <p className="m-0 text-body-sm text-muted-foreground">{rotulo}</p>}
+              <p id={idDoTitulo} className="m-0 text-h4 font-bold leading-tight tracking-[-0.01em] text-foreground [text-wrap:pretty]">{titulo}</p>
+              {descricao && <p className="m-0 mt-1 text-label text-muted-foreground">{descricao}</p>}
+            </div>
+            <PopoverPrimitive.Close asChild>
+              <Button type="button" variant="ghost" size="icon" aria-label={textoFechar} className="-mr-2 -mt-2 shrink-0 text-muted-foreground">
+                <X aria-hidden />
+              </Button>
+            </PopoverPrimitive.Close>
+          </div>
+          {numeros && numeros.length > 0 && (
+            <dl className={cn("m-0 mt-4 grid gap-2", numeros.length > 1 && "grid-cols-2")}>
+              {numeros.map((n, i) => (
+                <div
+                  key={i}
+                  className={cn(
+                    "flex min-w-0 flex-col-reverse rounded-md border px-3 py-2",
+                    n.destaque ? "border-transparent bg-primary-muted" : "border-border bg-muted/50",
+                  )}
+                >
+                  <dt className={cn("text-label leading-4", n.destaque ? "text-primary-text" : "text-muted-foreground")}>{n.rotulo}</dt>
+                  <dd className={cn("m-0 text-h4 font-bold leading-tight tabular-nums", n.destaque ? "text-primary-text" : "text-foreground")}>{n.valor}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {children && <div className="mt-4">{children}</div>}
+          {acoes && <div className="mt-4 flex flex-col items-stretch gap-3">{acoes}</div>}
+          <PopoverPrimitive.Arrow asChild width={16} height={9}>
+            <SetaDoBalao />
+          </PopoverPrimitive.Arrow>
+        </PopoverPrimitive.Content>
+      </PopoverPrimitive.Portal>
+    </PopoverPrimitive.Root>
+  );
+}
+
+export { TooltipInformacional };
+export type { TooltipInformacionalProps, NumeroDoTooltip };

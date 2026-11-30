@@ -19,6 +19,12 @@ export type Grafico =
 export type CardDeResultado = {
   id: string; num: string | number; titulo: string; base: number; meta: string[]; leitura: Leitura | null; grafico: Grafico;
   notas: string[]; outros: string[]; tabela: Tabela | null; largo: boolean;
+  /** Desdobramentos: perguntas feitas só a quem deu certa resposta nesta (pela condição do questionário). */
+  filhos: CardDeResultado[];
+  /** Para quem a pergunta foi feita ("Só para quem marcou “X” na pergunta 2"); null nas perguntas principais. */
+  condicao: string | null;
+  /** Id da pergunta de origem (condição do questionário); undefined nas principais. */
+  mae?: string;
 };
 export type ModeloDeResultados = {
   vazio: boolean; funil: { etapas: { rotulo: string; v: number }[]; nota: string };
@@ -27,7 +33,7 @@ export type ModeloDeResultados = {
 
 const tabelaItens = (itens: Item[], total: number, cab = "Resposta"): Tabela => ({ colunas: [cab, "Pessoas", "%"], linhas: itens.map((it) => [semOutro(it.rotulo), it.v, pct(it.v, total) + "%"]) });
 const outrosDe = (p: PerguntaDaPesquisa, base: Resposta[]) => base.map((x) => x.respostas[p.id] && x.respostas[p.id].outro).filter(Boolean).slice(0, 50) as string[];
-const card = (c: Partial<CardDeResultado> & Pick<CardDeResultado, "id" | "num" | "titulo" | "base" | "grafico">): CardDeResultado => ({ meta: [], leitura: null, notas: [], outros: [], tabela: null, largo: false, ...c });
+const card = (c: Partial<CardDeResultado> & Pick<CardDeResultado, "id" | "num" | "titulo" | "base" | "grafico">): CardDeResultado => ({ meta: [], leitura: null, notas: [], outros: [], tabela: null, largo: false, filhos: [], condicao: null, ...c });
 
 // fácil x difícil: três grupos (fácil, médio, difícil), da característica mais difícil para a mais fácil
 export function facilDificil(p: PerguntaDaPesquisa, base: Resposta[]) {
@@ -120,6 +126,8 @@ export function resultados(d: DadosDoPainel): ModeloDeResultados {
       cards.push(card({ id: "q2", num: 2, titulo: perg.q2.texto, base: b2.length, leitura: t2 && t2.v ? [{ b: t2.rotulo }, `: ${pct(t2.v, b2.length)}%.`] : null, grafico: { tipo: "barras", itens: it2, total: b2.length, ordem: "valor" }, tabela: tabelaItens(it2, b2.length) }));
     }
   }
+  // rótulo de qualquer pergunta ("2", "2.1"), pela numeração do questionário
+  const rotuloDe = (id: string) => { let k = 0, r = id; Q.perguntas.forEach((x) => { if (!x.condicao) k++; if (x.id === id) r = x.rotulo || String(k); }); return r; };
   // P2.1 a P10
   let num = 2;
   Q.perguntas.filter((p) => p.id !== "q1" && p.id !== "q2").forEach((p) => {
@@ -166,15 +174,22 @@ export function resultados(d: DadosDoPainel): ModeloDeResultados {
       outros = outrosDe(p, base);
       tabela = tabelaItens(its, n);
     }
+    let condicao: string | null = null;
     if (p.condicao) {
-      const ops = (Q.perguntas.find((x) => x.id === p.condicao!.pergunta)?.opcoes || []).filter((o) => p.condicao!.opcoes.includes(o.id)).map((o) => "“" + o.texto + "”");
-      const mae = Q.perguntas.filter((x) => !x.condicao).findIndex((x) => x.id === p.condicao!.pergunta) + 1;
-      notasC.unshift(`Aparece só para quem marcou na pergunta ${mae} ` + ops.join(" ou ") + ".");
+      const ops = (Q.perguntas.find((x) => x.id === p.condicao!.pergunta)?.opcoes || []).filter((o) => p.condicao!.opcoes.includes(o.id)).map((o) => "“" + semOutro(o.texto) + "”");
+      condicao = `Só para quem marcou ${ops.join(" ou ")} na pergunta ${rotuloDe(p.condicao.pergunta)}`;
     }
-    const c = card({ id: p.id, num: p.rotulo || num, titulo: p.texto, base: n, meta, leitura, grafico, notas: notasC, outros, tabela, largo });
-    // a 1.1 (condicional da pergunta 1) entra logo depois do card da pergunta 1
-    if (p.condicao && p.condicao.pergunta === "q1") cards.splice(cards.findIndex((x) => x.id === "q1") + 1, 0, c); else cards.push(c);
+    cards.push(card({ id: p.id, num: p.rotulo || num, titulo: p.texto, base: n, meta, leitura, grafico, notas: notasC, outros, tabela, largo, condicao, mae: p.condicao?.pergunta }));
   });
+  // Desdobramentos: cada pergunta condicional entra dentro da pergunta de onde vem (em qualquer quantidade e nível);
+  // a pergunta principal com desdobramentos ocupa a linha inteira.
+  const porId = new Map(cards.map((c) => [c.id, c]));
+  cards.forEach((c) => {
+    const mae = c.mae ? porId.get(c.mae) : undefined;
+    if (mae) { mae.filhos.push(c); mae.largo = true; }
+  });
+  const principais = cards.filter((c) => !c.mae || !porId.has(c.mae));
+  cards.length = 0; cards.push(...principais);
   const perfil = cardsDePerfil(Q, comp);
   const TEMAS_RES: [string, string, string[]][] = [
     ["Onde compram", "Onde moram, onde mais compram roupas, calçados e acessórios, por que compram fora e segunda mão.", BLOCOS[0][1]],
