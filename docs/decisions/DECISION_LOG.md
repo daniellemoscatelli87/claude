@@ -736,6 +736,19 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
 - **Decisão:** enquanto a pessoa não responde à faixa de cookies, o aviso fica escondido; ao tocar em Aceitar ou Recusar, ele aparece com a animação de entrada de sempre. Com a resposta já guardada no navegador, o aviso aparece direto, como antes. Fechado no X, continua sem voltar na sessão. `public/analytics.js` avisa a página (evento `dm-cookies-respondido`); `src/compartilhado/menu.ts` espera por ele.
 - **Trade-offs:** quem nunca responde à faixa não vê o aviso (o botão do WhatsApp continua à vista); sem armazenamento no navegador, a faixa aparece a cada visita e o aviso, depois de cada resposta.
 
+## D-071 · 30/11/2026 · Card com luz (opção A) no DS e no Projeto Piloto
+
+- **Origem:** nos cards do "Escopo de atuação" do Projeto Piloto, a luz que segue o mouse usava `--primary-muted`, um rosa muito claro que, na seção escura, parecia branco e apagava o texto. A dona do produto viu três propostas e escolheu a A, "Luz vermelha suave": "Opção A.. torne padrão no DS esse modelo de card tanto para dark quanto light mode em ambos os DS... e atualize a página no site de Dani Moscatelli" (30/11/2026).
+- **Decisão:**
+  - DS (os dois, branch `claude/card-com-luz`: Dani Moscatelli `b8fe21f`, FindLook `25e1ea1`): o card de frente vira o card com luz (`CardDeFrente`, `GradeDeFrentes`), com a luz sozinha para qualquer card (`LuzDoCursor`, `useLuzDoCursor`) e o script para HTML puro (`ligarLuzDoCursor`); desenho só nas classes do bloco `@ds-css-puro:card-com-luz` do `theme.css` (`.ds-card-frente`, `.ds-com-luz`, `.ds-luz-cursor`, `.ds-grade-frentes`);
+  - luz: `--primary` a 22% no escuro (valor do modelo A) e a 8% no claro; contorno no hover `--primary-text` a 35% (no escuro do DM, rgba(232,128,128,.35), o valor do modelo); só com mouse (nada no toque); com "menos movimento", a luz fica parada e o card não sobe;
+  - no escuro, o subtítulo e o texto corrido do card ficam um pouco mais claros que o padrão do tema (mistura dos tokens), porque a luz de 22% sobre as manchas vermelhas da seção derrubava o texto corrido para 3,8:1; agora o pior ponto medido nos 6 cards é 5,3:1;
+  - página original: os 6 cards usam as classes do DS (mesmos textos, ordem, ícones e etiquetas); o CSS próprio dos cards e o script da luz saem; a luz é ligada por `ligarLuzDoCursor` (importado de `apps/site/src/components/ui/`); `vite.config.ts` leva o bloco novo em `virtual:pecas-ds.css`.
+- **Trade-offs:**
+  - a luz que dava a volta na borda (Shine Border) saiu dos cards: o modelo A troca essa borda pelo contorno que acende de leve;
+  - no celular, a grade do DS põe um card embaixo do outro (regra do DS de 27/11/2026, sem rolagem lateral), no lugar do carrossel da página;
+  - os números 01 a 06 e a barra do topo continuam sem aparecer, como hoje (no DS são opcionais).
+
 ## Decisões pendentes
 
 - **P-006 · 21/10/2026 · Cruzar o cadastro com o formulário de contato do site.** Pedido da dona do produto: se o e-mail já enviou contato pelo site, mostrar se a pessoa já relatou o desafio e o que ficou registrado. Proposta do Claude:

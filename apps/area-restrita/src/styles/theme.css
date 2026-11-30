@@ -2304,6 +2304,282 @@
 /* @ds-css-puro:fim */
 
 /* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   @ds-css-puro:card-com-luz:inicio
+   Card com luz (30/11/2026, decisão da dona do produto: "Opção A.. torne padrão no DS esse modelo de card tanto para
+   dark quanto light mode em ambos os DS"). Duas peças, as duas daqui:
+   1. A luz que segue o cursor (.ds-com-luz + .ds-luz-cursor), que qualquer card pode usar: um brilho suave na cor da
+      marca que acompanha o mouse por dentro do card e o contorno que acende de leve. Tema claro: --primary a 8% sobre o
+      card branco. Tema escuro: --primary a 22% (a "Luz vermelha suave" da opção A). Contorno no hover: --primary-text
+      a 35% nos dois temas.
+   2. O card de frente (.ds-card-frente), o card do "Escopo de atuação" do Projeto Piloto: ícone na base, título,
+      subtítulo na cor da marca, texto, divisor e as etiquetas de tema (.ds-etiqueta-tema), com a luz. Opcionais: o
+      número grande no canto e a barra que cresce no topo.
+   Estas classes são a única fonte do desenho: os componentes em React (ui/card-frente.tsx e ui/luz-do-cursor.tsx) só
+   montam o HTML com elas; as páginas em HTML puro usam as classes direto e ligam a luz com ligarLuzDoCursor() de
+   ui/ligar-luz-do-cursor.ts. Bloco igual nos dois design systems (Dani Moscatelli e FindLook); só tokens com o mesmo
+   nome nos dois. Os tamanhos de texto (--text-*) levam o valor do próprio token como reserva (páginas sem Tailwind).
+
+   Tema: o card segue o tema de onde está. Dentro de .dark (a página toda ou só uma seção, como o "Escopo de atuação",
+   ou o próprio card com a classe dark) ele vira o vidro claro sobre o fundo escuro; fora, é o card branco do DS.
+
+   <div class="ds-grade-frentes" role="region" aria-label="Frentes de atuação">
+     <article class="ds-card-frente ds-com-luz" aria-labelledby="frente-1">
+       <span class="ds-luz-cursor" aria-hidden="true"></span>
+       <span class="ds-card-frente__barra" aria-hidden="true"></span>        (opcional)
+       <span class="ds-card-frente__numero" aria-hidden="true">01</span>     (opcional)
+       <div class="ds-card-frente__corpo">
+         <span class="ds-card-frente__icone" aria-hidden="true"><svg>…</svg></span>
+         <h3 class="ds-card-frente__titulo" id="frente-1">Pesquisa e Estratégia de Experiência</h3>
+         <p class="ds-card-frente__subtitulo">Compreender pessoas e identificar oportunidades</p>
+         <p class="ds-card-frente__texto">Investigamos necessidades…</p>
+       </div>
+       <div class="ds-card-frente__temas">
+         <ul class="ds-grupo-etiquetas-tema" aria-label="Temas"><li class="ds-etiqueta-tema">Pesquisa</li>…</ul>
+       </div>
+     </article>
+   </div>
+   <script type="module">import { ligarLuzDoCursor } from "…/ui/ligar-luz-do-cursor"; ligarLuzDoCursor();</script>
+
+   Hover (só com mouse; no toque nada disso acontece): a luz aparece e segue o cursor, o contorno acende, o card sobe
+   6 px com a sombra --shadow-xl, o ícone dá um pequeno balanço, o número ganha a cor de destaque e a barra cresce.
+   No claro, a base do ícone fica cheia na cor da marca (ícone branco); no escuro, o ícone continua no vidro (o card não
+   é clicável: decisão da dona do produto, 19/11/2026). Foco pelo teclado num link dentro do card: a luz e o contorno
+   aparecem parados. Com "menos movimento": o card não sobe, o ícone não balança e a luz não segue o cursor: ela fica
+   parada, vinda do alto do card. Sem desfoque (menos transparência): o vidro vira fundo sólido.
+   Contraste medido com a luz no ponto mais forte (30/11/2026): textos ≥ 4,5:1 nos dois temas e nos dois DS.
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+@layer components {
+  /* ── 1. A luz que segue o cursor (peça reutilizável) ── */
+  .ds-com-luz {
+    --ds-luz-cor: color-mix(in srgb, var(--primary) 8%, transparent);
+    --ds-luz-borda: color-mix(in srgb, var(--primary-text) 35%, transparent);
+    --ds-luz-x: 50%;
+    --ds-luz-y: 0%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  :is(.dark .ds-com-luz, .ds-com-luz.dark) { --ds-luz-cor: color-mix(in srgb, var(--primary) 22%, transparent); }
+  .ds-luz-cursor {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: radial-gradient(260px circle at var(--ds-luz-x) var(--ds-luz-y), var(--ds-luz-cor), transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-normal) var(--ease-out);
+  }
+  /* Foco pelo teclado num link ou botão dentro do card: a luz parada e o contorno aceso. */
+  .ds-com-luz:has(:focus-visible) > .ds-luz-cursor { opacity: 1; }
+  /* :is(…, .dark …) dá a força do vidro escuro, para o contorno aceso valer também lá. */
+  :is(.ds-com-luz, .dark .ds-com-luz):has(:focus-visible) { border-color: var(--ds-luz-borda); }
+  @media (hover: hover) and (pointer: fine) {
+    .ds-com-luz:hover > .ds-luz-cursor { opacity: 1; }
+    :is(.ds-com-luz, .dark .ds-com-luz):hover { border-color: var(--ds-luz-borda); }
+  }
+
+  /* ── 2. O card de frente ── */
+  .ds-card-frente {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    height: 100%;
+    padding: var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 12px);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    font-family: var(--font-sans);
+    transition: translate var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out), border-color var(--duration-normal) var(--ease-out);
+  }
+  @media (min-width: 640px) { .ds-card-frente { padding: var(--space-8); } }
+  .ds-card-frente__corpo, .ds-card-frente__temas { position: relative; z-index: 1; min-width: 0; }
+  .ds-card-frente__icone {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--space-12) + var(--space-2));
+    height: calc(var(--space-12) + var(--space-2));
+    margin-bottom: var(--space-6);
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius) + 4px);
+    background-color: var(--primary-muted);
+    color: var(--primary-text);
+    transition: background-color var(--duration-normal) var(--ease-out), color var(--duration-normal) var(--ease-out), border-color var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out);
+  }
+  .ds-card-frente__icone > svg { width: 1.75rem; height: 1.75rem; }
+  .ds-card-frente__titulo {
+    margin: 0 0 var(--space-1);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-h4, 1.25rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.75rem;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+  .ds-card-frente__subtitulo {
+    margin: 0 0 var(--space-3);
+    color: var(--primary-text);
+    font-size: var(--text-body-sm, 0.875rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.25rem;
+    text-wrap: pretty;
+  }
+  .ds-card-frente__texto {
+    margin: 0 0 var(--space-6);
+    color: var(--muted-foreground);
+    font-size: var(--text-body-sm, 0.875rem);
+    line-height: 1.625;
+    text-wrap: pretty;
+  }
+  .ds-card-frente__temas { padding-top: var(--space-4); border-top: 1px solid var(--border); }
+  /* Sem temas: o texto fecha o card, sem o respiro de baixo. */
+  .ds-card-frente__corpo:last-child > .ds-card-frente__texto:last-child { margin-bottom: 0; }
+  /* Número grande decorativo (opcional), no canto superior direito. */
+  .ds-card-frente__numero {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-5);
+    z-index: 0;
+    color: color-mix(in srgb, var(--foreground) 8%, transparent);
+    font-size: var(--text-display-lg, 3rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    transition: color var(--duration-normal) var(--ease-out), transform var(--duration-slow) var(--ease-snappy);
+  }
+  /* Barra na cor da marca que cresce no topo (opcional). */
+  .ds-card-frente__barra {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 0;
+    height: var(--space-1);
+    background-color: var(--primary);
+    pointer-events: none;
+    transition: width var(--duration-slow) var(--ease-snappy);
+  }
+
+  /* Tema escuro: vidro claro sobre o fundo escuro (o GlassCard translúcido do DS), com o filete de luz no topo. O
+     branco do vidro é o --primary-foreground (branco nos dois temas e nos dois DS). */
+  :is(.dark .ds-card-frente, .ds-card-frente.dark) {
+    border-color: color-mix(in srgb, var(--primary-foreground) 12%, transparent);
+    background-color: color-mix(in srgb, var(--primary-foreground) 4%, transparent);
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+    backdrop-filter: blur(10px) saturate(150%);
+  }
+  :is(.dark .ds-card-frente, .ds-card-frente.dark)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, color-mix(in srgb, var(--primary-foreground) 30%, transparent), transparent);
+    pointer-events: none;
+  }
+  :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__icone {
+    border-color: color-mix(in srgb, var(--primary-foreground) 15%, transparent);
+    background-color: color-mix(in srgb, var(--primary-foreground) 8%, transparent);
+    color: var(--primary-foreground);
+  }
+  :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__temas { border-top-color: color-mix(in srgb, var(--primary-foreground) 7%, transparent); }
+  /* Escuro: subtítulo e texto corrido um pouco mais claros que o padrão do tema, para continuarem com 4,5:1 ou mais
+     quando a luz passa por cima deles numa seção de fundo colorido (medido no Projeto Piloto, sobre as manchas
+     vermelhas: com --muted-foreground o texto caía para 3,8:1 debaixo da luz). */
+  :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__subtitulo { color: color-mix(in srgb, var(--primary-text) 75%, var(--primary-foreground)); }
+  :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__texto { color: color-mix(in srgb, var(--muted-foreground) 65%, var(--foreground)); }
+  @media (prefers-reduced-transparency: reduce) {
+    :is(.dark .ds-card-frente, .ds-card-frente.dark) { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--secondary); }
+  }
+
+  /* Hover (só com mouse). */
+  @media (hover: hover) and (pointer: fine) {
+    .ds-card-frente:hover { box-shadow: var(--shadow-xl); }
+    .ds-card-frente:hover .ds-card-frente__icone {
+      border-color: var(--primary);
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      box-shadow: 0 var(--space-2) var(--space-5) color-mix(in srgb, var(--primary) 25%, transparent);
+      animation: ds-card-frente-balanco 0.6s var(--ease-back) both;
+    }
+    :is(.dark .ds-card-frente, .ds-card-frente.dark):hover .ds-card-frente__icone {
+      border-color: color-mix(in srgb, var(--primary-foreground) 15%, transparent);
+      background-color: color-mix(in srgb, var(--primary-foreground) 8%, transparent);
+      color: var(--primary-foreground);
+      box-shadow: none;
+    }
+    .ds-card-frente:hover .ds-card-frente__numero { color: var(--primary-muted); transform: translateY(var(--space-1)) scale(1.06); }
+    .ds-card-frente:hover .ds-card-frente__barra { width: 100%; }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .ds-card-frente:hover { translate: 0 calc(var(--space-1) * -1.5); }
+  }
+
+  /* Entrada ao rolar (dentro de um SurgirAoRolar escalonado do DS): o ícone "salta" e as etiquetas entram em cascata
+     depois do card. */
+  [data-surgir][data-estado="oculto"] .ds-card-frente__icone,
+  [data-surgir][data-estado="oculto"] .ds-card-frente .ds-etiqueta-tema { opacity: 0; }
+  [data-surgir][data-estado="visto"] .ds-card-frente__icone {
+    animation: ds-card-frente-surge 0.55s var(--ease-back) both;
+    animation-delay: calc(var(--surgir-i, 0) * 0.03s + 0.1s);
+  }
+  [data-surgir][data-estado="visto"] .ds-card-frente .ds-etiqueta-tema {
+    animation: ds-card-frente-tema 0.45s var(--ease-snappy) both;
+    animation-delay: calc(var(--surgir-i, 0) * 0.03s + 0.2s + var(--ds-tema-i, 0) * 0.04s);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-surgir][data-estado="visto"] .ds-card-frente:hover .ds-card-frente__icone { animation: ds-card-frente-balanco 0.6s var(--ease-back) both; }
+  }
+
+  /* Menos movimento: nada sobe, balança ou cresce; a luz aparece parada (o script não a move). */
+  @media (prefers-reduced-motion: reduce) {
+    .ds-luz-cursor, .ds-card-frente, .ds-card-frente__icone, .ds-card-frente__numero, .ds-card-frente__barra { transition: none; }
+    .ds-card-frente .ds-card-frente__icone, .ds-card-frente .ds-etiqueta-tema { animation: none !important; opacity: 1 !important; }
+    .ds-card-frente:hover .ds-card-frente__numero { transform: none; }
+  }
+
+  /* ── Grade de frentes: 1 coluna até 767 px (um card embaixo do outro, sem rolagem lateral), 2 a partir de 768 px e 3
+     a partir de 1024 px; cards lado a lado sempre com a mesma altura. ── */
+  .ds-grade-frentes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--space-4);
+  }
+  .ds-grade-frentes > * { height: 100%; }
+  @media (min-width: 768px) {
+    .ds-grade-frentes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); max-width: 64rem; margin-inline: auto; }
+  }
+  @media (min-width: 1024px) {
+    .ds-grade-frentes { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 80rem; }
+  }
+}
+@keyframes ds-card-frente-balanco {
+  0% { transform: rotate(0) scale(1); }
+  30% { transform: rotate(-8deg) scale(1.12); }
+  60% { transform: rotate(5deg) scale(1.1); }
+  100% { transform: rotate(0) scale(1.08); }
+}
+@keyframes ds-card-frente-surge {
+  from { opacity: 0; transform: scale(0.6) rotate(-10deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ds-card-frente-tema {
+  from { opacity: 0; transform: translateY(var(--space-2)); }
+  to { opacity: 1; transform: none; }
+}
+/* @ds-css-puro:card-com-luz:fim */
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
    @ds-css-puro:beneficios-dos-dois-lados
    BeneficiosDosDoisLados (28/11/2026, prévia aprovada pela dona do produto): o que cada lado ganha, num card só.
    Estas classes são a única fonte do desenho: o componente em React (ui/beneficios-dos-dois-lados.tsx) só monta o

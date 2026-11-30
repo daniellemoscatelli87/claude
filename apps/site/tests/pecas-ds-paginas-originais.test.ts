@@ -6,6 +6,7 @@ import { htmlDoAvisoDoWhatsApp, htmlDoBotaoWhatsApp } from "@/components/ui/bota
 import { svgDaRedeSocial } from "@/components/ui/link-de-rede-social";
 import { htmlDaEtiquetaComMarcador, htmlDaEtiquetaDeSecao } from "@/components/ui/etiqueta";
 import { htmlDoCampoComBotao } from "@/components/ui/campo-com-botao";
+import { htmlDoCardDeFrente } from "@/components/ui/card-frente";
 import { AVISO_WHATSAPP_HTML, BOTAO_WHATSAPP_HTML } from "../../../src/compartilhado/partes";
 
 const raiz = (caminho: string) => readFileSync(new URL(`../../../${caminho}`, import.meta.url), "utf8");
@@ -55,7 +56,7 @@ describe("Páginas originais: peças do DS em CSS puro", () => {
     for (const [p, textos] of secoes) for (const texto of textos) expect(raiz(p), `${p}: ${texto}`).toContain(htmlDaEtiquetaDeSecao(texto));
     expect(raiz("rede-parceiros/cadastro/index.html")).toContain('<span class="ds-etiqueta-secao"><span class="ds-etiqueta__texto">${esc(s.n)}</span></span>');
     // Etiqueta de tema: as frentes do Projeto Piloto (18) e as áreas da galeria
-    expect(raiz("projeto-piloto/index.html").match(/<li class="tag-frente ds-etiqueta-tema">/g)).toHaveLength(18);
+    expect(raiz("projeto-piloto/index.html").match(/<li class="ds-etiqueta-tema">/g)).toHaveLength(18);
     expect(raiz("projeto-piloto/index.html").match(/<ul class="ds-grupo-etiquetas-tema" aria-label="Temas">/g)).toHaveLength(6);
     expect(raiz("src/rede-parceiros-inicio.ts")).toContain("el('li', 'ds-etiqueta-tema', a)");
     // Nenhuma etiqueta antiga feita à mão (ponto piscando, pílulas próprias)
@@ -75,5 +76,28 @@ describe("Páginas originais: peças do DS em CSS puro", () => {
     for (const id of ["notify-form", "notify-email", "notify-btn", "notify-btn-label", "notify-msg"]) expect(trecho).toContain(`id="${id}"`);
     expect(raiz("src/em-breve.css")).not.toContain(".notify-btn");
     expect(inicio).not.toContain("Prometemos");
+  });
+  it("Projeto Piloto: as 6 frentes são o card com luz do DS (htmlDoCardDeFrente), na grade do DS, sem o card feito à mão (30/11/2026)", () => {
+    const pagina = raiz("projeto-piloto/index.html");
+    const junto = (s: string) => s.replace(/>\s+</g, "><").trim();
+    const cards = [...pagina.matchAll(/<article class="ds-card-frente ds-com-luz" aria-labelledby="(frente-\d)">([\s\S]*?)<\/article>/g)];
+    expect(cards).toHaveLength(6);
+    for (const [inteiro, id, corpo] of cards) {
+      const texto = (re: RegExp) => (re.exec(corpo) ?? [])[1] ?? "";
+      const ds = htmlDoCardDeFrente({
+        id,
+        svgDoIcone: texto(/<span class="ds-card-frente__icone" aria-hidden="true">(<svg[\s\S]*?<\/svg>)<\/span>/),
+        titulo: texto(/<h3 class="ds-card-frente__titulo"[^>]*>([^<]*)</),
+        subtitulo: texto(/<p class="ds-card-frente__subtitulo">([^<]*)</),
+        descricao: texto(/<p class="ds-card-frente__texto">([^<]*)</),
+        temas: [...corpo.matchAll(/<li class="ds-etiqueta-tema">([^<]*)</g)].map((m) => m[1]),
+      });
+      expect(junto(inteiro), id).toBe(junto(ds));
+    }
+    expect(pagina).toContain('<div class="ds-grade-frentes rv-grupo" role="region" aria-label="Frentes de atuação">');
+    expect(pagina).not.toMatch(/card-frente group|frente-luz|frente-barra|frente-num|escopo-carrossel/);
+    const css = raiz("src/projeto-piloto.css");
+    expect(css).not.toMatch(/\.card-frente|\.frente-luz|\.frente-icone|\.tag-frente|\.escopo-carrossel/);
+    expect(raiz("src/projeto-piloto.ts")).toContain("ligarLuzDoCursor(");
   });
 });
