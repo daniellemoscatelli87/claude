@@ -6,6 +6,13 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-11-30 · Passos do Projeto Piloto com a ListaDePilares do DS (D-069)
+
+- **Status:** feito e testado localmente; branch `claude/pilares-site` (a partir do `main` `4491e09`); não publicado. O DS está na branch `claude/pilares-site` do DS (em cima de `claude/pilares-excecao`), ainda não publicada: o build da raiz depende do bloco `@ds-css-puro:lista-de-pilares` no `apps/site/src/styles/theme.css`.
+- **Arquivos:** `projeto-piloto/index.html` (passos com `.ds-pilares`); `src/projeto-piloto.css` (sai o desenho antigo `pz-passo`, `pz-ic`, `pz-lig`, `pz-feixe`, `pz-no` e o `pz-ic-p`, que não era usado); `vite.config.ts` (quinto bloco no `virtual:pecas-ds.css`); `apps/site/src/components/ui/lista-de-pilares.tsx` e `apps/site/src/styles/theme.css` (cópia do DS: componente e bloco, sem outras mudanças); `apps/site/src/paginas/projeto-piloto/conteudo.tsx` (títulos com quebra de linha e o ícone de barras sem eixo, como no HTML).
+- **Medidas:** com as classes do DS, a posição e o tamanho de cada passo, ícone, título e texto ficam iguais aos do site no ar nas quatro larguras; muda só o desenho pedido (círculo com contorno no lugar da base rosa cheia).
+- **Testes executados:** build da raiz (`tsc -b` + `vite build`) e de `apps/site` sem erro; `apps/site` typecheck sem erro, `vitest` 67/67, conformidade em zero; suíte `projeto-piloto.cjs` da prévia 34/0 (axe, 390 a 1280 px); página original: sem erros e axe sem violações no bloco nas quatro larguras ("menos movimento" sem animação). A rolagem horizontal de 1 px a 390 e 768 px vem do card do hero e já existe no site no ar.
+
 ## 2026-11-30 · Últimas peças do DS no site e na área restrita, DS 24ce727 (D-068)
 
 - **Status:** feito e testado localmente; branch `claude/ds-tudo-dm` (a partir de `claude/inteligencia-card-resultado`, que já tinha o `main` `09c9f05`); não publicado.

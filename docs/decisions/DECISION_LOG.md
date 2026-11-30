@@ -718,6 +718,16 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
 - **Fica de fora (com motivo):** aba "Saiba mais" e curva das páginas originais (as classes da navegação de landing page não dão o mesmo resultado: hover cinza, toque de 44 px, seta do Lucide, sem a folha que sobe no celular); mensagens de erro dos formulários das páginas originais (o DS ainda não tem a `MensagemDeErro` em CSS puro); dica do "Mostrar senha" e do botão de gráfico no celular (ficam dentro de componentes do DS, a mudança é no DS); `public/whatsapp.js` das apresentações do EI (páginas fora do build, sem o CSS das peças).
 - **Trade-offs:** a Galeria troca quatro botões por dois (as ações menos usadas ficam a um toque a mais); no celular, a dica de um botão só de ícone aparece ao tocar e some ao tocar fora (comportamento do DS).
 
+## D-069 · 30/11/2026 · Passos "Como funciona a parceria" com a ListaDePilares do DS: círculo só com contorno que acende quando a luz passa
+
+- **Origem:** decisões da dona do produto (30/11/2026): "no site ainda é diferente e eu quero que o modelo siga o do site que tem animação" (o componente `ListaDePilares` do DS passa a seguir os passos do Projeto Piloto, com a luz) e "Eu queria que o ícone ficasse dentro de um círculo que só tem contorno... aí quando a animação passa o círculo fica com fundo rosa, depois volta a ficar só o contorno". A `ListaDePilares` é exceção à regra do ícone com base (decisão do mesmo dia).
+- **Decisão:**
+  - o DS refaz a `ListaDePilares` com as medidas tiradas do site no ar (390, 768, 1024 e 1280 px) e guarda o desenho nas classes `.ds-pilares` (bloco `@ds-css-puro:lista-de-pilares`, só no DS Dani Moscatelli);
+  - a página original do Projeto Piloto troca o `ol.pz-passos` pelas classes do DS (mesmos textos, ordem, ícones e quebras de linha); o `src/projeto-piloto.css` fica só com o espaço acima do bloco; o `virtual:pecas-ds.css` passa a juntar cinco blocos "@ds-css-puro";
+  - a prévia em React recebe o componente e o bloco do DS (só esses dois arquivos, sem a sincronização inteira) e os títulos com as mesmas quebras de linha da página original;
+  - animação: luz de 2,8 s e a 2ª ligação 1,1 s depois, como antes; o passo 1 acende quando a luz sai dele, o 2 e o 3 quando a luz chega; com "menos movimento", nada se move e os círculos ficam só com o contorno.
+- **Trade-offs:** a frase dos passos passa a quebrar a linha sem deixar uma palavra sozinha (`text-wrap: pretty`, do DS), o que muda uma quebra no celular ("o Studio." em vez de "Studio."). A prévia da Rede de Parceiros e a da pesquisa também usam a `ListaDePilares` e ganham o mesmo desenho; a página original da Rede de Parceiros (`rx-pilares`) não muda neste corte.
+
 ## Decisões pendentes
 
 - **P-006 · 21/10/2026 · Cruzar o cadastro com o formulário de contato do site.** Pedido da dona do produto: se o e-mail já enviou contato pelo site, mostrar se a pessoa já relatou o desafio e o que ficou registrado. Proposta do Claude:
