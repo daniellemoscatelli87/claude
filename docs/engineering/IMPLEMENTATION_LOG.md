@@ -8,8 +8,8 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ## 2026-11-30 · Abas sublinhadas no fundo da página, pílula só dentro de cards (D-073)
 
-- **Status:** feito e testado localmente; branch `claude/regra-abas` (a partir do `main`); não publicado. DS: commit `c6895dd` da branch `claude/regra-abas` do DS, não publicada.
-- **Arquivos:** `apps/area-restrita/src/telas/` (`Pesquisas.tsx`, `pesquisas/Inteligencia.tsx`, `pesquisas/Dados.tsx`, `Parceiros.tsx`, `Contatos.tsx`, `Lancamento.tsx`: `TabsList estilo="sublinhado"`); `tabs.tsx` de `apps/site` e `apps/area-restrita` e `design-system/CATALOGO.md` (só a mudança das abas do DS `c6895dd`; `versao.txt` continua no `f883b66` até a sincronização com o `main` do DS).
+- **Status:** feito e testado localmente; branch `claude/regra-abas` (a partir do `main`); não publicado. DS: commit `2bf4d07` da branch `claude/regra-abas` do DS (que junta o `componente/cabecalho-da-pagina`), não publicada. As abas sublinhadas têm a linha divisória sutil e o indicador de 2 px que desliza, o mesmo desenho das AbasDaPagina.
+- **Arquivos:** `apps/area-restrita/src/telas/` (`Pesquisas.tsx`, `pesquisas/Inteligencia.tsx`, `pesquisas/Dados.tsx`, `Parceiros.tsx`, `Contatos.tsx`, `Lancamento.tsx`: `TabsList estilo="sublinhado"`); `tabs.tsx` de `apps/site` e `apps/area-restrita` e `design-system/CATALOGO.md` (só a mudança das abas do DS `2bf4d07`; o catálogo só no bloco `tabs`; `versao.txt` continua no `f883b66` até a sincronização com o `main` do DS).
 - **Testes executados:** build da raiz sem erro; `apps/area-restrita` e `apps/site`: typecheck sem erro, `vitest` 49/49 e 69/69, conformidade sem desvio novo; suítes de navegador `parceiros-pesquisas.cjs` e `paginas.cjs` com o mesmo resultado antes e depois (252 e 206 conferências passando; as mesmas 6 e 1 falhas de axe `target-size`, que já existiam e não vêm das abas); capturas antes/depois a 390 e 1280 px, sem rolagem lateral e sem erros no console.
 
 ## 2026-11-30 · Pilares: o círculo do ícone acende por fora, como o nó (revisão do D-072)
