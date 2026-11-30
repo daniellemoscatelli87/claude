@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-11-30 · Aviso "Tem um projeto?" só depois da resposta sobre cookies (D-070)
+
+- **Status:** feito e testado localmente; publicação autorizada pela dona do produto.
+- **Arquivos:** `public/analytics.js` (dispara `dm-cookies-respondido` ao Aceitar/Recusar); `src/compartilhado/menu.ts` (sem resposta guardada em `dm-cookies`, o aviso fica `hidden` até o evento).
+- **Testes executados:** `npm run build` (raiz) OK; `apps/site` `npm test` 68/68; `apps/area-restrita` `npm test` 49/49; teste de navegador próprio na página inicial a 1280 e 390 (14/14: faixa aparece e aviso escondido na 1ª visita; aviso aparece depois de Recusar e de Aceitar; com resposta guardada aparece direto; fechado no X não volta); `inicio.cjs` (prévia) passou. `paginas.cjs` tem 3 falhas na 404 e no descadastro que aparecem iguais sem esta mudança (anteriores, não ligadas ao aviso).
+
 ## 2026-11-30 · Aviso "Tem um projeto?" à esquerda do botão do WhatsApp, DS f883b66 (D-069)
 
 - **Status:** feito e testado localmente; branch `claude/whatsapp-aviso` (a partir do `main` `4491e09`); não publicado. DS: branch `claude/whatsapp-aviso` nos dois DS (Dani Moscatelli `f883b66`, FindLook `7abbae5`), não publicada. Revisão da dona do produto no mesmo dia: no celular (até 639 px), o aviso continua como está no ar.
