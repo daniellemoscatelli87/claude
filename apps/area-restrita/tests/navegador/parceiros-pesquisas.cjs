@@ -331,7 +331,11 @@ async function pesquisas(page, L, reg, celular) {
   ok(page.url().includes("p=moda-curitiba"), `${L} Painel: abre por ?p=`);
   ok(await page.locator("[data-cartao-do-link] [data-ponto=aceso]").getByText("Online", { exact: true }).isVisible() && await page.getByText(/Última resposta em/).isVisible(), `${L} Painel: situação (Online com a bolinha acesa) e última resposta`);
   ok(await page.getByText(/Ficaram fora do público: 1 pessoa mora fora de Curitiba/).isVisible() && await page.getByText("3 contatos guardados de quem pediu os avisos do lançamento.", { exact: false }).isVisible(), `${L} Resultado: funil com quem ficou fora do público e os contatos guardados`);
-  ok(await page.locator("[data-q=q1]").getByText("moram em Curitiba ou na Região Metropolitana", { exact: false }).isVisible() || celular, `${L} Resultado: resumo da pergunta 1`);
+  ok(await page.locator("[data-q=q1]").getByText("moram em Curitiba ou na Região Metropolitana", { exact: false }).isVisible(), `${L} Resultado: resumo da pergunta 1`);
+  // Resumo no CardDeResultado do DS (30/11/2026, "Modelo A"): grupo "Resumo" com o rótulo, o número e a resposta, à vista também no celular
+  const resumoQ4 = page.locator("[data-q=q4] [role=group][aria-label=Resumo]");
+  ok(await resumoQ4.isVisible() && /Nota geral/.test(await resumoQ4.innerText()) && /Correspondência com o que procuravam/.test(await resumoQ4.innerText()), `${L} Resultado: resumo em destaque (nota geral e correspondência), sem o Alert de antes`);
+  ok(await page.locator("[data-q] [role=alert], [data-q] [data-slot=alert]").count() === 0, `${L} Resultado: nenhum card de pergunta com o Alert de resumo antigo`);
   const ordemQ = await page.locator("[data-q]").evaluateAll((l) => l.map((x) => x.getAttribute("data-q")));
   ok(ordemQ.indexOf("q1_1") === ordemQ.indexOf("q1") + 1, `${L} Resultado: a 1.1 logo depois da 1 (${ordemQ.slice(0, 4).join(",")})`);
   ok(await page.getByRole("heading", { name: "Notas das compras" }).isVisible() && (celular || await page.locator("[data-q=q4]").getByText(/Correspondência/).first().count() === 1), `${L} Resultado: nota de 1 a 10 por aspecto`);
@@ -341,7 +345,7 @@ async function pesquisas(page, L, reg, celular) {
     ok(await page.locator("[data-q=q4] table").getByText("9 e 10").isVisible(), `${L} Resultado: Ver números com as três faixas (1 a 6, 7 e 8, 9 e 10)`);
   } else {
     await page.locator("[data-q=q4]").getByRole("button", { name: /Mostrar gráfico e números/ }).click();
-    ok(await page.locator("[data-q=q4]").getByText("nota geral (média dos aspectos), de 1 a 10").isVisible(), `${L} Resultado: no celular, gráfico e números abrem pelo botão do card`);
+    ok(await page.locator("[data-q=q4] [role=img]").first().isVisible() && await page.locator("[data-q=q4]").getByRole("button", { name: "Ver números" }).isVisible(), `${L} Resultado: no celular, gráfico e números abrem pelo botão do card`);
   }
   await foto(page, "pesquisas-resultado", L);
   await geral(page, L, "Pesquisas Resultado", celular);

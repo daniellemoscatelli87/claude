@@ -1,11 +1,16 @@
 // Resultados de uma pesquisa (aba Resultado): os mesmos números, leituras e tabelas da página de HTML, como modelo.
-// Um card por pergunta: número, pergunta, quantas responderam, "Resumo" em uma frase, o gráfico, notas e "Ver números".
+// Um card por pergunta: número, pergunta, quantas responderam, o resumo (o número em destaque e a resposta, no
+// ResumoDeResultado do DS, decisão da dona do produto de 30/11/2026, "Modelo A"), o gráfico, notas e "Ver números".
+// A frase do resumo (leitura) continua para o relatório em Excel.
 import {
   BLOCOS, completas, fmt1, itensDe, juntar, maisEscolhida, naCondicao, notaGeral, notas, pct, plural, semOutro, valores,
   type DadosDoPainel, type Item, type PerguntaDaPesquisa, type Questionario, type Resposta,
 } from "./pesquisas";
 
 export type Leitura = (string | { b: string })[];
+/** O resumo em destaque: o que o número mede, o número e a resposta (os mesmos números da leitura). */
+export type IconeDoResumo = "trofeu" | "local" | "nota" | "segunda-mao" | "dificuldade";
+export type Resumo = { rotulo: string; valor: number; apoio?: string; nota?: boolean; icone: IconeDoResumo };
 export type Tabela = { colunas: string[]; linhas: (string | number)[][] };
 export type Grafico =
   | { tipo: "rosca"; itens: Item[]; total: number; centro: string; rotCentro: string }
@@ -17,7 +22,7 @@ export type Grafico =
   | { tipo: "halteres"; rotulo: string; a: { rot: string; v: number; k?: number; n: number }; b: { rot: string; v: number; k?: number; n: number }; max: number; decimal?: boolean }
   | { tipo: "barrasPct"; itens: { rotulo: string; k: number; n: number }[]; destaques: number };
 export type CardDeResultado = {
-  id: string; num: string | number; titulo: string; base: number; meta: string[]; leitura: Leitura | null; grafico: Grafico;
+  id: string; num: string | number; titulo: string; base: number; meta: string[]; leitura: Leitura | null; resumo: Resumo | null; grafico: Grafico;
   notas: string[]; outros: string[]; tabela: Tabela | null; largo: boolean;
 };
 export type ModeloDeResultados = {
@@ -27,7 +32,7 @@ export type ModeloDeResultados = {
 
 const tabelaItens = (itens: Item[], total: number, cab = "Resposta"): Tabela => ({ colunas: [cab, "Pessoas", "%"], linhas: itens.map((it) => [semOutro(it.rotulo), it.v, pct(it.v, total) + "%"]) });
 const outrosDe = (p: PerguntaDaPesquisa, base: Resposta[]) => base.map((x) => x.respostas[p.id] && x.respostas[p.id].outro).filter(Boolean).slice(0, 50) as string[];
-const card = (c: Partial<CardDeResultado> & Pick<CardDeResultado, "id" | "num" | "titulo" | "base" | "grafico">): CardDeResultado => ({ meta: [], leitura: null, notas: [], outros: [], tabela: null, largo: false, ...c });
+const card = (c: Partial<CardDeResultado> & Pick<CardDeResultado, "id" | "num" | "titulo" | "base" | "grafico">): CardDeResultado => ({ meta: [], leitura: null, resumo: null, notas: [], outros: [], tabela: null, largo: false, ...c });
 
 // fácil x difícil: três grupos (fácil, médio, difícil), da característica mais difícil para a mais fácil
 export function facilDificil(p: PerguntaDaPesquisa, base: Resposta[]) {
@@ -61,6 +66,7 @@ export function cardsDePerfil(Q: Questionario, lista: Resposta[]): CardDeResulta
       const t = maisEscolhida(its);
       out.push(card({ id: "perfil-" + c.id, num: "Perfil", titulo: c.texto, base: base.length,
         leitura: t && t.v ? [c.id === "bairro" ? "Região com mais respostas: " : "Cidade com mais respostas: ", { b: t.rotulo }, ` (${pct(t.v, base.length)}%).`] : null,
+        resumo: t && t.v ? { rotulo: c.id === "bairro" ? "Região com mais respostas" : "Cidade com mais respostas", valor: pct(t.v, base.length), apoio: t.rotulo, icone: "local" } : null,
         grafico: { tipo: "barras", itens: its, total: base.length, ordem: "valor" }, notas: notasC, tabela }));
       return;
     }
@@ -68,6 +74,7 @@ export function cardsDePerfil(Q: Questionario, lista: Resposta[]): CardDeResulta
     const t = maisEscolhida(its);
     out.push(card({ id: "perfil-" + c.id, num: "Perfil", titulo: c.texto, base: comPerfil.length,
       leitura: t && t.v ? ["Maior grupo: ", { b: t.rotulo }, ` (${pct(t.v, comPerfil.length)}%).`] : null,
+      resumo: t && t.v ? { rotulo: "Maior grupo", valor: pct(t.v, comPerfil.length), apoio: t.rotulo, icone: "trofeu" } : null,
       grafico: c.id === "genero"
         ? { tipo: "rosca", itens: its, total: comPerfil.length, centro: t && t.v ? pct(t.v, comPerfil.length) + "%" : "0%", rotCentro: t && t.v ? t.rotulo.toLowerCase() : "" }
         : { tipo: "barras", itens: its, total: comPerfil.length, ordem: "natural" },
@@ -100,6 +107,7 @@ export function resultados(d: DadosDoPainel): ModeloDeResultados {
     const b1 = respondeu("q1"), sim = b1.filter((x) => ["sim", "rmc"].includes(x.respostas.q1)).length;
     const i1 = (perg.q1.opcoes || []).map((o) => ({ rotulo: o.texto, v: b1.filter((x) => x.respostas.q1 === o.id).length }));
     cards.push(card({ id: "q1", num: 1, titulo: perg.q1.texto, base: b1.length, leitura: [{ b: pct(sim, b1.length) + "%" }, " moram em Curitiba ou na Região Metropolitana e seguiram na pesquisa."],
+      resumo: b1.length ? { rotulo: "Seguiram na pesquisa", valor: pct(sim, b1.length), apoio: "Moram em Curitiba ou na Região Metropolitana", icone: "local" } : null,
       grafico: { tipo: "rosca", itens: i1, total: b1.length, centro: pct(sim, b1.length) + "%", rotCentro: "Curitiba e RMC" }, tabela: tabelaItens(i1, b1.length) }));
   }
   // P2 (classificação): % em 1º lugar e % entre as 3
@@ -112,12 +120,13 @@ export function resultados(d: DadosDoPainel): ModeloDeResultados {
       const t2 = maisEscolhida(it2);
       cards.push(card({ id: "q2", num: 2, titulo: perg.q2.texto, base: b2.length, meta: ["até 3 lugares, em ordem"],
         leitura: t2 && t2.v ? [{ b: t2.rotulo }, ` é onde mais compraram: ${pct(t2.v, b2.length)}% em 1º lugar.`] : ["Ninguém marcou um lugar de compra ainda."],
+        resumo: t2 && t2.v ? { rotulo: "Onde mais compraram (1º lugar)", valor: pct(t2.v, b2.length), apoio: t2.rotulo, icone: "trofeu" } : null,
         grafico: { tipo: "barras", itens: it2, total: b2.length, ordem: "valor", camada: ["Onde mais comprou (1º lugar)", "Entre os 3 lugares"] },
         notas: enc && nEnc ? [`${enc.texto}: ${nEnc} (${pct(nEnc, b2.length)}%), encerraram aqui.`] : [],
         tabela: { colunas: ["Lugar", "1º lugar", "Entre os 3"], linhas: it2.map((it) => [it.rotulo, `${it.v} (${pct(it.v, b2.length)}%)`, `${it.v2} (${pct(it.v2, b2.length)}%)`]) } }));
     } else {
       const it2 = itensDe(perg.q2, b2); const t2 = maisEscolhida(it2);
-      cards.push(card({ id: "q2", num: 2, titulo: perg.q2.texto, base: b2.length, leitura: t2 && t2.v ? [{ b: t2.rotulo }, `: ${pct(t2.v, b2.length)}%.`] : null, grafico: { tipo: "barras", itens: it2, total: b2.length, ordem: "valor" }, tabela: tabelaItens(it2, b2.length) }));
+      cards.push(card({ id: "q2", num: 2, titulo: perg.q2.texto, base: b2.length, leitura: t2 && t2.v ? [{ b: t2.rotulo }, `: ${pct(t2.v, b2.length)}%.`] : null, resumo: t2 && t2.v ? { rotulo: "Resposta mais escolhida", valor: pct(t2.v, b2.length), apoio: t2.rotulo, icone: "trofeu" } : null, grafico: { tipo: "barras", itens: it2, total: b2.length, ordem: "valor" }, tabela: tabelaItens(it2, b2.length) }));
     }
   }
   // P2.1 a P10
@@ -129,6 +138,7 @@ export function resultados(d: DadosDoPainel): ModeloDeResultados {
     const meta = p.tipo === "multipla" ? [p.max ? `até ${p.max} escolhas por pessoa` : "várias escolhas por pessoa"] : [];
     const notasC: string[] = [];
     let grafico: Grafico, leitura: Leitura | null, tabela: Tabela, largo = false, outros: string[] = [];
+    let resumo: Resumo | null = null;
     if (p.tipo === "escalas" || p.tipo === "escala") {
       // nota geral (média dos aspectos) em destaque e a média de cada aspecto; "Correspondência" em destaque
       const ger = notas(base, notaGeral), mg = ger.length ? ger.reduce((a, b) => a + b, 0) / ger.length : 0;
@@ -136,6 +146,7 @@ export function resultados(d: DadosDoPainel): ModeloDeResultados {
       grafico = { tipo: "notas", media: mg, aspectos: asp.map((a) => ({ rotulo: a.l.texto, m: a.m, destaque: a.l.id === "correspondencia" })) };
       const corr = asp.find((a) => a.l.id === "correspondencia");
       leitura = corr ? ["Nota geral ", { b: fmt1(mg) }, "; correspondência com o que procuravam: ", { b: fmt1(corr.m) }, ` (${pct(corr.ns.filter((v) => v <= 6).length, corr.ns.length)}% deram de 1 a 6).`] : ["Nota média ", { b: fmt1(mg) }, "."];
+      if (n) resumo = { rotulo: corr ? "Nota geral" : "Nota média", valor: mg, nota: true, icone: "nota", apoio: corr ? `Correspondência com o que procuravam: ${fmt1(corr.m)} (${pct(corr.ns.filter((v) => v <= 6).length, corr.ns.length)}% deram de 1 a 6)` : undefined };
       notasC.push(`${p.min ?? 0} = ${p.rotulo_min} · ${p.max ?? 10} = ${p.rotulo_max}. Nota geral = média dos ${asp.length} aspectos de cada pessoa.`);
       tabela = { colunas: ["Aspecto", "Média", "1 a 6", "7 e 8", "9 e 10"], linhas: asp.map((a) => [a.l.texto, fmt1(a.m), pct(a.ns.filter((v) => v <= 6).length, a.ns.length) + "%", pct(a.ns.filter((v) => v >= 7 && v <= 8).length, a.ns.length) + "%", pct(a.ns.filter((v) => v >= 9).length, a.ns.length) + "%"]) };
       largo = true;
@@ -145,6 +156,7 @@ export function resultados(d: DadosDoPainel): ModeloDeResultados {
       largo = (p.linhas || []).length > 6;
       const top = linhas.find((x) => x.n);
       leitura = top && top.dif ? ["O que mais dificulta: ", { b: lc1(top.l.texto) }, ` (${pct(top.dif, top.n)}% acham difícil ou muito difícil).`] : ["Ninguém marcou dificuldade ainda."];
+      if (top && top.dif) resumo = { rotulo: "O que mais dificulta", valor: pct(top.dif, top.n), apoio: `${uc1(lc1(top.l.texto))} (acham difícil ou muito difícil)`, icone: "dificuldade" };
       const temNa = linhas.some((x) => x.na) || (p.colunas || []).some((c) => c.id === "na");
       tabela = { colunas: ["Característica", "Muito fácil", "Fácil", "Médio", "Difícil", "Muito difícil", ...(temNa ? ["Não se aplica"] : [])], linhas: linhas.map((x) => [x.l.texto, x.cont["1"], x.cont["2"], x.cont["3"], x.cont["4"], x.cont["5"], ...(temNa ? [x.na] : [])]) };
     } else if (p.tipo === "ranking") {
@@ -153,15 +165,16 @@ export function resultados(d: DadosDoPainel): ModeloDeResultados {
       meta.push(`até ${p.max} escolhas, em ordem`);
       grafico = { tipo: "barras", itens: its, total: n, ordem: "valor", camada: ["1º lugar", "Entre os 3"] };
       leitura = t && t.v ? ["Em 1º lugar: ", { b: semOutro(t.rotulo) }, ` (${pct(t.v, n)}%).`] : null;
+      if (t && t.v) resumo = { rotulo: "Em 1º lugar", valor: pct(t.v, n), apoio: semOutro(t.rotulo), icone: "trofeu" };
       tabela = { colunas: ["Opção", "1º lugar", "Entre os 3"], linhas: its.map((it) => [it.rotulo, `${it.v} (${pct(it.v, n)}%)`, `${it.v2} (${pct(it.v2, n)}%)`]) };
     } else {
       const its = itensDe(p, base);
       const ordinal = ["q1_1", "q3", "q7", "q_foto", "q_disponibilidade"].includes(p.id);
       grafico = { tipo: "barras", itens: its, total: n, ordem: ordinal ? "natural" : "valor" };
       const t = maisEscolhida(its);
-      if (p.id === "q3") { const k = base.filter((x) => x.respostas.q3 && x.respostas.q3 !== "nao").length; leitura = [{ b: pct(k, n) + "%" }, " compraram de segunda mão este ano."]; }
-      else if (p.id === "q7") { const k = base.filter((x) => ["frequentemente", "quase_sempre"].includes(x.respostas.q7)).length; leitura = [{ b: pct(k, n) + "%" }, " frequentemente ou quase sempre têm dificuldade para encontrar exatamente o que desejam."]; }
-      else leitura = t && t.v ? ["A resposta mais escolhida: ", { b: semOutro(t.rotulo) }, ` (${pct(t.v, n)}%).`] : null;
+      if (p.id === "q3") { const k = base.filter((x) => x.respostas.q3 && x.respostas.q3 !== "nao").length; leitura = [{ b: pct(k, n) + "%" }, " compraram de segunda mão este ano."]; if (n) resumo = { rotulo: "Compraram de segunda mão este ano", valor: pct(k, n), icone: "segunda-mao" }; }
+      else if (p.id === "q7") { const k = base.filter((x) => ["frequentemente", "quase_sempre"].includes(x.respostas.q7)).length; leitura = [{ b: pct(k, n) + "%" }, " frequentemente ou quase sempre têm dificuldade para encontrar exatamente o que desejam."]; if (n) resumo = { rotulo: "Frequentemente ou quase sempre", valor: pct(k, n), apoio: "Têm dificuldade para encontrar exatamente o que desejam", icone: "dificuldade" }; }
+      else { leitura = t && t.v ? ["A resposta mais escolhida: ", { b: semOutro(t.rotulo) }, ` (${pct(t.v, n)}%).`] : null; if (t && t.v) resumo = { rotulo: "Resposta mais escolhida", valor: pct(t.v, n), apoio: semOutro(t.rotulo), icone: "trofeu" }; }
       if (p.tipo === "multipla") notasC.push("Cada pessoa pode marcar mais de uma opção, por isso a soma passa de 100%.");
       outros = outrosDe(p, base);
       tabela = tabelaItens(its, n);
@@ -171,7 +184,7 @@ export function resultados(d: DadosDoPainel): ModeloDeResultados {
       const mae = Q.perguntas.filter((x) => !x.condicao).findIndex((x) => x.id === p.condicao!.pergunta) + 1;
       notasC.unshift(`Aparece só para quem marcou na pergunta ${mae} ` + ops.join(" ou ") + ".");
     }
-    const c = card({ id: p.id, num: p.rotulo || num, titulo: p.texto, base: n, meta, leitura, grafico, notas: notasC, outros, tabela, largo });
+    const c = card({ id: p.id, num: p.rotulo || num, titulo: p.texto, base: n, meta, leitura, resumo, grafico, notas: notasC, outros, tabela, largo });
     // a 1.1 (condicional da pergunta 1) entra logo depois do card da pergunta 1
     if (p.condicao && p.condicao.pergunta === "q1") cards.splice(cards.findIndex((x) => x.id === "q1") + 1, 0, c); else cards.push(c);
   });
@@ -192,5 +205,6 @@ export function resultados(d: DadosDoPainel): ModeloDeResultados {
   };
 }
 // texto de resposta em primeira pessoa ("meu tamanho") lido pelo painel: "seu tamanho"
+const uc1 = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 export const lc1 = (t: string) => (String(t || "").charAt(0).toLowerCase() + String(t || "").slice(1)).replace(/\bmeu\b/g, "seu").replace(/\bminha\b/g, "sua").replace(/\bmeus\b/g, "seus").replace(/\bminhas\b/g, "suas");
 export const textoDaLeitura = (l: Leitura | null) => (l || []).map((x) => (typeof x === "string" ? x : x.b)).join("");

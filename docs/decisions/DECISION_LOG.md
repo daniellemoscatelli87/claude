@@ -692,6 +692,17 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
 - **Trade-offs do campo:** o erro aparece em vermelho com ícone embaixo da cápsula (antes em cinza), e a cápsula ganha a borda de erro; durante o envio o campo fica só de leitura (antes desabilitado); a prévia em React perde a sugestão de domínio do e-mail (o `CampoComBotao` não tem; a página original continua com a sugestão do site).
 - **Fica de fora (para a dona do produto decidir):** "Etapa 01/02/03" (Projeto Piloto), o selo "Projeto Piloto" do card "E depois do projeto-piloto?" e "Para sua empresa"/"Para o Studio" não se encaixam em nenhum tipo; os cartões flutuantes do topo da Rede de Parceiros e os estados da animação "Match de parceiros" são ilustração; a senioridade selecionada na cena da prévia continua em `Badge`.
 
+## D-067 · 30/11/2026 · Resultado das pesquisas no Card de resultado do DS ("Modelo A") (DS 1d18217)
+
+- **Origem:** decisão da dona do produto (30/11/2026), entre três formas para o "Resumo" de cada pergunta (A: card de indicador; B: card de descoberta; C: frase simples): "Modelo A, inclusive essa arquitetura de informação desse card como um todo, não só do card de resumo pode ser adotado no DS, e depois atualizado na tela de inteligência de Dani Moscatelli".
+- **Decisão:**
+  - o DS ganha `CardDeResultado` e `ResumoDeResultado` (`ui/card-de-resultado.tsx`, mesma API nos dois DS, documentados em Gráficos, logo depois do card de descoberta); site e área restrita passam à versão `1d18217` do DS (só entra o arquivo novo); o app EI não muda;
+  - a aba Resultado (e os cards de perfil da aba Dados, que usam a mesma grade) passa a usar o `CardDeResultado`: rótulo "Pergunta N" (ou "Perfil"), a pergunta, "N responderam" com o resto da linha de antes, o resumo em destaque (`ResumoDeResultado`: o que o número mede, o número e a resposta), o gráfico de antes, as notas, o que escreveram em "outro" e "Ver números"; no celular, gráfico e números continuam recolhidos atrás do botão do card, e o resumo fica à vista;
+  - os números do resumo são os mesmos da frase de antes, calculados em `dados/pesquisas-resultados.ts` (novo campo `resumo`); a frase (`leitura`) continua no relatório em Excel; quando não há número para destacar ("Ninguém marcou um lugar de compra ainda."), a frase vira a primeira nota;
+  - na pergunta das notas, o número da nota geral sai de cima do gráfico (já está no resumo); nas barras em ordem natural, a resposta do resumo fica em destaque, como nas ordenadas (o mesmo sinal para a mesma informação);
+  - a aba Inteligência não muda: os achados já são o card de descoberta (`DescobertaVisual`), que é outro padrão (conclusão como título).
+- **Trade-offs:** o resumo ocupa mais altura que o aviso de antes; o ícone do resumo é cinza na base cinza (regra do DS para ícone informativo), e não vermelho como no modelo mostrado; "7 respostas" passa a "7 responderam", como no modelo.
+
 ## Decisões pendentes
 
 - **P-006 · 21/10/2026 · Cruzar o cadastro com o formulário de contato do site.** Pedido da dona do produto: se o e-mail já enviou contato pelo site, mostrar se a pessoa já relatou o desafio e o que ficou registrado. Proposta do Claude:
