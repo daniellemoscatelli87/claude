@@ -120,7 +120,8 @@ function travarFoco(painel: HTMLElement, aberto: () => boolean) {
 /* ---------- Aviso "Tem um projeto?" (só na página inicial) ---------- */
 // O AvisoDoWhatsApp do DS em HTML puro (src/compartilhado/partes.ts), à esquerda do botão do WhatsApp. O balão todo abre
 // a conversa (é um link); o X fecha. Fechado (no X, no clique do aviso, no botão do WhatsApp ou no Contato), não volta
-// na mesma sessão.
+// na mesma sessão. Na primeira visita, só aparece depois que a pessoa responde ao aviso de cookies (public/analytics.js),
+// para a faixa de cookies não ficar por cima dele (decisão da dona do produto, 30/11/2026).
 (() => {
   const aviso = document.querySelector<HTMLElement>('.ds-aviso-whatsapp');
   if (!aviso) return;
@@ -128,6 +129,17 @@ function travarFoco(painel: HTMLElement, aberto: () => boolean) {
   let fechado = false;
   try { fechado = sessionStorage.getItem(CHAVE) === '1'; } catch { /* sem armazenamento */ }
   if (fechado) { aviso.hidden = true; return; }
+  let respondeuCookies = true;
+  try { respondeuCookies = localStorage.getItem('dm-cookies') !== null; } catch { respondeuCookies = false; }
+  if (!respondeuCookies) {
+    aviso.hidden = true;
+    // Ao reaparecer, a animação de entrada do DS roda de novo (o elemento sai de display: none)
+    document.addEventListener('dm-cookies-respondido', () => {
+      let jaFechou = false;
+      try { jaFechou = sessionStorage.getItem(CHAVE) === '1'; } catch { /* sem armazenamento */ }
+      if (!jaFechou) aviso.hidden = false;
+    }, { once: true });
+  }
   const whats = document.querySelector<HTMLAnchorElement>('a.ds-botao-whatsapp');
   const esconder = () => { aviso.hidden = true; try { sessionStorage.setItem(CHAVE, '1'); } catch { /* sem armazenamento */ } };
   const fechar = aviso.querySelector<HTMLButtonElement>('.ds-aviso-whatsapp__fechar');

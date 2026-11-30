@@ -78,6 +78,8 @@
     var antes = ler();
     gravar(v);
     if (aviso) { aviso.remove(); aviso = null; }
+    // Avisa a página que a pessoa respondeu (o aviso "Tem um projeto?" espera por isso para aparecer)
+    try { document.dispatchEvent(new CustomEvent("dm-cookies-respondido", { detail: v })); } catch (e) { /* navegador antigo */ }
     if (v === "aceito") ligarMedicao();
     else if (antes === "aceito") { apagarCookies(); location.reload(); }
   }

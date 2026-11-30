@@ -730,6 +730,12 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
   - junto (pedido do coordenador, decisão da dona do produto de 30/11): `lista-de-pilares.tsx` da branch `claude/pilares-excecao` do DS (`0f3b6e0`), com a base rosada original dos ícones dos passos ("Compartilhe o seu desafio / Receba uma análise especializada / Gere valor para ambos").
 - **Trade-offs:** dois desenhos do mesmo aviso (balão do DS a partir de 640 px, o de sempre no celular), por decisão da dona do produto; os 13 px e os 10 px do celular não são tokens (valores do site, mantidos de propósito); entre 640 e 1023 px (tablet) o aviso passa a ser o balão; na prévia em React da página inicial, que ainda não está no ar, o hero é mais alto e os links das redes ficam na mesma altura do botão a 1280 × 900, então o aviso ainda encosta neles na primeira tela (a página no ar, a original, ficou livre).
 
+## D-070 · 30/11/2026 · Aviso "Tem um projeto?" só depois da resposta sobre cookies
+
+- **Origem:** conferência do site no ar depois da D-069: na primeira visita, a faixa de cookies cobria metade do aviso (a 1280 px). Pergunta à dona do produto ("Quer que o aviso só apareça depois que a pessoa responder sobre os cookies?"), resposta: "Sim" (30/11/2026).
+- **Decisão:** enquanto a pessoa não responde à faixa de cookies, o aviso fica escondido; ao tocar em Aceitar ou Recusar, ele aparece com a animação de entrada de sempre. Com a resposta já guardada no navegador, o aviso aparece direto, como antes. Fechado no X, continua sem voltar na sessão. `public/analytics.js` avisa a página (evento `dm-cookies-respondido`); `src/compartilhado/menu.ts` espera por ele.
+- **Trade-offs:** quem nunca responde à faixa não vê o aviso (o botão do WhatsApp continua à vista); sem armazenamento no navegador, a faixa aparece a cada visita e o aviso, depois de cada resposta.
+
 ## Decisões pendentes
 
 - **P-006 · 21/10/2026 · Cruzar o cadastro com o formulário de contato do site.** Pedido da dona do produto: se o e-mail já enviou contato pelo site, mostrar se a pessoa já relatou o desafio e o que ficou registrado. Proposta do Claude:
