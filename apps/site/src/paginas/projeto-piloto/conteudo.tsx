@@ -1,11 +1,13 @@
 // Textos do Programa Projeto Piloto (os mesmos de projeto-piloto/index.html), separados da montagem da página.
 import type { ReactNode } from "react";
-import { BarChart3, Building, ClipboardCheck, FileText, Heart, Layers, Lightbulb, Search, Settings, Sparkles, TrendingUp, Users } from "lucide-react";
+import type { Pilar } from "@/components/ui/lista-de-pilares";
+import { ChartNoAxesColumn, Building, ClipboardCheck, FileText, Heart, Layers, Lightbulb, Search, Settings, Sparkles, TrendingUp, Users } from "lucide-react";
 
-export const PILARES = [
-  { icone: <Search />, titulo: "Compartilhe o seu desafio.", texto: "O seu contexto e as necessidades do negócio orientam a investigação." },
-  { icone: <Layers />, titulo: "Receba uma análise especializada.", texto: "Investigação, insights e oportunidades de melhoria." },
-  { icone: <BarChart3 />, titulo: "Gere valor para ambos.", texto: "Direcionamento estratégico para a empresa e aprendizado aplicado para o Studio." },
+// Os passos com as quebras de linha e os ícones da página de HTML (a quebra só aparece com os passos lado a lado).
+export const PILARES: Pilar[] = [
+  { icone: <Search />, titulo: <>Compartilhe<br /> o seu desafio.</>, texto: "O seu contexto e as necessidades do negócio orientam a investigação." },
+  { icone: <Layers />, titulo: <>Receba uma análise<br /> especializada.</>, texto: "Investigação, insights e oportunidades de melhoria." },
+  { icone: <ChartNoAxesColumn />, titulo: <>Gere valor<br /> para ambos.</>, texto: "Direcionamento estratégico para a empresa e aprendizado aplicado para o Studio." },
 ];
 
 /** "Para sua empresa" e "Para o Studio": o BeneficiosDosDoisLados do DS (aprovado pela dona do produto em 28/11/2026). */

@@ -6,6 +6,18 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-11-30 · Pilares: o círculo do ícone acende por fora, como o nó (revisão do D-072)
+
+- **Status:** feito e testado localmente; branch `claude/pilares-site`; não publicado. DS: commit `cafcd7d` da branch `claude/pilares-site` do DS, não publicada.
+- **Arquivos:** `lista-de-pilares.tsx` e `styles/theme.css` de `apps/site` e `apps/area-restrita` (cópia do DS `cafcd7d`: só o comentário do componente e o bloco `@ds-css-puro:lista-de-pilares` mudam). A página original do Projeto Piloto usa as classes do DS e recebe a mudança pelo `virtual:pecas-ds.css`, sem mudar o HTML.
+- **Testes executados:** ver o relatório desta entrega (build da raiz, `apps/site` typecheck e `npm test`, navegador na página original a 390 e 1280 px com axe e "menos movimento", vídeos de 1280 × 560 e 390 × 844).
+
+## 2026-11-30 · Passos do Projeto Piloto com a ListaDePilares do DS (D-072)
+
+- **Status:** feito e testado localmente; branch `claude/pilares-site` (a partir do `main` `4491e09`, com o `main` `02e28ae` junto); não publicado. O DS está na branch `claude/pilares-site` do DS (em cima de `claude/pilares-excecao`), ainda não publicada: o build da raiz depende do bloco `@ds-css-puro:lista-de-pilares` no `apps/site/src/styles/theme.css`.
+- **Arquivos:** `projeto-piloto/index.html` (passos com `.ds-pilares`); `src/projeto-piloto.css` (sai o desenho antigo `pz-passo`, `pz-ic`, `pz-lig`, `pz-feixe`, `pz-no` e o `pz-ic-p`, que não era usado); `vite.config.ts` (quinto bloco no `virtual:pecas-ds.css`); `lista-de-pilares.tsx` e `styles/theme.css` de `apps/site` e `apps/area-restrita` (cópia do DS da branch `claude/pilares-site`, que já junta a `main` `f883b66`: só o componente e o bloco mudam; o app EI não muda); `apps/site/src/paginas/projeto-piloto/conteudo.tsx` (títulos com quebra de linha e o ícone de barras sem eixo, como no HTML).
+- **Medidas:** com as classes do DS, a posição e o tamanho de cada passo, ícone, título e texto ficam iguais aos do site no ar nas quatro larguras; muda só o desenho pedido (círculo com contorno no lugar da base rosa cheia).
+- **Testes executados:** build da raiz (`tsc -b` + `vite build`) e de `apps/site` sem erro; `apps/site` typecheck sem erro, `vitest` 67/67, conformidade em zero; suíte `projeto-piloto.cjs` da prévia 34/0 (axe, 390 a 1280 px); página original: sem erros e axe sem violações no bloco nas quatro larguras ("menos movimento" sem animação). A rolagem horizontal de 1 px a 390 e 768 px vem do card do hero e já existe no site no ar.
 ## 2026-11-30 · Card com luz (opção A) no Projeto Piloto, DS `claude/card-com-luz` (D-071)
 
 - **Status:** feito e testado localmente; branch `claude/card-com-luz` (a partir do `main` `02e28ae`); não publicado. DS: branch `claude/card-com-luz` nos dois DS (Dani Moscatelli `b8fe21f`, FindLook `25e1ea1`, já com o `main` de cada um), não publicada.

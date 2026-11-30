@@ -56,6 +56,7 @@ const BLOCOS_CSS_PURO: [string, string | null][] = [
   ['@ds-css-puro:cards-acao:inicio', '@ds-css-puro:cards-acao:fim'], // ação nos cards e card de publicação
   ['@ds-css-puro:navegacao-landing — início', '@ds-css-puro:navegacao-landing — fim'], // aba "Saiba mais", curva, parallax…
   ['@ds-css-puro:card-com-luz:inicio', '@ds-css-puro:card-com-luz:fim'], // card com luz (frentes do Projeto Piloto) e a luz que segue o cursor (30/11/2026)
+  ['@ds-css-puro:lista-de-pilares:inicio', '@ds-css-puro:lista-de-pilares:fim'], // passos com a luz (ListaDePilares, 30/11/2026)
   ['@ds-css-puro:beneficios-dos-dois-lados', null], // benefícios dos dois lados
 ]
 function blocoCssPuro(css: string, inicio: string, fim: string | null): string {

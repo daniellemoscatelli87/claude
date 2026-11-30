@@ -1,6 +1,6 @@
 @custom-variant dark (&:is(.dark *));
 
-/* Telas de toque (decisão de 27/11/2026): celular (abaixo de 640 px) ou qualquer tela com dedo como ponteiro principal.
+/* Telas de toque: celular (abaixo de 640 px) ou qualquer tela com dedo como ponteiro principal.
    Uso: toque:h-11 deixa o alvo com 44 px no toque; no computador com mouse vale a altura de sempre (40 px). */
 @custom-variant toque {
   @media (max-width: 639.98px) {
@@ -11,7 +11,7 @@
   }
 }
 
-/* ── Escala tipográfica (tokens de tamanho de texto, 27/11/2026) ──
+/* ── Escala tipográfica (tokens de tamanho de texto) ──
    A mesma escala da página Fundamentos › Tipografia. Viram as classes text-display-xl, text-h1, text-body-sm,
    text-caption etc. Só o tamanho: a altura de linha continua vindo do elemento (leading-*). Valores fora desta lista
    não são usados: vão para o passo mais perto (13 px vira 14, 15 vira 16, 10 vira 11, 28 vira 32). Os nomes são os
@@ -85,11 +85,11 @@
   --foreground-muted:  var(--graphite-400);
   --foreground-subtle: var(--graphite-300);
 
-  /* Cores aprovadas pela dona do produto (27/11/2026): primária #CC4545 (texto branco 4,66:1), hover crimson-500. */
+  /* Cores da marca: primária #CC4545 (texto branco 4,66:1), hover crimson-500. */
   --primary:                  #CC4545;
   --primary-hover:             var(--crimson-500);
   --primary-foreground:        #FFFFFF;
-  /* Três rosas claros, cada um com um papel (dona do produto, 27/11/2026; cores sólidas):
+  /* Três rosas claros, cada um com um papel (cores sólidas):
      --primary-suave  #FCEEEE  SELECIONADO: item ativo do menu, chip, segmento e linha selecionados (o "rosa do meio").
                                Selecionado com o mouse em cima continua neste rosa. Texto --primary-text: 5,5:1.
      --primary-muted  #FAE4E4  DESTAQUE: base de ícones clicáveis (IconeComBase clicavel), chips de estado e faixas de apoio.
@@ -98,8 +98,8 @@
   --primary-muted:             #FAE4E4;
   --primary-muted-foreground:  var(--crimson-400);
   --primary-text:              var(--crimson-500);
-  --surface-tint:              var(--primary-muted);   /* faixas e cards de apoio */   /* vermelho só para texto: 6,2:1 no branco (decisão de 16/11/2026) */
-  /* Etiqueta de seção (decisão da dona do produto, 29/11/2026; modelo: "PROVA SOCIAL & RECONHECIMENTO" da página
+  --surface-tint:              var(--primary-muted);   /* faixas e cards de apoio */   /* vermelho só para texto: 6,2:1 no branco */
+  /* Etiqueta de seção (modelo: "PROVA SOCIAL & RECONHECIMENTO" da página
      inicial): fundo crimson-50 e borda crimson-100, texto --primary-text (5,7:1). Tokens de componente porque a escala
      da marca tem outro nome em cada DS (crimson aqui, pink no FindLook) e o bloco @ds-css-puro é igual nos dois. */
   --etiqueta-secao-fundo:      var(--crimson-50);
@@ -109,42 +109,39 @@
   --secondary-hover:      var(--graphite-100);
   --secondary-foreground: var(--graphite-900);
 
-  /* Desabilitado: fundo um pouco mais claro (decisão da dona do produto, 28/11/2026: "o fundo do cinza quero um pouco
-     mais claro"), a meio caminho entre o grafite-100 e o fundo da página (grafite-50): ≈ #E2E6EE. Ainda tem forma de
-     botão no branco (1,25:1) e no fundo da página (1,1:1); texto grafite-400 sobre ele: 3,9:1. Antes: grafite-100
-     (#D6DCE6, 23/11/2026, 3,6:1) e cinza médio (20/11/2026). Carregando não usa este cinza: veja ui/button.tsx. */
+  /* Desabilitado: fundo cinza claro, a meio caminho entre o grafite-100 e o fundo da página (grafite-50): ≈ #E2E6EE. Ainda tem forma de
+     botão no branco (1,25:1) e no fundo da página (1,1:1); texto grafite-400 sobre ele: 3,9:1. Carregando não usa este cinza: veja ui/button.tsx. */
   --disabled:            color-mix(in srgb, var(--graphite-100) 50%, var(--graphite-50));
   --disabled-foreground: var(--graphite-400);
-  /* Hover de linha ou item dentro do card: cinza bem claro e sutil, metade do grafite-50 sobre o card (≈ #F6F8FA no branco); decisão de 23/11/2026 */
+  /* Hover de linha ou item dentro do card: cinza bem claro e sutil, metade do grafite-50 sobre o card (≈ #F6F8FA no branco) */
   --row-hover:           color-mix(in srgb, var(--graphite-50) 50%, var(--card));
   --muted:            #E8EDF3;
-  --muted-foreground: #5A6A80;   /* 4,83:1 no fundo #EDF0F5 e 5,6:1 no branco (dona do produto, 27/11/2026) */
+  --muted-foreground: #5A6A80;   /* 4,83:1 no fundo #EDF0F5 e 5,6:1 no branco */
   --accent:           #E8EDF3;
   --accent-foreground: var(--graphite-900);
 
   --border:       rgba(19, 26, 39, 0.09);
   --border-strong: rgba(19, 26, 39, 0.16);
 
-  --success:            #388459;   /* texto branco atinge 4,5:1 (decisão de 16/11/2026) */
+  --success:            #388459;   /* texto branco atinge 4,5:1 */
   --success-foreground: #FFFFFF;
   --success-muted:      rgba(56, 132, 89, 0.1);
-  --success-text:       #327650;   /* verde escuro só para texto e ícone sobre fundo claro: 5,0:1 no fundo do Alerta com ação, 5,5:1 no branco (decisão de 23/11/2026) */
-  --warning:            #F0A020;   /* laranja amarelado (decisão de 23/11/2026): só como cor de sinalização; texto sobre ele em grafite (8,1:1), nunca branco (2,2:1) */
+  --success-text:       #327650;   /* verde escuro só para texto e ícone sobre fundo claro: 5,0:1 no fundo do Alerta com ação, 5,5:1 no branco */
+  --warning:            #F0A020;   /* laranja amarelado: só como cor de sinalização; texto sobre ele em grafite (8,1:1), nunca branco (2,2:1) */
   --warning-foreground: var(--graphite-900);
   --warning-muted:      rgba(240, 160, 32, 0.14);
-  --warning-text:       #935E0A;   /* âmbar escuro só para texto e ícone sobre fundo claro: 5,1:1 no fundo do Alerta com ação, 5,5:1 no branco (decisão de 23/11/2026) */
-  /* Erro no vermelho da marca, mais escuro (decisão da dona do produto de 28/11/2026, "Opção A"; substitui o rosa de
-     23/11/2026): carmim 500. Texto branco sobre ele 6,2:1; como texto e ícone, 6,2:1 no branco, 5,5:1 no fundo da página
+  --warning-text:       #935E0A;   /* âmbar escuro só para texto e ícone sobre fundo claro: 5,1:1 no fundo do Alerta com ação, 5,5:1 no branco */
+  /* Erro no vermelho da marca, mais escuro: carmim 500. Texto branco sobre ele 6,2:1; como texto e ícone, 6,2:1 no branco, 5,5:1 no fundo da página
      (#EDF0F5), 5,6:1 no fundo do alerta e 4,6:1 na base do ícone do alerta. --error-muted (≈ #F8EAEA no branco): 5,3:1
      com o --error-text. A borda do campo com erro usa o --error (6,2:1). */
   --error:              var(--crimson-500);
   --error-foreground:   #FFFFFF;
   --error-muted:        rgba(184, 40, 40, 0.1);
   --error-text:         var(--crimson-500);
-  --info:               #3D7CAA;   /* texto branco atinge 4,5:1 (decisão de 16/11/2026) */
+  --info:               #3D7CAA;   /* texto branco atinge 4,5:1 */
   --info-foreground:    #FFFFFF;
   --info-muted:         rgba(61, 124, 170, 0.1);
-  --info-text:          #366E97;   /* azul escuro só para texto e ícone sobre fundo claro: 5,0:1 no fundo do Alerta com ação, 5,5:1 no branco (decisão de 23/11/2026) */
+  --info-text:          #366E97;   /* azul escuro só para texto e ícone sobre fundo claro: 5,0:1 no fundo do Alerta com ação, 5,5:1 no branco */
   --violet:             #ba69dc;
   --violet-foreground:  #FFFFFF;
   --violet-muted:       rgba(186, 105, 220, 0.1);
@@ -157,14 +154,13 @@
   --popover:          #FFFFFF;
   --popover-foreground: var(--graphite-900);
   /* Contorno das peças em que se clica ou digita: campos, seleção, caixa de marcar, opção, botão de contorno, chip e o
-     interruptor desligado. Decisão da dona do produto de 28/11/2026: "um pouco pesada; deixe 50% menos forte". Passou do
-     grafite 400 (#627288, 4,9:1 no branco) para #B0B8C4 (metade do #627288 misturado ao branco): 2,0:1 no branco e
-     1,75:1 no fundo da página (#EDF0F5), abaixo dos 3:1 adotados em 27/11/2026 (WCAG 1.4.11); escolha consciente da
-     dona do produto. O campo desativado continua mais claro: --border-strong (1,4:1) com 50% de opacidade. O --border-strong
+     interruptor desligado. Contorno leve: #B0B8C4 (metade do grafite 400 #627288 misturado ao branco): 2,0:1 no
+     branco e 1,75:1 no fundo da página (#EDF0F5), abaixo dos 3:1 do WCAG 1.4.11, por escolha
+     consciente de desenho. O campo desativado continua mais claro: --border-strong (1,4:1) com 50% de opacidade. O --border-strong
      continua nos cards e divisores. O tema escuro não mudou. */
   --input:            #B0B8C4;
   --input-background: #FFFFFF;
-  /* Preenchimento dos campos no tema escuro (28/11/2026): o --input passou a ser só o contorno. No claro, igual ao
+  /* Preenchimento dos campos no tema escuro: o --input passou a ser só o contorno. No claro, igual ao
      --input-background. Campo, seleção, caixa de marcar e botão de contorno usam dark:bg-input-fundo/30. */
   --input-fundo:       #FFFFFF;
   --switch-background: var(--graphite-400);   /* interruptor desligado: trilho 4,9:1 no branco; bolinha branca 4,9:1 no trilho */
@@ -179,7 +175,7 @@
   --shadow-lg:  0 8px 24px rgba(13, 17, 25, 0.09), 0 24px 64px rgba(13, 17, 25, 0.07);
   --shadow-xl:  0 16px 48px rgba(13, 17, 25, 0.10), 0 40px 96px rgba(13, 17, 25, 0.08);
 
-  /* Paleta dos gráficos (decisão da dona do produto, 21/11/2026): 7 tons em ordem de importância, do vermelho da marca
+  /* Paleta dos gráficos: 7 tons em ordem de importância, do vermelho da marca
      ao cinza, os mesmos no tema claro e no escuro. Faixas: 1–2 destaque · 3–5 apoio e transição · 6–7 contexto.
      As séries usam os tons em sequência (graficos-paleta.ts). Os dois cinzas são claros e próximos entre si: os gráficos
      sempre escrevem rótulos e valores, e a cor nunca é a única pista.
@@ -220,10 +216,10 @@
   --sidebar-border:            rgba(19, 26, 39, 0.09);
   --sidebar-ring:              rgba(212, 77, 77, 0.35);
 
-  /* Sobreposição (27/11/2026): o véu atrás de janelas, gavetas e do menu do celular. Antes cada peça tinha o seu
+  /* Sobreposição: o véu atrás de janelas, gavetas e do menu do celular. Antes cada peça tinha o seu
      (preto a 50%, grafite a 40%); a área restrita definia o próprio --sobreposicao. Grafite 950 a 50%, igual no escuro. */
   --sobreposicao: color-mix(in srgb, var(--graphite-950) 50%, transparent);
-  /* Raio de pílula (27/11/2026): para CSS puro (a área restrita em HTML definia o próprio). No Tailwind, rounded-full. */
+  /* Raio de pílula: para CSS puro (a área restrita em HTML definia o próprio). No Tailwind, rounded-full. */
   --radius-full: 9999px;
 }
 
@@ -234,7 +230,7 @@
   --foreground-muted:  var(--graphite-300);
   --foreground-subtle: var(--graphite-400);
 
-  /* Escuro (27/11/2026): a mesma primária do claro, porque o texto branco do botão sobre #D44D4D ficava em 4,2:1 e
+  /* Escuro: a mesma primária do claro, porque o texto branco do botão sobre #D44D4D ficava em 4,2:1 e
      sobre o hover #DC5E5E em 3,7:1; agora 4,66:1 e, no hover crimson-500, 6,2:1. */
   --primary:                  #CC4545;
   --primary-hover:             var(--crimson-500);
@@ -244,7 +240,7 @@
   --primary-muted-foreground:  var(--crimson-300);
   --primary-text:              var(--crimson-300);
   --surface-tint:              var(--primary-muted);
-  /* Etiqueta de seção no escuro (29/11/2026): a cor da marca a 15% no fundo e o tom 300 da marca (--primary-text) a 35%
+  /* Etiqueta de seção no escuro: a cor da marca a 15% no fundo e o tom 300 da marca (--primary-text) a 35%
      na borda; o texto continua --primary-text. */
   --etiqueta-secao-fundo:      color-mix(in srgb, var(--primary) 15%, transparent);
   --etiqueta-secao-borda:      color-mix(in srgb, var(--primary-text) 35%, transparent);
@@ -253,7 +249,7 @@
   --secondary-hover:      rgba(40, 48, 67, 1);
   --secondary-foreground: #E4E9F0;
 
-  /* Desabilitado: cinza médio, com forma de botão e texto apagado mas legível (4,0:1); decisão da dona do produto, 20/11/2026 */
+  /* Desabilitado: cinza médio, com forma de botão e texto apagado mas legível (4,0:1) */
   --disabled:            color-mix(in srgb, var(--graphite-700) 60%, var(--graphite-800));
   --disabled-foreground: color-mix(in srgb, var(--graphite-300) 60%, var(--graphite-400));
   --row-hover:           rgba(255, 255, 255, 0.04);
@@ -266,14 +262,14 @@
   --border-strong: rgba(255, 255, 255, 0.12);
 
   --success:            #22C55E;
-  --success-foreground: var(--graphite-900);   /* texto grafite sobre o verde do escuro: 7,6:1 (o branco dava 2,3:1; 29/11/2026, como no FindLook) */
+  --success-foreground: var(--graphite-900);   /* texto grafite sobre o verde do escuro: 7,6:1 (o branco dava 2,3:1; como no FindLook) */
   --success-muted:      rgba(34, 197, 94, 0.12);
   --success-text:       var(--success);
   --warning:            #F5B040;   /* laranja amarelado do tema escuro: 9,5:1 no card escuro; texto sobre ele em grafite */
   --warning-foreground: var(--graphite-900);
   --warning-muted:      rgba(245, 176, 64, 0.14);
   --warning-text:       var(--warning);
-  --error:              var(--crimson-300);   /* carmim 300 no tema escuro (28/11/2026): 6,6:1 no card escuro, 6,0:1 no fundo do alerta, 5,0:1 na base do ícone; texto sobre ele em grafite (6,5:1) */
+  --error:              var(--crimson-300);   /* carmim 300 no tema escuro: 6,6:1 no card escuro, 6,0:1 no fundo do alerta, 5,0:1 na base do ícone; texto sobre ele em grafite (6,5:1) */
   --error-foreground:   var(--graphite-900);
   --error-muted:        rgba(232, 128, 128, 0.15);
   --error-text:         var(--error);
@@ -292,12 +288,12 @@
   --card-foreground:  #E4E9F0;
   --popover:          rgba(19, 26, 39, 0.95);
   --popover-foreground: #E4E9F0;
-  /* Contorno dos campos no escuro (28/11/2026): grafite 400, 3,63:1 no card, 3,62:1 no campo e 3,85:1 no fundo
+  /* Contorno dos campos no escuro: grafite 400, 3,63:1 no card, 3,62:1 no campo e 3,85:1 no fundo
      (antes rgba(19, 26, 39, 0.6), que também era o preenchimento: 1,01:1). O preenchimento é o --input-fundo. */
   --input:            var(--graphite-400);
   --input-background: rgba(19, 26, 39, 0.6);
   --input-fundo:       rgba(19, 26, 39, 0.6);
-  --switch-background: var(--graphite-400);   /* interruptor desligado no escuro: o mesmo grafite do contorno (28/11/2026) */
+  --switch-background: var(--graphite-400);   /* interruptor desligado no escuro: o mesmo grafite do contorno */
   --ring:             rgba(212, 77, 77, 0.4);
 
   --shadow-xs:  0 1px 2px rgba(0, 0, 0, 0.4);
@@ -307,7 +303,7 @@
   --shadow-lg:  0 8px 32px rgba(0, 0, 0, 0.50), 0 32px 80px rgba(0, 0, 0, 0.35);
   --shadow-xl:  0 16px 64px rgba(0, 0, 0, 0.55), 0 48px 100px rgba(0, 0, 0, 0.40);
 
-  /* Gráficos no escuro: a mesma paleta do tema claro (decisão de 21/11/2026). */
+  /* Gráficos no escuro: a mesma paleta do tema claro. */
   --chart-1: #D44D4D;
   --chart-2: #F0828B;
   --chart-3: #F2BDC2;
@@ -429,13 +425,13 @@
   --color-warning: var(--warning);
   --color-warning-text: var(--warning-text);
   --color-success-text: var(--success-text);
-  /* 29/11/2026: faltava no DS Dani Moscatelli (o FindLook já tinha). Sem ele, text-success-foreground não gerava CSS e o
-     texto do BotaoDeEnvio no "feito" ficava na cor do texto da página sobre o verde (3,8:1). */
+  /* Sem ele, text-success-foreground não gera CSS e o texto do BotaoDeEnvio no "feito" fica na cor do texto da página
+     sobre o verde (3,8:1). */
   --color-success-foreground: var(--success-foreground);
   --color-info-text: var(--info-text);
   --color-error-text: var(--error-text);
   --color-error: var(--error);
-  --color-error-foreground: var(--error-foreground);   /* 30/11/2026: o "!" branco da MensagemDeErro; faltava neste DS (o FindLook já tinha) */
+  --color-error-foreground: var(--error-foreground);   /* o "!" branco da MensagemDeErro */
   --color-info: var(--info);
   --color-violet: var(--violet);
   --color-violet-foreground: var(--violet-foreground);
@@ -468,7 +464,7 @@
   --color-crimson-900: var(--crimson-900);
   --color-crimson-950: var(--crimson-950);
 
-  /* 6 px (28/11/2026): só a caixa de marcar (Checkbox e CaixaDeConsentimento). Com o --radius-sm (8 px), a caixa de
+  /* 6 px: só a caixa de marcar (Checkbox e CaixaDeConsentimento). Com o --radius-sm (8 px), a caixa de
      20 px parecia redonda e se confundia com o rádio; nenhum passo da escala dava um quadrado claro. */
   --radius-xs: calc(var(--radius) - 6px);
   --radius-sm: calc(var(--radius) - 4px);
@@ -545,12 +541,12 @@
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
     line-height: 1.6;
-    /* Todo texto (títulos, rótulos e parágrafos) evita palavra sozinha na última linha (27/11/2026). */
+    /* Todo texto (títulos, rótulos e parágrafos) evita palavra sozinha na última linha. */
     text-wrap: pretty;
   }
 
   /* Títulos quebram as linhas de forma natural: sem palavra sozinha na última linha e sem primeira linha curta
-     demais (text-wrap: pretty; o balance deixava "Deixar de / receber comunicados", 27/11/2026). */
+     demais (text-wrap: pretty; o balance deixava "Deixar de / receber comunicados"). */
   h1, h2, h3, h4, h5, h6, [role="heading"] {
     text-wrap: pretty;
   }
@@ -607,7 +603,7 @@
     line-height: 1.5;
   }
 
-  /* Alvos de toque (decisão de 27/11/2026): no celular e em telas de dedo, todo botão, aba, campo e lista de seleção
+  /* Alvos de toque: no celular e em telas de dedo, todo botão, aba, campo e lista de seleção
      tem pelo menos 44 × 44 px, mesmo quando o componente desenha algo menor no computador. Caixa de seleção, opção de
      rádio e interruptor crescem a área de toque dentro do próprio componente (o desenho continua do mesmo tamanho).
      Exceção: data-alvo-compacto, só para botões dentro de uma linha de texto (como o "i" de explicação de um rótulo),
@@ -627,7 +623,7 @@
 }
 
 /* @ds-css-puro:navegacao-landing — início (bloco próprio da página Navegação de landing page; não misturar com outros) */
-/* ── Navegação de landing page (28/11/2026) ──
+/* ── Navegação de landing page ──
    Classes de CSS puro das peças da página "Navegação de landing page": HeroComAba e AbaSaibaMais, CurvaSecao,
    Parallax, MenuDeAncoras, ProgressoDeLeitura e SecaoFixa. São a fonte única do visual: os componentes React usam
    estas mesmas classes, e as páginas em HTML do site usam as classes direto (exemplos na página do DS).
@@ -964,7 +960,7 @@
   --section-space: 64px;
   --section-space-hero: 96px;
 
-  /* Espaço abaixo do cabeçalho (28/11/2026): a distância entre o fim do cabeçalho do site e o começo do conteúdo, em
+  /* Espaço abaixo do cabeçalho: a distância entre o fim do cabeçalho do site e o começo do conteúdo, em
      toda página cujo conteúdo começa logo abaixo dele (página de erro, telas de conta, páginas internas). 32 px no
      celular e no tablet; 64 px do desktop (1024 px, o mesmo ponto do grid de 12 colunas) em diante. Uso: a classe
      .ds-abaixo-do-cabecalho, pt-[var(--espaco-abaixo-do-cabecalho)] ou a prop abaixoDoCabecalho da PaginaDeErro. */
@@ -1017,7 +1013,7 @@
 
 /* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
    @ds-css-puro:cards-acao:inicio
-   Ação nos cards e Card de publicação em CSS puro (decisão da dona do produto, 28/11/2026). Estas classes são a única
+   Ação nos cards e Card de publicação em CSS puro. Estas classes são a única
    fonte do desenho da linha da ação dos cards (AcoesDoCard e CardFooter, ui/acoes-do-card.tsx e ui/card.tsx) e do
    CardDePublicacao (ui/card-de-publicacao.tsx; o CardDeArtigo é o mesmo card): o componente em React só monta o HTML e
    aplica estas classes. Páginas em HTML puro (as páginas originais do site) usam as classes direto, com os tokens deste
@@ -1025,7 +1021,7 @@
    que uma classe utilitária passada pelo produto (largura, margem) possa ajustar a peça.
    ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
 @layer components {
-  /* ── Linha da ação do card (regra da dona do produto, 28/11/2026) ──
+  /* ── Linha da ação do card ──
      <div class="ds-acoes-do-card">
        <span class="ds-acoes-do-card__info">10–12 min de leitura</span>      (opcional: informação à esquerda)
        <a class="ds-acoes-do-card__botao …" href="…">Saiba mais</a>          (secundária, antes no HTML)
@@ -1298,10 +1294,10 @@
 
 /* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
    @ds-css-puro:inicio
-   Componentes em CSS puro (28/11/2026, aprovados pela dona do produto). Estas classes são a única fonte do desenho do
+   Componentes em CSS puro. Estas classes são a única fonte do desenho do
    LinkDeRedeSocial (ui/link-de-rede-social.tsx), da PilulaDeDestaque (ui/pilula-de-destaque.tsx), do
    CardDeDepoimento (ui/card-de-depoimento.tsx), do BotaoWhatsApp (ui/botao-whatsapp.tsx) e das etiquetas (ui/etiqueta.tsx): o componente em React só
-   monta o HTML e aplica estas mesmas classes. Desde 29/11/2026, também a cápsula e as mensagens do CampoComBotao
+   monta o HTML e aplica estas mesmas classes. Também a cápsula e as mensagens do CampoComBotao
    (ui/campo-com-botao.tsx) e o botão suave em HTML puro (.ds-botao-suave).
    Páginas em HTML puro (as páginas originais do site) usam as classes direto, com os tokens deste arquivo.
    Bloco igual nos dois design systems (Dani Moscatelli e FindLook), menos o trecho marcado "Só no DS Dani Moscatelli"
@@ -1310,12 +1306,12 @@
    @layer components, para que uma classe utilitária passada pelo produto (largura, margem) possa ajustar a peça.
    ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
 :root {
-  /* Sombra suave (28/11/2026): difusa e clara, a das pílulas "Me siga nas redes sociais" do site original
+  /* Sombra suave: difusa e clara, a das pílulas "Me siga nas redes sociais" do site original
      (shadow-subtle-card). Nenhum token de sombra tinha esse desenho: o --shadow-sm é curto e escuro demais e o
      --shadow-md, forte demais para uma pílula. Uso: peças pequenas que flutuam sobre fundo claro (LinkDeRedeSocial). */
   --shadow-suave: 0 10px 30px -5px color-mix(in srgb, var(--graphite-950) 4%, transparent), 0 4px 12px -2px color-mix(in srgb, var(--graphite-950) 2%, transparent);
 
-  /* Cores oficiais das marcas (exceção da dona do produto, 19/11 e 28/11/2026): só nos ícones das redes sociais e
+  /* Cores oficiais das marcas (exceção à paleta do DS): só nos ícones das redes sociais e
      de compartilhar, nunca em texto, fundo ou borda de outra peça. O TikTok é preto no claro e branco no escuro. */
   --marca-linkedin: #0A66C2;
   --marca-instagram: #E1306C;
@@ -1461,8 +1457,7 @@
   }
   .ds-grupo-pilulas-destaque--inicio { justify-content: flex-start; }
 
-  /* ── Etiquetas: os tipos (decisões da dona do produto, 28 e 29/11/2026: "a gente vai levar tipos ... e explicar em
-     que situações eles são usados"). Uma fonte só: EtiquetaComMarcador, EtiquetaDeSecao e EtiquetaDeTema
+  /* ── Etiquetas: os tipos, cada um com as situações em que é usado. Uma fonte só: EtiquetaComMarcador, EtiquetaDeSecao e EtiquetaDeTema
      (ui/etiqueta.tsx) montam o HTML e aplicam estas classes. Celular primeiro; o tamanho de computador vale a partir
      de 640 px (o mesmo corte do celular no DS). O letter-spacing deixa um espaço depois da última letra: a margem
      negativa do texto (__texto) devolve esse espaço, para o texto ficar no centro da pílula. ── */
@@ -1606,7 +1601,7 @@
     list-style: none;
   }
 
-  /* ── CardDeDepoimento: aspas, o depoimento, divisor e a pessoa embaixo (padrão dos dois DS, 28/11/2026) ──
+  /* ── CardDeDepoimento: aspas, o depoimento, divisor e a pessoa embaixo (padrão dos dois DS) ──
      <figure class="ds-card-depoimento">
        <blockquote class="ds-card-depoimento__texto">
          <span class="ds-card-depoimento__topo"><svg class="ds-card-depoimento__aspas" aria-hidden="true" …>…</svg></span>
@@ -1688,8 +1683,8 @@
   }
   .ds-card-depoimento__quem { display: block; flex: 1 1 auto; min-width: 0; }
   .ds-card-depoimento__nome { display: block; color: var(--foreground); font-size: var(--text-body-sm, 0.875rem); font-weight: var(--font-weight-bold); line-height: 1.43; }
-  /* Cargo inteiro, quebrando a linha (30/11/2026): texto cortado com reticências escondia o resto num title do
-     navegador, que não abre no toque nem no teclado. Regra da dona do produto: texto cortado quebra e aparece inteiro. */
+  /* Cargo inteiro, quebrando a linha: texto cortado com reticências escondia o resto num title do
+     navegador, que não abre no toque nem no teclado. Regra: texto cortado quebra e aparece inteiro. */
   .ds-card-depoimento__cargo {
     display: block;
     color: var(--muted-foreground);
@@ -1701,7 +1696,7 @@
   .ds-card-depoimento__origem { display: block; margin-top: var(--space-1); color: var(--primary-text); font-size: var(--text-label, 0.75rem); font-weight: var(--font-weight-medium); line-height: 1.33; }
   .ds-card-depoimento__perfil { display: flex; margin-top: var(--space-2); }
 
-  /* ── Dica em HTML puro (30/11/2026, igual nos dois DS): o balão do padrão de tooltips para páginas sem React ──
+  /* ── Dica em HTML puro (igual nos dois DS): o balão do padrão de tooltips para páginas sem React ──
      <button aria-label="Voltar ao topo" data-ds-dica="Voltar ao topo">…</button>
      <a class="ds-botao-whatsapp" … data-ds-dica="Conversar no WhatsApp" data-ds-dica-lado="esquerda">…</a>
      O mesmo desenho do Tooltip do DS: fundo --popover, borda de 1 px --border-strong, cantos --radius-md (12 px), sombra
@@ -1766,11 +1761,11 @@
     [data-ds-dica]::before, [data-ds-dica]::after { transition: none; }
   }
 
-  /* ── BotaoWhatsApp: botão flutuante do WhatsApp (igual nos dois DS, 28/11/2026) ──
+  /* ── BotaoWhatsApp: botão flutuante do WhatsApp (igual nos dois DS) ──
      <a class="ds-botao-whatsapp" href="https://wa.me/…" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp (abre em nova aba)">
        <svg class="ds-botao-whatsapp__icone" aria-hidden="true" …>…</svg>
      </a>
-     56 px, verde oficial (--marca-whatsapp) com ícone branco de 28 px (exceção da dona do produto), sombra --shadow-md,
+     56 px, verde oficial (--marca-whatsapp) com ícone branco de 28 px, sombra --shadow-md,
      20 px da borda (24 px a partir de 640 px) mais a área segura do aparelho, camada 45 (acima das faixas fixas, 43, e
      dos outros flutuantes, 44). --na-caixa: dentro de uma caixa (demonstrações). .ds-espaco-botao-whatsapp: no último
      bloco da página (o rodapé), para o botão nunca cobrir o fim do conteúdo. */
@@ -1807,9 +1802,8 @@
   }
   .ds-espaco-botao-whatsapp { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 
-  /* ── AvisoDoWhatsApp: o balão ao lado do botão do WhatsApp (30/11/2026, igual nos dois DS) ──
-     Decisão da dona do produto, 30/11/2026: "Pode atualizar para o modelo do tooltip do DS e fazer ele abrir do lado
-     esquerdo pra não ficar acima dos ícones de redes sociais."
+  /* ── AvisoDoWhatsApp: o balão ao lado do botão do WhatsApp (igual nos dois DS) ──
+     No modelo dos balões do DS, aberto à esquerda do botão para não cobrir os ícones de redes sociais.
      <div class="ds-aviso-whatsapp">
        <a class="ds-aviso-whatsapp__acao" href="https://wa.me/…" target="_blank" rel="noopener">
          <span class="ds-aviso-whatsapp__icone" aria-hidden="true"><svg…/></span>
@@ -1935,12 +1929,11 @@
       max-width: min(20rem, calc(100% - var(--space-6) - var(--space-6) - 56px - var(--space-3)));
     }
   }
-  /* Celular (até 639 px) e --compacto: o aviso de sempre do site, como estava no ar (decisão da dona do
-     produto, 30/11/2026: "No desktop aprovado a mudança, no mobile deixar como está hj com 390px"). Ocupa a largura à
+  /* Celular (até 639 px) e --compacto: o aviso de sempre do site, com o desenho do site. Ocupa a largura à
      esquerda do botão (da margem de 20 px até 12 px antes do botão), embaixo, na altura do
      botão; cantos de 16 px, borda --border, sombra --shadow-xl, ícone de 32 px na cor --primary, título de 13 px, texto
      de 12 px, respiros de 10 px e a seta de 14 px de cantos arredondados; balança para baixo. Os 13 px e os 10 px não são
-     tokens: são os valores do site, mantidos de propósito por essa decisão. */
+     tokens: são os valores do site, mantidos de propósito no celular. */
   @media (max-width: 639px) {
     .ds-aviso-whatsapp {
       left: calc(var(--space-5) + env(safe-area-inset-left, 0px));
@@ -2033,7 +2026,7 @@
     .ds-aviso-whatsapp__acao:hover .ds-aviso-whatsapp__icone { scale: none; }
   }
 
-  /* ── CampoComBotao: um campo e um botão numa cápsula branca flutuante (29/11/2026, "Opção B" da dona do produto) ──
+  /* ── CampoComBotao: um campo e um botão numa cápsula branca flutuante ──
      <div class="ds-campo-com-botao-bloco">
        <form class="ds-campo-com-botao" novalidate>
          <label class="ds-so-leitor" for="aviso-campo">Seu e-mail corporativo</label>
@@ -2190,7 +2183,7 @@
     white-space: nowrap;
     border: 0;
   }
-  /* ── Só no DS Dani Moscatelli: CardDeRedeSocial ("Veja todas as 35 recomendações na íntegra", 28/11/2026) ──
+  /* ── Só no DS Dani Moscatelli: CardDeRedeSocial ("Veja todas as 35 recomendações na íntegra") ──
      <section class="ds-card-rede-social ds-card-rede-social--linkedin" aria-label="…">
        <span class="ds-card-rede-social__icone"><svg aria-hidden="true" …>(BadgeCheck)</svg></span>
        <div class="ds-card-rede-social__texto"><h3 class="ds-card-rede-social__titulo">…</h3><p class="ds-card-rede-social__descricao">…</p></div>
@@ -2290,7 +2283,7 @@
   @media (max-width: 639.98px), (pointer: coarse) {
     .ds-card-rede-social__botao { min-height: 44px; padding-block: var(--space-2); }
   }
-  /* Ação do card (regra da dona do produto, 28/11/2026): no card estreito (celular), o botão ocupa a largura inteira;
+  /* Ação do card: no card estreito (celular), o botão ocupa a largura inteira;
      do tablet em diante, fica no canto direito da linha da ação. */
   @media (max-width: 639.98px) {
     .ds-card-rede-social__botao { flex: 1 1 100%; }
@@ -2305,8 +2298,7 @@
 
 /* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
    @ds-css-puro:card-com-luz:inicio
-   Card com luz (30/11/2026, decisão da dona do produto: "Opção A.. torne padrão no DS esse modelo de card tanto para
-   dark quanto light mode em ambos os DS"). Duas peças, as duas daqui:
+   Card com luz, padrão dos dois DS no claro e no escuro. Duas peças, as duas daqui:
    1. A luz que segue o cursor (.ds-com-luz + .ds-luz-cursor), que qualquer card pode usar: um brilho suave na cor da
       marca que acompanha o mouse por dentro do card e o contorno que acende de leve. Tema claro: --primary a 8% sobre o
       card branco. Tema escuro: --primary a 22% (a "Luz vermelha suave" da opção A). Contorno no hover: --primary-text
@@ -2343,7 +2335,7 @@
    Hover (só com mouse; no toque nada disso acontece): a luz aparece e segue o cursor, o contorno acende, o card sobe
    6 px com a sombra --shadow-xl, o ícone dá um pequeno balanço, o número ganha a cor de destaque e a barra cresce.
    No claro, a base do ícone fica cheia na cor da marca (ícone branco); no escuro, o ícone continua no vidro (o card não
-   é clicável: decisão da dona do produto, 19/11/2026). Foco pelo teclado num link dentro do card: a luz e o contorno
+   é clicável). Foco pelo teclado num link dentro do card: a luz e o contorno
    aparecem parados. Com "menos movimento": o card não sobe, o ícone não balança e a luz não segue o cursor: ela fica
    parada, vinda do alto do card. Sem desfoque (menos transparência): o vidro vira fundo sólido.
    Contraste medido com a luz no ponto mais forte (30/11/2026): textos ≥ 4,5:1 nos dois temas e nos dois DS.
@@ -2580,8 +2572,179 @@
 /* @ds-css-puro:card-com-luz:fim */
 
 /* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   @ds-css-puro:lista-de-pilares:inicio
+   Só no DS Dani Moscatelli (o FindLook não tem a ListaDePilares). ListaDePilares: passos em sequência com a luz entre
+   eles (o modelo dos passos "Como funciona a parceria" do Projeto Piloto). Estas classes são
+   a única fonte do desenho: o componente em React (ui/lista-de-pilares.tsx) só monta o HTML e aplica estas mesmas
+   classes; as páginas em HTML puro (as páginas originais do site) usam as classes direto.
+
+   <div class="ds-pilares">                    (ds-pilares--compacto: ícone menor · ds-pilares--sem-linha · ds-pilares--parado)
+     <ol class="ds-pilares__lista" aria-label="Como funciona a parceria">
+       <li class="ds-pilares__passo">
+         <span class="ds-pilares__icone" aria-hidden="true"><svg>…</svg></span>
+         <h3 class="ds-pilares__titulo">Compartilhe<br> o seu desafio.</h3>
+         <p class="ds-pilares__texto">O seu contexto e as necessidades do negócio orientam a investigação.</p>
+       </li>
+       <li class="ds-pilares__ligacao" aria-hidden="true"><span class="ds-pilares__feixe"></span><span class="ds-pilares__no"></span></li>
+       <li class="ds-pilares__passo">…</li>
+     </ol>
+   </div>
+
+   Ícone num círculo só com contorno, que nunca se preenche: quando a luz passa, o círculo acende por fora, com o mesmo
+   halo rosa do nó (--ds-pilares-pulso), e depois apaga. O passo 1 acende quando a luz sai dele; os outros, quando a luz
+   chega.
+   Exceção à regra do ícone com base: o ícone marca cada etapa da sequência e fica na cor da marca, mesmo sem clique.
+   Responsiva pela largura do próprio bloco (contêiner), com os mesmos pontos do site: um embaixo do outro, com a
+   linha vertical, abaixo de 45rem (720 px); lado a lado de 45rem a 60rem; maior a partir de 60rem (960 px).
+   Medidas do site que não são tokens ficam em variáveis do próprio bloco (--ds-pilares-*). Até 5 passos.
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+@layer components {
+  .ds-pilares { container: ds-pilares / inline-size; }
+  .ds-pilares__lista {
+    --ds-pilares-icone: 4rem;               /* círculo do ícone: 64 px */
+    --ds-pilares-icone-svg: 2rem;           /* ícone: 32 px, traço 1,75 */
+    --ds-pilares-contorno: 2px;
+    --ds-pilares-cor: var(--primary);       /* contorno e ícone: 4,6:1 no branco */
+    --ds-pilares-texto-cor: var(--graphite-500);
+    --ds-pilares-titulo: var(--text-body, 1rem);
+    --ds-pilares-titulo-altura: 1.3;
+    --ds-pilares-texto: 0.9375rem;          /* 15 px (o site; sem token) */
+    --ds-pilares-texto-largura: 18rem;
+    --ds-pilares-ligacao: 3.5rem;           /* linha vertical no celular */
+    --ds-pilares-ciclo: 2.8s;               /* uma volta da luz */
+    --ds-pilares-pulso: color-mix(in srgb, var(--primary) 18%, transparent); /* halo do nó e do círculo quando a luz passa */
+    --ds-pilares-halo-no: 6px;              /* largura do halo no nó de 14 px */
+    --ds-pilares-halo-icone: calc(var(--ds-pilares-icone) * 0.1875); /* no círculo: 12 px (64 px) e 10,5 px (56 px) */
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 72rem;
+    font-family: var(--font-sans);
+  }
+  .ds-pilares--compacto .ds-pilares__lista { --ds-pilares-icone: 3.5rem; --ds-pilares-icone-svg: 1.75rem; }
+  .dark .ds-pilares__lista { --ds-pilares-cor: var(--primary-text); --ds-pilares-texto-cor: var(--muted-foreground); }
+  .ds-pilares__passo { text-align: center; }
+  .ds-pilares__icone {
+    --ds-pilares-halo: var(--ds-pilares-halo-icone);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ds-pilares-icone);
+    height: var(--ds-pilares-icone);
+    margin: 0 auto;
+    border: var(--ds-pilares-contorno) solid var(--ds-pilares-cor);
+    border-radius: 9999px;
+    color: var(--ds-pilares-cor);
+  }
+  .ds-pilares__icone svg { width: var(--ds-pilares-icone-svg); height: var(--ds-pilares-icone-svg); stroke-width: 1.75; }
+  .ds-pilares__titulo {
+    margin: var(--space-6) 0 var(--space-3);
+    font-size: var(--ds-pilares-titulo);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--ds-pilares-titulo-altura);
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+  .ds-pilares__titulo br { display: none; }
+  .ds-pilares__texto {
+    margin: 0 auto;
+    max-width: var(--ds-pilares-texto-largura);
+    font-size: var(--ds-pilares-texto);
+    line-height: 1.6;
+    color: var(--ds-pilares-texto-cor);
+    text-wrap: pretty;
+  }
+  /* ligação entre os passos: linha fina, um nó no meio e a luz que percorre a linha */
+  .ds-pilares__ligacao { position: relative; flex: none; width: 2px; height: var(--ds-pilares-ligacao); margin: var(--space-6) 0; }
+  .ds-pilares__feixe { position: absolute; inset: 0; overflow: hidden; background: color-mix(in srgb, var(--primary) 30%, transparent); }
+  .ds-pilares__feixe::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 55%;
+    transform: translateY(-100%);
+    background: linear-gradient(180deg, transparent, var(--crimson-200) 30%, var(--primary) 85%, transparent);
+  }
+  .ds-pilares__no {
+    --ds-pilares-halo: var(--ds-pilares-halo-no);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: var(--card);
+    border: 2px solid var(--primary);
+    translate: -50% -50%;
+  }
+  .ds-pilares--sem-linha .ds-pilares__ligacao { visibility: hidden; }
+
+  /* lado a lado (a partir de 45rem de largura) */
+  @container ds-pilares (width >= 45rem) {
+    .ds-pilares__lista {
+      --ds-pilares-titulo: 1.1875rem;       /* 19 px (o site; sem token) */
+      --ds-pilares-titulo-altura: 1.25;
+      flex-direction: row;
+      align-items: flex-start;
+      max-width: 64rem;
+    }
+    .ds-pilares__passo { flex: 1 1 0; }
+    .ds-pilares__titulo br { display: inline; }
+    .ds-pilares__ligacao { flex: 0.5 1 0; min-width: 24px; width: auto; height: 2px; margin: calc(var(--ds-pilares-icone) / 2 - 1px) 0 0; }
+    .ds-pilares__feixe { inset: 0 -0.5rem; }
+    .ds-pilares__feixe::after {
+      bottom: 0;
+      right: auto;
+      width: 55%;
+      height: auto;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, var(--crimson-200) 30%, var(--primary) 85%, transparent);
+    }
+  }
+  @container ds-pilares (width >= 60rem) {
+    .ds-pilares__lista {
+      --ds-pilares-titulo: var(--text-h3, 1.5rem);
+      --ds-pilares-texto: var(--text-body, 1rem);
+      --ds-pilares-texto-largura: 20rem;
+      max-width: 72rem;
+    }
+    .ds-pilares__passo { flex: 1.5 1 0; }
+    .ds-pilares__ligacao { flex: 0.8 1 0; min-width: 60px; }
+  }
+
+  /* ── Movimento (só sem "menos movimento" e sem ds-pilares--parado) ──
+     A luz atravessa cada ligação em 62% da volta (2,8 s); a 2ª ligação sai 1,1 s depois da 1ª. O nó e os círculos usam
+     o mesmo pulso (ds-pilares-pulso): o halo cresce por fora em 0,34 s e se apaga aos poucos até o fim da volta. O 1º
+     círculo acende quando a luz sai dele; os outros, quando a luz chega neles. O miolo do círculo nunca muda. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__feixe::after { animation: ds-pilares-feixe-v var(--ds-pilares-ciclo) cubic-bezier(0.33, 0.1, 0.25, 1) infinite; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__no { animation: ds-pilares-pulso var(--ds-pilares-ciclo) ease-in-out infinite; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__icone { animation: ds-pilares-pulso var(--ds-pilares-ciclo) ease-in-out -0.86s infinite; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__ligacao:nth-child(4) .ds-pilares__feixe::after, .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__ligacao:nth-child(4) .ds-pilares__no { animation-delay: 1.1s; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__ligacao:nth-child(6) .ds-pilares__feixe::after, .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__ligacao:nth-child(6) .ds-pilares__no { animation-delay: 2.2s; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__ligacao:nth-child(8) .ds-pilares__feixe::after, .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__ligacao:nth-child(8) .ds-pilares__no { animation-delay: 3.3s; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__passo:nth-child(3) .ds-pilares__icone { animation-delay: 0.19s; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__passo:nth-child(5) .ds-pilares__icone { animation-delay: 1.29s; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__passo:nth-child(7) .ds-pilares__icone { animation-delay: 2.39s; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__passo:nth-child(9) .ds-pilares__icone { animation-delay: 3.49s; }
+    @container ds-pilares (width >= 45rem) {
+      .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__feixe::after { animation-name: ds-pilares-feixe; }
+    }
+  }
+}
+@keyframes ds-pilares-feixe { 0% { transform: translateX(-100%); } 62%, 100% { transform: translateX(181.82%); } }
+@keyframes ds-pilares-feixe-v { 0% { transform: translateY(-100%); } 62%, 100% { transform: translateY(181.82%); } }
+@keyframes ds-pilares-pulso { 0%, 20%, 100% { box-shadow: 0 0 0 0 transparent; } 32% { box-shadow: 0 0 0 var(--ds-pilares-halo) var(--ds-pilares-pulso); } }
+/* @ds-css-puro:lista-de-pilares:fim */
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
    @ds-css-puro:beneficios-dos-dois-lados
-   BeneficiosDosDoisLados (28/11/2026, prévia aprovada pela dona do produto): o que cada lado ganha, num card só.
+   BeneficiosDosDoisLados: o que cada lado ganha, num card só.
    Estas classes são a única fonte do desenho: o componente em React (ui/beneficios-dos-dois-lados.tsx) só monta o
    HTML e aplica estas mesmas classes; as páginas em HTML puro (as páginas originais do site) usam as classes direto.
    Bloco igual nos dois design systems (Dani Moscatelli e FindLook); só tokens com o mesmo nome nos dois. Os tamanhos
