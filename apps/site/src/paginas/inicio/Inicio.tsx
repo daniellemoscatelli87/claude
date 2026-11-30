@@ -18,6 +18,7 @@ import { GrupoDePilulasDeDestaque, PilulaDeDestaque } from "@/components/ui/pilu
 import { LuzesDifusas } from "@/components/ui/luzes-difusas";
 import { EtiquetaComMarcador, EtiquetaDeSecao } from "@/components/ui/etiqueta";
 import { SurgirAoRolar } from "@/components/ui/surgir-ao-rolar";
+import { Dica } from "@/components/ui/tooltip";
 import { CabecalhoDeSecao } from "@/compartilhado/site/CabecalhoDeSecao";
 import { CascaDoSite } from "@/compartilhado/site/CascaDoSite";
 import { registrarEvento } from "@/compartilhado/site/navegacao";
@@ -98,11 +99,12 @@ function Depoimentos() {
         ))}
       </CarouselContent>
       <div className="flex items-center justify-center gap-4">
-        <CarouselPrevious aria-label="Depoimentos anteriores" className="static size-11 translate-y-0" />
+        {/* Dica do DS (padrão de tooltips de 30/11/2026); o CarouselPrevious não repassa a ref, por isso o gatilho é a caixa. */}
+        <Dica texto="Depoimentos anteriores"><span className="inline-flex"><CarouselPrevious aria-label="Depoimentos anteriores" className="static size-11 translate-y-0" /></span></Dica>
         <p className="min-w-16 text-center text-body-sm tabular-nums text-muted-foreground" aria-live="polite">
           {atual} de {total}
         </p>
-        <CarouselNext aria-label="Próximos depoimentos" className="static size-11 translate-y-0" />
+        <Dica texto="Próximos depoimentos"><span className="inline-flex"><CarouselNext aria-label="Próximos depoimentos" className="static size-11 translate-y-0" /></span></Dica>
       </div>
     </Carousel>
   );

@@ -19,6 +19,7 @@ import { Label } from "@/components/ui/label";
 import { LinhaDeLista } from "@/components/ui/linha-de-lista";
 import { CardIndicador } from "@/components/ui/painel-dados";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dica } from "@/components/ui/tooltip";
 import {
   BLOCOS, completas, FILTROS_DAS_RESPOSTAS, fmtDate, interessados, nomeDe, numeroDe, numerosDasPerguntas, ondeParou, pct, perfilDe, plural, relatosDe, resumoDe, ROTULO,
   ROTULO_PF, SIT_CURTA, telefone, todasR, valores, type DadosDoPainel, type PerguntaDaPesquisa, type Resposta,
@@ -74,11 +75,13 @@ export function Dados({ d, abaInicial, excluir, pedir, exportarRespostas }: Prop
 
   const acoes = (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button type="button" variant="outline" size="icon" aria-label="Ações" title="Ações" disabled={exportando === "gerando"}>
-          {exportando === "gerando" ? <LoaderCircle aria-hidden className="motion-safe:animate-spin" /> : exportando === "ok" ? <Check aria-hidden /> : <EllipsisVertical aria-hidden />}
-        </Button>
-      </DropdownMenuTrigger>
+      <Dica texto="Ações" abrirNoToque={false}>
+        <DropdownMenuTrigger asChild>
+          <Button type="button" variant="outline" size="icon" aria-label="Ações" disabled={exportando === "gerando"}>
+            {exportando === "gerando" ? <LoaderCircle aria-hidden className="motion-safe:animate-spin" /> : exportando === "ok" ? <Check aria-hidden /> : <EllipsisVertical aria-hidden />}
+          </Button>
+        </DropdownMenuTrigger>
+      </Dica>
       <DropdownMenuContent align="end" className="min-w-56">
         <DropdownMenuItem onSelect={() => void exportar()}><Download aria-hidden />Exportar respostas</DropdownMenuItem>
         <DropdownMenuSeparator />
@@ -137,7 +140,7 @@ export function Dados({ d, abaInicial, excluir, pedir, exportarRespostas }: Prop
                     fim={
                       <span className="flex items-center gap-2">
                         {filtro === "todas" && <ChipDaSituacao s={x.situacao} />}
-                        <Button type="button" variant="ghost" size="icon" aria-label={`Excluir a resposta de ${nomeDe(x)}`} title="Excluir resposta" onClick={() => void excluirUma(x)}><Trash2 aria-hidden /></Button>
+                        <Dica texto="Excluir resposta"><Button type="button" variant="ghost" size="icon" aria-label={`Excluir a resposta de ${nomeDe(x)}`} onClick={() => void excluirUma(x)}><Trash2 aria-hidden /></Button></Dica>
                       </span>
                     }
                   />
@@ -240,7 +243,14 @@ function FichaDaResposta({ d, lista, inicial, filtroTodas, fechar, excluir }: { 
             <Bloco key={t} t={t}>
               {ps.map((p) => (
                 <div key={p.id} className="grid gap-1.5">
-                  <p className="flex gap-2 text-body-sm font-semibold text-foreground" title={p.texto}><Badge variant="outline" className="shrink-0 tabular-nums">{nums[p.id]}</Badge>{ROTULO[p.id] || p.texto}</p>
+                  {ROTULO[p.id] ? (
+                    // O nome curto da pergunta; a pergunta inteira numa Dica longa (mouse, foco e toque), nunca no title.
+                    <Dica variante="longa" alinhar="start" texto={p.texto}>
+                      <p tabIndex={0} className="flex w-fit gap-2 rounded-sm text-body-sm font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"><Badge variant="outline" className="shrink-0 tabular-nums">{nums[p.id]}</Badge>{ROTULO[p.id]}</p>
+                    </Dica>
+                  ) : (
+                    <p className="flex gap-2 text-body-sm font-semibold text-foreground"><Badge variant="outline" className="shrink-0 tabular-nums">{nums[p.id]}</Badge>{p.texto}</p>
+                  )}
                   <ValorDaFicha p={p} v={x.respostas[p.id]} />
                 </div>
               ))}
@@ -254,7 +264,7 @@ function FichaDaResposta({ d, lista, inicial, filtroTodas, fechar, excluir }: { 
           <Button type="button" variant="outline" onClick={() => ir(k - 1)} disabled={k === 0}><ChevronLeft aria-hidden />Anterior</Button>
           <span className="text-body-sm tabular-nums text-muted-foreground" aria-live="polite">{k + 1} de {lista.length}</span>
           <span className="flex gap-2">
-            <Button type="button" variant="ghost" size="icon" aria-label={`Excluir a resposta de ${nomeDe(x)}`} title="Excluir resposta" onClick={() => { fechar(); void excluir(x); }}><Trash2 aria-hidden /></Button>
+            <Dica texto="Excluir resposta"><Button type="button" variant="ghost" size="icon" aria-label={`Excluir a resposta de ${nomeDe(x)}`} onClick={() => { fechar(); void excluir(x); }}><Trash2 aria-hidden /></Button></Dica>
             <Button type="button" variant="outline" onClick={() => ir(k + 1)} disabled={k === lista.length - 1}>Próxima<ChevronRight aria-hidden /></Button>
           </span>
         </DialogFooter>

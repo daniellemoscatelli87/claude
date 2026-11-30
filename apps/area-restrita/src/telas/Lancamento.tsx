@@ -66,7 +66,8 @@ function Linha({ r }: { r: Cadastro }) {
     <li>
       <LinhaDeLista
         as="a" href={"mailto:" + r.email} className="px-5 sm:px-6" data-avisado={r.avisado_em ? "" : undefined}
-        inicio={<IconeComBase tom={r.avisado_em ? "neutro" : "marca"} redonda><Rocket /></IconeComBase>}
+        // A linha é um link (mailto): ícone clicável em qualquer estado; "Avisado" vem escrito na etiqueta.
+        inicio={<IconeComBase tom="clicavel" redonda><Rocket /></IconeComBase>}
         titulo={<span className="[overflow-wrap:anywhere]">{r.email}</span>}
         descricao={"Cadastrado em " + dataHora(r.created_at)}
         fim={r.avisado_em ? <ChipDeEstado tom="sucesso" icone={<BellRing />}>Avisado em {dataHora(r.avisado_em)}</ChipDeEstado> : undefined}
@@ -140,7 +141,7 @@ export function Lancamento() {
       ) : todas && (["novas", "avisadas"] as Aba[]).map((valor) => valor !== aba ? <TabsContent key={valor} value={valor} forceMount /> : (
         <TabsContent key={valor} value={valor} forceMount>
         <CardComCabecalho
-          idDoTitulo="h-lista" sangria tom={aba === "novas" ? "marca" : "neutro"} icone={<Rocket />}
+          idDoTitulo="h-lista" sangria icone={<Rocket />}
           titulo={aba === "novas" ? "Aguardando o aviso" : "Já notificadas"}
           descricao={aba === "novas" ? plural(daAba.length, "pessoa aguardando o aviso", "pessoas aguardando o aviso") : plural(daAba.length, "pessoa avisada", "pessoas avisadas")}
           acao={aba === "novas" && daAba.length > 0 && (

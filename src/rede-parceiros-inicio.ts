@@ -835,7 +835,7 @@ document.querySelectorAll<HTMLElement>('.rx-pilares .rx-pilar').forEach((li, i, 
     janela.setAttribute('aria-modal', 'true');
     janela.setAttribute('aria-label', 'Simulação do Match de parceiros');
     janela.hidden = true;
-    janela.innerHTML = '<div class="rx-mt-jcab"><strong>Simulação</strong><button type="button" class="rx-mt-jfechar" aria-label="Fechar simulação"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>';
+    janela.innerHTML = '<div class="rx-mt-jcab"><strong>Simulação</strong><button type="button" class="rx-mt-jfechar" aria-label="Fechar simulação" data-ds-dica="Fechar" data-ds-dica-lado="esquerda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>';
     document.body.appendChild(janela);
     const fecharBtn = janela.querySelector<HTMLButtonElement>('.rx-mt-jfechar')!;
     const fechar = () => {

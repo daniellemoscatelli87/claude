@@ -47,12 +47,27 @@ function coresDoDS(): Plugin {
 // resto das páginas (o Tailwind das páginas tem --ease-out e --shadow-md próprios). As cores já vêm de cores-ds.
 // Uso: import 'virtual:pecas-ds.css'.
 const PECAS_DS = 'virtual:pecas-ds.css'
-const SO_PECAS_DS = ':where([class^="ds-"], [class*=" ds-"])'
+// Peças do DS: elementos com classe ds-… e, desde 30/11/2026, a dica em HTML puro ([data-ds-dica], padrão de tooltips).
+const SO_PECAS_DS = ':where([class^="ds-"], [class*=" ds-"], [data-ds-dica])'
+// Blocos "@ds-css-puro" do theme.css (desde 30/11/2026 são quatro): [início, fim]. O fim é o fechamento do comentário
+// que tem o marcador de fim; sem marcador de fim (benefícios, o último bloco do arquivo), vai até o fim do arquivo.
+const BLOCOS_CSS_PURO: [string, string | null][] = [
+  ['@ds-css-puro:inicio', '@ds-css-puro:fim'], // redes sociais, pílula, depoimento, WhatsApp, etiquetas, CampoComBotao e a dica [data-ds-dica]
+  ['@ds-css-puro:cards-acao:inicio', '@ds-css-puro:cards-acao:fim'], // ação nos cards e card de publicação
+  ['@ds-css-puro:navegacao-landing — início', '@ds-css-puro:navegacao-landing — fim'], // aba "Saiba mais", curva, parallax…
+  ['@ds-css-puro:beneficios-dos-dois-lados', null], // benefícios dos dois lados
+]
+function blocoCssPuro(css: string, inicio: string, fim: string | null): string {
+  const marca = css.indexOf(inicio)
+  if (marca < 0) throw new Error(`theme.css do DS sem o bloco ${inicio}`)
+  const de = css.lastIndexOf('/*', marca)
+  if (fim === null) return css.slice(de).trimEnd()
+  const fimMarca = css.indexOf(fim, marca)
+  if (fimMarca < 0) throw new Error(`theme.css do DS sem o fim do bloco ${inicio}`)
+  return css.slice(de, css.indexOf('*/', fimMarca) + 2)
+}
 export function pecasDoTema(css: string): string {
-  const marca = css.indexOf('@ds-css-puro:inicio')
-  const fimMarca = css.indexOf('@ds-css-puro:fim')
-  if (marca < 0 || fimMarca < 0) throw new Error('theme.css do DS sem o bloco @ds-css-puro')
-  const bloco = css.slice(css.lastIndexOf('/*', marca), css.indexOf('*/', fimMarca) + 2)
+  const bloco = BLOCOS_CSS_PURO.map(([i, f]) => blocoCssPuro(css, i, f)).join('\n\n')
   // Definições do tema claro: blocos :root e @theme (não o @theme inline, que só aponta para as variáveis).
   const definicoes = new Map<string, string>()
   for (const m of css.matchAll(/(?:^|\n)(:root|@theme)\s*\{([\s\S]*?)\n\}/g)) {
@@ -104,6 +119,11 @@ function pecasDoDS(): Plugin {
       if (id !== '\0' + PECAS_DS) return
       this.addWatchFile(arquivo)
       return pecasDoTema(readFileSync(arquivo, 'utf8'))
+    },
+    // Também como arquivo fixo (30/11/2026), para a página de autorizar a galeria (HTML em public/, fora do build do
+    // Vite), que usa a dica [data-ds-dica] nos botões só de ícone.
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'assets/pecas-do-ds.css', source: pecasDoTema(readFileSync(arquivo, 'utf8')) })
     },
   }
 }

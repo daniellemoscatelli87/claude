@@ -18,6 +18,7 @@ import { LinhaDeLista } from "@/components/ui/linha-de-lista";
 import { CabecalhoDaPagina } from "@/components/ui/painel-cabecalho";
 import { CardComCabecalho, IconeComBase } from "@/components/ui/painel-dados";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Dica } from "@/components/ui/tooltip";
 import { registrar, sb } from "@/lib/supabase";
 import { plural } from "@/lib/formatar";
 import { LinkDaArea } from "@/casca/base";
@@ -40,9 +41,11 @@ function AcoesDaReuniao({ r, passada }: { r: ContatoComReuniao; passada: boolean
         </Button>
       )}
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" aria-label={"Mais ações da reunião com " + (r.nome || "contato")}><MoreHorizontal aria-hidden /></Button>
-        </DropdownMenuTrigger>
+        <Dica texto="Mais ações" abrirNoToque={false}>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon" aria-label={"Mais ações da reunião com " + (r.nome || "contato")}><MoreHorizontal aria-hidden /></Button>
+          </DropdownMenuTrigger>
+        </Dica>
         <DropdownMenuContent align="end">
           <DropdownMenuItem asChild><LinkDaArea href={`/admin/contatos/?id=${r.id}&reuniao=1`}><Pencil aria-hidden />Editar reunião</LinkDaArea></DropdownMenuItem>
           <DropdownMenuItem asChild><LinkDaArea href={`/admin/contatos/?id=${r.id}`}><History aria-hidden />Ver histórico</LinkDaArea></DropdownMenuItem>
@@ -72,7 +75,8 @@ function LinhaDaReuniao({ r, passada, naAgenda = false }: { r: ContatoComReuniao
       <LinhaDeLista
         // na lista do dia da AgendaDoMes, o recuo já vem da agenda
         className={naAgenda ? "px-0 py-0" : "px-5 sm:px-6"} alinhar="centro"
-        inicio={<IconeComBase tom={passada ? "neutro" : "marca"} redonda>{reu?.formato === "presencial" ? <MapPin /> : <CalendarCheck />}</IconeComBase>}
+        // A linha não é clicável (as ações ficam nos botões): ícone informativo, colorido na base cinza (regra de 28/11/2026).
+        inicio={<IconeComBase tom="informativo" redonda>{reu?.formato === "presencial" ? <MapPin /> : <CalendarCheck />}</IconeComBase>}
         titulo={r.nome || "Sem nome"}
         descricao={<span className="tabular-nums">{quando}</span>}
         fim={<AcoesDaReuniao r={r} passada={passada} />}

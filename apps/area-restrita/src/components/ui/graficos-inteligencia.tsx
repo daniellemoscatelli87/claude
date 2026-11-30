@@ -2,8 +2,9 @@
 
 import * as React from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ChevronDown, Info, Lightbulb } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Database, Info, Lightbulb, Minus, Sparkles, TrendingDown, TrendingUp } from "lucide-react";
 import { cn } from "./utils";
+import { DicaDeGrafico, DicasDoGrafico } from "./dica-de-grafico";
 import { TOTAL_DE_TONS, TOM_NEUTRO, tonsPorImportancia, tomDosOutros, tonsDeContexto } from "./graficos-paleta";
 
 
@@ -336,7 +337,7 @@ export function DescobertaVisual({ tema, conclusao, contexto, children, porQueIm
             aria-expanded={aberto}
             aria-controls={id}
             onClick={() => setAberto(v => !v)}
-            className="inline-flex items-center gap-1 rounded-sm text-body-sm font-semibold text-[var(--primary-text,var(--primary))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="ml-auto flex w-fit items-center gap-1 rounded-sm text-body-sm font-semibold text-[var(--primary-text,var(--primary))] toque:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             {aberto ? r.ocultarDados : r.verDados}
             <ChevronDown aria-hidden className={cn("h-4 w-4 transition-transform motion-reduce:transition-none", aberto && "rotate-180")} />
@@ -347,6 +348,202 @@ export function DescobertaVisual({ tema, conclusao, contexto, children, porQueIm
         </div>
       )}
     </article>
+  );
+}
+
+/* ── Card de insight (camada 1) e blocos do insight aberto (camada 2) ─────────────────────────────────── */
+
+/**
+ * Inteligência em duas camadas (decisão da dona do produto, 23/11/2026):
+ *   Camada 1, CardDeInsight: entendido em uns 5 segundos. Etiqueta do tema, destaque opcional à direita, título
+ *     conclusivo, um indicador principal, uma visualização simples (até 3 barras), a interpretação curta e o próximo
+ *     passo; o rodapé leva ao insight aberto ("Explorar insight").
+ *   Camada 2, BlocoDoInsight: o insight aberto separa o que é fato observado (números do sistema), hipótese (leitura da
+ *     IA, nunca certeza) e recomendação, além das evidências e da metodologia.
+ * Um insight comunica uma descoberta, não só uma estatística: o gráfico sustenta a mensagem, a interpretação dá o
+ * contexto e o próximo passo transforma a informação em ação. Sem texto sobre as barras: valores ficam ao lado.
+ */
+export type TomDoDestaqueDoInsight = "alta" | "baixa" | "neutro";
+export type BarraDoInsight = { rotulo: string; /** 0 a 100, relativo ao maior do card. */ valor: number; texto: string; destaque?: boolean };
+export type CardDeInsightProps = {
+  /** Etiqueta do tema (ex.: "Oportunidade identificada"). */
+  tema: string;
+  /** Destaque à direita, sempre com ícone e texto (ex.: "Acima da média"). */
+  destaque?: { texto: string; tom?: TomDoDestaqueDoInsight };
+  /** Título conclusivo: a descoberta em linguagem natural. */
+  titulo: string;
+  /** Frase de contexto, opcional. */
+  contexto?: string;
+  /** Linha acima dos números: a base (esquerda) e o período (direita). */
+  base?: string;
+  periodo?: string;
+  /** O indicador principal; um segundo é opcional. */
+  indicadores: { valor: string; rotulo: string }[];
+  /** Visualização simples: até 3 barras comparando grandezas da mesma escala. */
+  barras?: BarraDoInsight[];
+  /** Nota sobre a visualização (ex.: "Barras em proporção ao maior valor"). */
+  notaDasBarras?: string;
+  /** "O que isso significa?": interpretação curta. */
+  interpretacao: string;
+  /** "Próximo passo sugerido". */
+  proximoPasso?: string;
+  /** Abre o insight aberto (camada 2). Com href, o rodapé é um link; com onClick, um botão. */
+  href?: string;
+  onClick?: (e: React.MouseEvent) => void;
+  rotulos?: Partial<{ significado: string; passo: string; explorar: string }>;
+  className?: string;
+};
+
+const ICONE_DO_DESTAQUE = { alta: TrendingUp, baixa: TrendingDown, neutro: Minus } as const;
+const COR_DO_DESTAQUE = { alta: "text-[var(--success-text,var(--success))]", baixa: "text-[var(--warning-text,var(--warning))]", neutro: "text-muted-foreground" } as const;
+
+export function CardDeInsight({ tema, destaque, titulo, contexto, base, periodo, indicadores, barras, notaDasBarras, interpretacao, proximoPasso, href, onClick, rotulos, className }: CardDeInsightProps) {
+  const r = { significado: "O que isso significa?", passo: "Próximo passo sugerido", explorar: "Explorar insight", ...rotulos };
+  const tid = React.useId();
+  const reduzir = useReducedMotion();
+  const IconeDestaque = destaque ? ICONE_DO_DESTAQUE[destaque.tom ?? "neutro"] : null;
+  const maior = Math.max(1, ...(barras ?? []).map((b) => b.valor));
+  const Rodape = href ? "a" : "button";
+  const clicavel = Boolean(href || onClick);
+  return (
+    <article
+      aria-labelledby={tid}
+      data-slot="card-de-insight"
+      className={cn(
+        "group/insight relative flex min-w-0 flex-col rounded-lg border border-border bg-card p-5 transition-[border-color,box-shadow,transform] duration-[var(--duration-normal,200ms)] sm:p-6",
+        clicavel && "hover:border-primary/30 hover:shadow-[var(--shadow-sm)] motion-safe:hover:-translate-y-0.5 focus-within:border-primary/30",
+        className,
+      )}
+    >
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <span data-slot="tema-do-insight" className="inline-flex h-6 items-center rounded-full bg-muted px-2.5 text-[0.6875rem] font-semibold text-foreground">{tema}</span>
+        {destaque && IconeDestaque && (
+          <span data-slot="destaque-do-insight" data-tom={destaque.tom ?? "neutro"} className={cn("inline-flex items-center gap-1 text-[0.75rem] font-semibold", COR_DO_DESTAQUE[destaque.tom ?? "neutro"])}>
+            <IconeDestaque aria-hidden className="h-3.5 w-3.5" />
+            {destaque.texto}
+          </span>
+        )}
+      </div>
+      <h3 id={tid} className="text-[1.125rem] font-bold leading-snug tracking-[-0.015em] text-foreground" style={{ fontFamily: "var(--font-display, var(--font-sans))" }}>{titulo}</h3>
+      {contexto && <p className="mt-1.5 text-[0.875rem] leading-relaxed text-muted-foreground">{contexto}</p>}
+
+      <div data-slot="numeros-do-insight" className="mt-4 rounded-md bg-muted/50 p-4">
+        {(base || periodo) && (
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-[0.75rem]">
+            {base && <span className="text-muted-foreground">{base}</span>}
+            {periodo && <span className="font-semibold text-foreground">{periodo}</span>}
+          </div>
+        )}
+        <dl className={cn("grid gap-3", indicadores.length > 1 && "grid-cols-2")}>
+          {indicadores.slice(0, 2).map((i) => (
+            <div key={i.rotulo} className="flex min-w-0 flex-col-reverse justify-end">
+              <dt className="mt-1 text-[0.75rem] leading-snug text-muted-foreground">{i.rotulo}</dt>
+              <dd className="text-[1.75rem] font-bold leading-none tracking-[-0.02em] tabular-nums text-foreground" style={{ fontFamily: "var(--font-display, var(--font-sans))" }}>{i.valor}</dd>
+            </div>
+          ))}
+        </dl>
+        {barras && barras.length > 0 && (
+          <ul className="mt-4 space-y-2.5" aria-label={`Comparação: ${titulo}`}>
+            {barras.slice(0, 3).map((b, i) => (
+              <li key={b.rotulo}>
+                <div className="mb-1 flex items-baseline justify-between gap-3 text-[0.8125rem]">
+                  <span className="min-w-0 truncate text-foreground">{b.rotulo}</span>
+                  <span className="shrink-0 font-semibold tabular-nums text-foreground">{b.texto}</span>
+                </div>
+                <span aria-hidden className="block h-2 overflow-hidden rounded-full bg-card">
+                  <motion.span
+                    className="block h-full rounded-full"
+                    style={{ background: b.destaque ? corDoTom(1) : corDoTom(TOTAL_DE_TONS - 1) }}
+                    initial={reduzir ? false : { width: 0 }}
+                    whileInView={{ width: `${Math.max(2, (b.valor / maior) * 100)}%` }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {notaDasBarras && <p className="mt-3 text-[0.75rem] text-muted-foreground">{notaDasBarras}</p>}
+      </div>
+
+      <div className="mt-4 flex gap-2.5">
+        <Lightbulb aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-[var(--primary-text,var(--primary))]" />
+        <div className="min-w-0">
+          <p className="text-[0.875rem] font-semibold text-foreground">{r.significado}</p>
+          <p className="mt-0.5 text-[0.875rem] leading-relaxed text-muted-foreground">{interpretacao}</p>
+        </div>
+      </div>
+
+      {(proximoPasso || clicavel) && (
+        <div className="mt-auto pt-4">
+          <div className="border-t border-border pt-4">
+            <Rodape
+              {...(href ? { href } : { type: "button" as const })}
+              onClick={onClick}
+              className={cn(
+                "flex w-full items-start justify-between gap-3 rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                clicavel && "after:absolute after:inset-0 after:rounded-lg after:content-['']",
+                !clicavel && "pointer-events-none",
+              )}
+            >
+              <span className="min-w-0">
+                <span className="block text-[0.875rem] font-semibold text-foreground">{proximoPasso ? r.passo : r.explorar}</span>
+                {proximoPasso && <span className="mt-0.5 block text-[0.8125rem] leading-relaxed text-muted-foreground">{proximoPasso}</span>}
+                {/* O nome do link começa pelo texto visível (WCAG 2.5.3) e termina dizendo aonde ele leva. */}
+                {clicavel && <span className="sr-only">. {r.explorar}: {titulo}</span>}
+              </span>
+              {clicavel && (
+                <span className="inline-flex shrink-0 items-center gap-1 text-[0.8125rem] font-semibold text-[var(--primary-text,var(--primary))]">
+                  <span className="hidden sm:inline">{r.explorar}</span>
+                  <ArrowUpRight aria-hidden className="h-4 w-4 transition-transform motion-safe:group-hover/insight:-translate-y-0.5 motion-safe:group-hover/insight:translate-x-0.5" />
+                </span>
+              )}
+            </Rodape>
+          </div>
+        </div>
+      )}
+    </article>
+  );
+}
+
+/** Natureza de cada parte do insight aberto (camada 2): fato observado, hipótese ou recomendação. */
+export type NaturezaDoInsight = "fato" | "hipotese" | "recomendacao";
+const NATUREZAS: Record<NaturezaDoInsight, { rotulo: string; Icone: typeof Database; classe: string }> = {
+  fato: { rotulo: "Fato observado", Icone: Database, classe: "bg-muted text-foreground [&_svg]:text-muted-foreground" },
+  hipotese: { rotulo: "Hipótese", Icone: Sparkles, classe: "bg-[var(--primary-muted)] text-[var(--primary-text,var(--primary))]" },
+  recomendacao: { rotulo: "Recomendação", Icone: Lightbulb, classe: "bg-[var(--primary-muted)] text-[var(--primary-text,var(--primary))]" },
+};
+
+/** Etiqueta da natureza (sempre ícone + texto). */
+export function EtiquetaDeNatureza({ natureza, rotulo, className }: { natureza: NaturezaDoInsight; rotulo?: string; className?: string }) {
+  const n = NATUREZAS[natureza];
+  return (
+    <span data-slot="etiqueta-de-natureza" data-natureza={natureza} className={cn("inline-flex h-6 items-center gap-1 rounded-full px-2.5 text-[0.6875rem] font-semibold", n.classe, className)}>
+      <n.Icone aria-hidden className="h-3.5 w-3.5" />
+      {rotulo ?? n.rotulo}
+    </span>
+  );
+}
+
+/**
+ * Bloco do insight aberto (camada 2): etiqueta da natureza, título e conteúdo. Fato = números calculados pelo sistema;
+ * hipótese = leitura que precisa ser conferida (a IA nunca afirma causa); recomendação = o que fazer com isso.
+ * Dentro de um card (o insight aberto num acordeão, por exemplo), use contorno={false} e a diagramação de duas colunas
+ * (pedido da dona do produto, 23/11/2026): à esquerda, as evidências (gráfico) e o fato; à direita, a hipótese e a
+ * recomendação, separadas por uma linha fina. A metodologia fica num ícone de explicação ao lado de "Evidências".
+ */
+export function BlocoDoInsight({ natureza, titulo, rotulo, aviso, contorno = true, children, className }: { natureza: NaturezaDoInsight; titulo: string; rotulo?: string; aviso?: string; /** false: sem borda nem fundo, para ficar dentro de um card (nunca card dentro de card). */ contorno?: boolean; children: React.ReactNode; className?: string }) {
+  const tid = React.useId();
+  return (
+    <section aria-labelledby={tid} data-slot="bloco-do-insight" data-natureza={natureza} data-contorno={contorno ? "" : undefined} className={cn("min-w-0", contorno && "rounded-lg border border-border bg-card p-4 sm:p-5", className)}>
+      <div className="mb-2 flex flex-wrap items-center gap-2">
+        <EtiquetaDeNatureza natureza={natureza} rotulo={rotulo} />
+      </div>
+      <h4 id={tid} className="text-[0.9375rem] font-bold text-foreground">{titulo}</h4>
+      <div className="mt-1.5 text-[0.875rem] leading-relaxed text-foreground">{children}</div>
+      {aviso && <p className="mt-2 text-[0.75rem] leading-snug text-muted-foreground">{aviso}</p>}
+    </section>
   );
 }
 
@@ -478,8 +675,17 @@ export function GraficoDeRosca({ partes, centro, rotulo, formatarQuantidade, loc
 
 /* ── 2. Barras horizontais ordenadas ──────────────────────────────────────────────────────────────────── */
 
+export type ItemDasBarrasOrdenadas = {
+  rotulo: string;
+  valor: number;
+  /** Leva a outra tela (a lista filtrada, por exemplo): a linha inteira vira link (28/11/2026). */
+  href?: string;
+  /** Ou faz uma ação nesta tela: a linha inteira vira botão. */
+  onClick?: () => void;
+};
+
 export type BarrasOrdenadasProps = BaseDoGrafico & {
-  itens: { rotulo: string; valor: number }[];
+  itens: ItemDasBarrasOrdenadas[];
   /** Quantos itens do topo ficam em destaque (o 1º no tom 1, o 2º no tom 2, os seguintes em apoio; o restante em contexto). Padrão 3. */
   destaques?: number;
   /**
@@ -496,10 +702,18 @@ export type BarrasOrdenadasProps = BaseDoGrafico & {
    * "Muito", faixas de idade), use ordenar={false} e destaque="Muito" (ou uma lista). Com ele, `destaques` não vale.
    */
   destaque?: string | string[];
+  /** Componente de link do produto (por exemplo, o Link do Next) para os itens com href. */
+  comoLink?: React.ElementType;
 };
 
-/** Barras horizontais ordenadas, com o nome em cima e o valor escrito no fim de cada barra. */
-export function BarrasOrdenadas({ itens, destaques = 3, destaque: escolhidos, ordenar = true, posicao = true, cores: modo = "foco", rotulo, formatar = fmtPadrao, className }: BarrasOrdenadasProps) {
+/**
+ * Barras horizontais ordenadas, com o nome em cima e o valor escrito no fim de cada barra.
+ * Com `href` ou `onClick` nos itens (28/11/2026), o gráfico vira uma lista ordenada (<ol>) em que cada linha inteira é
+ * um link ou um botão: o nome do link é o próprio texto, "1º Batel 5 lojas" (posição, nome e valor), a barra é decorativa, o hover é
+ * cinza de ponta a ponta (--row-hover, sem cantos), o foco é um contorno por dentro e, no toque, cada linha tem pelo
+ * menos 44 px. Sem links, continua uma imagem (role="img") com o resumo dos valores.
+ */
+export function BarrasOrdenadas({ itens, destaques = 3, destaque: escolhidos, ordenar = true, posicao = true, cores: modo = "foco", rotulo, formatar = fmtPadrao, comoLink, className }: BarrasOrdenadasProps) {
   const menos = useReducedMotion();
   const lista = ordenar ? [...itens].sort((a, b) => b.valor - a.valor) : itens;
   const marcados = escolhidos === undefined ? null : new Set(Array.isArray(escolhidos) ? escolhidos : [escolhidos]);
@@ -507,29 +721,53 @@ export function BarrasOrdenadas({ itens, destaques = 3, destaque: escolhidos, or
   const cores = modo === "importancia" ? coresPorImportancia(lista.length).map(corDoTom) : coresDeFoco(lista.map((it, i) => emDestaque(it.rotulo, i)));
   const maximo = Math.max(1, ...lista.map(i => i.valor));
   const resumo = `${rotulo}: ${lista.map(i => `${i.rotulo} ${formatar(i.valor)}`).join(", ")}.`;
+  const comLinks = lista.some(i => i.href || i.onClick);
+  const Link = comoLink ?? "a";
+  const linha = (item: ItemDasBarrasOrdenadas, i: number) => {
+    const destaque = emDestaque(item.rotulo, i);
+    return (
+      <>
+        <span className={cn("mb-1 block text-body-sm leading-snug", destaque ? "font-semibold text-foreground" : "text-muted-foreground", comLinks && "text-foreground group-hover:underline")}>
+          {posicao && <span className="tabular-nums text-muted-foreground">{i + 1}º </span>}{item.rotulo}
+        </span>
+        <span className="flex items-center gap-2">
+          <motion.span
+            aria-hidden
+            className="block h-2 rounded-sm"
+            style={{ width: `calc((100% - 4.5rem) * ${item.valor / maximo})`, background: cores[i], originX: 0 }}
+            initial={menos ? false : { scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: menos ? 0 : 0.05 * i, ease: [0.22, 1, 0.36, 1] }}
+          />
+          <span className={cn("shrink-0 text-body-sm tabular-nums", destaque ? "font-semibold text-foreground" : "text-muted-foreground")}>{formatar(item.valor)}</span>
+        </span>
+      </>
+    );
+  };
+  if (comLinks) {
+    const alvo = "group block w-full rounded-none px-3 py-1.5 text-left font-normal transition-colors hover:bg-row-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring toque:min-h-11";
+    return (
+      <ol aria-label={rotulo} data-slot="barras-ordenadas" className={cn("m-0 -mx-3 list-none space-y-1 p-0", className)}>
+        {lista.map((item, i) => (
+          <li key={item.rotulo} className="min-w-0">
+            {item.href ? (
+              <Link href={item.href} className={alvo}>{linha(item, i)}</Link>
+            ) : item.onClick ? (
+              <button type="button" onClick={item.onClick} className={alvo}>{linha(item, i)}</button>
+            ) : (
+              <div className="px-3 py-1.5">{linha(item, i)}</div>
+            )}
+          </li>
+        ))}
+      </ol>
+    );
+  }
   return (
-    <div role="img" aria-label={resumo} className={cn("space-y-3", className)}>
-      {lista.map((item, i) => {
-        const destaque = emDestaque(item.rotulo, i);
-        return (
-          <div key={item.rotulo} className="min-w-0">
-            <p className={cn("mb-1 text-body-sm leading-snug", destaque ? "font-semibold text-foreground" : "text-muted-foreground")}>
-              {posicao && <span className="mr-1 tabular-nums text-muted-foreground">{i + 1}º</span>}{item.rotulo}
-            </p>
-            <div className="flex items-center gap-2">
-              <motion.div
-                className="h-2 rounded-sm"
-                style={{ width: `calc((100% - 4.5rem) * ${item.valor / maximo})`, background: cores[i], originX: 0 }}
-                initial={menos ? false : { scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: menos ? 0 : 0.05 * i, ease: [0.22, 1, 0.36, 1] }}
-              />
-              <span className={cn("shrink-0 text-body-sm tabular-nums", destaque ? "font-semibold text-foreground" : "text-muted-foreground")}>{formatar(item.valor)}</span>
-            </div>
-          </div>
-        );
-      })}
+    <div role="img" aria-label={resumo} data-slot="barras-ordenadas" className={cn("space-y-3", className)}>
+      {lista.map((item, i) => (
+        <div key={item.rotulo} className="min-w-0">{linha(item, i)}</div>
+      ))}
     </div>
   );
 }
@@ -592,6 +830,7 @@ export function MapaDeCalorPorRegiao({ regioes, colunas, linhas, destaque, rotul
   const resumo = `${rotulo}: ${[...regioes].sort((a, b) => b.valor - a.valor).map(x => `${x.rotulo} ${formatar(x.valor)}`).join(", ")}.`;
   return (
     <div className={cn("space-y-3", className)}>
+      <DicasDoGrafico />
       <div
         role="img"
         aria-label={resumo}
@@ -604,7 +843,7 @@ export function MapaDeCalorPorRegiao({ regioes, colunas, linhas, destaque, rotul
           return (
             <motion.div
               key={x.id}
-              title={`${x.rotulo}: ${formatar(x.valor)}`}
+              data-dica={`${x.rotulo}: ${formatar(x.valor)}`} data-dica-cor={e.cor}
               className="group flex min-w-0 flex-col gap-1"
               style={{ gridColumn: `${x.coluna} / span ${x.largura ?? 1}`, gridRow: `${x.linha} / span ${x.altura ?? 1}` }}
               initial={menos ? false : { opacity: 0, scale: 0.96 }}
@@ -766,6 +1005,15 @@ export function GraficoDeLinhas({ series, rotulosX, area, altura = 240, zero = t
     const px = e.clientX - caixa.left;
     setIndice(Math.max(0, Math.min(n - 1, Math.round(((px - m.l) / (w || 1)) * (n - 1)))));
   };
+  // No toque, o balão abre ao tocar no período e fecha ao tocar fora do gráfico (30/11/2026); Esc também fecha.
+  React.useEffect(() => {
+    if (indice == null) return;
+    const fora = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) setIndice(null); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setIndice(null); };
+    document.addEventListener("pointerdown", fora);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", fora); document.removeEventListener("keydown", esc); };
+  }, [indice, ref]);
 
   return (
     <div ref={ref} className={cn("relative w-full", className)}>
@@ -810,21 +1058,22 @@ export function GraficoDeLinhas({ series, rotulosX, area, altura = 240, zero = t
               {series.map((s, si) => <circle key={s.rotulo} cx={x(indice)} cy={y(s.valores[indice] ?? 0)} r={4} fill="var(--card)" stroke={cores[si]} strokeWidth={2} />)}
             </g>
           )}
-          <rect x={m.l} y={m.t} width={w} height={h} fill="transparent" onPointerMove={aoMover} onPointerLeave={() => setIndice(null)} />
+          <rect x={m.l} y={m.t} width={w} height={h} fill="transparent" onPointerMove={aoMover} onPointerDown={aoMover} onPointerLeave={e => { if (e.pointerType === "mouse") setIndice(null); }} />
         </svg>
       )}
-      {indice != null && largura > 0 && (
-        <div aria-hidden className="pointer-events-none absolute top-0 z-10 rounded-md border border-border bg-card px-2 py-1 text-label shadow-md"
-          style={{ left: Math.min(Math.max(0, x(indice) - 70), largura - 150), width: 140 }}>
-          <p className="mb-1 font-semibold text-foreground">{rotulosX[indice]}</p>
-          {series.map((s, si) => (
-            <p key={s.rotulo} className="flex items-center justify-between gap-2 text-muted-foreground">
-              <span className="flex min-w-0 items-center gap-1"><span className="h-2 w-2 shrink-0 rounded-full" style={{ background: cores[si] }} /><span className="truncate">{s.rotulo}</span></span>
-              <span className="tabular-nums text-foreground">{formatar(s.valores[indice] ?? 0)}</span>
-            </p>
-          ))}
-        </div>
-      )}
+      {indice != null && largura > 0 && (() => {
+        // Balão do DS (DicaDeGrafico) acima do ponto mais alto do período, com a seta no período; perto das bordas, o
+        // balão desliza para dentro e a seta continua no ponto.
+        const px = x(indice), meia = 80;
+        const centro = Math.min(Math.max(px, meia), Math.max(meia, largura - meia));
+        const topo = Math.min(...series.map(s => y(s.valores[indice] ?? 0)));
+        return (
+          <div aria-hidden className="pointer-events-none absolute z-10" style={{ left: centro, top: topo, transform: "translate(-50%, calc(-100% - 12px))" }}>
+            <DicaDeGrafico titulo={rotulosX[indice]} deslocamentoDaSeta={px - centro}
+              linhas={series.map((s, si) => ({ rotulo: s.rotulo, valor: formatar(s.valores[indice] ?? 0), cor: cores[si] }))} />
+          </div>
+        );
+      })()}
     </div>
   );
 }
@@ -943,6 +1192,7 @@ export function Mosaico({ itens, altura = 260, rotulo, localidade = "pt-BR", cla
   const resumo = `${rotulo}: ${lista.map(i => `${i.rotulo} ${pct(i.valor)}`).join(", ")}.`;
   return (
     <div className={cn("@container", className)}>
+      <DicasDoGrafico />
       <div className="flex flex-col gap-4 @min-[36rem]:flex-row @min-[36rem]:items-start">
         <div ref={ref} role="img" aria-label={resumo} className="relative w-full min-w-0 @min-[36rem]:flex-[1.4]" style={{ height: altura }} onMouseLeave={() => setAtivo(null)}>
           {rets.map((r, i) => {
@@ -950,7 +1200,7 @@ export function Mosaico({ itens, altura = 260, rotulo, localidade = "pt-BR", cla
             return (
               <motion.div
                 key={item.rotulo}
-                title={`${item.rotulo}: ${pct(item.valor)}`}
+                data-dica={`${item.rotulo}: ${pct(item.valor)}`} data-dica-cor={cores[i]}
                 className="absolute"
                 style={{ left: r.x + 1, top: r.y + 1, width: Math.max(0, r.w - 2), height: Math.max(0, r.h - 2) }}
                 onMouseEnter={() => setAtivo(i)}
@@ -1066,6 +1316,7 @@ export function GraficoDeBolhas({ itens, eixoX, eixoY, rotuloTamanho, formatarTa
       <div ref={ref} className="w-full">
         {largura > 0 && (
           <svg width={largura} height={altura} role="img" aria-label={resumo} className="block overflow-visible">
+            <DicasDoGrafico emSvg />
             <text x={m.l} y={10} className="fill-muted-foreground text-caption font-semibold">{eixoY.rotulo} ↑</text>
             {my.map(v => (
               <g key={"y" + v}>
@@ -1082,8 +1333,7 @@ export function GraficoDeBolhas({ itens, eixoX, eixoY, rotuloTamanho, formatarTa
               const cx = X(b.x), cy = Y(b.y), r = R(b.tamanho);
               const direita = cx + r + 6 + larguraTexto(b.rotulo, 11) < m.l + w + m.r;
               return (
-                <g key={b.rotulo} className="group">
-                  <title>{`${b.rotulo}: ${eixoX.rotulo} ${fx(b.x)}, ${eixoY.rotulo} ${fy(b.y)}, ${rotuloTamanho} ${formatarTamanho(b.tamanho)}`}</title>
+                <g key={b.rotulo} className="group" data-dica={`${b.rotulo}: ${eixoX.rotulo} ${fx(b.x)}, ${eixoY.rotulo} ${fy(b.y)}, ${rotuloTamanho} ${formatarTamanho(b.tamanho)}`}>
                   <motion.circle cx={cx} cy={cy} r={r} fill={cor} fillOpacity={b.destaque ? 0.22 : 0.28} stroke={cor} strokeWidth={1.5}
                     className="transition-[fill-opacity] duration-200 group-hover:[fill-opacity:0.45] motion-reduce:transition-none"
                     initial={menos ? false : { scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }}
@@ -1135,6 +1385,7 @@ export function MapaDeCalorMatricial({ linhas, colunas, valores, rotuloLinhas = 
   const valorAlvo = valores[alvo[0]]?.[alvo[1]];
   return (
     <div className={cn("space-y-3", className)}>
+      <DicasDoGrafico />
       <table className="w-full table-fixed border-separate border-spacing-[3px] text-body-sm">
         <caption className="sr-only">{rotulo}</caption>
         <thead>
@@ -1152,7 +1403,7 @@ export function MapaDeCalorMatricial({ linhas, colunas, valores, rotuloLinhas = 
                 const e = ESCALA_SEQUENCIAL[faixa(v, min, max)]!;
                 const marcado = alvo[0] === li && alvo[1] === ci;
                 return (
-                  <motion.td key={c} title={`${l}, ${c}: ${formatar(v)}`}
+                  <motion.td key={c} data-dica={`${l}, ${c}: ${formatar(v)}`} data-dica-cor={e.cor}
                     className={cn("h-10 rounded-sm transition-[filter] duration-200 hover:brightness-95 motion-reduce:transition-none", marcado && "outline outline-2 outline-offset-1 outline-foreground")}
                     style={{ background: e.cor }}
                     initial={menos ? false : { opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.3, delay: menos ? 0 : 0.02 * (li * colunas.length + ci) }}>

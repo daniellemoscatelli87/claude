@@ -14,6 +14,7 @@ import { ArrowLeft, Check, CircleAlert, ClipboardList, Clock, ExternalLink, File
 import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { BotaoComMotivo } from "@/components/ui/tooltip";
 import { CampoCopiavel } from "@/components/ui/campo-copiavel";
 import { Card, CardContent } from "@/components/ui/card";
 import { ChipDeEstado } from "@/components/ui/chip-de-estado";
@@ -59,7 +60,7 @@ function Lista() {
               {r.pesquisas.map((p) => (
                 <LinhaDeLista
                   key={p.slug} as="li" interativa className="relative border-b border-border px-6 last:border-b-0" alinhar="centro"
-                  inicio={<IconeComBase tom="marca"><ClipboardList /></IconeComBase>}
+                  inicio={<IconeComBase tom="clicavel"><ClipboardList /></IconeComBase>}
                   titulo={<LinkDaArea href={"/admin/pesquisas/?p=" + encodeURIComponent(p.slug)} className="font-semibold text-foreground outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring">{p.titulo}</LinkDaArea>}
                   descricao={"criada em " + new Date(p.criada_em).toLocaleDateString("pt-BR")}
                   fim={
@@ -232,9 +233,10 @@ function Painel({ slug }: { slug: string }) {
                 <DropdownMenuItem onSelect={() => void exportarExcel()}><FileDown aria-hidden />Excel</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button type="button" variant="exclusao-contorno" aria-disabled={P.ativa || undefined} title={P.ativa ? "Para apagar, primeiro deixe a pesquisa offline." : undefined} disabled={ocupado === "apagar"} onClick={() => void apagarPesquisa()}>
+            {/* Pesquisa online: botão cinza com o motivo numa dica (BotaoComMotivo do DS, padrão de tooltips de 30/11/2026). */}
+            <BotaoComMotivo type="button" variant="exclusao-contorno" motivo={P.ativa ? "Para apagar, primeiro deixe a pesquisa offline." : null} disabled={ocupado === "apagar"} onClick={() => void apagarPesquisa()}>
               <Trash2 aria-hidden />Apagar pesquisa
-            </Button>
+            </BotaoComMotivo>
           </>
         }
       />

@@ -92,7 +92,7 @@
   /* Três rosas claros, cada um com um papel (dona do produto, 27/11/2026; cores sólidas):
      --primary-suave  #FCEEEE  SELECIONADO: item ativo do menu, chip, segmento e linha selecionados (o "rosa do meio").
                                Selecionado com o mouse em cima continua neste rosa. Texto --primary-text: 5,5:1.
-     --primary-muted  #FAE4E4  DESTAQUE: base de ícones (IconeComBase marca), chips de estado e faixas de apoio.
+     --primary-muted  #FAE4E4  DESTAQUE: base de ícones clicáveis (IconeComBase clicavel), chips de estado e faixas de apoio.
      HOVER é cinza claro (--accent/--muted #E8EDF3), nunca rosa. */
   --primary-suave:             #FCEEEE;
   --primary-muted:             #FAE4E4;
@@ -446,6 +446,7 @@
   --color-info-text: var(--info-text);
   --color-error-text: var(--error-text);
   --color-error: var(--error);
+  --color-error-foreground: var(--error-foreground);   /* 30/11/2026: o "!" branco da MensagemDeErro; faltava neste DS (o FindLook já tinha) */
   --color-info: var(--info);
   --color-violet: var(--violet);
   --color-violet-foreground: var(--violet-foreground);
@@ -636,6 +637,315 @@
   }
 }
 
+/* @ds-css-puro:navegacao-landing — início (bloco próprio da página Navegação de landing page; não misturar com outros) */
+/* ── Navegação de landing page (28/11/2026) ──
+   Classes de CSS puro das peças da página "Navegação de landing page": HeroComAba e AbaSaibaMais, CurvaSecao,
+   Parallax, MenuDeAncoras, ProgressoDeLeitura e SecaoFixa. São a fonte única do visual: os componentes React usam
+   estas mesmas classes, e as páginas em HTML do site usam as classes direto (exemplos na página do DS).
+   Mesmas classes e mesmas variáveis nos dois DS; só o fundo padrão do hero segue a marca.
+   Pontos de quebra: 640 px (sm) e 1024 px (lg), os do grid. data-tela="celular" ou "computador" força um dos
+   desenhos (demonstrações); sem ele, vale a largura da tela. */
+@layer components {
+  /* HeroComAba: o hero num painel arredondado, com a aba "Saiba mais" recortada no centro da base, na cor da seção
+     seguinte. Medidas do site do estúdio (página inicial, Projeto Piloto e Rede de Parceiros), copiadas como estão:
+     computador — painel com 16 px de respiro e cantos de 32 px; aba de 320 × 56, topo com cantos de 40 px, texto de
+     16 px, 16 px entre o texto e a cápsula da seta (20 × 32, seta de 14 px).
+     celular e tablet — o hero vai de ponta a ponta; a seção seguinte começa com cantos de 28 px (a "tampa") e a aba
+     de 132 × 28 (cantos de 20 px, texto de 12 px, cápsula de 14 × 20, seta de 10 px) fica no centro dela.
+     Os raios e tamanhos da aba ficam em variáveis do próprio componente (fora da escala de raios de propósito: são
+     o desenho da aba no site, aprovado como está). */
+  .ds-hero-com-aba {
+    --hero-aba-cor: var(--card);
+    --hero-fundo: var(--background);
+    --hero-respiro: 0px;
+    --hero-raio: 0px;
+    --hero-tampa: 28px;
+    --aba-largura: 132px;
+    --aba-altura: 28px;
+    --aba-raio: 20px;
+    --aba-fonte: var(--text-label);
+    --aba-espaco: var(--space-2);
+    --aba-seta-largura: 14px;
+    --aba-seta-altura: 20px;
+    --aba-seta-icone: 10px;
+    --aba-seta-borda: var(--graphite-100);
+    position: relative;
+    padding: var(--hero-respiro);
+    background: var(--hero-aba-cor);
+  }
+  .dark .ds-hero-com-aba { --aba-seta-borda: var(--border-strong); }
+  .ds-hero-com-aba-painel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--hero-raio);
+    background: var(--hero-fundo);
+    padding-bottom: calc(var(--hero-tampa) + var(--aba-altura) + var(--space-6));
+  }
+  /* a tampa: o começo arredondado da seção seguinte (só no celular e no tablet) */
+  .ds-hero-com-aba-painel::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--hero-tampa);
+    border-radius: var(--hero-tampa) var(--hero-tampa) 0 0;
+    background: var(--hero-aba-cor);
+    pointer-events: none;
+  }
+  .ds-aba-saiba-mais {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: max(0px, calc(var(--hero-tampa) - 1px));
+    translate: -50% 0;
+    box-sizing: border-box;
+    width: var(--aba-largura);
+    height: var(--aba-altura);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--aba-espaco);
+    border: 0;
+    border-radius: var(--aba-raio) var(--aba-raio) 0 0;
+    background: var(--hero-aba-cor);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--aba-fonte);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  /* área de toque de 44 px (a aba do celular desenha 28 px): 8 px invisíveis acima e abaixo */
+  .ds-aba-saiba-mais::before { content: ""; position: absolute; inset: -8px 0; }
+  .ds-aba-saiba-mais:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--primary); }
+  .ds-aba-saiba-mais-seta {
+    flex: none;
+    box-sizing: border-box;
+    width: var(--aba-seta-largura);
+    height: var(--aba-seta-altura);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--aba-seta-borda);
+    border-radius: 9999px;
+    color: var(--primary);
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+  .ds-aba-saiba-mais-seta svg { width: var(--aba-seta-icone); height: var(--aba-seta-icone); }
+  /* hover cinza (regra do DS: rosa só para selecionado) */
+  .ds-aba-saiba-mais:hover .ds-aba-saiba-mais-seta { background: var(--accent); }
+  /* computador: painel com respiro, cantos de 32 px e a aba grande, recortada na base do painel */
+  .ds-hero-com-aba[data-tela="computador"] {
+    --hero-respiro: var(--space-4);
+    --hero-raio: 32px;
+    --hero-tampa: 0px;
+    --aba-largura: 320px;
+    --aba-altura: 56px;
+    --aba-raio: 40px;
+    --aba-fonte: var(--text-body);
+    --aba-espaco: var(--space-4);
+    --aba-seta-largura: 20px;
+    --aba-seta-altura: 32px;
+    --aba-seta-icone: 14px;
+  }
+  .ds-hero-com-aba[data-tela="computador"] > .ds-hero-com-aba-painel { padding-bottom: calc(var(--aba-altura) + var(--space-5)); }
+  .ds-hero-com-aba[data-tela="computador"][data-tela-cheia] > .ds-hero-com-aba-painel { min-height: calc(100svh - 2 * var(--hero-respiro)); }
+  .ds-hero-com-aba[data-tela="computador"] > .ds-hero-com-aba-painel::after { display: none; }
+  .ds-hero-com-aba[data-tela="computador"] .ds-aba-saiba-mais { padding: var(--space-3); }
+  .ds-hero-com-aba[data-tela="computador"] .ds-aba-saiba-mais::before { inset: 0; }
+  @media (min-width: 1024px) {
+    .ds-hero-com-aba:not([data-tela="celular"]) {
+      --hero-respiro: var(--space-4);
+      --hero-raio: 32px;
+      --hero-tampa: 0px;
+      --aba-largura: 320px;
+      --aba-altura: 56px;
+      --aba-raio: 40px;
+      --aba-fonte: var(--text-body);
+      --aba-espaco: var(--space-4);
+      --aba-seta-largura: 20px;
+      --aba-seta-altura: 32px;
+      --aba-seta-icone: 14px;
+    }
+    .ds-hero-com-aba:not([data-tela="celular"]) > .ds-hero-com-aba-painel { padding-bottom: calc(var(--aba-altura) + var(--space-5)); }
+    .ds-hero-com-aba:not([data-tela="celular"])[data-tela-cheia] > .ds-hero-com-aba-painel { min-height: calc(100svh - 2 * var(--hero-respiro)); }
+    .ds-hero-com-aba:not([data-tela="celular"]) > .ds-hero-com-aba-painel::after { display: none; }
+    .ds-hero-com-aba:not([data-tela="celular"]) .ds-aba-saiba-mais { padding: var(--space-3); }
+    .ds-hero-com-aba:not([data-tela="celular"]) .ds-aba-saiba-mais::before { inset: 0; }
+  }
+  /* a aba grande sobe da base do painel (0,7 s, curva snappy, depois de 0,6 s), como no site; parada com menos movimento */
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-hero-com-aba[data-tela="computador"] .ds-aba-saiba-mais { animation: ds-aba-entra 700ms var(--ease-snappy) 600ms both; }
+  }
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .ds-hero-com-aba:not([data-tela="celular"]) .ds-aba-saiba-mais { animation: ds-aba-entra 700ms var(--ease-snappy) 600ms both; }
+  }
+
+  /* CurvaSecao: borda curva entre duas seções (SVG decorativo, de ponta a ponta). 48 px no celular, 80 px a partir
+     de 640 px e 96 px a partir de 1024 px. A seção precisa de position: relative e overflow: hidden. */
+  .ds-curva-secao {
+    pointer-events: none;
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: var(--space-12);
+  }
+  .ds-curva-secao[data-posicao="topo"] { top: 0; }
+  .ds-curva-secao[data-posicao="base"] { bottom: 0; }
+  @media (min-width: 640px) { .ds-curva-secao { height: var(--space-20); } }
+  @media (min-width: 1024px) { .ds-curva-secao { height: var(--space-24); } }
+
+  /* Parallax: a camada de fundo anda mais devagar que o conteúdo. Só transform (sem mexer no layout): a camada passa
+     --parallax-sobra para cima e para baixo do bloco e desliza dentro dele enquanto o bloco atravessa a tela.
+     Sem JavaScript nos navegadores com animação ligada à rolagem (animation-timeline); o componente React cobre os
+     outros. Parada com menos movimento e, com data-toque="parado", nas telas de toque. */
+  .ds-parallax {
+    --parallax-velocidade: 0.2;
+    --parallax-sobra: calc(var(--parallax-velocidade) * 50vh);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    view-timeline-name: --ds-parallax;
+    view-timeline-axis: block;
+  }
+  .ds-parallax-camada {
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    top: calc(-1 * var(--parallax-sobra));
+    bottom: calc(-1 * var(--parallax-sobra));
+    pointer-events: none;
+    will-change: transform;
+  }
+  .ds-parallax-camada > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .ds-parallax:not([data-js]) .ds-parallax-camada {
+        animation: ds-parallax linear both;
+        animation-timeline: --ds-parallax;
+        animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-parallax-camada { top: 0; bottom: 0; transform: none !important; will-change: auto; }
+  }
+  @media (pointer: coarse) {
+    .ds-parallax[data-toque="parado"] .ds-parallax-camada { top: 0; bottom: 0; animation: none; transform: none !important; will-change: auto; }
+  }
+
+  /* MenuDeAncoras: os links para as seções da página, com a seção em leitura marcada (aria-current, no rosa de
+     selecionado). Fileira de chips que quebra de linha (nunca rola para o lado); vertical a partir de 1024 px com
+     data-orientacao="vertical"; no celular, data-celular="seletor" troca os chips por uma lista de seleção. */
+  .ds-menu-de-ancoras { font-family: var(--font-sans); }
+  .ds-menu-de-ancoras[data-fixo] { position: sticky; z-index: 10; top: var(--menu-ancoras-topo, var(--altura-cabecalho, 0px)); }
+  .ds-menu-de-ancoras[data-fixo][data-orientacao="horizontal"] {
+    padding-block: var(--space-2);
+    background: color-mix(in srgb, var(--card) 85%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border-bottom: 1px solid var(--border);
+  }
+  .ds-menu-de-ancoras-lista { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .ds-menu-de-ancoras-lista > li { min-width: 0; }
+  .ds-menu-de-ancoras-item {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--border-strong);
+    border-radius: 9999px;
+    background: var(--card);
+    color: var(--muted-foreground);
+    font-size: var(--text-body-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.3;
+    text-decoration: none;
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  }
+  .ds-menu-de-ancoras-item:hover { background: var(--accent); color: var(--foreground); }
+  .ds-menu-de-ancoras-item[aria-current="true"],
+  .ds-menu-de-ancoras-item[aria-current="true"]:hover { background: var(--primary-suave); border-color: var(--primary); color: var(--primary-text); }
+  .ds-menu-de-ancoras-item:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .ds-menu-de-ancoras-seletor { display: none; }
+  .ds-menu-de-ancoras[data-celular="seletor"] .ds-menu-de-ancoras-seletor { display: block; }
+  .ds-menu-de-ancoras[data-celular="seletor"] .ds-menu-de-ancoras-lista { display: none; }
+  /* vertical (computador): lista de linhas, a atual com um traço à esquerda além do rosa (nunca só cor) */
+  .ds-menu-de-ancoras[data-tela="computador"] .ds-menu-de-ancoras-seletor { display: none; }
+  .ds-menu-de-ancoras[data-tela="computador"] .ds-menu-de-ancoras-lista { display: flex; }
+  .ds-menu-de-ancoras[data-tela="computador"][data-orientacao="vertical"] .ds-menu-de-ancoras-lista { flex-direction: column; flex-wrap: nowrap; gap: var(--space-1); }
+  .ds-menu-de-ancoras[data-tela="computador"][data-orientacao="vertical"] .ds-menu-de-ancoras-item { position: relative; display: flex; width: 100%; min-height: 2.5rem; border-color: transparent; border-radius: var(--space-2); background: transparent; }
+  .ds-menu-de-ancoras[data-tela="computador"][data-orientacao="vertical"] .ds-menu-de-ancoras-item:hover { background: var(--accent); }
+  .ds-menu-de-ancoras[data-tela="computador"][data-orientacao="vertical"] .ds-menu-de-ancoras-item[aria-current="true"] { background: var(--primary-suave); border-color: transparent; }
+  .ds-menu-de-ancoras[data-tela="computador"][data-orientacao="vertical"] .ds-menu-de-ancoras-item[aria-current="true"]::before { content: ""; position: absolute; left: 0; top: var(--space-2); bottom: var(--space-2); width: 3px; border-radius: 9999px; background: var(--primary); }
+  @media (min-width: 1024px) {
+    .ds-menu-de-ancoras:not([data-tela="celular"]) .ds-menu-de-ancoras-seletor { display: none; }
+    .ds-menu-de-ancoras:not([data-tela="celular"]) .ds-menu-de-ancoras-lista { display: flex; }
+    .ds-menu-de-ancoras:not([data-tela="celular"])[data-orientacao="vertical"] .ds-menu-de-ancoras-lista { flex-direction: column; flex-wrap: nowrap; gap: var(--space-1); }
+    .ds-menu-de-ancoras:not([data-tela="celular"])[data-orientacao="vertical"] .ds-menu-de-ancoras-item { position: relative; display: flex; width: 100%; min-height: 2.5rem; border-color: transparent; border-radius: var(--space-2); background: transparent; }
+    .ds-menu-de-ancoras:not([data-tela="celular"])[data-orientacao="vertical"] .ds-menu-de-ancoras-item:hover { background: var(--accent); }
+    .ds-menu-de-ancoras:not([data-tela="celular"])[data-orientacao="vertical"] .ds-menu-de-ancoras-item[aria-current="true"] { background: var(--primary-suave); border-color: transparent; }
+    .ds-menu-de-ancoras:not([data-tela="celular"])[data-orientacao="vertical"] .ds-menu-de-ancoras-item[aria-current="true"]::before { content: ""; position: absolute; left: 0; top: var(--space-2); bottom: var(--space-2); width: 3px; border-radius: 9999px; background: var(--primary); }
+  }
+  @media (prefers-reduced-motion: reduce) { .ds-menu-de-ancoras-item { transition: none; } }
+  /* a seção de destino para logo abaixo do cabeçalho (e do menu fixo, quando houver) */
+  .ds-alvo-de-ancora { scroll-margin-top: var(--menu-ancoras-topo, var(--altura-cabecalho, 0px)); }
+  .ds-alvo-de-ancora:focus { outline: none; }
+
+  /* ProgressoDeLeitura: barra fina (4 px) no topo, na cor da marca, que enche conforme a página rola. Decorativa
+     (aria-hidden). Sem transição: acompanha a rolagem quadro a quadro, então não anima sozinha (menos movimento ok).
+     Sem JavaScript nos navegadores com animation-timeline; o componente React mede a rolagem nos outros. */
+  .ds-progresso-de-leitura {
+    position: fixed;
+    z-index: 50;
+    left: 0;
+    right: 0;
+    top: var(--progresso-topo, 0px);
+    height: var(--space-1);
+    pointer-events: none;
+  }
+  .ds-progresso-de-leitura[data-posicao="grudado"] { position: sticky; }
+  .ds-progresso-de-leitura[data-posicao="absoluto"] { position: absolute; }
+  .ds-progresso-de-leitura-barra {
+    height: 100%;
+    background: var(--primary);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--progresso, 0));
+  }
+  @supports (animation-timeline: scroll()) {
+    .ds-progresso-de-leitura:not([data-js]) .ds-progresso-de-leitura-barra { animation: ds-progresso linear both; animation-timeline: scroll(root block); }
+  }
+
+  /* SecaoFixa: no computador, o título ou a imagem fica parado ao lado enquanto a coluna de texto rola; no celular e
+     no tablet, tudo empilha. Para logo abaixo do cabeçalho do site, com o espaço padrão abaixo dele. */
+  .ds-secao-fixa { display: grid; gap: var(--space-8); }
+  .ds-secao-fixa-lado, .ds-secao-fixa-conteudo { min-width: 0; }
+  @media (min-width: 1024px) {
+    .ds-secao-fixa { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: var(--space-16); }
+    .ds-secao-fixa[data-lado="direita"] { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .ds-secao-fixa[data-lado="direita"] > .ds-secao-fixa-lado { order: 2; }
+    .ds-secao-fixa-lado { position: sticky; top: var(--secao-fixa-topo, calc(var(--altura-cabecalho, 0px) + var(--espaco-abaixo-do-cabecalho))); }
+  }
+}
+@keyframes ds-aba-entra { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
+@keyframes ds-parallax {
+  from { transform: translate3d(0, calc(-1 * var(--parallax-sobra)), 0); }
+  to { transform: translate3d(0, var(--parallax-sobra), 0); }
+}
+@keyframes ds-progresso { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* @ds-css-puro:navegacao-landing — fim */
+
 /* ── Grid e espaçamento ──
    Escala de 4 px (--space-*), grid de colunas que muda por tela, larguras máximas do conteúdo
    e ritmo vertical entre seções. Pontos de quebra iguais aos do Tailwind: 640 px (sm) e 1024 px (lg). */
@@ -715,6 +1025,270 @@
 
 /* Conteúdo que começa logo abaixo do cabeçalho do site (32 px no celular, 64 px do desktop em diante) */
 .ds-abaixo-do-cabecalho { padding-top: var(--espaco-abaixo-do-cabecalho); }
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   @ds-css-puro:cards-acao:inicio
+   Ação nos cards e Card de publicação em CSS puro (decisão da dona do produto, 28/11/2026). Estas classes são a única
+   fonte do desenho da linha da ação dos cards (AcoesDoCard e CardFooter, ui/acoes-do-card.tsx e ui/card.tsx) e do
+   CardDePublicacao (ui/card-de-publicacao.tsx; o CardDeArtigo é o mesmo card): o componente em React só monta o HTML e
+   aplica estas classes. Páginas em HTML puro (as páginas originais do site) usam as classes direto, com os tokens deste
+   arquivo. Bloco igual nos dois design systems; só tokens com o mesmo nome nos dois. Fica em @layer components, para
+   que uma classe utilitária passada pelo produto (largura, margem) possa ajustar a peça.
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+@layer components {
+  /* ── Linha da ação do card (regra da dona do produto, 28/11/2026) ──
+     <div class="ds-acoes-do-card">
+       <span class="ds-acoes-do-card__info">10–12 min de leitura</span>      (opcional: informação à esquerda)
+       <a class="ds-acoes-do-card__botao …" href="…">Saiba mais</a>          (secundária, antes no HTML)
+       <a class="ds-acoes-do-card__botao …" href="…">Quero participar</a>    (principal, a última: fica na ponta direita)
+     </div>
+     1. Divisor em cima (--border) e a ação no lado DIREITO; a informação (tempo de leitura, data, preço) à esquerda.
+        ds-acoes-do-card--sem-divisor tira o divisor (quando o card já tem um logo acima).
+     2. Celular (tela abaixo de 640 px): os botões ocupam a largura toda do card; com 2 botões, um embaixo do outro, o
+        principal em cima. A informação fica numa linha só dela, em cima, à esquerda. Um link de texto ("Ler artigo")
+        continua à direita.
+     3. Do tablet em diante: os botões lado a lado, à direita. Se não couberem, quebram para a linha de baixo, ainda à
+        direita.
+     4. Com o BotaoDeAcoes (mais de 2 ações): a principal e o botão de ações ficam na mesma linha também no celular; a
+        principal ocupa o resto da largura.
+     O mesmo vale para o CardFooter do Card (data-slot="card-footer"). Em React, um Button do DS (data-slot="button")
+     já conta como botão; no HTML puro, marque o botão com ds-acoes-do-card__botao. */
+  .ds-acoes-do-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2) var(--space-3);
+    margin: 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+  }
+  .ds-acoes-do-card--sem-divisor { padding-top: 0; border-top: 0; }
+  /* Sem informação à esquerda: quando os botões não cabem lado a lado (card estreito no computador), quebram de baixo
+     para cima, e o principal (o último) fica em cima, como no celular. */
+  .ds-acoes-do-card:not(:has(> .ds-acoes-do-card__info)) { flex-wrap: wrap-reverse; }
+  .ds-acoes-do-card__info {
+    min-width: 0;
+    margin-inline-end: auto;
+    color: var(--muted-foreground);
+    font-size: var(--text-label, 0.75rem);
+    font-weight: var(--font-weight-medium);
+    line-height: 1rem;
+  }
+  @media (max-width: 639.98px) {
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) {
+      flex-direction: column-reverse;
+      flex-wrap: nowrap;
+      align-items: stretch;
+    }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):not(:has(> [data-slot=botao-de-acoes])) > :is([data-slot=button], .ds-acoes-do-card__botao) {
+      width: 100%;
+    }
+    /* informação e link de texto: numa linha só deles, em cima (column-reverse: a ordem maior fica em cima) */
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) > :not([data-slot=button], .ds-acoes-do-card__botao, [data-slot=card-divisor]) {
+      order: 1;
+      align-self: flex-start;
+    }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) > a:not([data-slot=button], .ds-acoes-do-card__botao) {
+      align-self: flex-end;
+    }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) { flex-wrap: wrap; }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > :is([data-slot=button], .ds-acoes-do-card__botao) { flex: 1 1 0; min-width: 0; }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > .ds-acoes-do-card__info { flex: 1 1 100%; }
+  }
+  /* Prévia "como fica no celular" na documentação: as mesmas regras dentro de [data-tela=celular]. */
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) {
+    flex-direction: column-reverse;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):not(:has(> [data-slot=botao-de-acoes])) > :is([data-slot=button], .ds-acoes-do-card__botao) {
+    width: 100%;
+  }
+  /* informação e link de texto: numa linha só deles, em cima (column-reverse: a ordem maior fica em cima) */
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) > :not([data-slot=button], .ds-acoes-do-card__botao, [data-slot=card-divisor]) {
+    order: 1;
+    align-self: flex-start;
+  }
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) > a:not([data-slot=button], .ds-acoes-do-card__botao) {
+    align-self: flex-end;
+  }
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) { flex-wrap: wrap; }
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > :is([data-slot=button], .ds-acoes-do-card__botao) { flex: 1 1 0; min-width: 0; }
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > .ds-acoes-do-card__info { flex: 1 1 100%; }
+
+  /* ── Card de publicação (CardDePublicacao; o CardDeArtigo é o mesmo card) ──
+     <div class="ds-card-publicacao ds-card-publicacao--destaque">                    (--destaque | --horizontal | --vertical)
+       <article class="ds-card-publicacao__cartao">
+         <div class="ds-card-publicacao__midia">
+           <img class="ds-card-publicacao__foto" src="…" alt="…" loading="lazy">
+           <span class="ds-card-publicacao__selo ds-etiqueta-marcador ds-etiqueta-marcador--pequena"><span class="ds-etiqueta-marcador__ponto" aria-hidden="true"></span><span class="ds-etiqueta__texto">Mais recente</span></span>
+         </div>
+         <div class="ds-card-publicacao__corpo">
+           <p class="ds-card-publicacao__meta"><span class="ds-card-publicacao__categoria">Business design</span><span aria-hidden="true">•</span><span>01/09/2026</span></p>
+           <h3 class="ds-card-publicacao__titulo"><a class="ds-card-publicacao__link" href="…">Título da publicação</a></h3>
+           <p class="ds-card-publicacao__resumo">Resumo em até 3 linhas.</p>
+           <div class="ds-acoes-do-card ds-card-publicacao__rodape">
+             <span class="ds-acoes-do-card__info">10–12 min de leitura</span>
+             <span class="ds-card-publicacao__acao" aria-hidden="true">Ler artigo <svg …>→</svg></span>
+           </div>
+         </div>
+       </article>
+     </div>
+     O card inteiro é clicável pelo link do título (que se estende sobre o card); "Ler artigo" repete o convite só para
+     quem vê e fica à DIREITA da linha da ação, depois do divisor; o tempo de leitura fica à esquerda.
+     Formatos: destaque (foto e texto lado a lado, metade cada, a partir de 48rem do próprio card; título maior), horizontal
+     (foto à esquerda, 2/5, a partir de 26rem) e vertical (foto em cima). Resumo: até 3 linhas (2 no horizontal).
+     Hover: borda mais forte, título na cor de texto da primária, a foto aproxima um pouco e a seta se afasta; parado com
+     "menos movimento". Foco: anel --ring em volta do card. */
+  .ds-card-publicacao {
+    container: card-publicacao / inline-size;
+    box-sizing: border-box;
+    height: 100%;
+    font-family: var(--font-sans);
+  }
+  .ds-card-publicacao__cartao {
+    position: relative;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl, calc(var(--radius) + 12px));
+    background-color: var(--card);
+    color: var(--card-foreground);
+    transition: border-color var(--duration-normal) var(--ease-out);
+  }
+  .ds-card-publicacao__cartao:hover { border-color: var(--border-strong); }
+  .ds-card-publicacao__cartao:has(.ds-card-publicacao__link:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-card-publicacao__midia {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: var(--muted);
+  }
+  .ds-card-publicacao__foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale var(--duration-xslow) var(--ease-out);
+  }
+  .ds-card-publicacao__cartao:hover .ds-card-publicacao__foto { scale: 1.05; }
+  /* A etiqueta sobre a foto é a etiqueta com marcador pequena (.ds-etiqueta-marcador--pequena); aqui só a posição. */
+  .ds-card-publicacao__midia > .ds-card-publicacao__selo {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    max-width: calc(100% - 2 * var(--space-4));
+  }
+  .ds-card-publicacao__corpo {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: var(--space-6);
+  }
+  .ds-card-publicacao__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-2);
+    margin: 0 0 var(--space-3);
+    color: var(--muted-foreground);
+    font-size: var(--text-label, 0.75rem);
+    font-weight: var(--font-weight-medium);
+    line-height: 1rem;
+  }
+  .ds-card-publicacao__categoria {
+    color: var(--primary-text);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .ds-card-publicacao__titulo {
+    margin: 0;
+    color: var(--foreground);
+    font-size: var(--text-body, 1rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.375;
+    text-wrap: balance;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  .ds-card-publicacao__cartao:hover .ds-card-publicacao__titulo { color: var(--primary-text); }
+  .ds-card-publicacao__link { color: inherit; text-decoration: none; outline: none; }
+  /* o link do título cobre o card todo: o card inteiro abre a publicação */
+  .ds-card-publicacao__link::after { content: ""; position: absolute; inset: 0; }
+  .ds-card-publicacao__resumo {
+    display: -webkit-box;
+    margin: var(--space-3) 0 0;
+    overflow: hidden;
+    color: var(--muted-foreground);
+    font-size: var(--text-body-sm, 0.875rem);
+    line-height: 1.625;
+    text-wrap: pretty;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+  .ds-card-publicacao--horizontal .ds-card-publicacao__resumo { -webkit-line-clamp: 2; line-clamp: 2; }
+  .ds-card-publicacao__rodape { margin-top: auto; }
+  /* respiro mínimo entre o texto e o rodapé, mesmo quando o card estica na grade */
+  .ds-card-publicacao__corpo > :has(+ .ds-card-publicacao__rodape) { margin-bottom: var(--space-6); }
+  .ds-card-publicacao__acao {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--primary-text);
+    font-size: var(--text-body-sm, 0.875rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.25rem;
+    white-space: nowrap;
+    transition: gap var(--duration-fast) var(--ease-out);
+  }
+  .ds-card-publicacao__acao > svg { flex: none; width: 16px; height: 16px; }
+  .ds-card-publicacao__cartao:hover .ds-card-publicacao__acao { gap: var(--space-3); }
+  .ds-card-publicacao__so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  /* toque: o título tem pelo menos 44 px de área de toque (o card todo também abre a publicação) */
+  @media (max-width: 639.98px), (pointer: coarse) {
+    .ds-card-publicacao__link { display: inline-flex; min-height: 44px; align-items: center; }
+  }
+  /* destaque: título maior; foto e texto lado a lado a partir de 48rem do próprio card */
+  .ds-card-publicacao--destaque .ds-card-publicacao__titulo { font-size: var(--text-h4, 1.25rem); }
+  @container card-publicacao (min-width: 48rem) {
+    .ds-card-publicacao--destaque .ds-card-publicacao__cartao { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+    .ds-card-publicacao--destaque .ds-card-publicacao__midia { aspect-ratio: auto; min-height: 20rem; }
+    .ds-card-publicacao--destaque .ds-card-publicacao__corpo { padding: var(--space-8); }
+    .ds-card-publicacao--destaque .ds-card-publicacao__titulo { font-size: var(--text-h3, 1.5rem); }
+    .ds-card-publicacao--destaque .ds-card-publicacao__resumo { font-size: var(--text-body, 1rem); }
+  }
+  /* horizontal: foto à esquerda (2/5) a partir de 26rem do próprio card (cabe em 2 colunas, como na página inicial) */
+  @container card-publicacao (min-width: 26rem) {
+    .ds-card-publicacao--horizontal .ds-card-publicacao__cartao { grid-template-columns: 2fr 3fr; grid-template-rows: none; }
+    .ds-card-publicacao--horizontal .ds-card-publicacao__midia { aspect-ratio: auto; min-height: 12rem; }
+  }
+  /* sem foto: o corpo ocupa o card todo */
+  .ds-card-publicacao__cartao:not(:has(.ds-card-publicacao__midia)) { grid-template-columns: none; grid-template-rows: 1fr; }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-card-publicacao__foto, .ds-card-publicacao__acao { transition: none; }
+    .ds-card-publicacao__cartao:hover .ds-card-publicacao__foto { scale: none; }
+    .ds-card-publicacao__cartao:hover .ds-card-publicacao__acao { gap: var(--space-2); }
+  }
+}
+/* @ds-css-puro:cards-acao:fim */
 
 /* ── Movimento ──
    Durações e curvas oficiais (documentadas em Movimento > Tokens). As curvas --ease-out, --ease-in e --ease-in-out
@@ -1125,17 +1699,83 @@
   }
   .ds-card-depoimento__quem { display: block; flex: 1 1 auto; min-width: 0; }
   .ds-card-depoimento__nome { display: block; color: var(--foreground); font-size: var(--text-body-sm, 0.875rem); font-weight: var(--font-weight-bold); line-height: 1.43; }
+  /* Cargo inteiro, quebrando a linha (30/11/2026): texto cortado com reticências escondia o resto num title do
+     navegador, que não abre no toque nem no teclado. Regra da dona do produto: texto cortado quebra e aparece inteiro. */
   .ds-card-depoimento__cargo {
     display: block;
-    overflow: hidden;
     color: var(--muted-foreground);
     font-size: var(--text-label, 0.75rem);
     line-height: 1.33;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
   }
   .ds-card-depoimento__origem { display: block; margin-top: var(--space-1); color: var(--primary-text); font-size: var(--text-label, 0.75rem); font-weight: var(--font-weight-medium); line-height: 1.33; }
   .ds-card-depoimento__perfil { display: flex; margin-top: var(--space-2); }
+
+  /* ── Dica em HTML puro (30/11/2026, igual nos dois DS): o balão do padrão de tooltips para páginas sem React ──
+     <button aria-label="Voltar ao topo" data-ds-dica="Voltar ao topo">…</button>
+     <a class="ds-botao-whatsapp" … data-ds-dica="Conversar no WhatsApp" data-ds-dica-lado="esquerda">…</a>
+     O mesmo desenho do Tooltip do DS: fundo --popover, borda de 1 px --border-strong, cantos --radius-md (12 px), sombra
+     --shadow-md, 14 px seminegrito e a seta com a mesma borda fina. Abre ao passar o mouse e no foco do teclado; no
+     toque, abre ao tocar e fecha ao tocar fora (o :hover do navegador do celular). Lados: em cima (padrão) ou
+     data-ds-dica-lado="esquerda". O texto também vai no aria-label: a dica repete o nome, não o substitui. Nunca o
+     atributo title. O elemento precisa estar posicionado (relative, fixed ou absolute); sem posição, vira relative. */
+  :where([data-ds-dica]) { position: relative; }
+  [data-ds-dica]::before,
+  [data-ds-dica]::after {
+    position: absolute;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--duration-fast) var(--ease-out), visibility var(--duration-fast) var(--ease-out);
+  }
+  [data-ds-dica]::before {
+    content: attr(data-ds-dica);
+    bottom: calc(100% + 12px);
+    left: 50%;
+    translate: -50% 0;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: 16rem;
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: var(--shadow-md);
+    font-family: var(--font-sans, inherit);
+    font-size: var(--text-body-sm, 0.875rem);
+    font-weight: var(--font-weight-semibold, 600);
+    line-height: 1.25rem;
+    letter-spacing: normal;
+    text-align: center;
+    text-transform: none;
+    white-space: normal;
+  }
+  [data-ds-dica]::after {
+    content: "";
+    bottom: calc(100% + 6.5px);
+    left: 50%;
+    width: 11px;
+    height: 11px;
+    translate: -50% 0;
+    rotate: 45deg;
+    box-sizing: border-box;
+    background: var(--popover);
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+  }
+  [data-ds-dica][data-ds-dica-lado="esquerda"]::before { bottom: auto; left: auto; top: 50%; right: calc(100% + 12px); translate: 0 -50%; }
+  [data-ds-dica][data-ds-dica-lado="esquerda"]::after {
+    bottom: auto; left: auto; top: 50%; right: calc(100% + 6.5px); translate: 0 -50%;
+    border-bottom: 0; border-top: 1px solid var(--border-strong);
+  }
+  [data-ds-dica]:hover::before, [data-ds-dica]:hover::after,
+  [data-ds-dica]:focus-visible::before, [data-ds-dica]:focus-visible::after { opacity: 1; visibility: visible; }
+  @media (prefers-reduced-motion: reduce) {
+    [data-ds-dica]::before, [data-ds-dica]::after { transition: none; }
+  }
 
   /* ── BotaoWhatsApp: botão flutuante do WhatsApp (igual nos dois DS, 28/11/2026) ──
      <a class="ds-botao-whatsapp" href="https://wa.me/…" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp (abre em nova aba)">
@@ -1447,3 +2087,263 @@
   /* fim do trecho só do DS Dani Moscatelli */
 }
 /* @ds-css-puro:fim */
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   @ds-css-puro:beneficios-dos-dois-lados
+   BeneficiosDosDoisLados (28/11/2026, prévia aprovada pela dona do produto): o que cada lado ganha, num card só.
+   Estas classes são a única fonte do desenho: o componente em React (ui/beneficios-dos-dois-lados.tsx) só monta o
+   HTML e aplica estas mesmas classes; as páginas em HTML puro (as páginas originais do site) usam as classes direto.
+   Bloco igual nos dois design systems (Dani Moscatelli e FindLook); só tokens com o mesmo nome nos dois. Os tamanhos
+   de texto (--text-*) ficam no @theme do Tailwind, que uma página sem Tailwind não lê: por isso levam o valor do
+   próprio token como reserva.
+
+   <div class="ds-beneficios-lados">                                   (dois lados; três: ds-beneficios-lados--tres)
+     <div class="ds-beneficios-lados__card">
+       <div class="ds-beneficios-lados__alternador" role="radiogroup" aria-label="Benefícios">
+         <label class="ds-beneficios-lados__opcao">
+           <input type="radio" name="beneficios-1" value="empresa" checked>
+           <svg aria-hidden="true">…</svg><span>Para sua empresa</span>
+         </label>
+         <label class="ds-beneficios-lados__opcao">…</label>
+       </div>
+       <div class="ds-beneficios-lados__lados">
+         <div class="ds-beneficios-lados__lado">
+           <div class="ds-beneficios-lados__cabecalho">
+             <span class="ds-beneficios-lados__base" aria-hidden="true"><svg>…</svg></span>
+             <p class="ds-beneficios-lados__rotulo">Para sua empresa</p>
+           </div>
+           <h3 class="ds-beneficios-lados__titulo">…</h3>
+           <ul class="ds-beneficios-lados__lista">
+             <li><svg class="ds-beneficios-lados__check" aria-hidden="true">…</svg><span>…</span></li>
+           </ul>
+         </div>
+         <div class="ds-beneficios-lados__divisor" aria-hidden="true"></div>
+         <div class="ds-beneficios-lados__lado">…</div>
+       </div>
+     </div>
+   </div>
+
+   Celular (contêiner estreito): o alternador compacto no alto (trilho cinza, a opção escolhida em branco com borda e
+   sombra leve, o ícone dela colorido; rádios de verdade, com setas do teclado) e, embaixo, o título e a lista do lado escolhido.
+   Com espaço (contêiner a partir de 40rem; 56rem com três lados): sem alternador; os lados lado a lado no mesmo card,
+   separados por uma linha, cada um com o ícone informativo (colorido na base cinza clara, o mesmo do IconeComBase
+   tom="informativo"), a etiqueta em maiúsculas, o título e a lista. Etiqueta, título e lista começam na mesma altura
+   em todas as colunas (subgrid), mesmo com títulos de tamanhos diferentes. Lista: CircleCheckBig de 20 px em
+   --primary-text. Movimento só sem "menos movimento".
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+@layer components {
+  .ds-beneficios-lados {
+    container: ds-beneficios-lados / inline-size;
+    min-width: 0;
+    font-family: var(--font-sans);
+    color: var(--foreground);
+  }
+  .ds-beneficios-lados__card {
+    box-sizing: border-box;
+    height: 100%;
+    padding: var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 12px);
+    background-color: var(--card);
+    color: var(--card-foreground);
+  }
+
+  /* ── Alternador compacto (só no contêiner estreito) ── */
+  .ds-beneficios-lados__alternador {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--space-1);
+    height: var(--space-10);
+    margin-bottom: var(--space-6);
+    padding: var(--space-1);
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background-color: var(--muted);
+  }
+  .ds-beneficios-lados__opcao {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-2);
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    color: var(--muted-foreground);
+    font-size: var(--text-label, 0.75rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1rem;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out);
+  }
+  /* Área de toque de 44 px de altura, sem mudar o desenho. */
+  .ds-beneficios-lados__opcao::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: calc(var(--space-10) + var(--space-1));
+    transform: translateY(-50%);
+  }
+  .ds-beneficios-lados__opcao > span { overflow: hidden; text-overflow: ellipsis; }
+  .ds-beneficios-lados__opcao > svg { flex: none; width: 0.875rem; height: 0.875rem; }
+  .ds-beneficios-lados__opcao > input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+    opacity: 0;
+  }
+  .ds-beneficios-lados__opcao:hover { color: var(--foreground); }
+  /* Opção escolhida: o polegar branco, com borda e sombra leve (o mesmo desenho do alternador compacto). As opções têm a
+     largura do próprio nome, para o nome inteiro caber mesmo no celular estreito. */
+  .ds-beneficios-lados__opcao:has(> input:checked) {
+    border-color: var(--border);
+    background-color: var(--card);
+    box-shadow: var(--shadow-sm);
+    color: var(--foreground);
+  }
+  .ds-beneficios-lados__opcao:has(> input:checked) > svg { color: var(--primary-text, var(--primary)); }
+  .ds-beneficios-lados__opcao:has(> input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+  /* Contêiner bem estreito (menos de 22rem, telas de 360 px ou menos): menos respiro, para o nome inteiro de cada lado
+     caber na opção, com o ícone, sem reticências. */
+  @container ds-beneficios-lados (width < 22rem) {
+    .ds-beneficios-lados__card { padding: var(--space-4); }
+    .ds-beneficios-lados__opcao { gap: var(--space-1); padding: 0 var(--space-1); }
+  }
+
+  /* ── Lados ── */
+  .ds-beneficios-lados__lados, .ds-beneficios-lados__lado { min-width: 0; }
+  .ds-beneficios-lados__cabecalho { display: flex; min-width: 0; align-items: center; gap: var(--space-3); }
+  .ds-beneficios-lados__base {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-10);
+    height: var(--space-10);
+    border-radius: var(--radius);
+    background-color: var(--muted);
+    color: var(--primary-text, var(--primary));
+  }
+  .ds-beneficios-lados__base > svg { width: 1.25rem; height: 1.25rem; }
+  .ds-beneficios-lados__rotulo {
+    margin: 0;
+    min-width: 0;
+    color: var(--primary-text, var(--primary));
+    font-size: var(--text-label, 0.75rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .ds-beneficios-lados__titulo {
+    margin: 0;
+    min-width: 0;
+    color: var(--foreground);
+    font-family: var(--font-display, var(--font-sans));
+    font-size: var(--text-h4, 1.25rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+  .ds-beneficios-lados__lista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ds-beneficios-lados__lista > li {
+    display: flex;
+    gap: var(--space-3);
+    min-width: 0;
+    color: var(--muted-foreground);
+    font-size: var(--text-body, 1rem);
+    line-height: 1.5;
+  }
+  .ds-beneficios-lados__check {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.125rem;
+    color: var(--primary-text, var(--primary));
+    stroke-width: 2.25;
+  }
+
+  /* Contêiner estreito: o alternador e só o lado escolhido (o 1º, o 3º e o 5º filhos são lados; entre eles, os divisores). */
+  @container ds-beneficios-lados (width < 40rem) {
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres) .ds-beneficios-lados__lado { display: none; flex-direction: column; gap: var(--space-4); animation: ds-beneficios-lados-entra var(--duration-normal) var(--ease-out); }
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres) .ds-beneficios-lados__cabecalho, .ds-beneficios-lados:not(.ds-beneficios-lados--tres) .ds-beneficios-lados__divisor { display: none; }
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres):has(.ds-beneficios-lados__opcao:nth-child(1) > input:checked) .ds-beneficios-lados__lado:nth-child(1),
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres):has(.ds-beneficios-lados__opcao:nth-child(2) > input:checked) .ds-beneficios-lados__lado:nth-child(3),
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres):has(.ds-beneficios-lados__opcao:nth-child(3) > input:checked) .ds-beneficios-lados__lado:nth-child(5) { display: flex; }
+  }
+  /* Contêiner estreito: o alternador e só o lado escolhido (o 1º, o 3º e o 5º filhos são lados; entre eles, os divisores). */
+  @container ds-beneficios-lados (width < 56rem) {
+    .ds-beneficios-lados--tres .ds-beneficios-lados__lado { display: none; flex-direction: column; gap: var(--space-4); animation: ds-beneficios-lados-entra var(--duration-normal) var(--ease-out); }
+    .ds-beneficios-lados--tres .ds-beneficios-lados__cabecalho, .ds-beneficios-lados--tres .ds-beneficios-lados__divisor { display: none; }
+    .ds-beneficios-lados--tres:has(.ds-beneficios-lados__opcao:nth-child(1) > input:checked) .ds-beneficios-lados__lado:nth-child(1),
+    .ds-beneficios-lados--tres:has(.ds-beneficios-lados__opcao:nth-child(2) > input:checked) .ds-beneficios-lados__lado:nth-child(3),
+    .ds-beneficios-lados--tres:has(.ds-beneficios-lados__opcao:nth-child(3) > input:checked) .ds-beneficios-lados__lado:nth-child(5) { display: flex; }
+  }
+  /* Com espaço: sem alternador; os lados em colunas. Etiqueta com etiqueta, título com título e lista com lista: cada
+     coluna ocupa as 3 linhas da grade (subgrid), e o vão entre as linhas vem da grade de fora. */
+  @container ds-beneficios-lados (width >= 40rem) {
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres) .ds-beneficios-lados__card { padding: var(--space-8); }
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres) .ds-beneficios-lados__alternador { display: none; }
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres) .ds-beneficios-lados__lados {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: var(--space-8);
+      row-gap: var(--space-4);
+    }
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres) .ds-beneficios-lados__lado { display: grid; grid-row: 1 / span 3; grid-template-rows: subgrid; }
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres) .ds-beneficios-lados__lado > * { align-self: start; }
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres) .ds-beneficios-lados__divisor { grid-row: 1 / span 3; background-color: var(--border); }
+  }
+  /* Com espaço: sem alternador; os lados em colunas. Etiqueta com etiqueta, título com título e lista com lista: cada
+     coluna ocupa as 3 linhas da grade (subgrid), e o vão entre as linhas vem da grade de fora. */
+  @container ds-beneficios-lados (width >= 56rem) {
+    .ds-beneficios-lados--tres .ds-beneficios-lados__card { padding: var(--space-8); }
+    .ds-beneficios-lados--tres .ds-beneficios-lados__alternador { display: none; }
+    .ds-beneficios-lados--tres .ds-beneficios-lados__lados {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr) 1px minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: var(--space-8);
+      row-gap: var(--space-4);
+    }
+    .ds-beneficios-lados--tres .ds-beneficios-lados__lado { display: grid; grid-row: 1 / span 3; grid-template-rows: subgrid; }
+    .ds-beneficios-lados--tres .ds-beneficios-lados__lado > * { align-self: start; }
+    .ds-beneficios-lados--tres .ds-beneficios-lados__divisor { grid-row: 1 / span 3; background-color: var(--border); }
+  }
+
+  /* ── Movimento (só sem "menos movimento") ── */
+  /* O lado escolhido aparece suave só no contêiner estreito (as colunas não se movem). */
+  @media (prefers-reduced-motion: reduce) {
+    .ds-beneficios-lados .ds-beneficios-lados__lado { animation: none !important; }
+    .ds-beneficios-lados__opcao { transition: none; }
+  }
+}
+@keyframes ds-beneficios-lados-entra {
+  from { opacity: 0; transform: translateY(var(--space-1)); }
+  to { opacity: 1; transform: none; }
+}

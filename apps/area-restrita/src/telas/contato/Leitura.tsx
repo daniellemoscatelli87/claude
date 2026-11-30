@@ -23,6 +23,7 @@ import { DivisorSuave } from "@/components/ui/painel-dados";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Stepper } from "@/components/ui/stepper";
 import { Textarea } from "@/components/ui/textarea";
+import { Dica } from "@/components/ui/tooltip";
 import { registrar, sb } from "@/lib/supabase";
 import { iniciais } from "@/lib/formatar";
 import { mapaDe, quandoDaReuniao, type Reuniao } from "@/dados/reunioes";
@@ -174,9 +175,11 @@ function Anexos({ anexos, urls }: { anexos: Anexo[]; urls: Record<string, string
       {imagens.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {imagens.map((a) => (
-            <a key={a.path} href={urls[a.path] || "#"} target="_blank" rel="noopener" title={a.name} className="block overflow-hidden rounded-md border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              <img src={urls[a.path] || ""} alt={a.name} loading="lazy" className="size-24 object-cover" />
-            </a>
+            <Dica key={a.path} texto={a.name}>
+              <a href={urls[a.path] || "#"} target="_blank" rel="noopener" className="block overflow-hidden rounded-md border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <img src={urls[a.path] || ""} alt={a.name} loading="lazy" className="size-24 object-cover" />
+              </a>
+            </Dica>
           ))}
         </div>
       )}

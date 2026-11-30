@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "./utils";
+import { DicaDeAvatar } from "./tooltip";
 
 /**
  * AvatarCircles — portado do Magic UI (magicui.design/docs/components/avatar-circles).
@@ -12,13 +13,19 @@ import { cn } from "./utils";
  * Modo decorativo (`decorativo`, 28/11/2026): as fotos são só ilustração (por exemplo, ao lado de "800 pessoas já
  * encontraram seus looks"), então não são links, não recebem foco e ficam fora dos leitores de tela (a frase ao lado
  * já diz o que importa). Também sem link: o avatar sem `profileUrl`, que vira só a foto com o nome no texto alternativo.
+ *
+ * Tooltip do avatar (30/11/2026, tipo 5 do padrão de balões): fora do modo decorativo, cada avatar com `name` mostra a
+ * DicaDeAvatar do DS (foto, nome e, com `papel`, o papel da pessoa) ao passar o mouse, focar ou tocar. Sem link, o
+ * avatar recebe foco (tabIndex 0) só para a dica abrir no teclado. Nunca o title do navegador.
  */
 export interface Avatar {
   imageUrl: string;
   /** Página da pessoa. Sem ele (ou com `decorativo`), a foto não é link. */
   profileUrl?: string;
-  /** Nome da pessoa, usado no texto alternativo e no title. */
+  /** Nome da pessoa, usado no texto alternativo e na dica. */
   name?: string;
+  /** Papel da pessoa ("CTO @ TechBR", "Cliente"), na dica, embaixo do nome. */
+  papel?: string;
 }
 
 export interface AvatarCirclesProps {
@@ -56,19 +63,18 @@ export const AvatarCircles = ({ numPeople, className, avatarUrls, moreHref, size
             alt={decorativo ? "" : url.name ?? `Avatar ${index + 1}`}
           />
         );
-        if (decorativo || !url.profileUrl) return <span key={index} className="shrink-0 rounded-full">{img}</span>;
-        return (
-          <a
-            key={index}
-            href={url.profileUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={url.name}
-            className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
+        if (decorativo) return <span key={index} className="shrink-0 rounded-full">{img}</span>;
+        const foco = "shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+        const avatar = url.profileUrl ? (
+          <a key={index} href={url.profileUrl} target="_blank" rel="noopener noreferrer" className={foco}>
             {img}
           </a>
+        ) : (
+          <span key={index} tabIndex={url.name ? 0 : undefined} className={foco}>{img}</span>
         );
+        return url.name ? (
+          <DicaDeAvatar key={index} nome={url.name} papel={url.papel} foto={url.imageUrl}>{avatar}</DicaDeAvatar>
+        ) : avatar;
       })}
       {(numPeople ?? 0) > 0 && (
         <More

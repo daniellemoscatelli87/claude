@@ -339,7 +339,7 @@ function GestaoDeDados({ aoApagar }: { aoApagar: () => void }) {
               <li key={a.id}>
                 <LinhaDeLista
                   className="px-5 sm:px-6" alinhar="centro" data-area={a.id}
-                  inicio={<IconeComBase tom="neutro" redonda><Icone /></IconeComBase>}
+                  inicio={<IconeComBase tom="informativo" redonda><Icone /></IconeComBase>}
                   titulo={a.nome} descricao={a.desc(contagem)}
                   fim={
                     // Exclusão em contorno do DS; o vermelho cheio fica na confirmação, que pede a palavra APAGAR.
@@ -396,7 +396,8 @@ function LogDaPlataforma({ versao }: { versao: number }) {
               <li key={r.id}>
                 <LinhaDeLista
                   className="px-5 sm:px-6" data-exclusao={exclusao ? "" : undefined}
-                  inicio={<IconeComBase tom={exclusao ? "marca" : "neutro"} redonda tamanho="sm"><Icone /></IconeComBase>}
+                  // Linhas do log só informam (não são clicáveis): ícone informativo; a exclusão se distingue pelo ícone e pelo texto.
+                  inicio={<IconeComBase tom="informativo" redonda tamanho="sm"><Icone /></IconeComBase>}
                   titulo={<span className="[overflow-wrap:anywhere]">{textoDoLog(r.acao)}</span>}
                   descricao={r.detalhe ? <span className="[overflow-wrap:anywhere]">{r.detalhe}</span> : undefined}
                 >

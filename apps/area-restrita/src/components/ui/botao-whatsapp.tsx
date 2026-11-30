@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cn } from "./utils";
 import { IconeDeRedeSocial, svgDaRedeSocial } from "./link-de-rede-social";
+import { Dica } from "./tooltip";
 
 /**
  * BotaoWhatsApp (botão flutuante do WhatsApp)
@@ -18,6 +19,7 @@ import { IconeDeRedeSocial, svgDaRedeSocial } from "./link-de-rede-social";
  * - Hover: cresce 5%; parado com "menos movimento".
  * - Uma fonte só do desenho: as classes .ds-botao-whatsapp (+ --na-caixa) do theme.css (bloco "@ds-css-puro"); as
  *   páginas em HTML puro usam as mesmas classes (HTML pronto em htmlDoBotaoWhatsApp).
+ * - Dica (30/11/2026): o `titulo` aparece na Dica do DS, à esquerda; no HTML puro, no data-ds-dica (nunca o title).
  *
  * fixo — true (padrão): fixo na página. false: dentro de uma caixa (demonstrações), com a classe --na-caixa.
  */
@@ -60,19 +62,21 @@ function BotaoWhatsApp({
   className,
   ...props
 }: BotaoWhatsAppProps) {
+  // O título aparece na dica do DS (mouse, foco e toque), à esquerda do botão; nunca no balão do navegador (title).
   return (
+    <Dica texto={titulo} lado="left">
     <a
       data-slot="botao-whatsapp"
       href={linkWhatsApp(numero, mensagem)}
       target="_blank"
       rel="noopener"
       aria-label={`${rotulo} (abre em nova aba)`}
-      title={titulo}
       className={cn("ds-botao-whatsapp", !fixo && "ds-botao-whatsapp--na-caixa", className)}
       {...props}
     >
       <IconeWhatsApp className="ds-botao-whatsapp__icone" />
     </a>
+    </Dica>
   );
 }
 
@@ -81,7 +85,7 @@ const escapar = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").re
 /** O mesmo botão em HTML puro (páginas sem React): mesmas classes e mesmo ícone. */
 export function htmlDoBotaoWhatsApp({ numero = PADRAO.numero, mensagem = PADRAO.mensagem, rotulo = PADRAO.rotulo, titulo = "Conversar no WhatsApp" }: { numero?: string; mensagem?: string; rotulo?: string; titulo?: string } = {}) {
   const svg = svgDaRedeSocial("whatsapp", "ds-botao-whatsapp__icone");
-  return `<a class="ds-botao-whatsapp" href="${escapar(linkWhatsApp(numero, mensagem))}" target="_blank" rel="noopener" aria-label="${escapar(rotulo)} (abre em nova aba)" title="${escapar(titulo)}">${svg}</a>`;
+  return `<a class="ds-botao-whatsapp" href="${escapar(linkWhatsApp(numero, mensagem))}" target="_blank" rel="noopener" aria-label="${escapar(rotulo)} (abre em nova aba)" data-ds-dica="${escapar(titulo)}" data-ds-dica-lado="esquerda">${svg}</a>`;
 }
 
 export { BotaoWhatsApp };

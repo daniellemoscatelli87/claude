@@ -227,17 +227,21 @@ async function parceiros(page, L, reg, celular) {
   await page.getByRole("button", { name: "Limpar filtros" }).click(); await espera(150);
   ok((await page.locator("[data-mostrando]").innerText()) === "Mostrando 4 de 4 candidaturas", `${L} Filtros: Limpar filtros`);
   // Galeria: ver o e-mail, enviar, reenviar, agendar
-  await page.locator("[data-galeria-acoes]").getByRole("button", { name: "Ver o e-mail" }).click();
+  // Ação no card (DS, 28/11/2026): a principal à vista e as outras três no botão Ações.
+  const acoesDaGaleria = page.locator("[data-galeria-acoes]");
+  ok(await acoesDaGaleria.getByRole("button").count() === 2 && await acoesDaGaleria.getByRole("button", { name: "Ações" }).isVisible(), `${L} Galeria: a principal e o botão Ações (mais de 2 ações)`);
+  const menuDaGaleria = async (item) => { await acoesDaGaleria.getByRole("button", { name: "Ações" }).click(); await page.getByRole("menuitem", { name: item }).click(); };
+  await menuDaGaleria("Ver o e-mail");
   await page.locator('iframe[title="E-mail de autorização da galeria"]').waitFor();
   ok(true, `${L} Galeria: Ver o e-mail mostra a prévia`);
-  await page.locator("[data-galeria-acoes]").getByRole("button", { name: "Fechar o e-mail" }).click();
+  await menuDaGaleria("Fechar o e-mail");
   await page.getByRole("button", { name: "Enviar aos não convidados" }).click();
   const conf = page.getByRole("alertdialog");
   ok((await conf.innerText()).includes("Enviar o pedido de autorização para quem ainda não foi convidado (1)?"), `${L} Galeria: confirmação com quantos recebem`);
   await conf.getByRole("button", { name: "Enviar" }).click();
   await page.getByText("Pedido enviado para 1 parceiro.").waitFor();
   ok(reg.funcoes.some((f) => f.nome === "galeria-convite" && f.acao === "pendentes" && f.reenviar === false), `${L} Galeria: envio aos não convidados (função galeria-convite)`);
-  await page.getByRole("button", { name: "Reenviar a quem não respondeu" }).click();
+  await menuDaGaleria("Reenviar a quem não respondeu");
   await page.getByRole("alertdialog").getByRole("button", { name: "Cancelar" }).click();
   await page.locator("[data-agendamento=a1]").getByRole("button", { name: "Alterar" }).click();
   const ag = page.getByRole("dialog", { name: "Alterar envio agendado" });
@@ -257,7 +261,7 @@ async function parceiros(page, L, reg, celular) {
   await page.getByRole("alertdialog").getByRole("button", { name: "Excluir" }).click();
   await page.getByText("Envio agendado excluído.").waitFor();
   ok(reg.escritas.some((e) => /^DELETE galeria_agendamentos\?id=eq\.a1/.test(e)), `${L} Agendar: excluir o envio agendado`);
-  await page.getByRole("button", { name: "Agendar envio" }).click();
+  await menuDaGaleria("Agendar envio");
   const ag2 = page.getByRole("dialog", { name: "Agendar envio" });
   await ag2.waitFor();
   ok((await ag2.locator("#ag-dia-valor").innerText()).length > 5, `${L} Agendar: sugere amanhã às 9h`);
@@ -363,10 +367,14 @@ async function pesquisas(page, L, reg, celular) {
   await page.keyboard.press("Escape");
   await page.getByRole("dialog", { name: "QR Code da pesquisa" }).waitFor({ state: "hidden", timeout: 3000 }).catch(async () => { console.log("AVISO QR: Esc não fechou; diálogos abertos: " + await page.getByRole("dialog").count()); });
   // Deixar offline e apagar
-  // aria-disabled (o Playwright não clica em aria-disabled sem force): o toque mostra o aviso, como na página de HTML
-  await page.getByRole("button", { name: "Apagar pesquisa" }).click({ force: true });
-  await page.getByText("Não é possível apagar uma pesquisa online. Primeiro toque em “Deixar offline”.").waitFor();
-  ok(true, `${L} Painel: não apaga pesquisa online`);
+  // Pesquisa online: BotaoComMotivo do DS (aria-disabled, cinza). O toque ou o mouse mostram o motivo numa dica e o
+  // clique não faz nada (o Playwright não clica em aria-disabled sem force).
+  const apagar = page.getByRole("button", { name: "Apagar pesquisa" });
+  ok(await apagar.getAttribute("aria-disabled") === "true" && await apagar.evaluate((e) => !e.disabled && e.tabIndex >= 0), `${L} Painel: Apagar pesquisa fica cinza (aria-disabled) e continua no Tab`);
+  await apagar.click({ force: true });
+  await page.getByRole("tooltip").filter({ hasText: "Para apagar, primeiro deixe a pesquisa offline." }).waitFor();
+  ok(!(await page.getByRole("alertdialog").count()), `${L} Painel: não apaga pesquisa online; o motivo aparece na dica`);
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Deixar offline" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Deixar offline" }).click();
   await page.getByText("Pesquisa offline").waitFor();
@@ -461,7 +469,8 @@ async function pesquisas(page, L, reg, celular) {
   await page.getByRole("button", { name: "Ações", exact: true }).click();
   await page.getByRole("menuitem", { name: "Apagar tudo" }).click();
   const at = page.getByRole("alertdialog");
-  ok(await at.getByRole("button", { name: "Apagar tudo" }).isDisabled(), `${L} Dados: Apagar tudo só com a palavra APAGAR`);
+  await at.getByRole("button", { name: "Apagar tudo" }).click();
+  ok(await at.getByText("Digite APAGAR para confirmar.").isVisible(), `${L} Dados: Apagar tudo só com a palavra APAGAR (botão ativo, mensagem embaixo)`);
   await at.getByLabel(/digite APAGAR/).fill("apagar");
   await at.getByRole("button", { name: "Apagar tudo" }).click();
   await page.getByText("Respostas e interessados apagados").waitFor();

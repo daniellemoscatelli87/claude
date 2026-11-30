@@ -44,7 +44,7 @@ async function abrir(b, largura, { movimento = "reduce", resposta = 201, aviso =
       const alturas = (sel) => [...document.querySelectorAll(sel)].filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.right <= innerWidth; }).map((el) => Math.round(el.getBoundingClientRect().height));
       // artigos: só os da mesma linha precisam ter a mesma altura
       const linhas = {};
-      for (const el of document.querySelectorAll("#artigos [data-slot=grade-de-cards] [data-slot=card-de-artigo]")) { const r = el.getBoundingClientRect(); (linhas[Math.round(r.top)] ||= []).push(Math.round(r.height)); }
+      for (const el of document.querySelectorAll("#artigos [data-slot=grade-de-cards] [data-slot=card-de-publicacao]")) { const r = el.getBoundingClientRect(); (linhas[Math.round(r.top)] ||= []).push(Math.round(r.height)); }
       return { dep: alturas("[data-slot=card-de-depoimento]"), art: Object.values(linhas).filter((l) => new Set(l).size > 1) };
     });
     ok(new Set(cartoes.dep).size <= 1, `${w}px: depoimentos visíveis com a mesma altura ${JSON.stringify(cartoes.dep)}`);
@@ -61,7 +61,7 @@ async function abrir(b, largura, { movimento = "reduce", resposta = 201, aviso =
         .map((el) => ({ t: (el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 40), h: Math.round(Math.max(el.getBoundingClientRect().height, parseFloat(getComputedStyle(el, "::after").height) || 0)) }))
         .filter((x) => x.h < 44));
       ok(pequenos.length === 0, `390px: alvos de toque de 44 px${pequenos.length ? " -> " + JSON.stringify(pequenos) : ""}`);
-      const bordas = await p.evaluate(() => ["#ih-titulo", "#notify-form", "#conteudo section:first-child ul", "[data-slot=card-de-depoimento]", "#depoimentos [data-slot=card-de-rede-social]", "#artigos [data-slot=card-de-artigo]"].map((s) => { const el = document.querySelector(s); return el ? Math.round(el.getBoundingClientRect().left) : null; }));
+      const bordas = await p.evaluate(() => ["#ih-titulo", "#notify-form", "#conteudo section:first-child ul", "[data-slot=card-de-depoimento]", "#depoimentos [data-slot=card-de-rede-social]", "#artigos [data-slot=card-de-publicacao]"].map((s) => { const el = document.querySelector(s); return el ? Math.round(el.getBoundingClientRect().left) : null; }));
       ok(new Set(bordas).size === 1, "390px: título, formulário, redes, depoimentos, recomendações e artigos na mesma borda esquerda " + JSON.stringify(bordas));
     }
     await ctx.close();

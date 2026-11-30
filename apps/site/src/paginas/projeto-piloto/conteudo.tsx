@@ -1,6 +1,6 @@
 // Textos do Programa Projeto Piloto (os mesmos de projeto-piloto/index.html), separados da montagem da página.
 import type { ReactNode } from "react";
-import { BarChart3, ClipboardCheck, FileText, Heart, Layers, Lightbulb, Search, Settings, TrendingUp, Users } from "lucide-react";
+import { BarChart3, Building, ClipboardCheck, FileText, Heart, Layers, Lightbulb, Search, Settings, Sparkles, TrendingUp, Users } from "lucide-react";
 
 export const PILARES = [
   { icone: <Search />, titulo: "Compartilhe o seu desafio.", texto: "O seu contexto e as necessidades do negócio orientam a investigação." },
@@ -8,13 +8,18 @@ export const PILARES = [
   { icone: <BarChart3 />, titulo: "Gere valor para ambos.", texto: "Direcionamento estratégico para a empresa e aprendizado aplicado para o Studio." },
 ];
 
+/** "Para sua empresa" e "Para o Studio": o BeneficiosDosDoisLados do DS (aprovado pela dona do produto em 28/11/2026). */
 export const LADOS = [
   {
+    id: "empresa",
+    icone: <Building />,
     rotulo: "Para sua empresa",
     titulo: "Mais clareza para tomar decisões que impulsionam seu negócio.",
     itens: ["Diagnóstico especializado", "Identificação de fricções e oportunidades", "Recomendações priorizadas para decisões e melhorias concretas"],
   },
   {
+    id: "studio",
+    icone: <Sparkles />,
     rotulo: "Para o Studio",
     titulo: "Experiência que amplia nossa prática.",
     itens: ["Atuação em diferentes setores e contextos", "Evolução contínua de métodos e ferramentas", "Possibilidade de documentar estudos de caso, mediante autorização"],

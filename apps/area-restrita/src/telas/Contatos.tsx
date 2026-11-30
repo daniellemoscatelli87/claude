@@ -40,12 +40,12 @@ export type Situacao = "" | "pendentes" | "respondidas" | "reunioes";
 export function estadoDaMensagem(r: Pick<Mensagem, "visualizado_em" | "respondido_em" | "reuniao_em">): "" | "lida" | "respondida" | "reuniao" {
   return !r.visualizado_em ? "" : r.reuniao_em ? "reuniao" : r.respondido_em ? "respondida" : "lida";
 }
-const ESTADOS: Record<ReturnType<typeof estadoDaMensagem>, { rotulo: string; icone: LucideIcon; tom: "marca" | "neutro"; chip: TomDoChip }> = {
+const ESTADOS: Record<ReturnType<typeof estadoDaMensagem>, { rotulo: string; icone: LucideIcon; chip: TomDoChip }> = {
   // chip: tom da tabela de estados do DS (29/11/2026); o ícone é o mesmo da base
-  "": { rotulo: "Não lida", icone: Mail, tom: "marca", chip: "novo" },
-  lida: { rotulo: "Lida", icone: MailOpen, tom: "neutro", chip: "neutro" },
-  respondida: { rotulo: "Respondida", icone: MailCheck, tom: "neutro", chip: "neutro" },
-  reuniao: { rotulo: "Reunião agendada", icone: CalendarCheck, tom: "neutro", chip: "neutro" },
+  "": { rotulo: "Não lida", icone: Mail, chip: "novo" },
+  lida: { rotulo: "Lida", icone: MailOpen, chip: "neutro" },
+  respondida: { rotulo: "Respondida", icone: MailCheck, chip: "neutro" },
+  reuniao: { rotulo: "Reunião agendada", icone: CalendarCheck, chip: "neutro" },
 };
 export const ORIGENS = { site: ["Site", "Enviado pelo formulário do site"], email: ["E-mail", "Enviado direto para contato@danimoscatelli.com.br"], enviado: ["Enviado", "E-mail novo enviado por você"] } as const;
 /** Etiqueta de estado da origem (tabela de estados do DS, 29/11/2026): Site e E-mail neutros; Enviado em sucesso. */
@@ -95,10 +95,11 @@ function itemDaCaixa(r: Mensagem): ItemDaCaixa {
     resumo: r.assunto || "Sem assunto",
     quando: diaCurto(r.created_at),
     lida: r.origem === "enviado" || !!r.visualizado_em,
-    inicio: <IconeComBase tom={e.tom} redonda tamanho="sm"><Icone /></IconeComBase>,
+    // A linha da caixa de entrada é clicável: ícone clicável em qualquer estado (regra de 28/11/2026); o estado vem escrito.
+    inicio: <IconeComBase tom="clicavel" redonda tamanho="sm"><Icone /></IconeComBase>,
     etiqueta: (
       <span className="flex flex-wrap items-center gap-1.5" data-mensagem={r.id}>
-        <ChipDeEstado tom={chipDaOrigem.tom} icone={<IconeDaOrigem />} title={origem[1]}>{origem[0]}</ChipDeEstado>
+        <ChipDeEstado tom={chipDaOrigem.tom} icone={<IconeDaOrigem />}>{origem[0]}</ChipDeEstado>
         {r.origem !== "enviado" && <ChipDeEstado tom={e.chip} icone={<IconeDoEstado />}>{e.rotulo}</ChipDeEstado>}
       </span>
     ),

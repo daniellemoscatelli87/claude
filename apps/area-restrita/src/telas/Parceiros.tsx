@@ -34,6 +34,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Linkedin } from "@/components/ui/icones-preservados";
 import { EtiquetaDeTema, GrupoDeEtiquetasDeTema } from "@/components/ui/etiqueta";
+import { Dica } from "@/components/ui/tooltip";
 import { LinkDaArea } from "@/casca/base";
 import { diaCurto, iniciais, plural } from "@/lib/formatar";
 import { registrar, sb } from "@/lib/supabase";
@@ -160,9 +161,9 @@ function Dashboard({ todos, ia, gerando, aoGerar }: { todos: Parceiro[]; ia: Ana
   return (
     <>
       <GradeDeCards larguraMinima="11rem" aria-label="Números da rede">
-        {numeros.map((k, i) => {
+        {numeros.map((k) => {
           const Icone = ICONES_DOS_KPIS[k.chave];
-          return <CardIndicador key={k.chave} compacto icone={<Icone />} tom={i === 0 ? "marca" : "neutro"} valor={k.valor} total={k.total} rotulo={k.rotulo} apoio={k.apoio} />;
+          return <CardIndicador key={k.chave} compacto icone={<Icone />} valor={k.valor} total={k.total} rotulo={k.rotulo} apoio={k.apoio} />;
         })}
       </GradeDeCards>
 
@@ -219,11 +220,13 @@ function CardDoPerfil({ r, desafio }: { r: Parceiro; desafio: Desafio | null; en
       <div className="flex items-start justify-between gap-3">
         <FotoDoParceiro r={r} tamanho="lg" />
         {li && (
-          <Button asChild variant="ghost" size="icon" className="relative z-10">
-            <a href={li} target="_blank" rel="noopener noreferrer" title="Abrir o LinkedIn" aria-label={`LinkedIn de ${r.nome || "parceiro"} (abre em nova aba)`}>
-              <Linkedin aria-hidden />
-            </a>
-          </Button>
+          <Dica texto="Abrir o LinkedIn">
+            <Button asChild variant="ghost" size="icon" className="relative z-10">
+              <a href={li} target="_blank" rel="noopener noreferrer" aria-label={`LinkedIn de ${r.nome || "parceiro"} (abre em nova aba)`}>
+                <Linkedin aria-hidden />
+              </a>
+            </Button>
+          </Dica>
         )}
       </div>
       <div className="grid gap-1">

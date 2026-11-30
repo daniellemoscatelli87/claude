@@ -4,6 +4,7 @@ import * as React from "react";
 import * as ToggleGroupPrimitive from "@radix-ui/react-toggle-group";
 
 import { cn } from "./utils";
+import { Dica } from "./tooltip";
 import { useEscolhaSegmentada, type SegmentedOption } from "./segmented-control";
 
 /**
@@ -27,7 +28,7 @@ import { useEscolhaSegmentada, type SegmentedOption } from "./segmented-control"
  * Movimento: o polegar desliza com --duration-normal e --ease-snappy; com "menos movimento", troca sem deslizar.
  */
 export type OpcaoDoAlternador<T extends string = string> = SegmentedOption<T> & {
-  /** Nome completo para o leitor de tela e a dica (title). Comece pelo texto visível. */
+  /** Nome completo para o leitor de tela e a Dica do DS (nunca o title do navegador). Comece pelo texto visível. */
   nome?: string;
 };
 
@@ -143,14 +144,14 @@ export function AlternadorCompacto<T extends string = string>({
         )}
         style={pos ? { width: pos.w, height: pos.h, transform: `translate(${pos.x}px, ${pos.y}px)` } : undefined}
       />
-      {options.map((opt) => (
+      {options.map((opt) => {
+        const item = (
         <ToggleGroupPrimitive.Item
           key={opt.value}
           value={opt.value}
           disabled={opt.disabled}
           tabIndex={opt.value === current ? 0 : -1}
           aria-label={opt.nome}
-          title={opt.nome}
           data-slot="alternador-item"
           data-alvo-compacto=""
           className={cn(
@@ -167,7 +168,10 @@ export function AlternadorCompacto<T extends string = string>({
           {opt.icon && <span aria-hidden className="inline-flex shrink-0">{opt.icon}</span>}
           <span className={rotuloPorTela[opt.icon ? rotuloVisivel : "sempre"]}>{opt.label}</span>
         </ToggleGroupPrimitive.Item>
-      ))}
+        );
+        // Com nome (sigla ou só ícone na tela), o nome completo aparece na Dica do DS: mouse, foco e toque.
+        return opt.nome ? <Dica key={opt.value} texto={opt.nome} lado="bottom">{item}</Dica> : item;
+      })}
     </ToggleGroupPrimitive.Root>
   );
 }

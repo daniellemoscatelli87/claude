@@ -64,7 +64,7 @@ function CardDeDepoimento({ nome, cargo, foto, origem, perfil, loja, nota, child
         )}
         <span className="ds-card-depoimento__quem">
           <span className="ds-card-depoimento__nome">{nome}</span>
-          {linha && <span className="ds-card-depoimento__cargo" title={linha}>{linha}</span>}
+          {linha && <span className="ds-card-depoimento__cargo">{linha}</span>}
           {origem && <span className="ds-card-depoimento__origem">{origem}</span>}
           {perfil && (
             <span className="ds-card-depoimento__perfil">
