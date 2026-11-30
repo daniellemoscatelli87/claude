@@ -718,6 +718,17 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
 - **Fica de fora (com motivo):** aba "Saiba mais" e curva das páginas originais (as classes da navegação de landing page não dão o mesmo resultado: hover cinza, toque de 44 px, seta do Lucide, sem a folha que sobe no celular); mensagens de erro dos formulários das páginas originais (o DS ainda não tem a `MensagemDeErro` em CSS puro); dica do "Mostrar senha" e do botão de gráfico no celular (ficam dentro de componentes do DS, a mudança é no DS); `public/whatsapp.js` das apresentações do EI (páginas fora do build, sem o CSS das peças).
 - **Trade-offs:** a Galeria troca quatro botões por dois (as ações menos usadas ficam a um toque a mais); no celular, a dica de um botão só de ícone aparece ao tocar e some ao tocar fora (comportamento do DS).
 
+## D-069 · 30/11/2026 · Aviso "Tem um projeto?" no modelo dos balões do DS, à esquerda do botão do WhatsApp (DS 21bf4f4)
+
+- **Origem:** decisão da dona do produto (30/11/2026): "Pode atualizar para o modelo do tooltip do DS e fazer ele abrir do lado esquerdo pra não ficar acima dos ícones de redes sociais." Na página inicial (1280 × 900), o aviso ficava acima do botão do WhatsApp e cobria "Página da Empresa" e "Instagram" até ser fechado.
+- **Decisão:**
+  - o aviso vira peça do DS, nos dois DS: `AvisoDoWhatsApp` e `htmlDoAvisoDoWhatsApp` em `botao-whatsapp.tsx`, classes `.ds-aviso-whatsapp` no bloco "@ds-css-puro" (DS Dani Moscatelli `21bf4f4`, branch `claude/whatsapp-aviso`);
+  - desenho dos balões do DS (branco, borda fina `--border-strong`, cantos de 12 px, `--shadow-md`, seta com borda), sempre à esquerda do botão, centralizado nele, a 12 px; até 320 px e nunca mais largo que o espaço à esquerda do botão; no celular, menor (ícone de 32 px, textos de 14 e 12 px) e com a largura do conteúdo, no mesmo lugar de antes;
+  - conteúdo, X, memória da sessão (`cta-contato-fechado`) e "menos movimento" como antes; o nome do link passa a começar pelo texto visível (regra 2.5.3 da WCAG); o X tem 44 px de toque e, pelo teclado, o foco vai para o botão do WhatsApp ao fechar;
+  - página original: o aviso sai do cabeçalho (não é mais movido por script) e entra no build pelo marcador `<!-- @aviso-whatsapp -->`; o CSS próprio (`menu.css`) sai; prévia em React: `AvisoDoWhatsApp` no lugar do `AvisoProjeto` (que fica no DS só como nome antigo);
+  - junto (pedido do coordenador, decisão da dona do produto de 30/11): `lista-de-pilares.tsx` da branch `claude/pilares-excecao` do DS (`0f3b6e0`), com a base rosada original dos ícones dos passos ("Compartilhe o seu desafio / Receba uma análise especializada / Gere valor para ambos").
+- **Trade-offs:** no celular o aviso deixa de ocupar toda a largura à esquerda do botão (fica do tamanho do texto); na prévia em React da página inicial, que ainda não está no ar, o hero é mais alto e os links das redes ficam na mesma altura do botão a 1280 × 900, então o aviso ainda encosta neles na primeira tela (a página no ar, a original, ficou livre).
+
 ## Decisões pendentes
 
 - **P-006 · 21/10/2026 · Cruzar o cadastro com o formulário de contato do site.** Pedido da dona do produto: se o e-mail já enviou contato pelo site, mostrar se a pessoa já relatou o desafio e o que ficou registrado. Proposta do Claude:

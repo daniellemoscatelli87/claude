@@ -127,9 +127,7 @@ html body #ie3-home #depoimentos { border-top: 0 !important; }
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     -webkit-mask-image: linear-gradient(to top, #000 40%, transparent); mask-image: linear-gradient(to top, #000 40%, transparent);
     opacity: 0; transition: opacity .3s ease; }
-  body:has(#cta-contato.cta-whats:not(.is-oculto)) .faixa-flutuante { opacity: 1; }
-  body.pagina-inicio > a[href^="https://wa.me/"] { z-index: 45; }
-  body.pagina-inicio #cta-contato.cta-whats { z-index: 44 !important; }
+  body:has(.ds-aviso-whatsapp:not([hidden])) .faixa-flutuante { opacity: 1; }
 }
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) { .faixa-flutuante { transition: none; } }
 

@@ -2,11 +2,11 @@
 // theme.css) usam as classes .ds-… e o mesmo HTML que as funções do DS montam (uma fonte só do desenho, 28/11/2026).
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { htmlDoBotaoWhatsApp } from "@/components/ui/botao-whatsapp";
+import { htmlDoAvisoDoWhatsApp, htmlDoBotaoWhatsApp } from "@/components/ui/botao-whatsapp";
 import { svgDaRedeSocial } from "@/components/ui/link-de-rede-social";
 import { htmlDaEtiquetaComMarcador, htmlDaEtiquetaDeSecao } from "@/components/ui/etiqueta";
 import { htmlDoCampoComBotao } from "@/components/ui/campo-com-botao";
-import { BOTAO_WHATSAPP_HTML } from "../../../src/compartilhado/partes";
+import { AVISO_WHATSAPP_HTML, BOTAO_WHATSAPP_HTML } from "../../../src/compartilhado/partes";
 
 const raiz = (caminho: string) => readFileSync(new URL(`../../../${caminho}`, import.meta.url), "utf8");
 const inicio = raiz("index.html");
@@ -15,6 +15,13 @@ describe("Páginas originais: peças do DS em CSS puro", () => {
   it("o botão do WhatsApp é o htmlDoBotaoWhatsApp do DS (mais o atributo que o cadastro embutido usa)", () => {
     const botao = BOTAO_WHATSAPP_HTML.replace(/^<!--[^\n]*-->\n/, "").replace(" data-whatsapp-flutuante", "");
     expect(botao).toBe(htmlDoBotaoWhatsApp());
+  });
+  it("o aviso \"Tem um projeto?\" é o htmlDoAvisoDoWhatsApp do DS (balão à esquerda do botão, 30/11/2026), só na página inicial", () => {
+    const aviso = AVISO_WHATSAPP_HTML.replace(/^<!--[^\n]*-->\n/, "");
+    expect(aviso).toBe(htmlDoAvisoDoWhatsApp({ titulo: "Tem um projeto?", texto: "Vamos conversar sobre ele." }));
+    expect(inicio.split("<!-- @aviso-whatsapp -->").length - 1).toBe(1);
+    for (const p of ["projeto-piloto/index.html", "rede-parceiros/index.html", "rede-parceiros/cadastro/index.html"]) expect(raiz(p), p).not.toContain("@aviso-whatsapp");
+    expect(raiz("src/compartilhado/partes.ts")).not.toContain("cta-contato-texto");
   });
   it("as páginas com o botão usam o do DS, e não o whatsapp.js", () => {
     for (const p of ["index.html", "projeto-piloto/index.html", "rede-parceiros/index.html", "rede-parceiros/cadastro/index.html"]) {

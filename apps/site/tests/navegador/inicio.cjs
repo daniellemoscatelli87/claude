@@ -106,7 +106,7 @@ async function abrir(b, largura, { movimento = "reduce", resposta = 201, aviso =
     await p.getByRole("button", { name: "Próximos depoimentos" }).click();
     await p.waitForTimeout(600);
     ok(await p.getByText("2 de", { exact: false }).isVisible(), "depoimentos: o botão avança o carrossel");
-    const aviso = p.getByRole("link", { name: "Tem um projeto? Conversar com a Dani no WhatsApp" });
+    const aviso = p.getByRole("link", { name: /^Tem um projeto\? Vamos conversar sobre ele\. Conversar com a Dani no WhatsApp/ });
     await aviso.waitFor({ timeout: 4000 });
     ok((await aviso.getAttribute("href")).startsWith("https://wa.me/5541997485414?text="), "aviso Tem um projeto?: leva ao WhatsApp");
     await p.getByRole("button", { name: "Fechar aviso" }).click();
