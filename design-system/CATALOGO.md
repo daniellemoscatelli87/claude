@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 150 arquivos de componentes em `src/app/components/ui/` com 469 componentes exportados · 88 templates e padrões ainda só em demonstração · 49 seções com marcação feita à mão · 173 tokens · 34 páginas e 282 âncoras no site (https://designsystem.danimoscatelli.com.br) · 75 propostas de componente.
+**Resumo:** 152 arquivos de componentes em `src/app/components/ui/` com 470 componentes exportados · 89 templates e padrões ainda só em demonstração · 49 seções com marcação feita à mão · 173 tokens · 34 páginas e 282 âncoras no site (https://designsystem.danimoscatelli.com.br) · 76 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -384,7 +384,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `CardAction` (props: `className`)
   - `CardContent` (props: `className`)
   - `CardFooter` (props: `className`, `children`): Rodapé do card: a linha da ação (regra da dona do produto, 28/11/2026). As ações ficam no lado DIREITO; no celular (abaixo de 640 px), os botões ocupam a largura toda, um embaixo do outro, o principal em cima (escreva a secundária antes da …
-- **Onde ver:** Cards › Como escolher (`cards#card-escolher`) · Cards › Card sólido (`cards#card-solido`) · Cards › Anatomia do card (`cards#card-anatomy`) · e mais 39 seções (ver `catalogo.json`)
+- **Onde ver:** Cards › Como escolher (`cards#card-escolher`) · Cards › Card sólido (`cards#card-solido`) · Cards › Anatomia do card (`cards#card-anatomy`) · e mais 40 seções (ver `catalogo.json`)
 
 ### card-de-artigo
 
@@ -441,11 +441,12 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### card-frente
 
 - **Arquivo:** [src/app/components/ui/card-frente.tsx](src/app/components/ui/card-frente.tsx)
-- **Quando usar:** CardDeFrente e GradeDeFrentes (frentes de atuação): Cards da seção "Onde podemos atuar" do Projeto Piloto (article.card-frente de projeto-piloto/index.html e src/projeto-piloto.css). Ícone num quadro de 56 px, título, subtítulo em vermelho, descrição e os temas em pílulas, separados por uma linha.
+- **Quando usar:** CardDeFrente e GradeDeFrentes (card com luz: frentes de atuação, serviços, eixos de um programa)
 - **Componentes:**
-  - `CardDeFrente` (props: `numero`, `icone`, `titulo`, `subtitulo`, `descricao`, `temas`, `rotuloTemas`, `tom`, `mostrarNumero`, `barra`, `nivelTitulo`, `className`, `style`, `onPointerMove`)
+  - `CardDeFrente` (props: `numero`, `icone`, `titulo`, `subtitulo`, `descricao`, `temas`, `rotuloTemas`, `tom`, `mostrarNumero`, `barra`, `nivelTitulo`, `className`, `onPointerMove`)
   - `GradeDeFrentes` (props: `rotulo`, `className`, `children`): Grade de 3/2 colunas; no celular, um card por linha. Para a entrada em cascata do site: <SurgirAoRolar as={GradeDeFrentes} escalonar>…cards…</SurgirAoRolar>.
-- **Onde ver:** Padrões do site › Card de frente de atuação (`site#site-frentes`) · Padrões do site › Entrada ao rolar (`site#site-entrada`)
+- **Funções e constantes:** `htmlDoCardDeFrente`
+- **Onde ver:** Padrões do site › Entrada ao rolar (`site#site-entrada`) · Padrões do site › Card com luz (`site#site-frentes`)
 
 ### carousel
 
@@ -926,6 +927,13 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Label` (props: `className`, `obrigatorio`, `children`)
 - **Onde ver:** Campos › Campo e máscaras (`campos#campos-campo`) · Campos › Prefixo, sufixo e desabilitado (`campos#campo-com-prefixo`) · Templates › Configurações (`templates#template-settings`) · e mais 7 seções (ver `catalogo.json`)
 
+### ligar-luz-do-cursor
+
+- **Arquivo:** [src/app/components/ui/ligar-luz-do-cursor.ts](src/app/components/ui/ligar-luz-do-cursor.ts)
+- **Quando usar:** ligarLuzDoCursor (a luz que segue o cursor, em páginas de HTML puro): O pequeno script da luz que segue o cursor (30/11/2026, card com luz). O desenho fica todo no CSS (theme.css, bloco "@ds-css-puro:card-com-luz": classes .ds-com-luz e .ds-luz-cursor); este arquivo só conta ao card onde o mouse está, pelas variáveis --ds-luz-x e --ds-luz-y.
+- **Funções e constantes:** `podeSeguirOCursor`, `moverLuzDoCursor`, `aoMoverOCursor`, `ligarLuzDoCursor`
+- **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
+
 ### linha-de-lista
 
 - **Arquivo:** [src/app/components/ui/linha-de-lista.tsx](src/app/components/ui/linha-de-lista.tsx)
@@ -994,6 +1002,15 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Catálogo da biblioteca Lucide (lucide-react 1.70.0): 2029 ícones nas categorias oficiais da Lucide (lucide.dev). Cada ícone aparece na sua primeira categoria. Gerado a partir de lucide.dev/api/categories.
 - **Funções e constantes:** `versaoLucide`, `categoriasLucide`
 - **Onde ver:** Ícones › Biblioteca (`icons#icon-library`)
+
+### luz-do-cursor
+
+- **Arquivo:** [src/app/components/ui/luz-do-cursor.tsx](src/app/components/ui/luz-do-cursor.tsx)
+- **Quando usar:** LuzDoCursor (a luz suave que segue o cursor dentro de um card): Decisão da dona do produto, 30/11/2026 ("Opção A.. torne padrão no DS esse modelo de card tanto para dark quanto light mode em ambos os DS"): no hover, um brilho suave na cor da marca acompanha o mouse por dentro do card e o contorno acende de leve. Tema claro: --primary a 8% sobre o card branco; tema escuro: --primary a 22%.
+- **Componentes:**
+  - `LuzDoCursor` (props: `className`)
+- **Funções e constantes:** `useLuzDoCursor`
+- **Onde ver:** Padrões do site › Card com luz (`site#site-frentes`)
 
 ### luzes-difusas
 
@@ -1609,7 +1626,7 @@ Telas inteiras montadas nas páginas de demonstração. Para uma tela parecida n
 | `PricingTemplate` | Templates › Preços (`templates#template-pricing`) | [src/app/components/showcase/TemplatesShowcase.tsx:392](src/app/components/showcase/TemplatesShowcase.tsx#L392) | `GradeDeCards`, `Select`, `Switch` | 8 |
 | `ContactTemplate` | Templates › Contato (`templates#template-contact`) | [src/app/components/showcase/TemplatesShowcase.tsx:567](src/app/components/showcase/TemplatesShowcase.tsx#L567) | `Button`, `Checkbox`, `Input`, `Label`, `Select`, `SelectContent`, `SelectItem`, `SelectTrigger` +2 | 9 |
 
-### 2.2 Padrões nas páginas de componentes (47)
+### 2.2 Padrões nas páginas de componentes (48)
 
 Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentro das páginas de componentes. São as primeiras candidatas a virar componente.
 
@@ -1648,8 +1665,9 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `DemoCurta`<br>1. Dica curta | Overlays › 1. Dica curta (`overlays#tooltip-curta`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:47](src/app/components/showcase/shared/TooltipsDocs.tsx#L47) | `Button`, `Dica` | 1 |
 | `DemoInformacional`<br>3. Tooltip informacional | Overlays › 3. Tooltip informacional (`overlays#tooltip-informacional`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:105](src/app/components/showcase/shared/TooltipsDocs.tsx#L105) | `Button`, `TooltipInformacional` | 2 |
 | `DemoValidacao`<br>Mensagem abaixo (validação) | Overlays › Mensagem abaixo (validação) (`overlays#mensagem-abaixo`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:244](src/app/components/showcase/shared/TooltipsDocs.tsx#L244) | `AnuncioDeErros`, `Button`, `Campo` | 1 |
-| `SecaoEscopo`<br>A seção "Onde podemos atuar" do Projeto Piloto, como no site, com a entrada ao rolar (subir) do site. | Padrões do site › Entrada ao rolar (`site#site-entrada`) | [src/app/components/showcase/SitePatternsShowcase.tsx:461](src/app/components/showcase/SitePatternsShowcase.tsx#L461) | `CardDeFrente`, `CurvaSecao`, `EtiquetaDeSecao`, `GradeDeFrentes`, `SurgirAoRolar` | 1 |
-| `SecaoArtigos`<br>Cabeçalho da seção "Insights & Artigos" da Home, com o desfoque do site; os cards são blocos neutros. | Padrões do site › Entrada ao rolar (`site#site-entrada`) | [src/app/components/showcase/SitePatternsShowcase.tsx:508](src/app/components/showcase/SitePatternsShowcase.tsx#L508) | `CardDeArtigo`, `EtiquetaDeSecao`, `SurgirAoRolar`, `TituloQueSurge` | 1 |
+| `SecaoEscopo`<br>A seção "Onde podemos atuar" do Projeto Piloto, como no site, com a entrada ao rolar (subir) do site. | Padrões do site › Entrada ao rolar (`site#site-entrada`) | [src/app/components/showcase/SitePatternsShowcase.tsx:462](src/app/components/showcase/SitePatternsShowcase.tsx#L462) | `CardDeFrente`, `CurvaSecao`, `EtiquetaDeSecao`, `GradeDeFrentes`, `SurgirAoRolar` | 1 |
+| `SecaoArtigos`<br>Cabeçalho da seção "Insights & Artigos" da Home, com o desfoque do site; os cards são blocos neutros. | Padrões do site › Entrada ao rolar (`site#site-entrada`) | [src/app/components/showcase/SitePatternsShowcase.tsx:510](src/app/components/showcase/SitePatternsShowcase.tsx#L510) | `CardDeArtigo`, `EtiquetaDeSecao`, `SurgirAoRolar`, `TituloQueSurge` | 1 |
+| `CardComLuzDocs` | Padrões do site › Card com luz (`site#site-frentes`) | [src/app/components/showcase/shared/CardComLuzDocs.tsx:50](src/app/components/showcase/shared/CardComLuzDocs.tsx#L50) | `Card`, `CardContent`, `CardDeFrente`, `CardDescription`, `CardHeader`, `CardTitle`, `GradeDeCards`, `GradeDeFrentes` +1 | 2 |
 | `DemoCampos` | Campos › Campo e máscaras (`campos#campos-campo`) | [src/app/components/showcase/CamposShowcase.tsx:42](src/app/components/showcase/CamposShowcase.tsx#L42) | `Button`, `Campo`, `CampoDeCnpj`, `CampoDeEmail`, `CampoDeTelefone`, `CampoEstadoCidade`, `GradeDeCampos`, `ResumoDeErros` +1 | 1 |
 | `DemoCalendario` | Campos › Seletor de data (Calendar) (`campos#campos-calendario`) | [src/app/components/showcase/CamposShowcase.tsx:199](src/app/components/showcase/CamposShowcase.tsx#L199) | `Calendar` | 1 |
 | `Palco`<br>Palco cinza das demonstrações: a cápsula branca flutua sobre o fundo da página, como no site. | Campos › Campo com botão (`campos#campo-com-botao`) | [src/app/components/showcase/shared/SecaoCampoComBotao.tsx:25](src/app/components/showcase/shared/SecaoCampoComBotao.tsx#L25) |  | 1 |
@@ -1731,7 +1749,7 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Motion Design › Transições de layout (`motion#layout`) | [src/app/components/showcase/MotionShowcase.tsx:970](src/app/components/showcase/MotionShowcase.tsx#L970) |  | 6 |
 | Motion Design › Lista animada (`motion#animated-list`) | [src/app/components/showcase/MotionShowcase.tsx:1254](src/app/components/showcase/MotionShowcase.tsx#L1254) |  | 7 |
 | Motion Design › Círculos orbitais (`motion#orbiting-circles`) | [src/app/components/showcase/MotionShowcase.tsx:1601](src/app/components/showcase/MotionShowcase.tsx#L1601) |  | 6 |
-| Catálogo de componentes › Todos os componentes (`catalogo#catalogo-lista`) | [src/app/components/showcase/CatalogoShowcase.tsx:151](src/app/components/showcase/CatalogoShowcase.tsx#L151) | `Input` | 5 |
+| Catálogo de componentes › Todos os componentes (`catalogo#catalogo-lista`) | [src/app/components/showcase/CatalogoShowcase.tsx:153](src/app/components/showcase/CatalogoShowcase.tsx#L153) | `Input` | 5 |
 | Cards › Borda, sombra e raio (`cards#card-layout`) | [src/app/components/showcase/CardShowcase.tsx:610](src/app/components/showcase/CardShowcase.tsx#L610) | `Card`, `GradeDeCards` | 3 |
 | Cards › Estados (`cards#card-states`) | [src/app/components/showcase/CardShowcase.tsx:949](src/app/components/showcase/CardShowcase.tsx#L949) | `Button`, `Card`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle`, `GradeDeCards`, `ItemDaGrade` +1 | 3 |
 | Cards › Cards aninhados (`cards#card-nested`) | [src/app/components/showcase/CardShowcase.tsx:1095](src/app/components/showcase/CardShowcase.tsx#L1095) | `Card`, `CardDescription`, `CardTitle`, `GradeDeCards` | 5 |
@@ -1748,8 +1766,8 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Ícones › Tamanhos e cores (`icons#icon-sizes`) | [src/app/components/showcase/IconsShowcase.tsx:123](src/app/components/showcase/IconsShowcase.tsx#L123) |  | 7 |
 | Overlays › Dropdown (`overlays#dropdown`) | [src/app/components/showcase/OverlaysShowcase.tsx:249](src/app/components/showcase/OverlaysShowcase.tsx#L249) | `DropdownMenu`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuSeparator`, `DropdownMenuTrigger` | 4 |
 | Overlays › Accordion (`overlays#accordion`) | [src/app/components/showcase/OverlaysShowcase.tsx:370](src/app/components/showcase/OverlaysShowcase.tsx#L370) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger` | 8 |
-| Padrões do site › Elementos flutuantes (`site#site-flutuantes`) | [src/app/components/showcase/SitePatternsShowcase.tsx:199](src/app/components/showcase/SitePatternsShowcase.tsx#L199) | `AvisoDoWhatsApp`, `BotaoSubir`, `BotaoWhatsApp`, `Button`, `GradeDeCards`, `ItemDaGrade`, `PilulaDeAcao` | 15 |
-| Padrões do site › Divisores curvos (`site#site-curvas`) | [src/app/components/showcase/SitePatternsShowcase.tsx:688](src/app/components/showcase/SitePatternsShowcase.tsx#L688) | `CurvaSecao`, `EtiquetaDeSecao` | 3 |
+| Padrões do site › Elementos flutuantes (`site#site-flutuantes`) | [src/app/components/showcase/SitePatternsShowcase.tsx:200](src/app/components/showcase/SitePatternsShowcase.tsx#L200) | `AvisoDoWhatsApp`, `BotaoSubir`, `BotaoWhatsApp`, `Button`, `GradeDeCards`, `ItemDaGrade`, `PilulaDeAcao` | 15 |
+| Padrões do site › Divisores curvos (`site#site-curvas`) | [src/app/components/showcase/SitePatternsShowcase.tsx:626](src/app/components/showcase/SitePatternsShowcase.tsx#L626) | `CurvaSecao`, `EtiquetaDeSecao` | 3 |
 | Seções do site › Botão do WhatsApp (`secoes-site#secoes-botao-whatsapp`) | [src/app/components/showcase/shared/SecoesRedesEDestaques.tsx:238](src/app/components/showcase/shared/SecoesRedesEDestaques.tsx#L238) | `AvisoDoWhatsApp`, `BotaoWhatsApp`, `Button` | 10 |
 | Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:157](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L157) | `CurvaSecao`, `HeroComAba`, `MenuDeAncoras`, `ProgressoDeLeitura`, `SecaoFixa`, `SurgirAoRolar` | 5 |
 | Navegação de landing page › Curva entre seções (`navegacao-landing#nav-curva`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:313](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L313) | `CurvaSecao` | 4 |
@@ -2083,6 +2101,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Campo com botão (inscrição por e-mail) e botão suave](propostas/2026-11-29-campo-com-botao.md) | — | aprovada (dona do produto, 29/11/2026: "Opção B" do modelo `notificar/campo-com-botao.png`) |
 | [Tipos de etiqueta](propostas/2026-11-29-tipos-de-etiqueta.md) | — | decidida pela dona do produto (28 e 29/11/2026); prévia para aprovação: `etiquetas/visao-geral-dm.png` da pasta de trabalho |
 | [Aviso do WhatsApp no modelo dos balões do DS](propostas/2026-11-30-aviso-whatsapp.md) | — | aprovada (dona do produto, 30/11/2026) |
+| [Card com luz](propostas/2026-11-30-card-com-luz.md) | — | proposta (decisão da dona do produto em 30/11/2026; publicação com o "sim" dela) |
 | [Card de resultado e resumo de resultado](propostas/2026-11-30-card-de-resultado.md) | — | aprovada (dona do produto, 30/11/2026: "Modelo A" do modelo `resumo/opcoes-resumo.png`) |
 | [Sincronia com a publicação conjunta do FindLook (30/11/2026)](propostas/2026-11-30-sincronia-publicacao-conjunta.md) | — | sem status |
 | [Tooltips: um padrão só (cinco tipos), motivo do botão desabilitado e mensagem abaixo](propostas/2026-11-30-tooltips.md) | — | aprovada (dona do produto, 29 e 30/11/2026: modelo `tooltip-modelo/tooltips-modelo.png` e as decisões do botão cinza e da mensagem abaixo) |
@@ -2113,7 +2132,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 - **Rótulos** (`badges`): `badges` · `chips-filtraveis` Chips de filtro · `rotulos-timeline` · `avatar` Avatar · `avatar-circles` Avatar Circles · `empty-states` Estados vazios · `badges-tokens` Tokens · `etiquetas` Etiquetas: os tipos · `etiqueta-com-marcador` Etiqueta com marcador · `etiqueta-de-secao` Etiqueta de seção · `pilula-de-destaque-tipo` Pílula de destaque · `etiqueta-de-tema` Etiqueta de tema · `etiqueta-de-estado` Etiqueta de estado · `badge-contador` Contadores (Badge)
 - **Ícones** (`icons`): `icon-sizes` Tamanhos e cores · `icon-library` Biblioteca · `icons-tokens` Tokens
 - **Overlays** (`overlays`): `breadcrumb` Breadcrumb · `pagination` Paginação · `dropdown` Dropdown · `dialogs` Diálogos · `accordion` Accordion · `overlays-tokens` Tokens · `menu-da-conta` Menu da conta · `janelas-e-cabecalho` Janela, busca e cabeçalho sem itens · `tooltips` Tooltips · `tooltip-curta` 1. Dica curta · `tooltip-longa` 2. Dica longa · `tooltip-informacional` 3. Tooltip informacional · `tooltip-grafico` 4. Tooltip de gráfico · `tooltip-avatar` 5. Tooltip do avatar · `bloqueio-e-validacao` Botão cinza e mensagem abaixo · `botao-com-motivo` Motivo do botão desabilitado · `mensagem-abaixo` Mensagem abaixo (validação)
-- **Padrões do site** (`site`): `site-rodape` Rodapé · `site-flutuantes` Elementos flutuantes · `site-cookies` Aviso de cookies · `site-entrada` Entrada ao rolar · `site-frentes` Card de frente de atuação · `site-curvas` Divisores curvos
+- **Padrões do site** (`site`): `site-rodape` Rodapé · `site-flutuantes` Elementos flutuantes · `site-cookies` Aviso de cookies · `site-entrada` Entrada ao rolar · `site-frentes` Card com luz · `site-curvas` Divisores curvos
 - **Molduras e estados** (`molduras`): `molduras-cabecalho` Cabeçalho do site · `molduras-rodape` Rodapé do site · `molduras-conta` Moldura de conta · `molduras-estados` Vazio, final e erro · `molduras-erro` Página de erro (404) · `molduras-alerta-tom` Alerta por tom · `molduras-logo` Componente do logo · `molduras-links` Links de texto e pular para o conteúdo
 - **Campos** (`campos`): `campos-campo` Campo e máscaras · `campos-busca` Busca e copiar · `campos-emails` Vários e-mails · `campos-horario` Campo de horário · `campos-chips` Chips de filtro · `campos-escolha` Cartões de escolha · `campos-botoes` Botões de envio e exclusão · `campos-calendario` Seletor de data (Calendar) · `campos-endereco` Endereço com sugestões (CampoDeEndereco) · `campos-tabela` Tabela adaptável · `campo-com-prefixo` Prefixo, sufixo e desabilitado · `escolha-ordenada` Escolha ordenada · `escala-de-notas` Escala de notas · `item-marcavel` Item marcável · `tabela-linha-atual` Tabela com linha atual · `campos-consentimento` Caixa de consentimento · `campo-com-botao` Campo com botão
 - **Peças da área restrita** (`pecas-admin`): `admin-caixa` Caixa de entrada · `admin-conversa` Conversa · `admin-agenda` Agenda do mês · `admin-etapas` Etapas e cadastro · `admin-quadro` Quadro · `quadro-link-esticado` Quadro com link esticado

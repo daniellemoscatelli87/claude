@@ -6,6 +6,14 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-11-30 · Card com luz (opção A) no Projeto Piloto, DS `claude/card-com-luz` (D-071)
+
+- **Status:** feito e testado localmente; branch `claude/card-com-luz` (a partir do `main` `02e28ae`); não publicado. DS: branch `claude/card-com-luz` nos dois DS (Dani Moscatelli `b8fe21f`, FindLook `25e1ea1`, já com o `main` de cada um), não publicada.
+- **Cópia do DS (só desta peça, o EI fica como está):** `apps/site` e `apps/area-restrita`: `styles/theme.css` (o do DS `f883b66` + o bloco `@ds-css-puro:card-com-luz`), `components/ui/card-frente.tsx`, `luz-do-cursor.tsx` e `ligar-luz-do-cursor.ts`; `design-system/CATALOGO.md`. `design-system/versao.txt` continua `f883b66` até o DS publicar.
+- **Página original:** `projeto-piloto/index.html` (6 cards `.ds-card-frente .ds-com-luz` na `.ds-grade-frentes`, iguais ao `htmlDoCardDeFrente`); `src/projeto-piloto.css` (saem as regras `.card-frente`, `.frente-*`, `.tag-frente`, o carrossel do celular e a Shine Border dos cards; fica só a entrada em cascata, com as animações do DS); `src/projeto-piloto.ts` (`ligarLuzDoCursor` no lugar do script próprio); `vite.config.ts` (bloco novo em `virtual:pecas-ds.css`).
+- **Prévia em React:** `ProjetoPiloto.tsx` sem `tom="escuro"` (a seção já é `.dark`); teste `pecas-ds-paginas-originais.test.ts` (os 6 cards iguais ao `htmlDoCardDeFrente`, a grade do DS, sem o CSS antigo, com a luz do DS).
+- **Testes executados:** `npm run build` da raiz sem erro; `apps/site` typecheck, `npm test` 69/69, conformidade em zero; navegador (dist local): Projeto Piloto (prévia em React) 34/0; teste próprio na página original: contraste com o mouse em 3 pontos de cada card (pior ponto: título 10,1:1, subtítulo 5,4:1, texto 5,3:1), hover (contorno rgba(232,128,128,.35), luz `--primary` a 22%, sobe 6 px), toque (sem luz, sem subir), menos movimento (luz parada, sem subir, sem animação), axe 0 a 390 e 1280, sem rolagem lateral, sem erros no console.
+
 ## 2026-11-30 · Aviso "Tem um projeto?" só depois da resposta sobre cookies (D-070)
 
 - **Status:** feito e testado localmente; publicação autorizada pela dona do produto.

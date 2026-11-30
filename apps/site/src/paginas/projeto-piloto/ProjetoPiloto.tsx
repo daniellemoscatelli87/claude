@@ -125,7 +125,7 @@ export function ProjetoPiloto() {
             <div>
               <SurgirAoRolar as={GradeDeFrentes} escalonar>
                 {FRENTES.map((f) => (
-                  <CardDeFrente key={f.numero} tom="escuro" numero={f.numero} icone={f.icone} titulo={f.titulo} subtitulo={f.subtitulo} descricao={f.descricao} temas={f.temas} />
+                  <CardDeFrente key={f.numero} numero={f.numero} icone={f.icone} titulo={f.titulo} subtitulo={f.subtitulo} descricao={f.descricao} temas={f.temas} />
                 ))}
               </SurgirAoRolar>
             </div>
