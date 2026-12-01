@@ -1,12 +1,12 @@
 // Página inicial (index.html), em React com o DS (D-053, lote S3). Mesmos textos, endereço, cabeça, formulário
 // "Notificar lançamento" e eventos de medição. Peças do DS em cada seção: ver docs/engineering/SITE_REACT.md, seção 6c.
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Bell, CircleCheck, Handshake, Users } from "lucide-react";
 import { CampoComBotao, type EstadoDoCampoComBotao } from "@/components/ui/campo-com-botao";
 import { CardDeArtigo } from "@/components/ui/card-de-artigo";
 import { CardDeDepoimento } from "@/components/ui/card-de-depoimento";
 import { CardDeRedeSocial } from "@/components/ui/card-de-rede-social";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
+import { CarrosselDeDepoimentos } from "@/components/ui/carrossel-de-depoimentos";
 import { FaixaDeLogos } from "@/components/ui/faixa-de-logos";
 import { GradeDeCards } from "@/components/ui/grade-de-cards";
 import { Heading } from "@/components/ui/heading";
@@ -16,7 +16,6 @@ import { GrupoDePilulasDeDestaque, PilulaDeDestaque } from "@/components/ui/pilu
 import { LuzesDifusas } from "@/components/ui/luzes-difusas";
 import { EtiquetaComMarcador, EtiquetaDeSecao } from "@/components/ui/etiqueta";
 import { SurgirAoRolar } from "@/components/ui/surgir-ao-rolar";
-import { Dica } from "@/components/ui/tooltip";
 import { CabecalhoDeSecao } from "@/compartilhado/site/CabecalhoDeSecao";
 import { CascaDoSite } from "@/compartilhado/site/CascaDoSite";
 import { registrarEvento } from "@/compartilhado/site/navegacao";
@@ -69,43 +68,16 @@ function AvisoDeLancamento() {
   );
 }
 
+// Carrossel de depoimentos do DS: o respiro do hover (em cima, embaixo e dos lados) e as setas são do componente.
 function Depoimentos() {
-  const [api, setApi] = useState<CarouselApi>();
-  const [atual, setAtual] = useState(1);
-  useEffect(() => {
-    if (!api) return;
-    const mudar = () => setAtual(api.selectedScrollSnap() + 1);
-    mudar();
-    api.on("select", mudar);
-    api.on("reInit", mudar);
-    return () => {
-      api.off("select", mudar);
-      api.off("reInit", mudar);
-    };
-  }, [api]);
-  const total = api ? api.scrollSnapList().length : DEPOIMENTOS.length;
-
   return (
-    <Carousel setApi={setApi} opts={{ align: "start" }} aria-label="Depoimentos" className="flex flex-col">
-      {/* 16 px em cima e 80 px embaixo: a subida de 6 px e a sombra do hover não são cortadas pelo carrossel */}
-      <CarouselContent className="items-stretch pt-4 pb-20">
-        {DEPOIMENTOS.map((d) => (
-          <CarouselItem key={d.nome} className="sm:basis-1/2 lg:basis-1/3">
-            <CardDeDepoimento nome={d.nome} cargo={d.cargo} foto={d.foto}>
-              {comNegrito(d.texto)}
-            </CardDeDepoimento>
-          </CarouselItem>
-        ))}
-      </CarouselContent>
-      <div className="flex items-center justify-center gap-4">
-        {/* Dica do DS (padrão de tooltips de 30/11/2026); o CarouselPrevious não repassa a ref, por isso o gatilho é a caixa. */}
-        <Dica texto="Depoimentos anteriores"><span className="inline-flex"><CarouselPrevious aria-label="Depoimentos anteriores" className="static size-11 translate-y-0" /></span></Dica>
-        <p className="min-w-16 text-center text-body-sm tabular-nums text-muted-foreground" aria-live="polite">
-          {atual} de {total}
-        </p>
-        <Dica texto="Próximos depoimentos"><span className="inline-flex"><CarouselNext aria-label="Próximos depoimentos" className="static size-11 translate-y-0" /></span></Dica>
-      </div>
-    </Carousel>
+    <CarrosselDeDepoimentos rotulo="Depoimentos">
+      {DEPOIMENTOS.map((d) => (
+        <CardDeDepoimento key={d.nome} nome={d.nome} cargo={d.cargo} foto={d.foto}>
+          {comNegrito(d.texto)}
+        </CardDeDepoimento>
+      ))}
+    </CarrosselDeDepoimentos>
   );
 }
 

@@ -22,8 +22,8 @@ import { LuzDoCursor, useLuzDoCursor } from "./luz-do-cursor";
  * - Aspas em cinza (ícone decorativo). Hover: a animação do card com luz (LuzDoCursor, a mesma do CardDeFrente do
  *   "Escopo de atuação"): a luz suave na cor da marca segue o cursor e o card sobe 6 px com a sombra --shadow-xl, sem
  *   contorno aceso (a borda não muda). Só com mouse; no toque, nada; foco pelo teclado num link dentro do card acende
- *   a luz parada; com "menos movimento", o card não sobe e a luz fica parada. Num carrossel, deixe 16 px em cima e
- *   80 px embaixo da trilha, antes dos controles, para a subida e a sombra não serem cortadas.
+ *   a luz parada; com "menos movimento", o card não sobe e a luz fica parada. Com setas, use o
+ *   CarrosselDeDepoimentos, que já deixa o respiro da subida e da sombra.
  * - Cargo em até duas linhas, com reticências no fim da segunda; sem dica com o cargo inteiro. O texto completo fica
  *   no HTML, então leitores de tela leem o cargo inteiro. A pessoa reserva a altura de um nome e de um cargo em duas
  *   linhas cada, para os divisores ficarem alinhados.
