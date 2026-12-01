@@ -5,7 +5,7 @@
 // EstadoFinal, Button.
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, CircleX, Lock } from "lucide-react";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { BotaoDeEnvio, type EstadoDoEnvio } from "@/components/ui/botao-de-envio";
 import { Button } from "@/components/ui/button";
 import { Campo, CampoDeTelefone, GradeDeCampos, MensagemDeErro } from "@/components/ui/campo";
@@ -20,7 +20,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { SidePanel, SidePanelActions, SidePanelBody, SidePanelContent, SidePanelFooter, SidePanelHeader } from "@/components/ui/side-panel";
 import { Textarea } from "@/components/ui/textarea";
 import {
-  ASSUNTOS, CHAVE_RASCUNHO, CONTATO_VAZIO, DIAS, MENSAGEM_DE_ERRO, MENSAGEM_DE_FALHA, PERIODOS, TIPOS_DE_NEGOCIO,
+  ASSUNTOS, CHAVE_RASCUNHO, CONTATO_VAZIO, DIAS, MENSAGEM_DE_ERRO, MENSAGEM_DE_FALHA, type MensagemDoAlerta, PERIODOS, TIPOS_DE_NEGOCIO,
   errosDoContato, lerRascunho, linhaDoContato, type DadosDoContato,
 } from "./contato";
 import { registrarEvento } from "./navegacao";
@@ -44,7 +44,7 @@ export function GavetaDeContato({ aberta, aoMudar }: { aberta: boolean; aoMudar:
   const [dados, setDados] = useState<DadosDoContato>(CONTATO_VAZIO);
   const [erros, setErros] = useState<(keyof DadosDoContato)[]>([]);
   const [tentou, setTentou] = useState(false);
-  const [falha, setFalha] = useState("");
+  const [falha, setFalha] = useState<MensagemDoAlerta | null>(null);
   const [envio, setEnvio] = useState<EstadoDoEnvio>("parado");
   const [enviado, setEnviado] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -85,7 +85,7 @@ export function GavetaDeContato({ aberta, aoMudar }: { aberta: boolean; aoMudar:
       requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"], [data-invalido] input, [data-invalido] button')?.focus());
       return;
     }
-    setFalha("");
+    setFalha(null);
     setEnvio("enviando");
     try {
       await inserir("contatos", linhaDoContato(dados));
@@ -239,7 +239,8 @@ export function GavetaDeContato({ aberta, aoMudar }: { aberta: boolean; aoMudar:
                 {falha && (
                   <Alert variant="error">
                     <CircleX aria-hidden />
-                    <AlertDescription>{falha}</AlertDescription>
+                    <AlertTitle>{falha.titulo}</AlertTitle>
+                    <AlertDescription>{falha.descricao}</AlertDescription>
                   </Alert>
                 )}
               </form>

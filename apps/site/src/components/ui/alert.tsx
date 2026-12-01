@@ -20,9 +20,15 @@ import { cn } from "./utils";
  * neutro continua com --foreground no título e --muted-foreground na descrição. Peso (decisão da dona do produto,
  * 01/12/2026): o título em negrito (o peso dos títulos do DS), para se separar bem da descrição, que fica em peso
  * regular; um <strong> dentro da descrição também em negrito. Igual em todos os alertas e no AlertaComAcao.
- * Alerta só com descrição (sem AlertTitle): a frase é a informação principal, então fica na cor da mensagem
- * principal, ocupa as duas linhas da grade e fica centralizada na altura do ícone, com quebra de linha
- * equilibrada (text-pretty). É automático: basta não usar o AlertTitle.
+ * Mensagem (o padrão de todo alerta): um TÍTULO curto, em negrito, que diz o que aconteceu (AlertTitle), e uma
+ * DESCRIÇÃO em peso regular, que diz o que a pessoa pode fazer (AlertDescription). Exemplo: "Sem conexão com o
+ * servidor" + "Confira sua internet e tente novamente." Uma frase só, em negrito ou em peso regular, não é o padrão.
+ * Exceções (a API continua aceitando as duas):
+ *  - só o título: quando não há nada a fazer e uma descrição inventaria conteúdo ("Alterações salvas"). O título
+ *    ocupa as duas linhas da grade e fica centralizado na altura do ícone;
+ *  - só a descrição: para uma nota de apoio que não conta um acontecimento (por exemplo, o destaque da lateral do
+ *    cadastro). A frase fica em peso regular, na cor da mensagem principal, centralizada na altura do ícone, com
+ *    quebra de linha equilibrada (text-pretty).
  * Texto de apoio do alerta neutro: --muted-foreground.
  */
 const alertVariants = cva(
@@ -58,7 +64,7 @@ const alertVariants = cva(
  * o mesmo sinal (semiótica). "neutro" Info cinza · "info" Info · "sucesso" CircleCheck · "aviso" CircleAlert ("!" no círculo) ·
  * "erro" CircleX ("X" no círculo; mapa único dos dois DS). Se você passar um svg filho, ele vale no lugar do ícone padrão; `icone`
  * troca o ícone (ou `icone={false}` tira), como no DS FindLook. Com `tom`, `variant` é ignorado.
- *   <Alert tom="erro"><AlertDescription>E-mail ou senha incorretos.</AlertDescription></Alert>
+ *   <Alert tom="erro"><AlertTitle>Sem conexão com o servidor</AlertTitle><AlertDescription>Confira sua internet e tente novamente.</AlertDescription></Alert>
  */
 type TomDoAlerta = "neutro" | "info" | "sucesso" | "aviso" | "erro";
 const DO_TOM: Record<TomDoAlerta, { variant: NonNullable<VariantProps<typeof alertVariants>["variant"]>; Icone: React.ElementType }> = {
@@ -102,6 +108,8 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="alert-title"
       className={cn(
         "col-start-2 pt-1 text-body font-bold leading-[1.35] text-[color:var(--alerta-texto-principal,var(--foreground))]",
+        // Só o título (exceção: nada a fazer): ocupa as duas linhas da grade e fica centralizado na altura do ícone.
+        "[[data-slot=alert]:not(:has(>[data-slot=alert-description]))>&]:row-span-2 [[data-slot=alert]:not(:has(>[data-slot=alert-description]))>&]:self-center [[data-slot=alert]:not(:has(>[data-slot=alert-description]))>&]:pt-0 [[data-slot=alert]:not(:has(>[data-slot=alert-description]))>&]:text-pretty",
         className,
       )}
       {...props}
@@ -118,7 +126,7 @@ function AlertDescription({
       data-slot="alert-description"
       className={cn(
         "col-start-2 mt-1 grid justify-items-start gap-1 text-body-sm leading-[1.6] text-[color:var(--alerta-texto-apoio,var(--muted-foreground))] [&_p]:leading-[1.6] [&_strong]:font-bold [&_strong]:text-current",
-        // Sem AlertTitle: a descrição é a mensagem principal (cor do texto principal, centralizada na altura do ícone).
+        // Sem AlertTitle (exceção: nota de apoio): a descrição é a mensagem principal (cor do texto principal, centralizada na altura do ícone).
         "[[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:row-span-2 [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:mt-0 [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:self-center [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:text-[color:var(--alerta-texto-principal,var(--foreground))] [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:text-pretty",
         className,
       )}

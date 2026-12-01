@@ -196,12 +196,12 @@ async function lancamento(page, L, registro) {
   await confirmar.waitFor();
   ok((await confirmar.innerText()).includes("será enviado para 2 pessoas. Essa ação não pode ser desfeita."), `${L} Lançamento: confirmação antes de enviar, com o número de pessoas`);
   await confirmar.getByRole("button", { name: "Enviar em massa" }).click();
-  await page.getByText("Lançamento enviado para 2 pessoas.").waitFor({ timeout: 4000 });
+  await page.getByText("Lançamento enviado para 2 pessoas").waitFor({ timeout: 4000 });
   ok(registro.funcoes.some((f) => f.nome === "lancamento" && f.acao === "enviar" && f.titulo === "O novo site está no ar"), `${L} Lançamento: envio pela função lancamento com os campos do painel`);
   ok(registro.log.some((l) => l.acao === "Disparou o e-mail de lançamento"), `${L} Lançamento: envio registrado no log da plataforma`);
-  await page.getByText("Todas as pessoas já foram notificadas.").waitFor({ timeout: 4000 }).catch(() => {});
+  await page.getByText("Todas as pessoas já foram notificadas").waitFor({ timeout: 4000 }).catch(() => {});
   await painel.waitFor({ state: "hidden", timeout: 2000 }).catch(() => {});
-  ok(!(await painel.isVisible()) && (await page.getByRole("tab", { name: /Novas/ }).innerText()).replace(/\s+/g, " ").trim() === "Novas 0" && await page.getByText("Todas as pessoas já foram notificadas.").isVisible(), `${L} Lançamento: depois do envio, o painel fecha e a lista se atualiza`);
+  ok(!(await painel.isVisible()) && (await page.getByRole("tab", { name: /Novas/ }).innerText()).replace(/\s+/g, " ").trim() === "Novas 0" && await page.getByText("Todas as pessoas já foram notificadas").isVisible(), `${L} Lançamento: depois do envio, o painel fecha e a lista se atualiza`);
 }
 
 async function configuracoes(page, L, registro) {
@@ -217,10 +217,10 @@ async function configuracoes(page, L, registro) {
   await axe(page, `${L} Configurações`);
   // Nome
   await page.getByRole("button", { name: "Salvar nome" }).click();
-  ok(await page.getByText("Nenhuma alteração para salvar.").isVisible(), `${L} Configurações: nome igual avisa que não há o que salvar`);
+  ok(await page.getByText("Nenhuma alteração para salvar").isVisible(), `${L} Configurações: nome igual avisa que não há o que salvar`);
   await page.getByLabel("Nome", { exact: true }).fill("Dani M. Teste");
   await page.getByRole("button", { name: "Salvar nome" }).click();
-  await page.getByText("Nome atualizado.").waitFor();
+  await page.getByText("Nome atualizado").waitFor();
   ok(registro.usuario.some((u) => u.data && u.data.nome === "Dani M. Teste"), `${L} Configurações: nome salvo na conta`);
   ok(await page.getByRole("button", { name: "Perfil de Dani M. Teste" }).isVisible(), `${L} Configurações: o cabeçalho mostra o nome novo na hora`);
   ok(registro.log.some((l) => l.acao === "Alterou o nome do perfil"), `${L} Configurações: troca do nome registrada no log`);
@@ -241,10 +241,10 @@ async function configuracoes(page, L, registro) {
   await page.getByLabel("Nova senha", { exact: true }).fill("12345678");
   await page.getByLabel("Repita a nova senha", { exact: true }).fill("12345679");
   await page.getByRole("button", { name: "Alterar senha" }).click();
-  ok(await page.getByText("As senhas novas não são iguais.").isVisible(), `${L} Configurações: senhas diferentes avisam`);
+  ok(await page.getByText("As senhas novas não são iguais").isVisible(), `${L} Configurações: senhas diferentes avisam`);
   await page.getByLabel("Repita a nova senha", { exact: true }).fill("12345678");
   await page.getByRole("button", { name: "Alterar senha" }).click();
-  await page.getByText("Senha alterada.").waitFor();
+  await page.getByText("Senha alterada").waitFor();
   ok(registro.usuario.some((u) => u.password === "12345678"), `${L} Configurações: senha alterada`);
   // Gestão de dados
   const areas = await page.locator("[data-area]").allInnerTexts();
@@ -262,7 +262,7 @@ async function configuracoes(page, L, registro) {
   ok(!(await conf.getByText("Digite APAGAR para confirmar.").count()), `${L} Configurações: a mensagem some quando a palavra é digitada`);
   await page.screenshot({ path: `${S}/a3-configuracoes-apagar-${L}.png`, animations: "disabled" });
   await apagar.click();
-  await page.getByText("Dados de Lançamento apagados (3 registros).").waitFor({ timeout: 4000 });
+  await page.getByText("Dados de Lançamento apagados (3 registros)").waitFor({ timeout: 4000 });
   ok(registro.funcoes.some((f) => f.nome === "admin-dados" && f.acao === "apagar" && f.area === "lancamento"), `${L} Configurações: exclusão pela função admin-dados`);
   await espera(500);
   ok(await page.getByRole("button", { name: "Apagar todos os dados de Lançamento" }).isDisabled(), `${L} Configurações: área vazia fica sem o botão ativo`);
@@ -333,7 +333,7 @@ async function comunicados(page, L, registro) {
   const confirmar = page.getByRole("alertdialog", { name: "Enviar o comunicado?" });
   await confirmar.waitFor();
   await confirmar.getByRole("button", { name: "Enviar", exact: true }).click();
-  await page.getByText("Comunicado enviado para 1 parceiro.").waitFor({ timeout: 4000 });
+  await page.getByText("Comunicado enviado para 1 parceiro").waitFor({ timeout: 4000 });
   const envio = registro.funcoes.find((f) => f.nome === "comunicado-parceiros" && f.acao === "enviar");
   ok(!!envio && JSON.stringify(envio.ids) === '["p1"]' && envio.filtros && envio.filtros.area === "", `${L} Comunicados: envio só para quem foi escolhido, com os filtros`);
   ok(registro.log.some((l) => l.acao === "Enviou comunicado aos parceiros"), `${L} Comunicados: envio registrado no log`);
@@ -398,7 +398,7 @@ async function contato(page, L, registro) {
   await espera(200);
   ok((await page.locator("[data-leitura]").innerText()).includes("foto.png"), `${L} Contato: anexo escolhido aparece na lista`);
   await page.getByRole("button", { name: "Enviar resposta" }).click();
-  await page.getByText("Resposta enviada para bruno@exemplo.com.").waitFor({ timeout: 4000 });
+  await page.getByText("Resposta enviada para bruno@exemplo.com").waitFor({ timeout: 4000 });
   ok(registro.funcoes.some((f) => f.nome === "responder-contato" && f.mensagem === "Combinado, até quinta!" && f.anexos.length === 1) && registro.armazenamento.some((a) => /^POST anexos\/respostas\/c2\//.test(a)), `${L} Contato: resposta com o anexo enviado para a pasta da conversa`);
   ok(registro.log.some((l) => l.acao === "Respondeu a mensagem de Bruno Lima" && l.detalhe === "1 arquivo anexado"), `${L} Contato: resposta registrada no log`);
   await espera(400);

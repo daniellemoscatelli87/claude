@@ -4,7 +4,7 @@
 // Alert, BotaoDeEnvio, EstadoFinal, Button.
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, CircleX } from "lucide-react";
-import { Alert, AlertTitle } from "@/components/ui/alert";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { BotaoDeEnvio, type EstadoDoEnvio } from "@/components/ui/botao-de-envio";
 import { Button } from "@/components/ui/button";
 import { Campo, CampoDeTelefone, MensagemDeErro } from "@/components/ui/campo";
@@ -17,7 +17,7 @@ import { SidePanel, SidePanelActions, SidePanelBody, SidePanelContent, SidePanel
 import { Textarea } from "@/components/ui/textarea";
 import { registrarEvento } from "@/compartilhado/site/navegacao";
 import { inserir } from "@/compartilhado/site/supabase";
-import { CADASTRO_VAZIO, FALHA_DE_ENVIO, TABELA, TEMPO_LIMITE_MS, linhaDoCadastro, mensagemGeral, validarCadastro, type DadosDoCadastro, type ErrosDoCadastro } from "./cadastro";
+import { CADASTRO_VAZIO, FALHA_DE_ENVIO, TITULO_DA_CORRECAO, type MensagemDoAlerta, TABELA, TEMPO_LIMITE_MS, linhaDoCadastro, mensagemGeral, validarCadastro, type DadosDoCadastro, type ErrosDoCadastro } from "./cadastro";
 import { FRENTES_DO_CADASTRO, SEGMENTOS } from "./conteudo";
 
 const novoId = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
@@ -25,7 +25,7 @@ const novoId = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now(
 export function GavetaDeCadastro({ aberta, aoMudar }: { aberta: boolean; aoMudar: (aberta: boolean) => void }) {
   const [dados, setDados] = useState<DadosDoCadastro>(CADASTRO_VAZIO);
   const [erros, setErros] = useState<ErrosDoCadastro>({});
-  const [geral, setGeral] = useState("");
+  const [geral, setGeral] = useState<MensagemDoAlerta | null>(null);
   const [envio, setEnvio] = useState<EstadoDoEnvio>("parado");
   const [feito, setFeito] = useState(false);
   // O mesmo identificador é reaproveitado se a pessoa reenviar depois de uma falha: o cadastro nunca é gravado duas vezes.
@@ -48,11 +48,11 @@ export function GavetaDeCadastro({ aberta, aoMudar }: { aberta: boolean; aoMudar
     setErros(lista);
     const chaves = Object.keys(lista);
     if (chaves.length) {
-      setGeral(mensagemGeral(chaves.length));
+      setGeral({ titulo: TITULO_DA_CORRECAO, descricao: mensagemGeral(chaves.length) });
       requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
       return;
     }
-    setGeral("");
+    setGeral(null);
     if (!envioId.current) envioId.current = novoId();
     setEnvio("enviando");
     try {
@@ -136,7 +136,8 @@ export function GavetaDeCadastro({ aberta, aoMudar }: { aberta: boolean; aoMudar
               {geral && (
                 <Alert variant="error">
                   <CircleX aria-hidden />
-                  <AlertTitle>{geral}</AlertTitle>
+                  <AlertTitle>{geral.titulo}</AlertTitle>
+                  <AlertDescription>{geral.descricao}</AlertDescription>
                 </Alert>
               )}
               <p className="text-body-sm text-muted-foreground">Seus dados serão usados apenas para avaliar a participação e entrar em contato.</p>

@@ -8,6 +8,7 @@
    aqui, então atualizar a página ou tocar de novo no botão não duplica a participação. */
 import 'virtual:cores-ds.css'; // cores do DS Dani Moscatelli (D-064)
 import 'virtual:pecas-ds.css'; // peças do DS em CSS puro (a etiqueta com marcador do topo, 29/11/2026)
+import './compartilhado/alerta.css'; // o Alert do DS (tom de erro): título + descrição
 import './pesquisa-moda.css';
 import Q from '../supabase/functions/pesquisa/questionario.json';
 
@@ -806,7 +807,10 @@ async function enviar(final: boolean) {
     // não comprou este ano (pergunta 2) tem tela própria; fora de Curitiba e Região Metropolitana, a de encerramento
     concluir(enc === 'q2' ? 'semcompras' : enc ? 'encerrada' : 'obrigada', E.nov === 'sim');
   } catch (e) {
-    erroGeral.textContent = (e instanceof Error && e.message && !/fetch|network/i.test(e.message) ? e.message : 'Não foi possível enviar. Confira sua conexão.') + ' Suas respostas continuam aqui; toque no botão para tentar de novo.';
+    // Alerta do DS: título (o que aconteceu) e descrição (o que fazer).
+    const doServidor = e instanceof Error && e.message && !/fetch|network/i.test(e.message) ? e.message : '';
+    $('pq-erro-geral-titulo').textContent = (doServidor || 'Não foi possível enviar').replace(/\.$/, '');
+    $('pq-erro-geral-descricao').textContent = (doServidor ? '' : 'Confira sua conexão. ') + 'Suas respostas continuam aqui; toque no botão para tentar de novo.';
     erroGeral.hidden = false;
   } finally {
     enviando = false; b.disabled = false; b.classList.remove('pq-carregando'); $<HTMLButtonElement>('pq-voltar').disabled = false; atualizarBotao();

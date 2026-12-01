@@ -7,7 +7,8 @@
 import { useEffect, useState } from "react";
 import { CheckCircle2, CircleX, ImageUp, Info, Trash2 } from "lucide-react";
 import { Linkedin } from "@/components/ui/icones-preservados";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { partesDaMensagem } from "@/compartilhado/mensagem-do-alerta";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { BotaoDeEnvio, type EstadoDoEnvio } from "@/components/ui/botao-de-envio";
 import { Button } from "@/components/ui/button";
@@ -115,7 +116,7 @@ export function GaleriaAutorizar() {
           </div>
         </EstadoFinal>
       ) : erroGeral ? (
-        <Alert variant="error" className="mt-8"><CircleX aria-hidden /><AlertDescription>{erroGeral}</AlertDescription></Alert>
+        <Alert variant="error" className="mt-8"><CircleX aria-hidden /><AlertTitle>{partesDaMensagem(erroGeral).titulo}</AlertTitle>{partesDaMensagem(erroGeral).descricao && <AlertDescription>{partesDaMensagem(erroGeral).descricao}</AlertDescription>}</Alert>
       ) : !d ? (
         <div role="status" aria-busy="true" className="mt-8 flex flex-col gap-4">
           <span className="sr-only">Carregando…</span>
@@ -127,8 +128,9 @@ export function GaleriaAutorizar() {
           {d.status && (
             <Alert variant={autorizado ? "success" : "info"}>
               {autorizado ? <CheckCircle2 aria-hidden /> : <Info aria-hidden />}
-              <AlertDescription role="status">
-                {autorizado ? "A exibição do seu perfil está autorizada. Para retirar a autorização, escreva para contato@danimoscatelli.com.br." : "Você não autorizou a exibição. Seu perfil não aparece na galeria. Se mudar de ideia, marque a autorização abaixo e envie o perfil."}
+              <AlertTitle>{autorizado ? "A exibição do seu perfil está autorizada" : "Você não autorizou a exibição"}</AlertTitle>
+              <AlertDescription>
+                {autorizado ? "Para retirar a autorização, escreva para contato@danimoscatelli.com.br." : "Seu perfil não aparece na galeria. Se mudar de ideia, marque a autorização abaixo e envie o perfil."}
               </AlertDescription>
             </Alert>
           )}

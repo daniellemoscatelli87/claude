@@ -10,7 +10,10 @@ export const CADASTRO_VAZIO: DadosDoCadastro = { nome: "", email: "", telefone: 
 export const TABELA = "parceiro_piloto";
 export const TEMPO_LIMITE_MS = 15000;
 export const LIMITE_DO_DESAFIO = 2000;
-export const FALHA_DE_ENVIO = "Não foi possível enviar o cadastro agora. Verifique sua conexão e tente novamente. Seus dados continuam preenchidos.";
+// Mensagens do alerta: título (o que aconteceu) e descrição (o que fazer), o padrão de mensagem do Alert do DS.
+export type MensagemDoAlerta = { titulo: string; descricao: string };
+export const FALHA_DE_ENVIO: MensagemDoAlerta = { titulo: "Não foi possível enviar o cadastro agora", descricao: "Verifique sua conexão e tente novamente. Seus dados continuam preenchidos." };
+export const TITULO_DA_CORRECAO = "Não foi possível enviar o cadastro";
 
 export type ErrosDoCadastro = Partial<Record<keyof DadosDoCadastro, string>>;
 

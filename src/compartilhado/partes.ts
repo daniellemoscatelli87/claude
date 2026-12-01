@@ -156,7 +156,7 @@ export const GAVETA_HTML = `<!-- Gaveta de contato (componente compartilhado: sr
         ${campoHtml('contato-periodo', 'Período (preferência)', selecaoHtml('contato-periodo', 'periodo', 'Escolha o período', ['Manhã', 'Tarde', 'Flexível']))}
       </div></div>
 
-      <div id="contact-error" class="contato-alerta" data-slot="alert" role="alert" hidden>${svg(ICONE_ALERTA, 'contato-alerta__icone')}<div id="contact-error-texto" class="contato-alerta__titulo"></div></div>
+      <div id="contact-error" class="ds-alerta" data-slot="alert" role="alert" hidden>${svg(ICONE_ALERTA, 'ds-alerta__icone')}<p id="contact-error-titulo" class="ds-alerta__titulo"></p><p id="contact-error-descricao" class="ds-alerta__descricao"></p></div>
     </form>
 
     <div id="contact-success" class="contato-sucesso" data-slot="estado-final" role="status" hidden>

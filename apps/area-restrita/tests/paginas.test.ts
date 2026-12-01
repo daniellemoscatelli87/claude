@@ -31,7 +31,7 @@ describe("Lançamento", () => {
 describe("Configurações", () => {
   it("erros do login traduzidos", () => {
     expect(erroAuth("Email rate limit exceeded")).toMatch(/Muitas tentativas/);
-    expect(erroAuth("New password should be different from the old password.")).toBe("A nova senha precisa ser diferente da atual.");
+    expect(erroAuth("New password should be different from the old password.")).toBe("A nova senha é igual à atual. Escolha uma senha diferente.");
     expect(erroAuth("A user with this email address has already been registered")).toBe("Esse e-mail já está em uso.");
     expect(erroAuth("x")).toBe("Não foi possível concluir: x");
   });

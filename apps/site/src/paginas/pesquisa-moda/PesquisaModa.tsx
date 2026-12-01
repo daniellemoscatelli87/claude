@@ -5,7 +5,8 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, CircleX, Clock, Gift, Home, Lock, Share2, ShieldCheck, Sparkles, Star, UserCheck, Users } from "lucide-react";
 import { abrirAvisoCookies } from "@/components/ui/aviso-cookies";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { partesDaMensagem } from "@/compartilhado/mensagem-do-alerta";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -111,8 +112,8 @@ export function PesquisaModa() {
   const [comContato, setComContato] = useState(false);
   const [animarFim, setAnimarFim] = useState(false);
   const [erros, setErros] = useState<ErrosDaEtapa | null>(null);
-  const [falta, setFalta] = useState<{ msg: string; alvo: string } | null>(null);
-  const [erroGeral, setErroGeral] = useState("");
+  const [falta, setFalta] = useState<{ titulo: string; msg?: string; alvo: string } | null>(null);
+  const [erroGeral, setErroGeral] = useState<{ titulo: string; descricao: string } | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [voltando, setVoltando] = useState(false);
   const [politica, setPolitica] = useState(false);
@@ -144,7 +145,7 @@ export function PesquisaModa() {
     if (i < TOTAL && PERGUNTAS[i].id === "q1") e = { ...e, r: { ...e.r, perfil: perfilDaPergunta1(e) } };
     salvar(e); setE(e); Eref.current = e;
     progressoNoServidor(e);
-    setErroGeral(""); limparErros(); setVoltando(volta); setTela("form");
+    setErroGeral(null); limparErros(); setVoltando(volta); setTela("form");
     focar.current = true;
   };
 
@@ -198,7 +199,9 @@ export function PesquisaModa() {
   const mostrarErros = (x: ErrosDaEtapa) => {
     setErros(x);
     const alvo = x.primeiro ? (["nome", "whats", "email", "ciente"].includes(x.primeiro) ? `pq-${x.primeiro}` : x.primeiro === "outro" ? `pq-${PERGUNTAS[E.etapa]?.id}-outro` : `pq-perfil-${x.primeiro}`) : x.faltando.length ? `[data-linha="${x.faltando[0]}"]` : `pq-erro-etapa`;
-    setFalta({ msg: x.avisoProprio && x.geral ? x.geral : FALTA_MSG, alvo });
+    // Alerta do DS: título (o que aconteceu) e descrição (o que fazer); o aviso próprio vem numa frase só e é separado.
+    const { titulo, descricao } = x.avisoProprio && x.geral ? partesDaMensagem(x.geral) : { titulo: "Falta completar esta etapa", descricao: FALTA_MSG };
+    setFalta({ titulo, msg: descricao, alvo });
     requestAnimationFrame(() => {
       const el = alvo.startsWith("[") ? document.querySelector<HTMLElement>(alvo) : document.getElementById(alvo);
       el?.scrollIntoView({ block: "center" });
@@ -218,7 +221,7 @@ export function PesquisaModa() {
 
   const enviar = async (final: boolean) => {
     if (enviandoRef.current) return;
-    enviandoRef.current = true; setEnviando(true); setErroGeral("");
+    enviandoRef.current = true; setEnviando(true); setErroGeral(null);
     const e = Eref.current;
     try {
       const res = await post(corpoEnviar(e, site(), final));
@@ -228,7 +231,8 @@ export function PesquisaModa() {
       if (!res.ok || !out.ok) throw new Error(out.error || "Não foi possível enviar agora.");
       concluir(finalDoEnvio(e), e.nov === "sim");
     } catch (x) {
-      setErroGeral((x instanceof Error && x.message && !/fetch|network/i.test(x.message) ? x.message : "Não foi possível enviar. Confira sua conexão.") + " Suas respostas continuam aqui; toque no botão para tentar de novo.");
+      const doServidor = x instanceof Error && x.message && !/fetch|network/i.test(x.message) ? x.message : "";
+      setErroGeral({ titulo: (doServidor || "Não foi possível enviar").replace(/\.$/, ""), descricao: (doServidor ? "" : "Confira sua conexão. ") + "Suas respostas continuam aqui; toque no botão para tentar de novo." });
     } finally { enviandoRef.current = false; setEnviando(false); }
   };
 
@@ -483,7 +487,8 @@ export function PesquisaModa() {
             {erroGeral && (
               <Alert variant="error" className="mt-6">
                 <CircleX aria-hidden />
-                <AlertDescription>{erroGeral}</AlertDescription>
+                <AlertTitle>{erroGeral.titulo}</AlertTitle>
+                <AlertDescription>{erroGeral.descricao}</AlertDescription>
               </Alert>
             )}
             {/* A barra segue o conteúdo (sem ficar presa embaixo): a página rola inteira e nada fica atrás dela. */}
@@ -491,8 +496,9 @@ export function PesquisaModa() {
               {falta && (
                 <Alert variant="error" role="alert">
                   <CircleX aria-hidden />
+                  <AlertTitle>{falta.titulo}</AlertTitle>
                   <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
-                    <span>{falta.msg}</span>
+                    {falta.msg && <span>{falta.msg}</span>}
                     <Button type="button" variant="link" className="px-0" onClick={irAteFalta}>Ver</Button>
                   </AlertDescription>
                 </Alert>

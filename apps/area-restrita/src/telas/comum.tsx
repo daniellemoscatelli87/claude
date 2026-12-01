@@ -7,7 +7,7 @@
 import * as React from "react";
 import { Inbox } from "lucide-react";
 import { EstadoVazio } from "@/components/ui/estado-vazio";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
@@ -16,16 +16,23 @@ import { Input } from "@/components/ui/input";
 import { Campo } from "@/components/ui/campo";
 import { Textarea } from "@/components/ui/textarea";
 import { sb } from "@/lib/supabase";
+import { partesDaMensagem } from "@/lib/mensagem-do-alerta";
 
-export type Aviso = { tom: "erro" | "sucesso"; texto: string } | null;
+/**
+ * Aviso: `titulo` (o que aconteceu) e `texto` (o que fazer), o padrão de mensagem do Alert do DS. Sem `titulo`, a
+ * primeira frase do texto vira o título e o resto, a descrição (lib/mensagem-do-alerta.ts).
+ */
+export type Aviso = { tom: "erro" | "sucesso"; titulo?: string; texto: string } | null;
 
 /** Aviso de erro ou sucesso logo abaixo do que foi feito; a região é lida pelos leitores de tela quando muda. */
 export function Mensagem({ aviso, className }: { aviso: Aviso; className?: string }) {
+  const { titulo, descricao } = aviso?.titulo ? { titulo: aviso.titulo, descricao: aviso.texto } : partesDaMensagem(aviso?.texto ?? "");
   return (
     <div aria-live="polite" className={className}>
       {aviso && (
         <Alert tom={aviso.tom}>
-          <AlertDescription>{aviso.texto}</AlertDescription>
+          <AlertTitle>{titulo}</AlertTitle>
+          {descricao && <AlertDescription>{descricao}</AlertDescription>}
         </Alert>
       )}
     </div>
