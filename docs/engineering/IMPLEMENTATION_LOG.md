@@ -6,6 +6,13 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-01 · Card do Projeto Piloto: conteúdo de antes e ícone no lugar da foto (revisão do D-073)
+
+- **Status:** feito e testado localmente; branch `claude/card-convite-pp` (com o `main` `227583b` junto); não publicado. DS: branch `claude/card-convite-pp` do DS (`cd30df3`, com o `main` `9d1a694` junto), não publicada.
+- **Cópia do DS:** `styles/theme.css` (o do DS `main` + o bloco `@ds-css-puro:card-convite` revisto) e `components/ui/card-de-convite.tsx` em `apps/site` e `apps/area-restrita`; `design-system/CATALOGO.md`.
+- **Arquivos:** `projeto-piloto/index.html` (ícone do prédio do card antigo em `.ds-card-convite__icone`, título com `.ds-card-convite__destaque`, sem foto e sem assinatura); `apps/site/src/paginas/projeto-piloto/ProjetoPiloto.tsx` (`icone={<Building />}`, título com `**destaque**`, sem assinatura); `apps/site/tests/pecas-ds-paginas-originais.test.ts`. A Rede de Parceiros não muda.
+- **Testes executados:** ver o relatório desta entrega (build da raiz, `apps/site` typecheck, `npm test` e conformidade; navegador nas duas páginas a 390, 768 e 1280 px com axe e console; Rede de Parceiros comparada pixel a pixel com o site no ar).
+
 ## 2026-11-30 · Card do Programa Projeto Piloto no tipo do "Seja Parceiro": CardDeConvite do DS (D-073)
 
 - **Status:** feito e testado localmente; branch `claude/card-convite-pp` (a partir do `main` `29ef33c`); não publicado. DS: branch `claude/card-convite-pp` do DS Dani Moscatelli (a partir do `main` `46368a3`, commit `973e3d4`), não publicada.
@@ -13,6 +20,17 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 - **Páginas originais:** `rede-parceiros/index.html` (o `.rp-carta` vira `.ds-card-convite`, igual ao `htmlDoCardDeConvite`) e `projeto-piloto/index.html` (o `.convite-card` vira `.ds-card-convite`, com o link do Guia e o botão que abre a gaveta); `src/rede-parceiros-inicio.css` (saem todas as regras `.rp-carta`; ficam só o lugar do card na seção: largura no computador e o card emendado na folha de cima no celular); `src/projeto-piloto.css` (saem as regras `.convite-*`; o título do card fica fora da regra que pinta os títulos da página); `src/rede-parceiros-inicio.ts` e `src/projeto-piloto.ts` (seletores novos para a entrada dos textos e para esconder o botão flutuante); `vite.config.ts` (bloco novo em `virtual:pecas-ds.css`).
 - **Prévia em React:** `RedeDeParceiros.tsx` e `ProjetoPiloto.tsx` com o `CardDeConvite`; teste novo em `pecas-ds-paginas-originais.test.ts` (o card das duas páginas igual ao `htmlDoCardDeConvite`, sem as classes antigas).
 - **Testes executados:** `npm run build` da raiz sem erro; `apps/site` typecheck sem erro, `npm test` 70/70, conformidade em zero; navegador (dist local) nas duas páginas a 390, 768 e 1280 px, com e sem "menos movimento": axe 0 no card, nenhum erro no console, sem rolagem lateral (o 1 px do Projeto Piloto a 390 e 768 px já existe no ar); Rede de Parceiros: posição e tamanho de cada peça do card iguais ao site no ar nas três larguras, e as capturas local × no ar a 1280 e 390 px diferem em só 60 e 44 pixels (borda do botão).
+## 2026-11-30 · Nota "Ambiente seguro." centralizada, sem linha e sem marca (revisão do D-074)
+
+- **Status:** feito e testado localmente; branch `claude/modal-contato`; não publicado. DS: commit `13a25b8` da branch `claude/modal-contato` do DS Dani Moscatelli (e `7692c48` no DS FindLook), não publicados.
+- **Arquivos:** `src/compartilhado/partes.ts` (nota com `.ds-painel-lateral__rodape`, sem "Dani Moscatelli Studio"); `apps/site/src/compartilhado/site/GavetaDeContato.tsx` (prévia em React: `SidePanelFooter` só com o cadeado e o texto); `side-panel.tsx` e `styles/theme.css` de `apps/site` e `apps/area-restrita` (cópia do DS `13a25b8`).
+- **Testes executados:** ver o relatório desta entrega (build da raiz, `apps/site` typecheck, `npm test` e conformidade, `apps/area-restrita` tsc e conformidade, navegador a 390 e 1280 px com axe).
+
+## 2026-11-30 · Gaveta de contato sem a linha acima do botão, faixas do painel lateral do DS (D-074)
+
+- **Status:** feito e testado localmente; branch `claude/modal-contato`; não publicado. DS: commit `001083f` da branch `claude/modal-contato` do DS Dani Moscatelli (e `4489c21` no DS FindLook), não publicados. O build da raiz depende do bloco `@ds-css-puro:painel-lateral`, que só existe nessa branch do DS: publicar o DS junto.
+- **Arquivos:** `src/compartilhado/partes.ts` (cabeçalho, corpo e barra de ação da gaveta com `.ds-painel-lateral__topo`, `__corpo` e `__acoes`; sem `border-t` e sem fundo na barra; contêiner `<div>`; etiqueta em `text-ds-primary-text`); `src/compartilhado/menu.css` (`--color-ds-primary-text`; a regra `.gaveta-topo` fica só para a gaveta do Projeto Piloto); `vite.config.ts` (sétimo bloco no `virtual:pecas-ds.css`); `side-panel.tsx` e `styles/theme.css` de `apps/site` e `apps/area-restrita` (cópia do DS `001083f`).
+- **Testes executados:** build da raiz (`tsc -b` + `vite build`) sem erro; `apps/site` typecheck sem erro, `vitest` 69/69, conformidade em zero; `apps/area-restrita` tsc sem erro e conformidade em zero; navegador na página inicial (Contato) a 390 × 844 e 1280 × 720: barra sem linha, degradê presente, formulário por baixo do degradê, botão visível e clicável, último campo sai inteiro de baixo do degradê ao rolar até o fim, sem erros no console, axe sem violações na gaveta (antes: 2, `aria-allowed-role` e contraste da etiqueta).
 
 ## 2026-11-30 · Pilares: o círculo do ícone acende por fora, como o nó (revisão do D-072)
 

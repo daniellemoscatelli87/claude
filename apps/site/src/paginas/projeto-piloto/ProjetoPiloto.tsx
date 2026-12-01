@@ -1,7 +1,7 @@
 // Programa Projeto Piloto (projeto-piloto/index.html), em React com o DS (D-053, lote S2). Mesmos textos, endereço,
 // cabeça e formulário. Peças do DS em cada seção: ver docs/engineering/SITE_REACT.md, seção 6.
 import { useEffect, useRef, useState } from "react";
-import { Building2, TrendingUp } from "lucide-react";
+import { Building, Building2, TrendingUp } from "lucide-react";
 import { BeneficiosDosDoisLados } from "@/components/ui/beneficios-dos-dois-lados";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BotaoSubir } from "@/components/ui/botao-subir";
@@ -201,11 +201,10 @@ export function ProjetoPiloto() {
           <div ref={convite} className="mx-auto max-w-6xl">
             <CardDeConvite
               id="convite"
-              foto="/dani-assinatura.webp"
+              icone={<Building />}
               selo="Programa Projeto Piloto"
-              titulo="Sua empresa pode ser o próximo projeto piloto."
+              titulo="Sua empresa pode ser o **próximo projeto piloto**."
               texto="Conte qual experiência você quer melhorar. Se o desafio tiver aderência ao programa, o Studio entra em contato para alinhar escopo, acessos e condições, sem custos de honorários profissionais."
-              assinatura={{ nome: "Dani Moscatelli", descricao: "Experience Design Studio" }}
               acao={{ rotulo: "Cadastrar minha empresa", onClick: abrir }}
               secundaria={{ rotulo: "Tirar dúvidas no Guia", href: "#guia" }}
             />

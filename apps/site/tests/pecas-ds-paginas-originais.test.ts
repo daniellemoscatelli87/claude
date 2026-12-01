@@ -101,7 +101,7 @@ describe("Páginas originais: peças do DS em CSS puro", () => {
     expect(css).not.toMatch(/\.card-frente|\.frente-luz|\.frente-icone|\.tag-frente|\.escopo-carrossel/);
     expect(raiz("src/projeto-piloto.ts")).toContain("ligarLuzDoCursor(");
   });
-  it("Rede de Parceiros e Projeto Piloto: o convite do fim da página é o card de convite do DS (htmlDoCardDeConvite), o mesmo tipo nas duas (30/11/2026)", () => {
+  it("Rede de Parceiros e Projeto Piloto: o convite do fim da página é o card de convite do DS (htmlDoCardDeConvite), o mesmo tipo nas duas (30/11/2026; no Projeto Piloto, com ícone e sem assinatura, 01/12/2026)", () => {
     const junto = (s: string) => s.replace(/>\s+</g, "><").trim();
     const doCard = (pagina: string) => {
       const html = raiz(pagina);
@@ -110,6 +110,8 @@ describe("Páginas originais: peças do DS em CSS puro", () => {
       return html.slice(de, html.indexOf("</article>", de) + "</article>".length);
     };
     const assinatura = { nome: "Dani Moscatelli", descricao: "Experience Design Studio" };
+    // Projeto Piloto: o ícone do prédio do card de antes, sem foto e sem assinatura (correção da dona do produto, 01/12/2026)
+    const SVG_PREDIO = '<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M12 6h.01"></path><path d="M12 10h.01"></path><path d="M12 14h.01"></path><path d="M16 10h.01"></path><path d="M16 14h.01"></path><path d="M8 10h.01"></path><path d="M8 14h.01"></path></svg>';
     expect(junto(doCard("rede-parceiros/index.html"))).toBe(junto(htmlDoCardDeConvite({
       id: "carta-titulo",
       foto: "/dani-assinatura.webp",
@@ -122,11 +124,10 @@ describe("Páginas originais: peças do DS em CSS puro", () => {
     expect(junto(doCard("projeto-piloto/index.html"))).toBe(junto(htmlDoCardDeConvite({
       id: "convite-titulo",
       classe: "rv",
-      foto: "/dani-assinatura.webp",
+      svgDoIcone: SVG_PREDIO,
       selo: "Programa Projeto Piloto",
-      titulo: "Sua empresa pode ser o próximo projeto piloto.",
+      titulo: "Sua empresa pode ser o **próximo projeto piloto**.",
       textoHtml: "Conte qual experiência você quer melhorar. Se o desafio tiver aderência ao programa, o Studio entra em contato para alinhar escopo, acessos e condições, sem custos de honorários profissionais.",
-      assinatura,
       acao: { rotulo: "Cadastrar minha empresa", atributos: "data-abrir-cadastro" },
       secundaria: { rotulo: "Tirar dúvidas no Guia", href: "#guia" },
     })));
@@ -134,6 +135,7 @@ describe("Páginas originais: peças do DS em CSS puro", () => {
     expect(raiz("rede-parceiros/index.html")).not.toContain("rp-carta");
     expect(raiz("src/rede-parceiros-inicio.css")).not.toContain(".rp-carta");
     expect(raiz("projeto-piloto/index.html")).not.toMatch(/convite-(card|visual|cta|link)/);
+    expect(doCard("projeto-piloto/index.html")).not.toMatch(/dani-assinatura|ds-card-convite__assinatura/);
     expect(raiz("src/projeto-piloto.css")).not.toMatch(/\.convite-(card|visual|cta|link|titulo)/);
   });
 });

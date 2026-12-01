@@ -229,8 +229,7 @@ export function GavetaDeContato({ aberta, aoMudar }: { aberta: boolean; aoMudar:
               </BotaoDeEnvio>
             </SidePanelActions>
             <SidePanelFooter>
-              <span className="inline-flex items-center gap-1.5"><Lock aria-hidden className="size-3" /> Ambiente seguro.</span>
-              <span className="font-medium text-foreground">Dani Moscatelli Studio</span>
+              <Lock aria-hidden /> Ambiente seguro.
             </SidePanelFooter>
           </>
         )}
