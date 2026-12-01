@@ -13,7 +13,7 @@ import { EtiquetaComMarcador } from "./etiqueta";
  * Padrão do formulário de contato do site do estúdio, generalizado:
  * - abre pela direita; largura total no celular, 500 px no tablet e 540 px no desktop;
  * - fundo escurecido com desfoque; cantos arredondados à esquerda a partir do tablet;
- * - três zonas: cabeçalho fixo, corpo rolável e barra de ação fixa (mais um rodapé opcional);
+ * - três zonas: cabeçalho fixo, corpo rolável e barra de ação fixa (mais uma nota de segurança opcional, centralizada);
  * - cabeçalho e barra de ação numa faixa clara que se dissolve em degradê no conteúdo, sem linha divisória; o
  *   conteúdo rola por baixo do degradê da barra de ação (classes .ds-painel-lateral__… do theme.css);
  * - fecha por Esc, clique fora ou botão; prende o foco, trava a rolagem da página e devolve
@@ -135,15 +135,12 @@ function SidePanelActions({ className, ...props }: React.ComponentProps<"div">) 
   return <div data-slot="side-panel-actions" className={cn("ds-painel-lateral__acoes shrink-0 px-6 sm:px-8", className)} {...props} />;
 }
 
-/** Rodapé discreto abaixo da barra de ação (nota de segurança, assinatura). */
+/**
+ * Nota discreta abaixo da barra de ação: cadeado + "Ambiente seguro.", centralizada, na mesma faixa da barra (sem
+ * linha entre as duas) e sem nome de marca ao lado (classe .ds-painel-lateral__rodape do theme.css).
+ */
 function SidePanelFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="side-panel-footer"
-      className={cn("flex shrink-0 items-center justify-between gap-3 border-t border-border bg-muted/60 px-6 py-2 text-caption text-muted-foreground sm:px-8", className)}
-      {...props}
-    />
-  );
+  return <div data-slot="side-panel-footer" className={cn("ds-painel-lateral__rodape shrink-0 px-6 sm:px-8", className)} {...props} />;
 }
 
 export {

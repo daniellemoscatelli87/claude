@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-11-30 · Nota "Ambiente seguro." centralizada, sem linha e sem marca (revisão do D-074)
+
+- **Status:** feito e testado localmente; branch `claude/modal-contato`; não publicado. DS: commit `13a25b8` da branch `claude/modal-contato` do DS Dani Moscatelli (e `7692c48` no DS FindLook), não publicados.
+- **Arquivos:** `src/compartilhado/partes.ts` (nota com `.ds-painel-lateral__rodape`, sem "Dani Moscatelli Studio"); `apps/site/src/compartilhado/site/GavetaDeContato.tsx` (prévia em React: `SidePanelFooter` só com o cadeado e o texto); `side-panel.tsx` e `styles/theme.css` de `apps/site` e `apps/area-restrita` (cópia do DS `13a25b8`).
+- **Testes executados:** ver o relatório desta entrega (build da raiz, `apps/site` typecheck, `npm test` e conformidade, `apps/area-restrita` tsc e conformidade, navegador a 390 e 1280 px com axe).
+
 ## 2026-11-30 · Gaveta de contato sem a linha acima do botão, faixas do painel lateral do DS (D-074)
 
 - **Status:** feito e testado localmente; branch `claude/modal-contato`; não publicado. DS: commit `001083f` da branch `claude/modal-contato` do DS Dani Moscatelli (e `4489c21` no DS FindLook), não publicados. O build da raiz depende do bloco `@ds-css-puro:painel-lateral`, que só existe nessa branch do DS: publicar o DS junto.

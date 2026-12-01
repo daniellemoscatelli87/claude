@@ -156,10 +156,9 @@ export const GAVETA_HTML = `<!-- Gaveta de contato -->
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
     </button>
   </div>
-  <div class="px-6 sm:px-8 py-2.5 bg-ds-muted/60 border-t border-ds-border text-[0.6875rem] text-ds-muted-fg flex items-center justify-between gap-3">
-    <span class="inline-flex items-center gap-1.5"><svg class="w-3 h-3" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Ambiente seguro.</span>
-    <span class="font-medium text-ds-fg">Dani Moscatelli Studio</span>
-  </div>
+  <!-- Nota de segurança do painel lateral do DS (.ds-painel-lateral__rodape): centralizada, na mesma faixa da barra de ação,
+       sem linha e sem nome de marca. -->
+  <div class="ds-painel-lateral__rodape px-6 sm:px-8"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Ambiente seguro.</div>
 </div>
 `;
 

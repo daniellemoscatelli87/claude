@@ -2755,6 +2755,8 @@
      para o último campo sair inteiro de baixo do degradê ao rolar até o fim.
    - .ds-painel-lateral__acoes: na barra de ação. Sobe 32 px sobre o corpo (o degradê); só o botão recebe o clique,
      então a rolagem e o toque no degradê continuam chegando ao conteúdo.
+   - .ds-painel-lateral__rodape: a nota opcional embaixo do botão (cadeado + "Ambiente seguro."), centralizada, na
+     mesma faixa da barra de ação, sem linha entre as duas e sem nome de marca ao lado.
    ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
 :root {
   /* Cor da faixa: cinza azulado claro no tema claro; no escuro, um grafite um tom acima do fundo do painel. */
@@ -2781,6 +2783,19 @@
     pointer-events: none;
   }
   .ds-painel-lateral__acoes > * { pointer-events: auto; }
+  .ds-painel-lateral__rodape {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    padding-block: 0 var(--space-3);
+    background: var(--painel-lateral-faixa);
+    color: var(--muted-foreground);
+    font-size: var(--text-caption, 0.6875rem);
+    line-height: 1.5;
+    text-align: center;
+  }
+  .ds-painel-lateral__rodape svg { width: 12px; height: 12px; flex-shrink: 0; }
 }
 /* @ds-css-puro:painel-lateral:fim */
 
