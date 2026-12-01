@@ -2,6 +2,7 @@ import './em-breve.css';
 import { insert, sugerirEmail, EMAIL_RE } from './compartilhado/menu';
 import { textosSurgem } from './compartilhado/textos-surgem';
 import { ligarLuzDoCursor } from '../apps/site/src/components/ui/ligar-luz-do-cursor';
+import { ligarCarrosselDeDepoimentos } from '../apps/site/src/components/ui/ligar-carrossel-de-depoimentos';
 
 textosSurgem({
   titulos: 'main h1, main h2',
@@ -190,3 +191,6 @@ sugerirEmail(notifyEmail, true);
 // Depoimentos: a luz que segue o cursor do card com luz do DS (CardDeDepoimento com .ds-com-luz; só com mouse e sem
 // "menos movimento"), a mesma dos cards do "Escopo de atuação" do Projeto Piloto.
 ligarLuzDoCursor(document.getElementById('testimonials-track') ?? document);
+
+// Depoimentos: as setas do carrossel de depoimentos do DS (andam um card; desabilitadas no começo e no fim).
+ligarCarrosselDeDepoimentos(document.getElementById('depoimentos') ?? document);
