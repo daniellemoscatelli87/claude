@@ -87,7 +87,7 @@ const CaixaDeConsentimento = React.forwardRef<HTMLInputElement, CaixaDeConsentim
             aria-hidden
             data-slot="caixa-de-consentimento-caixa"
             className={cn(
-              "pointer-events-none flex size-5.5 items-center justify-center rounded-xs border-[1.5px] border-input bg-input-background text-primary-foreground",
+              "pointer-events-none flex size-5.5 items-center justify-center rounded-xs border-(length:--input-borda-largura) border-input-borda bg-input-background text-primary-foreground",
               "transition-colors duration-[var(--duration-fast)] motion-reduce:transition-none",
               "peer-checked:border-primary peer-checked:bg-primary",
               "group-data-[erro=sim]/consentimento:border-error group-data-[erro=sim]/consentimento:peer-checked:border-primary",
