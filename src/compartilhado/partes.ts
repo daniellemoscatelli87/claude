@@ -68,7 +68,7 @@ export const GAVETA_HTML = `<!-- Gaveta de contato -->
         <input class="field" name="cargo" placeholder="Cargo / Função *" aria-label="Cargo / Função" required type="text" autocomplete="organization-title">
       </div>
 
-      <div id="accordion-business" class="rounded-[12px] border-(length:--input-borda-largura) border-(color:--input-borda) bg-(--input-background) transition-all overflow-hidden">
+      <div id="accordion-business" class="rounded-[12px] border border-ds-border bg-ds-muted/40 transition-all overflow-hidden">
         <button type="button" id="btn-toggle-business" aria-expanded="false" aria-controls="accordion-business-body" class="w-full p-3 flex items-center justify-between text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ds-ring transition-colors hover:bg-ds-accent/60 select-none">
           <span class="biz-label text-ds-fg font-medium">Meu negócio é... *</span>
           <svg id="accordion-business-icon" class="w-4 h-4 text-ds-muted-fg transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
@@ -112,7 +112,7 @@ export const GAVETA_HTML = `<!-- Gaveta de contato -->
       <textarea class="field resize-none h-[90px]" name="mensagem" rows="3" required aria-label="Conte um pouco sobre seu desafio" placeholder="Conte um pouco sobre seu desafio (Quais objetivos, dores ou ideias você gostaria de trabalhar conosco?) *"></textarea>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <div id="days-box" class="flex flex-col justify-center px-3 py-2 rounded-[12px] border-(length:--input-borda-largura) border-(color:--input-borda) bg-(--input-background)">
+        <div id="days-box" class="flex flex-col justify-center px-3 py-2 rounded-[12px] border border-ds-border bg-ds-muted/40">
           <div class="mb-1 flex items-center justify-between">
             <span class="font-semibold text-ds-fg text-[0.75rem]">Melhor dia da semana *</span>
             <span class="text-[0.625rem] text-ds-muted-fg">múltiplos</span>

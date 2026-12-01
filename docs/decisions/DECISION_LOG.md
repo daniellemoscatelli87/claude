@@ -735,6 +735,12 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
 - **Origem:** conferência do site no ar depois da D-069: na primeira visita, a faixa de cookies cobria metade do aviso (a 1280 px). Pergunta à dona do produto ("Quer que o aviso só apareça depois que a pessoa responder sobre os cookies?"), resposta: "Sim" (30/11/2026).
 - **Decisão:** enquanto a pessoa não responde à faixa de cookies, o aviso fica escondido; ao tocar em Aceitar ou Recusar, ele aparece com a animação de entrada de sempre. Com a resposta já guardada no navegador, o aviso aparece direto, como antes. Fechado no X, continua sem voltar na sessão. `public/analytics.js` avisa a página (evento `dm-cookies-respondido`); `src/compartilhado/menu.ts` espera por ele.
 - **Trade-offs:** quem nunca responde à faixa não vê o aviso (o botão do WhatsApp continua à vista); sem armazenamento no navegador, a faixa aparece a cada visita e o aviso, depois de cada resposta.
+## D-081 · 01/12/2026 · Borda de 2 px só nos campos (correção do D-077; DS `claude/borda-so-campos`)
+
+- **Origem:** correção da dona do produto (01/12/2026), com o D-077 já no ar: "A regra era só para campos e não para cards, menus ou outros elementos visuais."
+- **Decisão:** a borda #E9E9EC de 2 px fica nos campos de formulário: campo de texto, área de texto, seleção, data, código, senha, busca, caixa de marcar e opção (radio), que estavam no pedido original ("Inputs, selects, radios, checkbox, campos no geral"). Voltam ao contorno de antes: no DS, as caixas de opções da escala de notas, o marcador da escolha ordenada, o botão de busca do painel e a cápsula do campo com botão (página inicial: o campo "Notificar lançamento" no computador); no site, as caixas "Meu negócio é..." e "Melhor dia da semana" da gaveta de contato (contorno e fundo cinza claro de antes) e as caixas de nota da pesquisa.
+- **Trade-offs:** o contorno das caixas de opções e da cápsula volta a ser diferente do dos campos, de propósito: não são campos.
+
 ## D-077 · 01/12/2026 · Borda dos campos: cinza suave #E9E9EC com 2 px, sobre o campo branco (DS `claude/borda-campos` 2c206bc)
 
 - **Origem:** decisão da dona do produto (01/12/2026): "Inputs, selects, radios, checkbox, campos no geral, devem ter a borda na cor #E9E9EC." Depois de ver as opções, ela escolheu a B2: borda #E9E9EC com 2 px e o campo branco, sem fundo cinza. "Todos os campos existentes nos DSs e projetos devem ser atualizados."

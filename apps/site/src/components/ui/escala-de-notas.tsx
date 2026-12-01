@@ -84,9 +84,9 @@ function EscalaDeNotas({
               <span
                 aria-hidden
                 className={cn(
-                  "flex h-10 w-full items-center justify-center rounded-md border-(length:--input-borda-largura) bg-card text-body font-semibold tabular-nums text-foreground toque:h-11",
+                  "flex h-10 w-full items-center justify-center rounded-md border bg-card text-body font-semibold tabular-nums text-foreground toque:h-11",
                   "transition-[background-color,border-color,color] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none",
-                  erro ? "border-error" : "border-input-borda",
+                  erro ? "border-error" : "border-input",
                   "hover:bg-muted peer-checked:border-2 peer-checked:border-primary peer-checked:bg-primary-suave peer-checked:font-bold peer-checked:text-primary-text",
                   "peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background",
                   "peer-disabled:border-[var(--border-strong)] peer-disabled:bg-disabled peer-disabled:text-disabled-foreground peer-disabled:hover:bg-disabled",

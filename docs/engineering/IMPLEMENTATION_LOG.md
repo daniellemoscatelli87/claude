@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-01 · Borda de 2 px só nos campos (D-081, correção do D-077)
+
+- **Status:** feito e testado localmente; branch `claude/borda-so-campos` (a partir do `main` `6f23fb0`); não publicado. DS: `4b207b0` (Dani Moscatelli) e `dfd6abb` (FindLook), branch `claude/borda-so-campos`, não publicados.
+- **Arquivos:** `apps/site` e `apps/area-restrita`: `styles/theme.css` (cápsula do CampoComBotao), `components/ui/escala-de-notas.tsx`, `escolha-ordenada.tsx` e `painel-shell.tsx` (cópia do DS); páginas originais: `src/compartilhado/partes.ts` (caixas "Meu negócio é..." e "Melhor dia da semana") e `src/pesquisa-moda.css` (caixas de nota).
+- **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes e conformidade; `npm run build` da raiz. No navegador (1280 e 390 px), o contorno e o fundo de cada peça revertida medidos iguais à versão de antes do D-077 e os campos com 2 px rgb(233, 233, 236); sem erros no console.
+
 ## 2026-12-01 · Borda dos campos: #E9E9EC com 2 px (D-077)
 
 - **Status:** feito e testado localmente; branch `claude/borda-campos`; não publicado. DS: commit `2c206bc` da branch `claude/borda-campos` do DS Dani Moscatelli (`f00c813` no FindLook), não publicada.
