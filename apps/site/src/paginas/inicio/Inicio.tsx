@@ -87,8 +87,9 @@ function Depoimentos() {
   const total = api ? api.scrollSnapList().length : DEPOIMENTOS.length;
 
   return (
-    <Carousel setApi={setApi} opts={{ align: "start" }} aria-label="Depoimentos" className="flex flex-col gap-6">
-      <CarouselContent className="items-stretch pt-2 pb-6">
+    <Carousel setApi={setApi} opts={{ align: "start" }} aria-label="Depoimentos" className="flex flex-col">
+      {/* 16 px em cima e 80 px embaixo: a subida de 6 px e a sombra do hover não são cortadas pelo carrossel */}
+      <CarouselContent className="items-stretch pt-4 pb-20">
         {DEPOIMENTOS.map((d) => (
           <CarouselItem key={d.nome} className="sm:basis-1/2 lg:basis-1/3">
             <CardDeDepoimento nome={d.nome} cargo={d.cargo} foto={d.foto}>

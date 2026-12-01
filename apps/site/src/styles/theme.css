@@ -1638,8 +1638,10 @@
      Hover: a mesma animação do card com luz (bloco "@ds-css-puro:card-com-luz", o card do "Escopo de atuação" do
      Projeto Piloto). O card leva também .ds-com-luz e, como primeiro filho, <span class="ds-luz-cursor"
      aria-hidden="true"></span>; a luz suave na cor da marca segue o cursor por dentro do card (no claro, --primary a
-     8%), o contorno acende (--primary-text a 35%), o card sobe 6 px com a sombra --shadow-xl. Só com mouse; no toque,
-     nada. Foco pelo teclado num link dentro do card: a luz e o contorno aparecem parados. Com "menos movimento": o card
+     8%) e o card sobe 6 px com a sombra --shadow-xl; o contorno não acende (o card leva também
+     .ds-com-luz--sem-contorno). Só com mouse; no toque, nada. Foco pelo teclado num link dentro do card: a luz aparece
+     parada. Num carrossel ou numa trilha com rolagem, deixe 16 px em cima e 80 px embaixo dos cards, antes dos
+     controles, para a subida e a sombra não serem cortadas. Com "menos movimento": o card
      não sobe e a luz não segue o cursor (fica parada, vinda do alto do card). Em HTML puro, ligue o movimento da luz
      com ligarLuzDoCursor() (ui/ligar-luz-do-cursor.ts); o componente em React já liga. */
   .ds-card-depoimento {
@@ -1661,8 +1663,8 @@
   }
   /* O conteúdo fica acima da luz (.ds-luz-cursor, do card com luz). */
   .ds-card-depoimento > :not(.ds-luz-cursor) { position: relative; z-index: 1; }
-  /* Hover como o do card de frente (card com luz): sombra --shadow-xl e, sem "menos movimento", sobe 6 px. A luz e o
-     contorno aceso vêm do .ds-com-luz. */
+  /* Hover como o do card de frente (card com luz): sombra --shadow-xl e, sem "menos movimento", sobe 6 px. A luz vem
+     do .ds-com-luz; o contorno não acende (.ds-com-luz--sem-contorno). */
   @media (hover: hover) and (pointer: fine) {
     .ds-card-depoimento:hover { box-shadow: var(--shadow-xl); }
   }
@@ -2353,7 +2355,8 @@
    1. A luz que segue o cursor (.ds-com-luz + .ds-luz-cursor), que qualquer card pode usar: um brilho suave na cor da
       marca que acompanha o mouse por dentro do card e o contorno que acende de leve. Tema claro: --primary a 8% sobre o
       card branco. Tema escuro: --primary a 22% (a "Luz vermelha suave" da opção A). Contorno no hover: --primary-text
-      a 35% nos dois temas.
+      a 35% nos dois temas. Sem contorno aceso: .ds-com-luz--sem-contorno no card (a luz continua; a borda não muda),
+      como no card de depoimento.
    2. O card de frente (.ds-card-frente), o card do "Escopo de atuação" do Projeto Piloto: ícone na base, título,
       subtítulo na cor da marca, texto, divisor e as etiquetas de tema (.ds-etiqueta-tema), com a luz. Opcionais: o
       número grande no canto e a barra que cresce no topo.
@@ -2416,10 +2419,10 @@
   /* Foco pelo teclado num link ou botão dentro do card: a luz parada e o contorno aceso. */
   .ds-com-luz:has(:focus-visible) > .ds-luz-cursor { opacity: 1; }
   /* :is(…, .dark …) dá a força do vidro escuro, para o contorno aceso valer também lá. */
-  :is(.ds-com-luz, .dark .ds-com-luz):has(:focus-visible) { border-color: var(--ds-luz-borda); }
+  :is(.ds-com-luz, .dark .ds-com-luz):not(.ds-com-luz--sem-contorno):has(:focus-visible) { border-color: var(--ds-luz-borda); }
   @media (hover: hover) and (pointer: fine) {
     .ds-com-luz:hover > .ds-luz-cursor { opacity: 1; }
-    :is(.ds-com-luz, .dark .ds-com-luz):hover { border-color: var(--ds-luz-borda); }
+    :is(.ds-com-luz, .dark .ds-com-luz):not(.ds-com-luz--sem-contorno):hover { border-color: var(--ds-luz-borda); }
   }
 
   /* ── 2. O card de frente ── */

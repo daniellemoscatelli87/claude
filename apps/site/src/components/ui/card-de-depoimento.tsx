@@ -20,9 +20,10 @@ import { LuzDoCursor, useLuzDoCursor } from "./luz-do-cursor";
  *   sempre a altura do maior depoimento; a pessoa fica presa embaixo, então os divisores ficam na mesma linha. Numa
  *   GradeDeCards, use layout="grade" (a troca automática para lista não vale para depoimentos).
  * - Aspas em cinza (ícone decorativo). Hover: a animação do card com luz (LuzDoCursor, a mesma do CardDeFrente do
- *   "Escopo de atuação"): a luz suave na cor da marca segue o cursor, o contorno acende e o card sobe 6 px com a sombra
- *   --shadow-xl. Só com mouse; no toque, nada; foco pelo teclado num link dentro do card acende a luz parada; com
- *   "menos movimento", o card não sobe e a luz fica parada.
+ *   "Escopo de atuação"): a luz suave na cor da marca segue o cursor e o card sobe 6 px com a sombra --shadow-xl, sem
+ *   contorno aceso (a borda não muda). Só com mouse; no toque, nada; foco pelo teclado num link dentro do card acende
+ *   a luz parada; com "menos movimento", o card não sobe e a luz fica parada. Num carrossel, deixe 16 px em cima e
+ *   80 px embaixo da trilha, antes dos controles, para a subida e a sombra não serem cortadas.
  * - Cargo em até duas linhas, com reticências no fim da segunda; sem dica com o cargo inteiro. O texto completo fica
  *   no HTML, então leitores de tela leem o cargo inteiro. A pessoa reserva a altura de um nome e de um cargo em duas
  *   linhas cada, para os divisores ficarem alinhados.
@@ -57,7 +58,7 @@ const iniciais = (nome: string) => nome.split(/\s+/).filter(Boolean).slice(0, 2)
 
 function CardDeDepoimento({ nome, cargo, foto, origem, perfil, loja, nota, children, className, onPointerMove, ...props }: CardDeDepoimentoProps) {
   const linha = [cargo, loja].filter(Boolean).join(" · ");
-  const luz = useLuzDoCursor<HTMLElement>(onPointerMove);
+  const luz = useLuzDoCursor<HTMLElement>(onPointerMove, { contorno: false });
   return (
     <figure data-slot="card-de-depoimento" {...props} className={cn("ds-card-depoimento", luz.className, className)} onPointerMove={luz.onPointerMove}>
       <LuzDoCursor />
