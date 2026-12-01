@@ -21,6 +21,14 @@ Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemp
 
 Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe de `../ui/<arquivo>` (ou `@/app/components/ui/<arquivo>`). No produto, use a cópia que chega pela sincronização do design system (`design-system/arquivos.txt` do produto), nunca uma cópia feita à mão.
 
+### abas-ou-acordeao
+
+- **Arquivo:** [src/app/components/ui/abas-ou-acordeao.tsx](src/app/components/ui/abas-ou-acordeao.tsx)
+- **Quando usar:** AbasOuAcordeao: as abas em pílula de dentro de um card que, no celular, viram sanfona (Accordion do DS) quando são três ou mais.
+- **Componentes:**
+  - `AbasOuAcordeao` (props: `itens`, `rotulo`, `valor`, `valorInicial`, `onValueChange`, `modo`, `className`)
+- **Onde ver:** Feedback › Abas (`feedback#tabs`) · Rótulos (`badges`, fora das seções)
+
 ### accordion
 
 - **Arquivo:** [src/app/components/ui/accordion.tsx](src/app/components/ui/accordion.tsx)

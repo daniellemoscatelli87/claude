@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-01 · Análise da rede em sanfona no celular (revisão do D-073)
+
+- **Status:** feito e testado localmente; branch `claude/regra-abas`; não publicado. DS: `AbasOuAcordeao` no commit `6affc67` da branch `claude/abas-acordeao` do DS, não publicada.
+- **Arquivos:** `apps/area-restrita/src/telas/Parceiros.tsx` (Análise da rede com o `AbasOuAcordeao`); `abas-ou-acordeao.tsx` copiado do DS para `apps/site` e `apps/area-restrita` (`src/components/ui/`); bloco `abas-ou-acordeao` no `design-system/CATALOGO.md`; `tests/navegador/parceiros-pesquisas.cjs` confere pílula a 1280 px e sanfona a 390 px.
+- **Testes executados:** build da raiz; `apps/area-restrita` e `apps/site`: typecheck, `vitest` 49/49 e 69/69, conformidade sem desvio novo; `parceiros-pesquisas.cjs` com 254 conferências passando (as 2 novas incluídas) e as mesmas falhas de axe `target-size` de antes, que não vêm das abas.
+
 ## 2026-11-30 · Abas sublinhadas no fundo da página, pílula só dentro de cards (D-073)
 
 - **Status:** feito e testado localmente; branch `claude/regra-abas` (a partir do `main`); não publicado. DS: commit `2bf4d07` da branch `claude/regra-abas` do DS (que junta o `componente/cabecalho-da-pagina`), não publicada. As abas sublinhadas têm a linha divisória sutil e o indicador de 2 px que desliza, o mesmo desenho das AbasDaPagina.

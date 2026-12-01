@@ -31,6 +31,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Skeleton } from "@/components/ui/skeleton";
 import { TabelaAdaptavel, type ColunaDaTabela } from "@/components/ui/tabela-adaptavel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { AbasOuAcordeao } from "@/components/ui/abas-ou-acordeao";
 import { Textarea } from "@/components/ui/textarea";
 import { Linkedin } from "@/components/ui/icones-preservados";
 import { EtiquetaDeTema, GrupoDeEtiquetasDeTema } from "@/components/ui/etiqueta";
@@ -320,12 +321,16 @@ function AnaliseDaRede({ ia, gerando, aoGerar, semParceiros }: { ia: Analise | n
       )}
       {a.resumo && <p className="text-body text-foreground">{a.resumo}</p>}
       {grupos.length > 0 && (
-        <Tabs value={ativa} onValueChange={(k) => { setAtiva(k); try { localStorage.setItem("ai-aba", k); } catch { /* sem armazenamento */ } }} className="grid gap-3">
-          <TabsList aria-label="Análise da rede">
-            {grupos.map((g) => <TabsTrigger key={g.chave} value={g.chave}>{g.titulo} <Badge variant="outline">{a[g.chave]!.length}</Badge></TabsTrigger>)}
-          </TabsList>
-          {grupos.map((g) => (
-            <TabsContent key={g.chave} value={g.chave}>
+        // Dentro do card: pílula; no celular, com 3 grupos ou mais, sanfona (AbasOuAcordeao do DS).
+        <AbasOuAcordeao
+          rotulo="Análise da rede"
+          valor={ativa}
+          onValueChange={(k) => { setAtiva(k); try { localStorage.setItem("ai-aba", k); } catch { /* sem armazenamento */ } }}
+          itens={grupos.map((g) => ({
+            valor: g.chave,
+            rotulo: g.titulo,
+            selo: <Badge variant="outline">{a[g.chave]!.length}</Badge>,
+            conteudo: (
               <ul aria-label={g.titulo} className="grid gap-3">
                 {a[g.chave]!.map((x, i) => (
                   <li key={i} className="flex gap-3 text-body-sm text-foreground">
@@ -334,9 +339,9 @@ function AnaliseDaRede({ ia, gerando, aoGerar, semParceiros }: { ia: Analise | n
                   </li>
                 ))}
               </ul>
-            </TabsContent>
-          ))}
-        </Tabs>
+            ),
+          }))}
+        />
       )}
       {ia.gerado_em && <p className="text-caption text-muted-foreground">Gerada por IA com base em {plural(ia.base || 0, "parceiro", "parceiros")} · {new Date(ia.gerado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}</p>}
     </div>

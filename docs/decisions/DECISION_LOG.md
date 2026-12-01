@@ -769,6 +769,7 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
   - um desenho só de abas sublinhadas no DS, igual ao das abas do novo cabeçalho da página (AbasDaPagina): linha divisória sutil na largura toda, aba escolhida em `--primary-text` e seminegrito, indicador de 2 px na cor da marca que desliza até ela;
   - cópia do DS: só `tabs.tsx` de `apps/site` e `apps/area-restrita` e o `design-system/CATALOGO.md` (o app EI não usa Tabs e não muda).
 - **Trade-offs:** na pesquisa, as abas de segundo nível (Achados · Oportunidades; Respostas · Relatos · Interessados) ficam com o mesmo desenho das de primeiro nível, separadas só pela posição; no celular, abas que não cabem quebram de linha (Interessados desce).
+- **Revisão (01/12/2026):** correção da dona do produto: "no mobile a pílula só faz sentido se for até 2 itens; se forem mais itens, é melhor transformar em accordion". O DS ganha o `AbasOuAcordeao` (branch `claude/abas-acordeao` do DS, `6affc67`): pílula dentro do card; no celular (abaixo de 640 px, o corte de celular do DS), com 3 itens ou mais, vira a sanfona do DS, com o item escolhido aberto. A Análise da rede (Parceiros) passa a usá-lo; a troca "Para sua empresa / Para o Studio" do Projeto Piloto tem 2 itens e continua em pílula. Filtros (como "Comparar por" no FindLook) não são abas e não mudam.
 
 ## Decisões pendentes
 
