@@ -46,10 +46,10 @@ export function cabecalhoHtml(pagina: Pagina): string {
 
 export const GAVETA_HTML = `<!-- Gaveta de contato -->
 <div id="drawer-backdrop" aria-hidden="true" class="fixed inset-0 bg-ds-fg/40 backdrop-blur-sm z-40 transition-opacity duration-300 ease-in-out opacity-0 pointer-events-none"></div>
-<aside id="contact-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="fixed top-0 right-0 bottom-0 z-50 w-full sm:w-[500px] md:w-[540px] max-w-full bg-white text-ds-fg shadow-ds-xl transition-transform duration-300 ease-in-out flex flex-col justify-between overflow-hidden sm:rounded-l-3xl translate-x-full invisible">
-  <div id="drawer-header" class="gaveta-topo px-6 sm:px-8 pt-5 pb-3.5 flex items-start justify-between relative z-10">
+<div id="contact-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="fixed top-0 right-0 bottom-0 z-50 w-full sm:w-[500px] md:w-[540px] max-w-full bg-white text-ds-fg shadow-ds-xl transition-transform duration-300 ease-in-out flex flex-col justify-between overflow-hidden sm:rounded-l-3xl translate-x-full invisible">
+  <div id="drawer-header" class="ds-painel-lateral__topo px-6 sm:px-8 pt-5 flex items-start justify-between relative z-10">
     <div>
-      <div class="inline-flex items-center gap-2 text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-ds-primary bg-ds-primary-muted rounded-full px-3 py-0.5 mb-1"><span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-ds-primary"></span> Contato &amp; Parcerias</div>
+      <div class="inline-flex items-center gap-2 text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-ds-primary-text bg-ds-primary-muted rounded-full px-3 py-0.5 mb-1"><span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-ds-primary"></span> Contato &amp; Parcerias</div>
       <h2 id="drawer-title" class="text-[1.5rem] sm:text-[1.875rem] font-extrabold text-ds-fg tracking-[-0.025em] leading-tight">Inicie uma conversa</h2>
       <p class="text-[0.75rem] sm:text-[0.875rem] text-ds-muted-fg mt-1 leading-snug pr-6">Preencha os dados abaixo que em breve entrarei em contato para agendar uma conversa e apresentar uma proposta para o seu desafio.</p>
     </div>
@@ -58,7 +58,7 @@ export const GAVETA_HTML = `<!-- Gaveta de contato -->
     </button>
   </div>
 
-  <div class="flex-1 overflow-y-auto px-6 sm:px-8 py-4 space-y-3 custom-scroll">
+  <div class="ds-painel-lateral__corpo flex-1 overflow-y-auto px-6 sm:px-8 pt-4 space-y-3 custom-scroll">
     <form id="contact-form" novalidate class="gap-2.5 flex flex-col">
       <input class="field" name="nome" placeholder="Nome completo *" aria-label="Nome completo" required type="text" autocomplete="name">
       <input class="field" name="email" placeholder="E-mail corporativo *" aria-label="E-mail corporativo" required type="email" autocomplete="email">
@@ -148,17 +148,18 @@ export const GAVETA_HTML = `<!-- Gaveta de contato -->
     </div>
   </div>
 
-  <div id="drawer-submit-bar" class="px-6 sm:px-8 py-3 bg-white border-t border-ds-border flex-shrink-0 z-10">
+  <!-- Faixas do painel lateral do DS (.ds-painel-lateral__topo, __corpo e __acoes, virtual:pecas-ds.css): sem linha acima do
+       botão; a barra de ação espelha o degradê do cabeçalho e o formulário rola por baixo dele. -->
+  <div id="drawer-submit-bar" class="ds-painel-lateral__acoes px-6 sm:px-8 flex-shrink-0">
     <button type="submit" form="contact-form" id="btn-submit-contact" class="w-full min-h-[44px] py-3 px-6 rounded-full bg-ds-primary text-white text-[0.875rem] font-semibold tracking-wide shadow-ds-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-ds-ring flex items-center justify-center gap-2 cursor-pointer disabled:opacity-80 disabled:cursor-wait">
       <span id="btn-submit-label">Solicitar reunião</span>
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
     </button>
   </div>
-  <div class="px-6 sm:px-8 py-2.5 bg-ds-muted/60 border-t border-ds-border text-[0.6875rem] text-ds-muted-fg flex items-center justify-between gap-3">
-    <span class="inline-flex items-center gap-1.5"><svg class="w-3 h-3" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Ambiente seguro.</span>
-    <span class="font-medium text-ds-fg">Dani Moscatelli Studio</span>
-  </div>
-</aside>
+  <!-- Nota de segurança do painel lateral do DS (.ds-painel-lateral__rodape): centralizada, na mesma faixa da barra de ação,
+       sem linha e sem nome de marca. -->
+  <div class="ds-painel-lateral__rodape px-6 sm:px-8"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Ambiente seguro.</div>
+</div>
 `;
 
 // Rodapé padrão (mesma estrutura em todas as páginas), em versão clara ou escura conforme o estilo de cada página.

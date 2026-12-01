@@ -27,6 +27,7 @@
   --color-ds-border: var(--border);
   --color-ds-primary: var(--primary);
   --color-ds-primary-muted: var(--primary-muted);
+  --color-ds-primary-text: var(--primary-text); /* texto vermelho sobre o rosa claro (5,1:1); o --primary dava 3,9:1 */
   --color-ds-ring: var(--ring);
   --color-ds-error: var(--error-text);
 
@@ -238,8 +239,9 @@ html.menu-aberto { overflow: hidden; }
 /* celular: descrição abaixo do título de cada seção no mesmo tamanho em todas as páginas (14px, como na Home) */
 @media (max-width: 767px) { html body .sec-desc { font-size: .875rem !important; line-height: 1.55 !important; } }
 
-/* Gavetas de contato e de cadastro: cabeçalho como o do cadastro do Seja Parceiro — fundo graphite-50 que se dissolve
-   num degradê sutil até o formulário, sem linha divisória */
+/* Gaveta de cadastro do Projeto Piloto: cabeçalho como o do cadastro do Seja Parceiro — fundo graphite-50 que se dissolve
+   num degradê sutil até o formulário, sem linha divisória. A gaveta de contato usa as faixas do painel lateral do DS
+   (.ds-painel-lateral__topo, __corpo e __acoes, virtual:pecas-ds.css) desde 30/11/2026. */
 html body .gaveta-topo { padding-bottom: 2rem !important; border-bottom: 0 !important;
   background: linear-gradient(180deg, var(--graphite-50) 0%, var(--graphite-50) 72%, transparent 100%) !important; }
 
