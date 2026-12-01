@@ -72,7 +72,25 @@
 @keyframes logo-icone-in { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .site-header.is-scrolled .logo-icone { animation: none; } }
 
-/* Aviso "Tem um projeto?" (página inicial): o AvisoDoWhatsApp do DS (classes .ds-aviso-whatsapp, virtual:pecas-ds.css) */
+/* Aviso "Tem um projeto?" (todas as páginas com o botão do WhatsApp): o AvisoDoWhatsApp do DS (classes .ds-aviso-whatsapp,
+   virtual:pecas-ds.css).
+   Some enquanto a página rola (html[data-aviso-rolando], ligado pelo script de src/compartilhado/menu.ts) e volta quando a rolagem para;
+   some também enquanto outro botão flutuante está ao lado do WhatsApp ("Cadastrar empresa" ou "Quero ser parceiro" (.cta-flutuante) e o voltar ao topo (.botao-subir)), para não disputar com ele, e volta quando ele sai. Esmaece na duração
+   do DS; com "menos movimento", some e volta na hora. O esmaecer usa filter: opacity(), porque a animação de entrada
+   do DS usa opacity e ficaria por cima. A memória da sessão (fechado não volta) e a espera pela resposta aos cookies
+   continuam. */
+.ds-aviso-whatsapp { transition: filter var(--duration-normal) var(--ease-out), visibility 0s; }
+html[data-aviso-rolando] .ds-aviso-whatsapp,
+body:has(.cta-flutuante.visivel) .ds-aviso-whatsapp,
+body:has(.botao-subir.visivel) .ds-aviso-whatsapp {
+  filter: opacity(0);
+  visibility: hidden;
+  pointer-events: none;
+  transition: filter var(--duration-normal) var(--ease-out), visibility 0s linear var(--duration-normal);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-aviso-whatsapp, html[data-aviso-rolando] .ds-aviso-whatsapp, body:has(.cta-flutuante.visivel) .ds-aviso-whatsapp, body:has(.botao-subir.visivel) .ds-aviso-whatsapp { transition: none; }
+}
 
 .custom-scroll::-webkit-scrollbar { width: 6px; }
 .custom-scroll::-webkit-scrollbar-track { background: transparent; }
