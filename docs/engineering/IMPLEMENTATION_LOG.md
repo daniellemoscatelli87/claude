@@ -8,6 +8,8 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ## 2026-12-01 · Menu da conta e balões no modelo novo do DS (D-081)
 
+- **Revisão (seta no centro do avatar):** `menu-da-conta.tsx` dos dois apps copiado do DS `df6ad94`. Testes: tipos, testes (49 e 70), conformidade e build dos dois apps; `inicio.cjs` da área restrita passou; seta medida contra o centro do avatar a 390 e 1280 px: 0 px.
+
 - **Status:** feito e testado localmente; branch `claude/tooltips-todos`; não publicado. DS: `aa87015` do branch `claude/tooltips-todos` do DS Dani Moscatelli (o mesmo de `claude/findlook-correcoes`, com o `main` do DS juntado), não publicado.
 - **Arquivos:** `components/ui/menu-da-conta.tsx`, `botao-de-acoes.tsx`, `tooltip.tsx`, `tooltip-informacional.tsx` e `painel-dados.tsx` de `apps/site` e `apps/area-restrita` (cópia dos arquivos do DS); teste de navegador `apps/area-restrita/tests/navegador/inicio.cjs` confere o menu da conta (seta, cabeçalho cinza, sem divisórias, 40 px e 44 px no celular).
 - **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes (70 e 49), conformidade (base em zero); build da raiz e dos dois apps. Navegador, 1280 e 390 px: `inicio.cjs` da área restrita passou inteiro (menu da conta novo, sem erros no console); `paginas.cjs` e `parceiros-pesquisas.cjs` da área restrita e `inicio.cjs` e `paginas.cjs` do site com as mesmas falhas do `main` (alvo de toque do axe em listas e no 404, descadastro sem o servidor de funções), nenhuma nova. Capturas antes (`main`) e depois do menu da conta.

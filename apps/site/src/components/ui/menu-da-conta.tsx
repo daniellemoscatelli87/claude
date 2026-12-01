@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,7 +19,8 @@ import { cn } from "./utils";
  * O menu que abre do avatar no cabeçalho do painel, no modelo de balão do DS (tipo 6 dos tooltips, "Tooltip do menu da
  * conta"): branco (--popover), borda fina (--border-strong), cantos de 12 px, sombra média e a seta com borda que liga o
  * balão ao avatar. No topo, um cabeçalho em cinza claro (--muted) com o nome (semibold, --foreground) e o e-mail
- * (menor, em --muted-foreground); embaixo, a lista das ações da conta com ícone (Configurações, Sair…), sem
+ * (menor, em --muted-foreground); a seta aponta para o centro do avatar (não para o centro do botão inteiro, que tem
+ * também o nome e a seta para baixo); embaixo, a lista das ações da conta com ícone (Configurações, Sair…), sem
  * divisórias, com 8 px de respiro e 40 px de altura por ação (44 px no toque). Mesmo arquivo e mesma API nos dois DS.
  *
  * Nome e e-mail são texto, nunca link: não sublinham, não mudam de cor e não respondem ao toque. No iPhone, o Safari
@@ -53,7 +53,8 @@ export type MenuDaContaProps = Omit<React.ComponentProps<typeof DropdownMenuCont
   rotuloDoGatilho?: string;
   /** Classe do gatilho (o GatilhoDaConta do painel). */
   classeDoGatilho?: string;
-  /** Um gatilho próprio, no lugar do GatilhoDaConta (precisa aceitar ref e eventos, como um <button>). */
+  /** Um gatilho próprio, no lugar do GatilhoDaConta (precisa aceitar ref e eventos, como um <button>). A seta aponta
+   *  para o elemento marcado com data-avatar dentro dele (sem a marca, para o primeiro elemento: o avatar). */
   gatilho?: React.ReactElement;
   /** Abre e fecha controlado de fora, se precisar. */
   aberto?: boolean;
@@ -93,13 +94,47 @@ function MenuDaConta({
       >
         <CabecalhoDaConta nome={nome} email={email} detalhe={detalhe} />
         <div data-slot="acoes-da-conta" className="grid p-2">{children}</div>
-        {/* A seta sai do cabeçalho: no mesmo cinza dele (--muted), com a borda fina do balão. */}
-        <DropdownMenuPrimitive.Arrow asChild width={16} height={9}>
-          <SetaDoBalao className="[&>span]:bg-muted" />
-        </DropdownMenuPrimitive.Arrow>
+        {/* A seta sai do cabeçalho, no mesmo cinza dele (--muted), com a borda fina do balão, e aponta para o centro do
+            avatar (regra dos balões: a seta fica no centro do elemento que ela aponta). */}
+        <SetaParaOAvatar />
       </DropdownMenuContent>
     </DropdownMenu>
   );
+}
+
+/**
+ * A seta do menu da conta, no centro do avatar: o gatilho tem o avatar, o nome e a seta para baixo, então o centro do
+ * botão não é o centro do avatar. A posição é medida enquanto o menu está aberto (acompanha o menu se ele se mover).
+ */
+function SetaParaOAvatar() {
+  const seta = React.useRef<HTMLSpanElement>(null);
+  React.useLayoutEffect(() => {
+    let quadro = 0;
+    const posicionar = () => {
+      const el = seta.current;
+      const menu = el?.closest<HTMLElement>("[data-slot=menu-da-conta]");
+      // O gatilho é o elemento que dá nome ao menu (aria-labelledby, do Radix).
+      const id = menu?.getAttribute("aria-labelledby");
+      const botao = id ? document.getElementById(id) : null;
+      if (el && menu && botao) {
+        const avatar = botao.querySelector<HTMLElement>("[data-avatar]") ?? (botao.firstElementChild as HTMLElement | null) ?? botao;
+        const a = avatar.getBoundingClientRect();
+        const m = menu.getBoundingClientRect();
+        const embaixo = menu.dataset.side !== "top";
+        // Medidas sem a escala da animação de entrada (o menu cresce de 95% a 100%).
+        const escala = menu.offsetWidth ? m.width / menu.offsetWidth : 1;
+        const x = Math.min(menu.offsetWidth - 16, Math.max(16, (a.left + a.width / 2 - m.left) / (escala || 1)));
+        el.style.left = `${x}px`;
+        el.style.top = embaixo ? "0px" : "100%";
+        el.style.transform = embaixo ? "translate(-50%, calc(-100% + 1px)) rotate(180deg)" : "translate(-50%, -1px)";
+        el.dataset.lado = embaixo ? "baixo" : "cima";
+      }
+      quadro = requestAnimationFrame(posicionar);
+    };
+    posicionar();
+    return () => cancelAnimationFrame(quadro);
+  }, []);
+  return <SetaDoBalao ref={seta} className="absolute data-[lado=baixo]:[&>span]:bg-muted" style={{ left: "50%", top: 0 }} />;
 }
 
 export type CabecalhoDaContaProps = Omit<React.ComponentProps<typeof DropdownMenuLabel>, "children"> & {
