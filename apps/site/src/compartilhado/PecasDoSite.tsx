@@ -26,11 +26,28 @@ export function AvisoDeCookiesComMedicao({ aoResponder }: { aoResponder?: () => 
   );
 }
 
+/** Quanto tempo depois da última rolagem o aviso "Tem um projeto?" volta (o mesmo das páginas em HTML). */
+export const AVISO_VOLTA_DEPOIS_DE_PARAR_MS = 600;
+
 export function PecasDoSite({ whatsapp = true }: { whatsapp?: boolean }) {
   // Na primeira visita, o aviso "Tem um projeto?" só aparece depois que a pessoa responde ao aviso de cookies, para a
   // faixa de cookies não ficar por cima dele (como nas páginas em HTML). Lido depois de montar (a página é pré-gerada).
   const [respondeuCookies, setRespondeuCookies] = useState(false);
   useEffect(() => { if (lerEscolhaCookies() !== null) setRespondeuCookies(true); }, []);
+  // Enquanto a página rola, o aviso some e volta quando a rolagem para (site.css: html[data-aviso-rolando]); o mesmo
+  // das páginas em HTML (src/compartilhado/menu.ts).
+  useEffect(() => {
+    if (!whatsapp) return;
+    const raiz = document.documentElement;
+    let parou = 0;
+    const rolou = () => {
+      raiz.setAttribute("data-aviso-rolando", "");
+      window.clearTimeout(parou);
+      parou = window.setTimeout(() => raiz.removeAttribute("data-aviso-rolando"), AVISO_VOLTA_DEPOIS_DE_PARAR_MS);
+    };
+    window.addEventListener("scroll", rolou, { passive: true });
+    return () => { window.removeEventListener("scroll", rolou); window.clearTimeout(parou); raiz.removeAttribute("data-aviso-rolando"); };
+  }, [whatsapp]);
   return (
     <>
       <AvisoDeCookiesComMedicao aoResponder={() => setRespondeuCookies(true)} />

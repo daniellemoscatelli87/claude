@@ -4,7 +4,21 @@
 @import './tailwind.css';
 @import './theme.css';
 
-/* Aviso "Tem um projeto?" (AvisoDoWhatsApp, em PecasDoSite): enquanto a pílula de ação da página ("Cadastrar empresa",
-   "Quero ser parceiro") está na tela, ela ocupa o mesmo lugar, à esquerda do WhatsApp; o aviso dá a vez e volta
-   quando a pílula sai. O mesmo das páginas em HTML (src/compartilhado/menu.css). */
-body:has([data-slot="pilula-de-acao"][data-visivel="sim"]) .ds-aviso-whatsapp { display: none; }
+/* Aviso "Tem um projeto?" (AvisoDoWhatsApp, em PecasDoSite). O mesmo das páginas em HTML (src/compartilhado/menu.css).
+   Some enquanto a página rola (html[data-aviso-rolando], ligado pelo script do PecasDoSite) e volta quando a rolagem para;
+   some também enquanto outro botão flutuante está ao lado do WhatsApp (a PilulaDeAcao, como "Cadastrar empresa" e "Quero ser parceiro", e o BotaoSubir), para não disputar com ele, e volta quando ele sai. Esmaece na duração
+   do DS; com "menos movimento", some e volta na hora. O esmaecer usa filter: opacity(), porque a animação de entrada
+   do DS usa opacity e ficaria por cima. A memória da sessão (fechado não volta) e a espera pela resposta aos cookies
+   continuam. */
+.ds-aviso-whatsapp { transition: filter var(--duration-normal) var(--ease-out), visibility 0s; }
+html[data-aviso-rolando] .ds-aviso-whatsapp,
+body:has([data-slot="pilula-de-acao"][data-visivel="sim"]) .ds-aviso-whatsapp,
+body:has([data-slot="botao-subir"][data-visivel="sim"]) .ds-aviso-whatsapp {
+  filter: opacity(0);
+  visibility: hidden;
+  pointer-events: none;
+  transition: filter var(--duration-normal) var(--ease-out), visibility 0s linear var(--duration-normal);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-aviso-whatsapp, html[data-aviso-rolando] .ds-aviso-whatsapp, body:has([data-slot="pilula-de-acao"][data-visivel="sim"]) .ds-aviso-whatsapp, body:has([data-slot="botao-subir"][data-visivel="sim"]) .ds-aviso-whatsapp { transition: none; }
+}

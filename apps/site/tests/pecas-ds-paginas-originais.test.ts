@@ -26,6 +26,22 @@ describe("Páginas originais: peças do DS em CSS puro", () => {
     expect(raiz("rede-parceiros/cadastro/index.html")).not.toContain("@aviso-whatsapp");
     expect(raiz("src/compartilhado/partes.ts")).not.toContain("cta-contato-texto");
   });
+  it("o aviso some enquanto a página rola e enquanto outro botão flutuante está ao lado do WhatsApp, nas páginas em HTML e na prévia em React (01/12/2026)", () => {
+    const menuTs = raiz("src/compartilhado/menu.ts");
+    expect(menuTs).toContain("data-aviso-rolando");
+    expect(menuTs).toMatch(/AVISO_VOLTA_DEPOIS_DE_PARAR_MS = 600/);
+    const menuCss = raiz("src/compartilhado/menu.css");
+    for (const regra of ["html[data-aviso-rolando] .ds-aviso-whatsapp", "body:has(.cta-flutuante.visivel) .ds-aviso-whatsapp", "body:has(.botao-subir.visivel) .ds-aviso-whatsapp"]) expect(menuCss, regra).toContain(regra);
+    const pecas = raiz("apps/site/src/compartilhado/PecasDoSite.tsx");
+    expect(pecas).toContain("data-aviso-rolando");
+    const siteCss = raiz("apps/site/src/styles/site.css");
+    for (const regra of ["html[data-aviso-rolando] .ds-aviso-whatsapp", 'body:has([data-slot="pilula-de-acao"][data-visivel="sim"]) .ds-aviso-whatsapp', 'body:has([data-slot="botao-subir"][data-visivel="sim"]) .ds-aviso-whatsapp']) expect(siteCss, regra).toContain(regra);
+    // Esmaece com os tokens de movimento do DS e, com "menos movimento", na hora.
+    for (const css of [menuCss, siteCss]) {
+      expect(css).toContain("transition: filter var(--duration-normal) var(--ease-out)");
+      expect(css).toMatch(/prefers-reduced-motion: reduce\)[\s\S]*?\.ds-aviso-whatsapp[^{]*\{ transition: none; \}/);
+    }
+  });
   it("as páginas com o botão usam o do DS, e não o whatsapp.js", () => {
     for (const p of ["index.html", "projeto-piloto/index.html", "rede-parceiros/index.html", "rede-parceiros/cadastro/index.html"]) {
       const html = raiz(p);
