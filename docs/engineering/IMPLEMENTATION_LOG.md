@@ -6,13 +6,19 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
-## 2026-12-01 · Alertas na cor do tom e em peso regular (D-086, amplia o D-085)
+## 2026-12-01 · Alertas: título em negrito, botão do alerta cheio no tom e base do ícone em sRGB (revisão do D-086)
 
-- **Status:** feito e testado localmente; branch `claude/alerta-cor-do-tom` (a partir do `main` `6f23fb0`, com o D-085 trazido de `claude/obrigatorio-vermelho`); não publicado. DS: `ea73366` (Dani Moscatelli) e `b4102dd` (FindLook), branch `claude/alerta-cor-do-tom`, não publicados.
+- **Status:** feito e testado localmente; branch `claude/alerta-cor-do-tom` (com o `main` `ba27fef` junto); não publicado. DS: `2877a74` (Dani Moscatelli) e `dca5fa6` (FindLook), branch `claude/alerta-cor-do-tom` (com o `main` de cada DS junto), não publicadas. FindLook: `claude/alerta-cor-do-tom`, sincronizado com o DS `dca5fa6`.
+- **Arquivos:** `components/ui/alert.tsx` e `alerta-com-acao.tsx` de `apps/site` e `apps/area-restrita` (cópia do DS `2877a74`); `src/compartilhado/partes.ts` (X no círculo no alerta da gaveta de contato) e `src/compartilhado/menu.css` (mensagem do alerta em `--error-text` e negrito, base do ícone em sRGB); `projeto-piloto/index.html` e `src/pesquisa-moda.css` (erros gerais em negrito).
+- **Testes executados:** ver o relatório desta entrega (`apps/site` e `apps/area-restrita`: tipos, testes e conformidade; `npm run build` da raiz; navegador a 390 e 1280 px na gaveta de contato das páginas originais e no login da área restrita; contraste medido no navegador).
+
+## 2026-12-01 · Alertas na cor do tom e em peso regular (D-086)
+
+- **Status:** feito e testado localmente; branch `claude/alerta-cor-do-tom` (a partir do `main` `6f23fb0`, com o primeiro passo do D-086 trazido de `claude/obrigatorio-vermelho`); não publicado. DS: `ea73366` (Dani Moscatelli) e `b4102dd` (FindLook), branch `claude/alerta-cor-do-tom`, não publicados.
 - **Arquivos:** `components/ui/alert.tsx` e `alerta-com-acao.tsx` de `apps/site` e `apps/area-restrita` (cópia do DS); `projeto-piloto/index.html` (erro geral em peso regular), `src/pesquisa-moda.css` (`.pq-erro-geral` em peso regular), `rede-parceiros/cadastro/index.html` (`.draft-note` em --info-text).
 - **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes e conformidade; `npm run build` da raiz. No navegador (1280 e 390 px), gaveta de contato (prévia em React) e login da área restrita: alerta de erro com o texto em --error-text, peso 400 e o X no círculo; sem erros no console.
 
-## 2026-12-01 · Erro no formulário: a mensagem do alerta de erro em vermelho (D-085)
+## 2026-12-01 · Erro no formulário: a mensagem do alerta de erro em vermelho (primeiro passo do D-086)
 
 - **Status:** feito e testado localmente; branch `claude/borda-campos` (junto com a borda dos campos, D-077); não publicado. DS: commit `8ded665` da branch `claude/borda-campos` do DS Dani Moscatelli (`e5b85a1` no FindLook), não publicada.
 - **Arquivos:** `components/ui/alert.tsx` e `alerta-com-acao.tsx` de `apps/site` e `apps/area-restrita` (cópia do DS `8ded665`); ícone de erro (CircleX) nos alertas de erro de `GavetaDeContato`, `GavetaDeCadastro`, `PesquisaModa`, `GaleriaAutorizar`, `Descadastro` e das telas da área restrita (`comum.tsx` usa o `tom` do Alert); `projeto-piloto/index.html` (erro geral e erros dos campos em `--error-text`).

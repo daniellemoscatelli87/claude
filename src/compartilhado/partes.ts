@@ -57,7 +57,7 @@ const svg = (corpo: string, classe: string, largura = 2) =>
 const ICONE_X = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>';
 const ICONE_SETA_BAIXO = '<path d="m6 9 6 6 6-6"/>';
 const ICONE_CHECK = '<path d="M20 6 9 17l-5-5"/>';
-const ICONE_ALERTA = '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>';
+const ICONE_ALERTA = '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>'; // erro: o X no círculo (CircleX), o ícone de erro do DS
 const ICONE_SETA_DIREITA = '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>';
 const ICONE_CARREGANDO = '<path d="M21 12a9 9 0 1 1-6.219-8.56"/>';
 const ICONE_SUCESSO = '<circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/>';

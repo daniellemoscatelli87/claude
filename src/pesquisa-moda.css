@@ -316,7 +316,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .pq-etapa.pq-invalido:not(:has(.pq-aspecto)) .pq-nota span, .pq-aspecto.pq-faltando .pq-nota span { border-color: color-mix(in srgb, var(--error) 60%, transparent); }
 .pq-treme { animation: pq-treme .4s ease both !important; }
 @keyframes pq-treme { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
-.pq-erro-geral { margin: 18px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--error-muted); color: var(--error-text); font-size: 14px; font-weight: 400; }
+.pq-erro-geral { margin: 18px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--error-muted); color: var(--error-text); font-size: 14px; font-weight: 700; }
 .pq-isca { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* Navegação: presa ao rodapé da tela durante todo o formulário (fundo de ponta a ponta) */
