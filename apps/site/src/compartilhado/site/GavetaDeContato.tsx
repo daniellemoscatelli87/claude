@@ -5,7 +5,7 @@
 // EstadoFinal, Button.
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, CircleX, Lock } from "lucide-react";
-import { Alert, AlertTitle } from "@/components/ui/alert";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { BotaoDeEnvio, type EstadoDoEnvio } from "@/components/ui/botao-de-envio";
 import { Button } from "@/components/ui/button";
 import { Campo, CampoDeTelefone, GradeDeCampos, MensagemDeErro } from "@/components/ui/campo";
@@ -239,7 +239,7 @@ export function GavetaDeContato({ aberta, aoMudar }: { aberta: boolean; aoMudar:
                 {falha && (
                   <Alert variant="error">
                     <CircleX aria-hidden />
-                    <AlertTitle>{falha}</AlertTitle>
+                    <AlertDescription>{falha}</AlertDescription>
                   </Alert>
                 )}
               </form>

@@ -19,12 +19,9 @@ import { cn } from "./utils";
  * --info-text e sucesso --success-text (4,5:1 ou mais no fundo de cada alerta, nos temas claro e escuro). O alerta
  * neutro continua com --foreground no título e --muted-foreground na descrição. Peso (decisão da dona do produto,
  * 01/12/2026): o título em negrito (o peso dos títulos do DS), para se separar bem da descrição, que fica em peso
- * regular; um <strong> dentro da descrição também em negrito. Igual em todos os alertas e no AlertaComAcao. Alerta
- * com uma frase só (sem AlertTitle): a frase faz o papel do título e também fica em negrito, para nenhuma caixa
- * ficar sem negrito ao lado de outra com (pedido da dona do produto: "não podemos ter caixas com negrito e caixas sem
- * negrito").
- * Alerta só com descrição (sem AlertTitle): a frase é a informação principal, então fica na cor e no peso do título,
- * ocupa as duas linhas da grade e fica centralizada na altura do ícone, com quebra de linha
+ * regular; um <strong> dentro da descrição também em negrito. Igual em todos os alertas e no AlertaComAcao.
+ * Alerta só com descrição (sem AlertTitle): a frase é a informação principal, então fica na cor da mensagem
+ * principal, ocupa as duas linhas da grade e fica centralizada na altura do ícone, com quebra de linha
  * equilibrada (text-pretty). É automático: basta não usar o AlertTitle.
  * Texto de apoio do alerta neutro: --muted-foreground.
  */
@@ -121,8 +118,8 @@ function AlertDescription({
       data-slot="alert-description"
       className={cn(
         "col-start-2 mt-1 grid justify-items-start gap-1 text-body-sm leading-[1.6] text-[color:var(--alerta-texto-apoio,var(--muted-foreground))] [&_p]:leading-[1.6] [&_strong]:font-bold [&_strong]:text-current",
-        // Sem AlertTitle: a descrição é a mensagem principal (cor e negrito do título, centralizada na altura do ícone).
-        "[[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:row-span-2 [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:mt-0 [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:self-center [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:text-[color:var(--alerta-texto-principal,var(--foreground))] [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:font-bold [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:text-pretty",
+        // Sem AlertTitle: a descrição é a mensagem principal (cor do texto principal, centralizada na altura do ícone).
+        "[[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:row-span-2 [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:mt-0 [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:self-center [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:text-[color:var(--alerta-texto-principal,var(--foreground))] [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:text-pretty",
         className,
       )}
       {...props}

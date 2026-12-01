@@ -258,7 +258,7 @@ body:has(.botao-subir.visivel) .ds-aviso-whatsapp {
 #contact-drawer .contato-dias > .contato-erro { margin-top: var(--space-2); }
 
 /* Alert do DS, tom de erro (D-086): base do ícone com 44 px, misturada em sRGB como no DS, e a mensagem na cor de texto
-   do erro, em negrito (a frase única do alerta faz o papel do título) */
+   do erro, em peso normal (alerta de uma frase só, sem título: só o título do alerta é negrito) */
 #contact-drawer .contato-alerta {
   display: grid; grid-template-columns: 2.75rem 1fr; column-gap: var(--space-4); align-items: start; padding: var(--space-5) var(--space-6);
   border: 1px solid color-mix(in oklab, var(--error) 22%, transparent); border-radius: calc(var(--radius) + 4px);
@@ -269,7 +269,7 @@ body:has(.botao-subir.visivel) .ds-aviso-whatsapp {
   box-sizing: border-box; width: 44px; height: 44px; padding: var(--space-3); border-radius: var(--radius);
   background: color-mix(in srgb, var(--error) 18%, var(--card)); color: var(--error-text);
 }
-#contact-drawer .contato-alerta__titulo { padding-top: var(--space-1); color: var(--error-text); font-size: var(--text-body, 1rem); font-weight: var(--font-weight-bold); line-height: 1.35; }
+#contact-drawer .contato-alerta__titulo { align-self: center; color: var(--error-text); font-size: var(--text-body-sm, 0.875rem); font-weight: var(--font-weight-normal, 400); line-height: 1.6; text-wrap: pretty; }
 
 /* BotaoDeEnvio do DS (Button principal, em pílula como todo botão do DS): 40 px no computador, 44 px no toque; "Enviando…" com o ícone girando */
 #contact-drawer .contato-enviar {
