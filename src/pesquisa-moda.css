@@ -205,7 +205,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (min-width: 560px) { .pq-escala { grid-template-columns: repeat(11, minmax(0, 1fr)); } }
 .pq-nota { position: relative; cursor: pointer; }
 .pq-nota input { position: absolute; opacity: 0; pointer-events: none; }
-.pq-nota span { display: grid; place-items: center; height: 52px; border-radius: 12px; background: var(--card); border: 1.5px solid var(--pq-campo); font-weight: 700; font-size: 17px; color: var(--pq-ink);
+.pq-nota span { display: grid; place-items: center; height: 52px; border-radius: 12px; background: var(--card); border: var(--input-borda-largura) solid var(--pq-campo-borda); font-weight: 700; font-size: 17px; color: var(--pq-ink);
   transition: background .2s ease, border-color .2s ease, color .2s ease, transform .25s var(--pq-ease); }
 .pq-nota:hover span { border-color: color-mix(in srgb, var(--primary) 45%, transparent); }
 .pq-nota input:checked + span { background: var(--pq-red); border-color: var(--pq-red); color: var(--primary-foreground); transform: translateY(-2px); box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--primary) 80%, transparent); }

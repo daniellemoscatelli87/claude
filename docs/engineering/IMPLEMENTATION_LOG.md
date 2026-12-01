@@ -6,11 +6,18 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
-## 2026-12-01 · Borda de 2 px só nos campos (D-081, correção do D-077)
+## 2026-12-01 · Borda de 2 px só nos campos (D-083, correção do D-077)
 
-- **Status:** feito e testado localmente; branch `claude/borda-so-campos` (a partir do `main` `6f23fb0`); não publicado. DS: `4b207b0` (Dani Moscatelli) e `dfd6abb` (FindLook), branch `claude/borda-so-campos`, não publicados.
-- **Arquivos:** `apps/site` e `apps/area-restrita`: `styles/theme.css` (cápsula do CampoComBotao), `components/ui/escala-de-notas.tsx`, `escolha-ordenada.tsx` e `painel-shell.tsx` (cópia do DS); páginas originais: `src/compartilhado/partes.ts` (caixas "Meu negócio é..." e "Melhor dia da semana") e `src/pesquisa-moda.css` (caixas de nota).
-- **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes e conformidade; `npm run build` da raiz. No navegador (1280 e 390 px), o contorno e o fundo de cada peça revertida medidos iguais à versão de antes do D-077 e os campos com 2 px rgb(233, 233, 236); sem erros no console.
+- **Status:** feito e testado localmente; branch `claude/borda-so-campos` (a partir do `main` `6f23fb0`, atualizada com o `main` de 01/12/2026); não publicado. DS e FindLook: branch `claude/borda-so-campos` nos três repositórios, não publicada.
+- **Revisão com as capturas da dona do produto (mesmo dia):** a escala de notas (`escala-de-notas.tsx`), o botão de busca do painel (`painel-shell.tsx`) e as caixas de nota da pesquisa (`src/pesquisa-moda.css`) voltam à versão do `main` (borda de 2 px, como no ar); continuam revertidos a escolha ordenada, a cápsula do campo com botão e as caixas da gaveta de contato (que está sendo trocada pelas listas abertas).
+- **Arquivos:** `apps/site` e `apps/area-restrita`: `styles/theme.css` (cápsula do CampoComBotao e o comentário da regra) e `components/ui/escolha-ordenada.tsx` (cópia do DS); páginas originais: `src/compartilhado/partes.ts` (caixas "Meu negócio é..." e "Melhor dia da semana").
+- **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes e conformidade; `npm run build` da raiz. No navegador (1280 e 390 px), cada peça medida contra as capturas da dona do produto: escala de notas, caixas de nota da pesquisa e busca do painel com 2 px rgb(233, 233, 236); escolha ordenada, cápsula do campo com botão e grupo Tipo com o contorno de antes; sem erros no console.
+
+## 2026-12-01 · Card de depoimento com a animação do card com luz (D-080, revisão do D-075)
+
+- **Status:** feito e testado localmente; branch `claude/depoimento-luz` (a partir do `main` `6f23fb0`); não publicado. DS: branch `claude/depoimento-luz` do DS Dani Moscatelli e do FindLook, não publicada.
+- **Arquivos:** `apps/site/src/components/ui/card-de-depoimento.tsx` e `apps/site/src/styles/theme.css` e `apps/site/src/components/ui/luz-do-cursor.tsx` (cópia do DS: sai o brilho da borda e o `@property` do ângulo; entra o hover do card com luz, sem contorno aceso: opção `contorno: false` / classe `.ds-com-luz--sem-contorno`); `index.html` (21 cards com `ds-com-luz ds-com-luz--sem-contorno` e a camada `ds-luz-cursor`; trilha com `pt-4 pb-20` e os controles logo abaixo, sem `mt-4`; dos lados, a trilha vai até a borda do card branco com `-mx-4 px-4 scroll-px-4` (6 no `sm`, 8 no `lg`), então a sombra não é cortada na lateral e os cards continuam alinhados ao texto); `src/em-breve.ts` (`ligarLuzDoCursor()` na trilha de depoimentos); `apps/site/src/paginas/inicio/Inicio.tsx` (carrossel com `pt-4 pb-20`, sem o `gap-6` antes dos controles).
+- **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes (49 e 70) e conformidade; `npm run build` da raiz. No navegador (1280 e 390 px, com e sem "menos movimento"), página inicial e prévia: no hover a luz acende e segue o cursor, a borda não muda e o card sobe 6 px, com a sombra inteira (80 px livres embaixo, a 390, 768 e 1280 px; setas e pontos conferidos); com "menos movimento", não sobe e a luz fica parada; cards com a mesma altura (388 px), aspas em cinza, cargo em duas linhas; sem rolagem lateral e sem erros no console. Vídeo de comparação com os cards do "Escopo de atuação".
 
 ## 2026-12-01 · Borda dos campos: #E9E9EC com 2 px (D-077)
 

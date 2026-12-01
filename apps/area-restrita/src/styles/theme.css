@@ -165,7 +165,8 @@
   --input-fundo:       #FFFFFF;
   /* Borda dos campos de formulário (campo de texto, área de texto, seleção, combobox, data, telefone, e-mail, busca,
      senha, código, caixa de marcar, opção e o campo do campo com botão; só campos: cards, menus, botões, a cápsula do
-     campo com botão, caixas de opções e chips continuam com o próprio contorno): cinza suave #E9E9EC com 2 px. Contraste de 1,21:1 no branco, abaixo dos 3:1 do
+     campo com botão, a escolha ordenada, as caixas de opções de formulário e os chips continuam com o próprio
+     contorno; levam a borda, como campos, as caixas da escala de notas e o botão de busca do painel): cinza suave #E9E9EC com 2 px. Contraste de 1,21:1 no branco, abaixo dos 3:1 do
      WCAG 1.4.11, por escolha de desenho: o campo sempre tem rótulo visível em cima e o foco (anel) e o erro (borda e
      fundo na cor de erro, com mensagem) são fortes. O --input continua no botão de contorno, chip, alternador e
      interruptor, que não são campos. */
