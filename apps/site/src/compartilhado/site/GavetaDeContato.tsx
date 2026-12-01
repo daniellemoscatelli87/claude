@@ -12,7 +12,6 @@ import { Campo, CampoDeTelefone, GradeDeCampos, MensagemDeErro } from "@/compone
 import { CampoDeEmail } from "@/components/ui/campo-de-email";
 import { Checkbox } from "@/components/ui/checkbox";
 import { EstadoFinal } from "@/components/ui/estado-vazio";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/components/ui/utils";
 import { OpcaoDeRadio, RadioGroup } from "@/components/ui/radio-group";
@@ -33,6 +32,7 @@ const ERROS_DOS_CAMPOS: Partial<Record<keyof DadosDoContato, string>> = {
   empresa: "Informe o nome da empresa.",
   cargo: "Informe o seu cargo ou função.",
   tipo_negocio: "Escolha o tipo do seu negócio.",
+  tipo_negocio_outro: "Descreva o seu tipo de negócio.",
   assunto: "Escolha o assunto.",
   mensagem: "Conte um pouco sobre o seu desafio.",
   dias: "Escolha pelo menos um dia.",
@@ -148,7 +148,11 @@ export function GavetaDeContato({ aberta, aoMudar }: { aberta: boolean; aoMudar:
                     aria-describedby={erro("tipo_negocio") ? "contato-negocio-erro" : undefined}
                     required
                     value={dados.tipo_negocio}
-                    onValueChange={(v) => mudar("tipo_negocio", v)}
+                    onValueChange={(v) => {
+                      mudar("tipo_negocio", v);
+                      // "Outro": o campo abre embaixo e recebe o foco, para a pessoa já digitar.
+                      if (v === "Outro") requestAnimationFrame(() => document.getElementById("contato-negocio-outro")?.focus());
+                    }}
                     className="gap-1"
                   >
                     {TIPOS_DE_NEGOCIO.map((t) => (
@@ -156,14 +160,17 @@ export function GavetaDeContato({ aberta, aoMudar }: { aberta: boolean; aoMudar:
                     ))}
                   </RadioGroup>
                   {dados.tipo_negocio === "Outro" && (
-                    // Alinhado ao título da opção (rádio de 20 px + 12 px de espaço).
-                    <div className="pl-8">
-                      <Input
-                        aria-label="Outro tipo de negócio"
-                        placeholder="Qual? Descreva brevemente..."
+                    // Só com "Outro" escolhido: o campo aparece (entrada suave do DS, parada com "menos movimento"),
+                    // alinhado ao título das opções (rádio de 20 px + 12 px de espaço). Com outra opção, some.
+                    <div className="pl-8 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1">
+                      <Campo
+                        id="contato-negocio-outro"
+                        rotulo="Descreva o seu tipo de negócio"
+                        obrigatorio
+                        placeholder="Descreva brevemente"
                         value={dados.tipo_negocio_outro}
                         onChange={(e) => mudar("tipo_negocio_outro", e.target.value)}
-                        className="bg-card"
+                        erro={erro("tipo_negocio_outro")}
                       />
                     </div>
                   )}
@@ -188,12 +195,14 @@ export function GavetaDeContato({ aberta, aoMudar }: { aberta: boolean; aoMudar:
                 </Campo>
 
                 <GradeDeCampos>
-                  <fieldset className="min-w-0 space-y-2" data-invalido={erro("dias") ? "" : undefined} aria-describedby={erro("dias") ? "contato-dias-erro" : "contato-dias-ajuda"}>
+                  <fieldset className="min-w-0" data-invalido={erro("dias") ? "" : undefined} aria-describedby={erro("dias") ? "contato-dias-descricao contato-dias-erro" : "contato-dias-descricao"}>
                     <Label asChild className={cn("text-body-sm font-semibold leading-snug", erro("dias") && "text-error-text")}>
-                      <legend>Melhor dia da semana <span aria-hidden className="-ml-1 text-primary-text">*</span></legend>
+                      <legend>Melhor dia da semana para falar <span aria-hidden className="-ml-1 text-primary-text">*</span></legend>
                     </Label>
+                    {/* Descrição do campo colada ao rótulo (4 px: lidos juntos), antes das opções (texto de ajuda do DS: 14 px, cinza). */}
+                    <p id="contato-dias-descricao" className="mb-0 mt-1 text-body-sm leading-5 text-muted-foreground">Selecione uma ou mais opções conforme sua disponibilidade.</p>
                     {/* Os cinco dias numa linha só, em colunas iguais (no celular também): nenhum dia sozinho na linha de baixo. */}
-                    <div className="grid grid-cols-5 gap-2 pt-1">
+                    <div className="mt-4 grid grid-cols-5 gap-2">
                       {DIAS.map((d) => (
                         <div key={d} className="flex items-center gap-2">
                           <Checkbox
@@ -206,7 +215,7 @@ export function GavetaDeContato({ aberta, aoMudar }: { aberta: boolean; aoMudar:
                         </div>
                       ))}
                     </div>
-                    {erro("dias") ? <MensagemDeErro id="contato-dias-erro">{erro("dias")}</MensagemDeErro> : <p id="contato-dias-ajuda" className="text-body-sm text-muted-foreground">Pode escolher mais de um.</p>}
+                    {erro("dias") && <MensagemDeErro id="contato-dias-erro" className="mt-2">{erro("dias")}</MensagemDeErro>}
                   </fieldset>
                   <Campo rotulo="Período (preferência)" obrigatorio erro={erro("periodo")}>
                     {(p) => (

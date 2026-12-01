@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-01 · Prévia da gaveta de contato: "Outro" abre o campo e descrição dos dias (revisão do D-076)
+
+- **Status:** feito e testado localmente; branch `claude/modal-contato-b` (com o `main` `5377429` junto); não publicado.
+- **Arquivos:** `apps/site/src/compartilhado/site/contato.ts` ("Outro" sem dois pontos; descrição obrigatória só com "Outro"); `apps/site/src/compartilhado/site/GavetaDeContato.tsx` (campo "Descreva o seu tipo de negócio" só com "Outro", com entrada suave e foco; dias "para falar" com a descrição abaixo do rótulo).
+- **Testes executados:** build da raiz e do `apps/site` sem erro; `apps/site` typecheck sem erro, `vitest` 70/70, conformidade em zero; navegador na prévia a 390 × 844 e 1280 × 800: campo fechado no início, abre com "Outro" e recebe o foco, erro "Descreva o seu tipo de negócio." com o campo vazio, some com outra opção e volta com o texto guardado; descrição dos dias entre o rótulo e as caixas, ligada ao grupo; axe sem violações; sem erros no console.
+
 ## 2026-11-30 · Prévia da gaveta de contato: lista de opções e dias em caixas de marcar (D-076)
 
 - **Status:** feito e testado localmente; branch `claude/modal-contato-b` (a partir de `0686a0d`); não publicado. DS: branch `claude/modal-contato-b` dos dois DS (a partir de `13a25b8` e `7692c48`), não publicada.
