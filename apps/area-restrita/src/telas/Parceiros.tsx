@@ -36,7 +36,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Linkedin } from "@/components/ui/icones-preservados";
 import { EtiquetaDeTema, GrupoDeEtiquetasDeTema } from "@/components/ui/etiqueta";
 import { Dica } from "@/components/ui/tooltip";
-import { LinkDaArea } from "@/casca/base";
+import { naTrilhaDaArea, LinkDaArea } from "@/casca/base";
 import { diaCurto, iniciais, plural } from "@/lib/formatar";
 import { registrar, sb } from "@/lib/supabase";
 import {
@@ -115,7 +115,7 @@ function ListaDeParceiros() {
 
   return (
     <Tabs value={aba} onValueChange={(v) => mudarAba(v as Aba)} className="grid gap-6">
-      <CabecalhoDaPagina
+      <CabecalhoDaPagina {...naTrilhaDaArea()}
         titulo="Parceiros"
         descricao="Métricas, habilidades disponíveis e candidaturas à Rede de Parceiros."
         abas={

@@ -6,13 +6,19 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
-## 2026-12-01 · Análise da rede em sanfona no celular (revisão do D-073)
+## 2026-12-01 · Abas e cabeçalho da página publicados juntos (D-084)
+
+- **Status:** pronto para publicar; branch `claude/regra-abas` atualizada com o `main` de 01/12/2026. Os dois cards tiveram o sim da dona do produto; o DS Dani Moscatelli já está no `main` `bbdd801`.
+- **Arquivos:** `apps/area-restrita/src/components/ui/` e `apps/site/src/components/ui/`: `painel-cabecalho.tsx`, `breadcrumb.tsx`, `mais-acoes.tsx` (novo) e `slider.tsx`, cópias do DS `bbdd801` (`tabs.tsx` e `abas-ou-acordeao.tsx` já iguais); `apps/area-restrita/src/casca/base.tsx` (`naTrilhaDaArea`); telas `Comunicados`, `Configuracoes`, `Contatos` (ação principal "Novo e-mail"), `Lancamento`, `Parceiros`, `Pesquisas` (lista e pesquisa aberta, sem o link "← Pesquisas" acima do cabeçalho) e `Reunioes` com a trilha; testes de navegador `paginas.cjs` (resumo do Lançamento pelo `data-slot="descricao-da-pagina"` do cabeçalho novo) e `parceiros-pesquisas.cjs` (a seta de "voltar" da trilha, 12 px para fora de propósito, não entra na conferência de bordas). O app Experience Intelligence não mudou.
+- **Testes executados:** `apps/area-restrita` e `apps/site`: typecheck sem erro, `vitest` 49/49 e 72/72, conformidade sem desvio novo; `npm run build` da raiz sem erro. Navegador (1280 e 390 px): `inicio.cjs` tudo passou (93); `paginas.cjs` 206 conferências passando e 1 falha; `parceiros-pesquisas.cjs` 254 passando e 6 falhas. As 7 falhas são do axe (`target-size`, alvos pequenos na lista de Contato, nos cards de Parceiros e nas caixas de marcar dos Dados da pesquisa) e aparecem iguais no branch antes desta cópia (mesmo build sem as mudanças): não vêm do cabeçalho nem das abas. Sem erros no console.
+
+## 2026-12-01 · Análise da rede em sanfona no celular (revisão do D-084, antes D-073)
 
 - **Status:** feito e testado localmente; branch `claude/regra-abas`; não publicado. DS: `AbasOuAcordeao` no commit `6affc67` da branch `claude/abas-acordeao` do DS, não publicada.
 - **Arquivos:** `apps/area-restrita/src/telas/Parceiros.tsx` (Análise da rede com o `AbasOuAcordeao`); `abas-ou-acordeao.tsx` copiado do DS para `apps/site` e `apps/area-restrita` (`src/components/ui/`); bloco `abas-ou-acordeao` no `design-system/CATALOGO.md`; `tests/navegador/parceiros-pesquisas.cjs` confere pílula a 1280 px e sanfona a 390 px.
 - **Testes executados:** build da raiz; `apps/area-restrita` e `apps/site`: typecheck, `vitest` 49/49 e 69/69, conformidade sem desvio novo; `parceiros-pesquisas.cjs` com 254 conferências passando (as 2 novas incluídas) e as mesmas falhas de axe `target-size` de antes, que não vêm das abas.
 
-## 2026-11-30 · Abas sublinhadas no fundo da página, pílula só dentro de cards (D-073)
+## 2026-11-30 · Abas sublinhadas no fundo da página, pílula só dentro de cards (D-084, antes D-073)
 
 - **Status:** feito e testado localmente; branch `claude/regra-abas` (a partir do `main`); não publicado. DS: commit `2bf4d07` da branch `claude/regra-abas` do DS (que junta o `componente/cabecalho-da-pagina`), não publicada. As abas sublinhadas têm a linha divisória sutil e o indicador de 2 px que desliza, o mesmo desenho das AbasDaPagina.
 - **Arquivos:** `apps/area-restrita/src/telas/` (`Pesquisas.tsx`, `pesquisas/Inteligencia.tsx`, `pesquisas/Dados.tsx`, `Parceiros.tsx`, `Contatos.tsx`, `Lancamento.tsx`: `TabsList estilo="sublinhado"`); `tabs.tsx` de `apps/site` e `apps/area-restrita` e `design-system/CATALOGO.md` (só a mudança das abas do DS `2bf4d07`; o catálogo só no bloco `tabs`; `versao.txt` continua no `f883b66` até a sincronização com o `main` do DS).

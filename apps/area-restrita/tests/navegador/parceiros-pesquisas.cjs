@@ -137,7 +137,8 @@ async function alvos(page, nome) {
 async function bordas(page, nome) {
   const r = await page.evaluate(() => {
     const main = document.querySelector("main");
-    const h1 = main.querySelector(":scope h1:not([data-slot=card] h1), :scope > * > a, :scope a[data-slot=button]");
+    // A seta de "voltar" da trilha do DS fica 12 px para fora de propósito (o desenho da seta alinha com a borda); não entra.
+    const h1 = main.querySelector(":scope h1:not([data-slot=card] h1), :scope > * > a, :scope a[data-slot=button]:not([data-slot=trilha-voltar] *)");
     const blocos = [...main.querySelectorAll('[data-slot="card"]')].filter((c) => !c.parentElement.closest('[data-slot="card"]') && c.offsetParent);
     return { h1: h1 ? Math.round(h1.getBoundingClientRect().left) : null, blocos: [...new Set(blocos.map((c) => Math.round(c.getBoundingClientRect().left)))] };
   });

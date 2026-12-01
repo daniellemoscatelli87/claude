@@ -18,6 +18,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { CaixaDeEntrada, type ItemDaCaixa } from "@/components/ui/caixa-de-entrada";
 import { EstadoVazio } from "@/components/ui/estado-vazio";
+import { naTrilhaDaArea } from "@/casca/base";
 import { CabecalhoDaPagina } from "@/components/ui/painel-cabecalho";
 import { IconeComBase } from "@/components/ui/painel-dados";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -153,10 +154,11 @@ export function Contatos() {
 
   return (
     <Tabs value={aba} onValueChange={(v) => mudarAba(v as AbaDoContato)} className="grid gap-6">
-      <CabecalhoDaPagina
+      <CabecalhoDaPagina {...naTrilhaDaArea()}
         titulo="Contato"
         descricao={todas ? <span data-resumo="">{resumo}</span> : undefined}
-        acoes={<Button type="button" onClick={() => setNovo(true)}><PenLine aria-hidden />Novo e-mail</Button>}
+        // A ação principal do DS: no computador, na linha da trilha; no celular e no tablet, na barra do pé da tela.
+        acaoPrincipal={{ rotulo: "Novo e-mail", icone: <PenLine aria-hidden />, onClick: () => setNovo(true) }}
         abas={
           <TabsList estilo="sublinhado" aria-label="Mensagens">
             <TabsTrigger value="recebidos">Recebidos <Badge variant="outline">{nRecebidos}</Badge></TabsTrigger>
