@@ -18,12 +18,29 @@ describe("Páginas originais: peças do DS em CSS puro", () => {
     const botao = BOTAO_WHATSAPP_HTML.replace(/^<!--[^\n]*-->\n/, "").replace(" data-whatsapp-flutuante", "");
     expect(botao).toBe(htmlDoBotaoWhatsApp());
   });
-  it("o aviso \"Tem um projeto?\" é o htmlDoAvisoDoWhatsApp do DS (balão à esquerda do botão, 30/11/2026), só na página inicial", () => {
+  it("o aviso \"Tem um projeto?\" é o htmlDoAvisoDoWhatsApp do DS (balão à esquerda do botão), em todas as páginas em que o botão do WhatsApp aparece (01/12/2026)", () => {
     const aviso = AVISO_WHATSAPP_HTML.replace(/^<!--[^\n]*-->\n/, "");
     expect(aviso).toBe(htmlDoAvisoDoWhatsApp({ titulo: "Tem um projeto?", texto: "Vamos conversar sobre ele." }));
-    expect(inicio.split("<!-- @aviso-whatsapp -->").length - 1).toBe(1);
-    for (const p of ["projeto-piloto/index.html", "rede-parceiros/index.html", "rede-parceiros/cadastro/index.html"]) expect(raiz(p), p).not.toContain("@aviso-whatsapp");
+    for (const p of ["index.html", "projeto-piloto/index.html", "rede-parceiros/index.html"]) expect(raiz(p).split("<!-- @aviso-whatsapp -->").length - 1, p).toBe(1);
+    // O cadastro sempre esconde o botão do WhatsApp (html.embutido), então não leva o aviso.
+    expect(raiz("rede-parceiros/cadastro/index.html")).not.toContain("@aviso-whatsapp");
     expect(raiz("src/compartilhado/partes.ts")).not.toContain("cta-contato-texto");
+  });
+  it("o aviso some enquanto a página rola e enquanto outro botão flutuante está ao lado do WhatsApp, nas páginas em HTML e na prévia em React (01/12/2026)", () => {
+    const menuTs = raiz("src/compartilhado/menu.ts");
+    expect(menuTs).toContain("data-aviso-rolando");
+    expect(menuTs).toMatch(/AVISO_VOLTA_DEPOIS_DE_PARAR_MS = 600/);
+    const menuCss = raiz("src/compartilhado/menu.css");
+    for (const regra of ["html[data-aviso-rolando] .ds-aviso-whatsapp", "body:has(.cta-flutuante.visivel) .ds-aviso-whatsapp", "body:has(.botao-subir.visivel) .ds-aviso-whatsapp"]) expect(menuCss, regra).toContain(regra);
+    const pecas = raiz("apps/site/src/compartilhado/PecasDoSite.tsx");
+    expect(pecas).toContain("data-aviso-rolando");
+    const siteCss = raiz("apps/site/src/styles/site.css");
+    for (const regra of ["html[data-aviso-rolando] .ds-aviso-whatsapp", 'body:has([data-slot="pilula-de-acao"][data-visivel="sim"]) .ds-aviso-whatsapp', 'body:has([data-slot="botao-subir"][data-visivel="sim"]) .ds-aviso-whatsapp']) expect(siteCss, regra).toContain(regra);
+    // Esmaece com os tokens de movimento do DS e, com "menos movimento", na hora.
+    for (const css of [menuCss, siteCss]) {
+      expect(css).toContain("transition: filter var(--duration-normal) var(--ease-out)");
+      expect(css).toMatch(/prefers-reduced-motion: reduce\)[\s\S]*?\.ds-aviso-whatsapp[^{]*\{ transition: none; \}/);
+    }
   });
   it("as páginas com o botão usam o do DS, e não o whatsapp.js", () => {
     for (const p of ["index.html", "projeto-piloto/index.html", "rede-parceiros/index.html", "rede-parceiros/cadastro/index.html"]) {

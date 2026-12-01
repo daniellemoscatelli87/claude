@@ -137,7 +137,7 @@ body.parceiros-inicio { font-family: "Plus Jakarta Sans", sans-serif; background
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     -webkit-mask-image: linear-gradient(to top, #000 40%, transparent); mask-image: linear-gradient(to top, #000 40%, transparent);
     opacity: 0; transition: opacity .3s ease; }
-  body:has(.cta-flutuante.visivel) .faixa-flutuante, body:has(.botao-subir.visivel) .faixa-flutuante { opacity: 1; }
+  body:has(.cta-flutuante.visivel) .faixa-flutuante, body:has(.botao-subir.visivel) .faixa-flutuante, body:has(.ds-aviso-whatsapp:not([hidden])) .faixa-flutuante { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .cta-flutuante, .botao-subir, .faixa-flutuante { transition: none; } }
 
