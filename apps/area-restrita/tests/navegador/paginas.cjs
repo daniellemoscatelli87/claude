@@ -156,7 +156,7 @@ async function lancamento(page, L, registro) {
   await page.getByRole("heading", { level: 1, name: "Lançamento" }).waitFor();
   await page.locator("#h-lista").waitFor();
   await espera(400);
-  ok((await page.locator("[data-slot=cabecalho-da-pagina-com-abas] p").first().innerText()) === "3 pessoas cadastradas para o aviso de lançamento · 1 já avisada", `${L} Lançamento: resumo igual ao da página de HTML`);
+  ok((await page.locator("[data-slot=descricao-da-pagina]").first().innerText()) === "3 pessoas cadastradas para o aviso de lançamento · 1 já avisada", `${L} Lançamento: resumo igual ao da página de HTML`);
   ok((await page.getByRole("tab", { name: /Novas/ }).innerText()).replace(/\s+/g, " ").trim() === "Novas 2" && (await page.getByRole("tab", { name: /Notificadas/ }).innerText()).replace(/\s+/g, " ").trim() === "Notificadas 1", `${L} Lançamento: abas com os números (Novas 2, Notificadas 1)`);
   ok(await page.locator("#h-lista ~ * li, [aria-labelledby=h-lista] li").count() === 2, `${L} Lançamento: aba Novas com as 2 pessoas aguardando`);
   ok(await page.locator('[aria-labelledby=h-lista] a[href="mailto:pessoa@exemplo.com"]').count() === 1, `${L} Lançamento: e-mail abre o programa de e-mail (mailto), como hoje`);

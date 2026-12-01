@@ -1,4 +1,5 @@
-// Seções levadas da página IE-3 para a home: entrada ao rolar (igual à IE-3) e carrossel de depoimentos.
+// Seções levadas da página IE-3 para a home: entrada ao rolar (igual à IE-3). O carrossel de depoimentos é o do DS
+// (ligarCarrosselDeDepoimentos, em src/em-breve.ts).
 (function () {
   var raiz = document.getElementById('ie3-home');
   if (!raiz || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
@@ -21,7 +22,7 @@
     var sec = document.getElementById(id);
     if (!sec) return;
     Array.prototype.forEach.call(sec.querySelectorAll(mapa[id]), function (el) { if (todos.indexOf(el) < 0) todos.push(el); });
-    if (id === 'depoimentos') { var c = document.getElementById('carousel-prev-btn'); if (c) todos.push(c.parentElement); }
+    if (id === 'depoimentos') { var c = sec.querySelector('.ds-carrossel-depoimentos__nav'); if (c) todos.push(c); }
   });
   todos.forEach(function (el) { el.classList.add('ei3-a'); });
   var obs = new IntersectionObserver(function (es) {
@@ -40,29 +41,4 @@
     if (!el.classList.contains('ei3-in') && el.getBoundingClientRect().bottom < 0) { el.style.setProperty('--d', '0s'); el.classList.add('ei3-in'); }
   }); }
   window.addEventListener('scroll', function () { if (!agendado) { agendado = true; requestAnimationFrame(acima); } }, { passive: true });
-})();
-// Depoimentos: setas avançam um card; os pontos mostram a posição (um ponto por grupo visível)
-(function () {
-  var trilha = document.getElementById('testimonials-track'), pontos = document.getElementById('carousel-dots');
-  if (!trilha || !pontos) return;
-  var cards = trilha.querySelectorAll('.testimonial-card');
-  function passo() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : trilha.clientWidth; }
-  window.ei3Depo = function (d) {
-    var max = trilha.scrollWidth - trilha.clientWidth;
-    var alvo = trilha.scrollLeft + d * passo();
-    if (alvo > max + 4) alvo = 0; else if (alvo < -4) alvo = max;
-    trilha.scrollTo({ left: alvo, behavior: 'smooth' });
-  };
-  function desenhar() {
-    var porTela = Math.max(1, Math.round(trilha.clientWidth / passo()));
-    var n = Math.max(1, cards.length - porTela + 1), atual = Math.round(trilha.scrollLeft / passo());
-    // Em telas menores, muitos pontos não cabem: mostra a posição em número
-    if (window.innerWidth < 1024) { pontos.className = 'px-3 text-xs font-semibold text-graphite-500 tabular-nums'; pontos.textContent = (Math.min(atual, n - 1) + 1) + ' de ' + n; return; }
-    if (pontos.className.indexOf('gap-1.5') < 0) { pontos.className = 'flex items-center gap-1.5 px-2'; pontos.innerHTML = ''; }
-    if (pontos.children.length !== n) { pontos.innerHTML = ''; for (var i = 0; i < n; i++) pontos.appendChild(document.createElement('span')); }
-    for (var k = 0; k < n; k++) pontos.children[k].className = k === Math.min(atual, n - 1) ? 'w-2.5 h-2.5 rounded-full bg-brand-500 transition-all' : 'w-2 h-2 rounded-full bg-graphite-300 transition-all';
-  }
-  trilha.addEventListener('scroll', function () { requestAnimationFrame(desenhar); }, { passive: true });
-  window.addEventListener('resize', desenhar);
-  desenhar();
 })();

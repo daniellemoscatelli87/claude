@@ -103,9 +103,13 @@ async function abrir(b, largura, { movimento = "reduce", resposta = 201, aviso =
   // 3) Carrossel, aviso "Tem um projeto?", faixa de logos, "Saiba mais"
   {
     const { ctx, p, erros } = await abrir(b, 1280, { movimento: "no-preference", aviso: true });
+    // Carrossel de depoimentos do DS: "anterior" começa desabilitado; "próximo" anda um card e habilita o "anterior".
+    const anterior = p.getByRole("button", { name: "Depoimentos anteriores" });
+    ok(await anterior.isDisabled(), "depoimentos: no começo, a seta anterior está desabilitada");
     await p.getByRole("button", { name: "Próximos depoimentos" }).click();
-    await p.waitForTimeout(600);
-    ok(await p.getByText("2 de", { exact: false }).isVisible(), "depoimentos: o botão avança o carrossel");
+    await p.waitForTimeout(800);
+    const rolou = await p.evaluate(() => document.querySelector("#depoimentos .ds-carrossel-depoimentos__trilha").scrollLeft);
+    ok(rolou > 0 && !(await anterior.isDisabled()), `depoimentos: o botão avança o carrossel (${Math.round(rolou)} px) e habilita a seta anterior`);
     const aviso = p.getByRole("link", { name: /^Tem um projeto\? Vamos conversar sobre ele\. Conversar com a Dani no WhatsApp/ });
     await aviso.waitFor({ timeout: 4000 });
     ok((await aviso.getAttribute("href")).startsWith("https://wa.me/5541997485414?text="), "aviso Tem um projeto?: leva ao WhatsApp");

@@ -21,7 +21,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Dica } from "@/components/ui/tooltip";
 import { registrar, sb } from "@/lib/supabase";
 import { plural } from "@/lib/formatar";
-import { LinkDaArea } from "@/casca/base";
+import { naTrilhaDaArea, LinkDaArea } from "@/casca/base";
 import { agenda, hora, linkDoGoogleAgenda, mapaDe, reuniaoDe, separarReunioes, type ContatoComReuniao, type StatusDoGoogle } from "@/dados/reunioes";
 import { Vazio } from "./comum";
 
@@ -157,7 +157,7 @@ export function Reunioes() {
 
   return (
     <div className="grid gap-6">
-      <CabecalhoDaPagina titulo="Reuniões" descricao={lista ? plural(proximas.length, "reunião agendada", "reuniões agendadas") : undefined} />
+      <CabecalhoDaPagina {...naTrilhaDaArea()} titulo="Reuniões" descricao={lista ? plural(proximas.length, "reunião agendada", "reuniões agendadas") : undefined} />
       <CartaoDoGoogle />
       {erro && (
         <Alert variant="error">
