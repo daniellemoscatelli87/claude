@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-01 · Borda dos campos: #E9E9EC com 2 px (D-077)
+
+- **Status:** feito e testado localmente; branch `claude/borda-campos`; não publicado. DS: commit `2c206bc` da branch `claude/borda-campos` do DS Dani Moscatelli (`f00c813` no FindLook), não publicada.
+- **Arquivos:** `styles/theme.css` e os campos de `components/ui/` de `apps/site` e `apps/area-restrita` (só as mudanças desta branch do DS, aplicadas sobre a cópia atual: tokens `--input-borda` e `--input-borda-largura`, Input, Textarea, Select, Checkbox, RadioGroup, InputOTP, PasswordInput, CampoDeBusca, CampoDeEmails, CampoCopiavel, TabelaAdaptavel, CaixaDeConsentimento, EscalaDeNotas, EscolhaOrdenada, PainelShell, Simulacao e o CSS puro do CampoComBotao). Páginas originais: `src/compartilhado/menu.css` (`.field`) e `src/compartilhado/partes.ts` (caixas e campo "Outro" da gaveta de contato), `projeto-piloto/index.html`, `rede-parceiros/cadastro/index.html`, `public/rede-parceiros/galeria/autorizar/index.html` e `src/pesquisa-moda.css`. Os tokens chegam às páginas pelo `virtual:cores-ds.css` (o nome `--input-…` já entra no filtro de cores).
+- **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes (49 e 70), conformidade (base em zero); `npm run build` da raiz. Capturas antes (site no ar) e depois (local) da gaveta de contato e do login da área restrita, a 390 e 1280 px; borda medida no navegador: 2 px, rgb(233, 233, 236).
+
 ## 2026-12-01 · Card de depoimento: borda animada, aspas em cinza, mesma altura e cargo em até duas linhas (D-075)
 
 - **Status:** feito e testado localmente; branch `claude/depoimento` (com o `main` `227583b` junto); não publicado. DS: commit `40e3eb2` da branch `claude/depoimento` do DS Dani Moscatelli (`fe5a9a3` no FindLook), não publicada.

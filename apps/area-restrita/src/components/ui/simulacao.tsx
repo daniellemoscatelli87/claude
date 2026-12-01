@@ -271,7 +271,7 @@ function MockDeCampo({ rotulo, valor = "", tipo = "texto", opcoes = [], selecion
 
   const digitando = letras !== null && letras < valor.length;
   const visivel = letras === null ? valor : valor.slice(0, letras);
-  const caixa = "flex w-full min-w-0 items-center gap-2 rounded-md border border-input bg-input-background px-3 text-body-sm text-foreground dark:bg-input-fundo/30";
+  const caixa = "flex w-full min-w-0 items-center gap-2 rounded-md border-(length:--input-borda-largura) border-input-borda bg-input-background px-3 text-body-sm text-foreground dark:bg-input-fundo/30";
 
   return (
     <div data-slot="mock-de-campo" data-tipo={tipo} className={cn("min-w-0 space-y-2", largo && "col-span-full", className)}>
@@ -286,7 +286,7 @@ function MockDeCampo({ rotulo, valor = "", tipo = "texto", opcoes = [], selecion
             const marcada = selecionadas.includes(o);
             return (
               <li key={o} className="flex items-center gap-2 text-body-sm text-foreground">
-                <span aria-hidden className={cn("flex size-4 shrink-0 items-center justify-center rounded-sm border", marcada ? "border-primary bg-primary text-primary-foreground" : "border-input bg-input-background")}>
+                <span aria-hidden className={cn("flex size-4 shrink-0 items-center justify-center rounded-sm border-(length:--input-borda-largura)", marcada ? "border-primary bg-primary text-primary-foreground" : "border-input-borda bg-input-background")}>
                   {marcada && <Check className="size-3" strokeWidth={3} />}
                 </span>
                 {o}
