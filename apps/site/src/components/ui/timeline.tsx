@@ -63,19 +63,25 @@ export function Timeline({ etapas, alternar = true, limite = 0.6, checkNasFeitas
   React.useEffect(() => {
     if (!ativo) return;
     let agendado = false;
+    let entrada = true;
     const atualizar = () => {
       agendado = false;
       const lim = window.innerHeight * limite;
       let a = -1;
+      // Ao entrar na página, os passos que já estão à vista aparecem de uma vez,
+      // para nunca haver linha do tempo na tela com o card dela ainda vazio.
+      const naTela: boolean[] = [];
       refs.current.forEach((el, i) => {
         if (!el) return;
         const r = el.getBoundingClientRect();
         if (r.top + r.height / 2 < lim) a = i;
+        naTela[i] = entrada && r.top < window.innerHeight && r.bottom > 0;
       });
+      entrada = false;
       setAtual(a);
       setVistos((v) => {
         let mudou = false;
-        const n = v.map((x, i) => { const y = x || i <= a; if (y !== x) mudou = true; return y; });
+        const n = v.map((x, i) => { const y = x || i <= a || !!naTela[i]; if (y !== x) mudou = true; return y; });
         return mudou ? n : v;
       });
     };

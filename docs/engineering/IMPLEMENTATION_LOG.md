@@ -8,7 +8,7 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ## 2026-12-01 · Timeline com círculos sem transparência (D-084)
 
-- **Status:** feito e testado localmente; branch `claude/timeline-opaca` (a partir do `main`); não publicado. DS: `83766e9` da branch `claude/principios-ds` do DS Dani Moscatelli, não publicada.
+- **Status:** feito e testado localmente; branch `claude/timeline-opaca` (a partir do `main`); não publicado. DS: `1aa46e8` da branch `claude/principios-ds` do DS Dani Moscatelli, não publicada. Revisão: ao entrar na página, os passos já à vista aparecem junto com a linha.
 - **Arquivos:** `apps/site/src/components/ui/timeline.tsx` e `apps/area-restrita/src/components/ui/timeline.tsx` (cópia do DS).
 - **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes e conformidade; `npm run build` da raiz. No navegador (1280 e 390 px), prévia do Projeto Piloto: os círculos da Timeline com fundo opaco em todos os estados; sem erros no console.
 
