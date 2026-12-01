@@ -6,6 +6,13 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-01 · Borda de 2 px só nos campos (D-083, correção do D-077)
+
+- **Status:** feito e testado localmente; branch `claude/borda-so-campos` (a partir do `main` `6f23fb0`, atualizada com o `main` de 01/12/2026); não publicado. DS e FindLook: branch `claude/borda-so-campos` nos três repositórios, não publicada.
+- **Revisão com as capturas da dona do produto (mesmo dia):** a escala de notas (`escala-de-notas.tsx`), o botão de busca do painel (`painel-shell.tsx`) e as caixas de nota da pesquisa (`src/pesquisa-moda.css`) voltam à versão do `main` (borda de 2 px, como no ar); continuam revertidos a escolha ordenada, a cápsula do campo com botão e as caixas da gaveta de contato (que está sendo trocada pelas listas abertas).
+- **Arquivos:** `apps/site` e `apps/area-restrita`: `styles/theme.css` (cápsula do CampoComBotao e o comentário da regra) e `components/ui/escolha-ordenada.tsx` (cópia do DS); páginas originais: `src/compartilhado/partes.ts` (caixas "Meu negócio é..." e "Melhor dia da semana").
+- **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes e conformidade; `npm run build` da raiz. No navegador (1280 e 390 px), cada peça medida contra as capturas da dona do produto: escala de notas, caixas de nota da pesquisa e busca do painel com 2 px rgb(233, 233, 236); escolha ordenada, cápsula do campo com botão e grupo Tipo com o contorno de antes; sem erros no console.
+
 ## 2026-12-01 · Card de depoimento com a animação do card com luz (D-080, revisão do D-075)
 
 - **Status:** feito e testado localmente; branch `claude/depoimento-luz` (a partir do `main` `6f23fb0`); não publicado. DS: branch `claude/depoimento-luz` do DS Dani Moscatelli e do FindLook, não publicada.

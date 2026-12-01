@@ -163,8 +163,10 @@
   /* Preenchimento dos campos no tema escuro: o --input passou a ser só o contorno. No claro, igual ao
      --input-background. Campo, seleção, caixa de marcar e botão de contorno usam dark:bg-input-fundo/30. */
   --input-fundo:       #FFFFFF;
-  /* Borda dos campos (campo de texto, área de texto, seleção, combobox, data, telefone, e-mail, busca, campo com botão,
-     código, opção e caixa de marcar): cinza suave #E9E9EC com 2 px. Contraste de 1,21:1 no branco, abaixo dos 3:1 do
+  /* Borda dos campos de formulário (campo de texto, área de texto, seleção, combobox, data, telefone, e-mail, busca,
+     senha, código, caixa de marcar, opção e o campo do campo com botão; só campos: cards, menus, botões, a cápsula do
+     campo com botão, a escolha ordenada, as caixas de opções de formulário e os chips continuam com o próprio
+     contorno; levam a borda, como campos, as caixas da escala de notas e o botão de busca do painel): cinza suave #E9E9EC com 2 px. Contraste de 1,21:1 no branco, abaixo dos 3:1 do
      WCAG 1.4.11, por escolha de desenho: o campo sempre tem rótulo visível em cima e o foco (anel) e o erro (borda e
      fundo na cor de erro, com mensagem) são fortes. O --input continua no botão de contorno, chip, alternador e
      interruptor, que não são campos. */
@@ -2095,8 +2097,7 @@
      </div>
      Cápsula: branco a 95% (--card), sombra --shadow-md, 8 px de respiro e 8 px entre as peças. Celular: cantos de 16 px,
      campo do DS com borda (44 px, texto de 16 px) e botão na largura inteira embaixo. A partir de 640 px: pílula, campo
-     sem borda (40 px; 44 px em tela de dedo) e botão à direita; a borda do campo (--input-borda, 2 px), o anel de foco e
-     a borda de erro passam para a cápsula.
+     sem borda (40 px; 44 px em tela de dedo) e botão à direita; o anel de foco e a borda de erro passam para a cápsula.
      Botão: pílula de 44 px; data-estado "ocioso" | "enviando" (a cor dele a 80%, giro, sem clique) | "sucesso" (verde
      de sucesso com o check) | "erro" (volta ao texto de sempre; o motivo vai nas mensagens). O React (CampoComBotao)
      usa a cápsula e as mensagens destas classes, com o Input e o Button (variant="suave") do DS por dentro. */
@@ -2199,7 +2200,7 @@
   .ds-campo-com-botao__mensagem--erro { display: flex; align-items: flex-start; gap: var(--space-2); color: var(--error-text); font-weight: var(--font-weight-medium); }
   .ds-campo-com-botao__mensagem--erro svg { display: block; flex: none; width: 16px; height: 16px; margin-top: 2px; }
   @media (min-width: 640px) {
-    .ds-campo-com-botao { flex-direction: row; align-items: center; border-radius: 9999px; border-width: var(--input-borda-largura); border-color: var(--input-borda); }
+    .ds-campo-com-botao { flex-direction: row; align-items: center; border-radius: 9999px; }
     .ds-campo-com-botao:has(input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
     .ds-campo-com-botao:has(input[aria-invalid="true"]) { border-color: var(--error); }
     .ds-campo-com-botao__campo {
