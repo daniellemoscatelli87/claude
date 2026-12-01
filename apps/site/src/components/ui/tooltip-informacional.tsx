@@ -9,14 +9,19 @@ import { classeDoBalao, SetaDoBalao } from "./tooltip";
 import { cn } from "./utils";
 
 /**
- * TooltipInformacional (tipo 3 do padrão de balões, decisão da dona do produto, 29 e 30/11/2026): um cartão pequeno com
+ * TooltipInformacional (tipo 3 do padrão de balões): um cartão pequeno com
  * título, números e uma ação, preso ao que foi escolhido por uma seta. O modelo é o bairro escolhido no mapa do
  * Mapeamento da FindLook ("Bairro selecionado / Hauer / Regional Boqueirão / 410 lojas no bairro / +11 para conferir /
  * Ver lojas do Hauer"). Mesmo desenho dos outros balões (branco, borda fina, cantos de 12 px, sombra média, seta com
  * borda); diferente da Dica, abre no clique ou no toque e só fecha no X, no Esc ou num toque fora, porque tem ações.
  *
  * Gatilho: `gatilho` (um botão; abre e fecha ao clicar) ou `ancora` (o elemento escolhido, por exemplo o bairro do
- * mapa, quando quem abre e fecha é o próprio produto, com `aberto` e `onAbertoChange`).
+ * mapa, quando quem abre e fecha é o próprio produto, com `aberto` e `onAbertoChange`). A âncora também pode ser um
+ * retângulo calculado (`{ getBoundingClientRect }`), lido na hora: por exemplo, a área escolhida de um mapa que
+ * aproxima e arrasta (o cartão abre por cima do mapa, preso a ela, `lado="bottom"`). Com `limite`, o cartão desliza só dentro de um bloco (e da tela) quando precisa se mover para caber.
+ * Um balão por vez: enquanto o cartão está aberto, as dicas curtas do mesmo lugar ficam desligadas.
+ * Num mapa com zoom: `acompanhar` faz o cartão seguir a área enquanto o mapa aproxima, afasta ou arrasta, e
+ * `manterAbertoEm` (o bloco do mapa) deixa o cartão aberto quando a pessoa toca no mapa para mover ou dar zoom.
  * Acessibilidade: é uma janela não modal (role="dialog") com o nome do título; ao abrir, o foco vai para o cartão; ao
  * fechar, volta ao gatilho. A informação também precisa existir fora do balão (por exemplo, a vista em lista do mapa).
  */
@@ -27,6 +32,9 @@ type NumeroDoTooltip = {
   /** Número em destaque (fundo --primary-muted, valor em --primary-text), como o "+11 para conferir". */
   destaque?: boolean;
 };
+
+/** Um retângulo calculado na hora (o mesmo formato de um elemento da página para quem posiciona o balão). */
+type RetanguloDaAncora = { getBoundingClientRect: () => DOMRect };
 
 type TooltipInformacionalProps = {
   /** Linha pequena acima do título ("Bairro selecionado"). */
@@ -42,12 +50,19 @@ type TooltipInformacionalProps = {
   children?: React.ReactNode;
   /** O botão que abre o cartão. */
   gatilho?: React.ReactElement;
-  /** Ou o elemento em que a seta aponta, quando o produto controla a abertura (`aberto`). */
-  ancora?: Element | null | React.RefObject<Element | null>;
+  /** Ou o elemento em que a seta aponta, quando o produto controla a abertura (`aberto`); ou um retângulo calculado
+   *  (`{ getBoundingClientRect }`), por exemplo a faixa do bairro até a borda do mapa. */
+  ancora?: Element | null | React.RefObject<Element | null> | RetanguloDaAncora;
   aberto?: boolean;
   abertoInicial?: boolean;
   onAbertoChange?: (aberto: boolean) => void;
   lado?: "top" | "right" | "bottom" | "left";
+  /** O cartão fica dentro deste elemento (e da tela) quando precisa deslizar para caber. Padrão: só a tela. */
+  limite?: Element | null;
+  /** Recalcula a posição a cada quadro: o cartão segue a âncora que se mexe (mapa com zoom e arrasto). */
+  acompanhar?: boolean;
+  /** Toques e cliques dentro deste elemento não fecham o cartão (por exemplo, o mapa, para mover e dar zoom). */
+  manterAbertoEm?: Element | null;
   alinhar?: "start" | "center" | "end";
   textoFechar?: string;
   className?: string;
@@ -55,7 +70,7 @@ type TooltipInformacionalProps = {
 
 function TooltipInformacional({
   rotulo, titulo, descricao, numeros, acoes, children, gatilho, ancora, aberto, abertoInicial, onAbertoChange,
-  lado = "top", alinhar = "center", textoFechar = "Fechar", className,
+  lado = "top", alinhar = "center", limite, acompanhar = false, manterAbertoEm, textoFechar = "Fechar", className,
 }: TooltipInformacionalProps) {
   const idDoTitulo = React.useId();
   const conteudo = React.useRef<HTMLDivElement>(null);
@@ -75,6 +90,9 @@ function TooltipInformacional({
           align={alinhar}
           sideOffset={4}
           collisionPadding={8}
+          collisionBoundary={limite ?? []}
+          updatePositionStrategy={acompanhar ? "always" : "optimized"}
+          onInteractOutside={(e) => { if (manterAbertoEm && e.target instanceof Node && manterAbertoEm.contains(e.target)) e.preventDefault(); }}
           aria-labelledby={idDoTitulo}
           tabIndex={-1}
           onOpenAutoFocus={(e) => { e.preventDefault(); conteudo.current?.focus({ preventScroll: true }); }}
@@ -125,4 +143,4 @@ function TooltipInformacional({
 }
 
 export { TooltipInformacional };
-export type { TooltipInformacionalProps, NumeroDoTooltip };
+export type { TooltipInformacionalProps, NumeroDoTooltip, RetanguloDaAncora };

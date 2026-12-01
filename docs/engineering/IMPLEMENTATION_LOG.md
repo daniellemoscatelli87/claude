@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-01 · Menu da conta e balões no modelo novo do DS (D-081)
+
+- **Status:** feito e testado localmente; branch `claude/tooltips-todos`; não publicado. DS: `aa87015` do branch `claude/tooltips-todos` do DS Dani Moscatelli (o mesmo de `claude/findlook-correcoes`, com o `main` do DS juntado), não publicado.
+- **Arquivos:** `components/ui/menu-da-conta.tsx`, `botao-de-acoes.tsx`, `tooltip.tsx`, `tooltip-informacional.tsx` e `painel-dados.tsx` de `apps/site` e `apps/area-restrita` (cópia dos arquivos do DS); teste de navegador `apps/area-restrita/tests/navegador/inicio.cjs` confere o menu da conta (seta, cabeçalho cinza, sem divisórias, 40 px e 44 px no celular).
+- **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes (70 e 49), conformidade (base em zero); build da raiz e dos dois apps. Navegador, 1280 e 390 px: `inicio.cjs` da área restrita passou inteiro (menu da conta novo, sem erros no console); `paginas.cjs` e `parceiros-pesquisas.cjs` da área restrita e `inicio.cjs` e `paginas.cjs` do site com as mesmas falhas do `main` (alvo de toque do axe em listas e no 404, descadastro sem o servidor de funções), nenhuma nova. Capturas antes (`main`) e depois do menu da conta.
+
 ## 2026-12-01 · Borda dos campos: #E9E9EC com 2 px (D-077)
 
 - **Status:** feito e testado localmente; branch `claude/borda-campos`; não publicado. DS: commit `2c206bc` da branch `claude/borda-campos` do DS Dani Moscatelli (`f00c813` no FindLook), não publicada.

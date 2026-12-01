@@ -287,6 +287,11 @@ async function rodar(browser, largura) {
   // Perfil
   await page.getByRole("button", { name: "Perfil de Dani Moscatelli" }).click();
   ok(await page.getByRole("menuitem", { name: "Configurações" }).isVisible() && await page.getByRole("menuitem", { name: "Sair" }).isVisible(), `${L}: perfil com Configurações e Sair`);
+  // Menu da conta no modelo do tooltip tipo 6 do DS (D-081): seta, cabeçalho cinza claro e links sem divisórias.
+  await espera(400);
+  const menuConta = await page.evaluate(() => { const m = document.querySelector("[data-slot=menu-da-conta]"); if (!m) return null; const cab = m.querySelector("[data-slot=cabecalho-da-conta]"); return { seta: !!m.querySelector("[data-slot=seta-do-balao]"), cabecalho: getComputedStyle(cab).backgroundColor, separadores: m.querySelectorAll("[role=separator]").length, alturas: [...m.querySelectorAll("[role=menuitem]")].map((i) => Math.round(i.getBoundingClientRect().height)) }; });
+  ok(!!menuConta && menuConta.seta && menuConta.cabecalho !== "rgba(0, 0, 0, 0)" && menuConta.separadores === 0 && menuConta.alturas.every((a) => a >= (largura < 640 ? 44 : 40)), `${L}: menu da conta com seta, cabeçalho cinza e links sem divisórias ${JSON.stringify(menuConta)}`);
+  await page.screenshot({ path: `${S}/admin-react-menu-da-conta-${L}.png` });
   await page.keyboard.press("Escape");
   await espera(400); // o menu da conta fecha com animação; só depois o resto da página volta a ser lido
 
