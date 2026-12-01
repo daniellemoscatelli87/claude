@@ -58,7 +58,7 @@ function CampoCopiavel({ valor, rotulo, mostrarRotulo = false, textos, onCopiar,
           readOnly
           value={valor}
           onFocus={e => e.currentTarget.select()}
-          className="h-10 toque:h-11 min-w-0 flex-1 truncate rounded-md border border-input bg-muted px-3 text-body-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring"
+          className="h-10 toque:h-11 min-w-0 flex-1 truncate rounded-md border-(length:--input-borda-largura) border-input-borda bg-muted px-3 text-body-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring"
         />
         <button
           type="button"

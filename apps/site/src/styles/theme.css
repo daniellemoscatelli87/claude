@@ -153,8 +153,8 @@
   --card-foreground:  var(--graphite-900);
   --popover:          #FFFFFF;
   --popover-foreground: var(--graphite-900);
-  /* Contorno das peças em que se clica ou digita: campos, seleção, caixa de marcar, opção, botão de contorno, chip e o
-     interruptor desligado. Contorno leve: #B0B8C4 (metade do grafite 400 #627288 misturado ao branco): 2,0:1 no
+  /* Contorno das peças de contorno que não são campos: botão de contorno, chip, alternador e o interruptor
+     desligado (os campos usam o --input-borda, abaixo). Contorno leve: #B0B8C4 (metade do grafite 400 #627288 misturado ao branco): 2,0:1 no
      branco e 1,75:1 no fundo da página (#EDF0F5), abaixo dos 3:1 do WCAG 1.4.11, por escolha
      consciente de desenho. O campo desativado continua mais claro: --border-strong (1,4:1) com 50% de opacidade. O --border-strong
      continua nos cards e divisores. O tema escuro não mudou. */
@@ -163,6 +163,15 @@
   /* Preenchimento dos campos no tema escuro: o --input passou a ser só o contorno. No claro, igual ao
      --input-background. Campo, seleção, caixa de marcar e botão de contorno usam dark:bg-input-fundo/30. */
   --input-fundo:       #FFFFFF;
+  /* Borda dos campos de formulário (campo de texto, área de texto, seleção, combobox, data, telefone, e-mail, busca,
+     senha, código, caixa de marcar, opção e o campo do campo com botão; só campos: cards, menus, botões, a cápsula do
+     campo com botão, a escolha ordenada, as caixas de opções de formulário e os chips continuam com o próprio
+     contorno; levam a borda, como campos, as caixas da escala de notas e o botão de busca do painel): cinza suave #E9E9EC com 2 px. Contraste de 1,21:1 no branco, abaixo dos 3:1 do
+     WCAG 1.4.11, por escolha de desenho: o campo sempre tem rótulo visível em cima e o foco (anel) e o erro (borda e
+     fundo na cor de erro, com mensagem) são fortes. O --input continua no botão de contorno, chip, alternador e
+     interruptor, que não são campos. */
+  --input-borda:         #E9E9EC;
+  --input-borda-largura: 2px;
   --switch-background: var(--graphite-400);   /* interruptor desligado: trilho 4,9:1 no branco; bolinha branca 4,9:1 no trilho */
   --ring:             rgba(212, 77, 77, 0.35);
 
@@ -293,6 +302,7 @@
   --input:            var(--graphite-400);
   --input-background: rgba(19, 26, 39, 0.6);
   --input-fundo:       rgba(19, 26, 39, 0.6);
+  --input-borda:       var(--graphite-700);   /* borda dos campos no escuro: o mesmo tom suave do claro, 1,35:1 no card */
   --switch-background: var(--graphite-400);   /* interruptor desligado no escuro: o mesmo grafite do contorno */
   --ring:             rgba(212, 77, 77, 0.4);
 
@@ -408,6 +418,7 @@
   --color-input: var(--input);
   --color-input-background: var(--input-background);
   --color-input-fundo: var(--input-fundo);
+  --color-input-borda: var(--input-borda);
   --color-switch-background: var(--switch-background);
   --color-ring: var(--ring);
   --color-sobreposicao: var(--sobreposicao);
@@ -1616,16 +1627,32 @@
          </span>
        </figcaption>
      </figure>
-     Card só de borda (sem sombra parada), cantos de 24 px, 24 px de respiro, altura total da célula. Texto de 14 px em
-     --muted-foreground (o <strong> em --foreground); aspas de 20 px em --primary-text; foto de 48 px com anel
-     --primary-muted. Hover: só a borda fica mais forte (--border-strong). O selo do perfil e a nota (FindLook) são o
-     ChipDeEstado e a Avaliacao do DS, no componente em React. */
+     Card só de borda (sem sombra parada), cantos de 24 px, 24 px de respiro. Texto de 14 px em --muted-foreground (o
+     <strong> em --foreground); aspas de 20 px em cinza (--muted-foreground: ícone decorativo); foto de 48 px com anel
+     --primary-muted. O selo do perfil e a nota (FindLook) são a etiqueta de tema e a Avaliacao do DS, no componente em
+     React.
+     Mesma altura: os cards lado a lado (grade, trilha ou carrossel) têm sempre a altura do maior depoimento. O card
+     estica na célula (min-height: 100% dentro de um item; como item direto de uma grade ou trilha flex, o esticar
+     padrão, align-items: stretch) e a pessoa fica presa embaixo, com a altura de um nome e de um cargo em duas linhas
+     cada, então os divisores ficam na mesma linha.
+     Cargo: no máximo duas linhas, com reticências no fim da segunda. Sem dica com o cargo inteiro; o texto completo
+     continua no HTML, então os leitores de tela leem o cargo inteiro.
+     Hover: a mesma animação do card com luz (bloco "@ds-css-puro:card-com-luz", o card do "Escopo de atuação" do
+     Projeto Piloto). O card leva também .ds-com-luz e, como primeiro filho, <span class="ds-luz-cursor"
+     aria-hidden="true"></span>; a luz suave na cor da marca segue o cursor por dentro do card (no claro, --primary a
+     8%) e o card sobe 6 px com a sombra --shadow-xl; o contorno não acende (o card leva também
+     .ds-com-luz--sem-contorno). Só com mouse; no toque, nada. Foco pelo teclado num link dentro do card: a luz aparece
+     parada. Num carrossel ou numa trilha com rolagem, deixe 16 px em cima e 80 px embaixo dos cards, antes dos
+     controles, para a subida e a sombra não serem cortadas. Com "menos movimento": o card
+     não sobe e a luz não segue o cursor (fica parada, vinda do alto do card). Em HTML puro, ligue o movimento da luz
+     com ligarLuzDoCursor() (ui/ligar-luz-do-cursor.ts); o componente em React já liga. */
   .ds-card-depoimento {
     box-sizing: border-box;
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
-    height: 100%;
+    min-height: 100%;
     margin: 0;
     padding: var(--space-6);
     border: 1px solid var(--border);
@@ -1634,9 +1661,21 @@
     color: var(--card-foreground);
     font-family: var(--font-sans);
     text-align: left;
-    transition: border-color var(--duration-normal) var(--ease-out);
+    transition: translate var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out), border-color var(--duration-normal) var(--ease-out);
   }
-  .ds-card-depoimento:hover { border-color: var(--border-strong); }
+  /* O conteúdo fica acima da luz (.ds-luz-cursor, do card com luz). */
+  .ds-card-depoimento > :not(.ds-luz-cursor) { position: relative; z-index: 1; }
+  /* Hover como o do card de frente (card com luz): sombra --shadow-xl e, sem "menos movimento", sobe 6 px. A luz vem
+     do .ds-com-luz; o contorno não acende (.ds-com-luz--sem-contorno). */
+  @media (hover: hover) and (pointer: fine) {
+    .ds-card-depoimento:hover { box-shadow: var(--shadow-xl); }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .ds-card-depoimento:hover { translate: 0 calc(var(--space-1) * -1.5); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-card-depoimento { transition: none; }
+  }
   .ds-card-depoimento__texto {
     position: relative;
     flex: 1 1 auto;
@@ -1654,7 +1693,7 @@
     gap: var(--space-3);
     margin-bottom: var(--space-2);
   }
-  .ds-card-depoimento__aspas { display: block; flex: none; width: 20px; height: 20px; color: var(--primary-text); }
+  .ds-card-depoimento__aspas { display: block; flex: none; width: 20px; height: 20px; color: var(--muted-foreground); }
   .ds-card-depoimento__pessoa {
     display: flex;
     align-items: center;
@@ -1681,17 +1720,32 @@
     font-size: var(--text-body-sm, 0.875rem);
     font-weight: var(--font-weight-bold);
   }
-  .ds-card-depoimento__quem { display: block; flex: 1 1 auto; min-width: 0; }
+  /* A pessoa tem sempre a altura de um nome em duas linhas mais o cargo em duas linhas (o nome nunca é cortado):
+     assim um nome ou um cargo comprido não sobe o divisor e os divisores dos cards lado a lado ficam na mesma linha. */
+  .ds-card-depoimento__quem {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: calc(var(--text-body-sm, 0.875rem) * 1.43 * 2 + var(--text-label, 0.75rem) * 1.33 * 2);
+  }
   .ds-card-depoimento__nome { display: block; color: var(--foreground); font-size: var(--text-body-sm, 0.875rem); font-weight: var(--font-weight-bold); line-height: 1.43; }
-  /* Cargo inteiro, quebrando a linha: texto cortado com reticências escondia o resto num title do
-     navegador, que não abre no toque nem no teclado. Regra: texto cortado quebra e aparece inteiro. */
+  /* Cargo em até duas linhas, com reticências no fim da segunda (o texto inteiro fica no HTML). Reserva sempre as duas
+     linhas, para a origem e o selo do perfil ficarem na mesma altura em todos os cards e os divisores, alinhados. */
   .ds-card-depoimento__cargo {
-    display: block;
+    box-sizing: content-box;
+    display: -webkit-box;
+    min-height: calc(var(--text-label, 0.75rem) * 1.33 * 2);
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
     color: var(--muted-foreground);
     font-size: var(--text-label, 0.75rem);
     line-height: 1.33;
     overflow-wrap: anywhere;
-    text-wrap: pretty;
   }
   .ds-card-depoimento__origem { display: block; margin-top: var(--space-1); color: var(--primary-text); font-size: var(--text-label, 0.75rem); font-weight: var(--font-weight-medium); line-height: 1.33; }
   .ds-card-depoimento__perfil { display: flex; margin-top: var(--space-2); }
@@ -2077,7 +2131,7 @@
     height: 44px;
     margin: 0;
     padding: 0 var(--space-3);
-    border: 1px solid var(--input);
+    border: var(--input-borda-largura) solid var(--input-borda);
     border-radius: var(--radius);
     background-color: var(--input-background);
     color: var(--foreground);
@@ -2302,7 +2356,8 @@
    1. A luz que segue o cursor (.ds-com-luz + .ds-luz-cursor), que qualquer card pode usar: um brilho suave na cor da
       marca que acompanha o mouse por dentro do card e o contorno que acende de leve. Tema claro: --primary a 8% sobre o
       card branco. Tema escuro: --primary a 22% (a "Luz vermelha suave" da opção A). Contorno no hover: --primary-text
-      a 35% nos dois temas.
+      a 35% nos dois temas. Sem contorno aceso: .ds-com-luz--sem-contorno no card (a luz continua; a borda não muda),
+      como no card de depoimento.
    2. O card de frente (.ds-card-frente), o card do "Escopo de atuação" do Projeto Piloto: ícone na base, título,
       subtítulo na cor da marca, texto, divisor e as etiquetas de tema (.ds-etiqueta-tema), com a luz. Opcionais: o
       número grande no canto e a barra que cresce no topo.
@@ -2365,10 +2420,10 @@
   /* Foco pelo teclado num link ou botão dentro do card: a luz parada e o contorno aceso. */
   .ds-com-luz:has(:focus-visible) > .ds-luz-cursor { opacity: 1; }
   /* :is(…, .dark …) dá a força do vidro escuro, para o contorno aceso valer também lá. */
-  :is(.ds-com-luz, .dark .ds-com-luz):has(:focus-visible) { border-color: var(--ds-luz-borda); }
+  :is(.ds-com-luz, .dark .ds-com-luz):not(.ds-com-luz--sem-contorno):has(:focus-visible) { border-color: var(--ds-luz-borda); }
   @media (hover: hover) and (pointer: fine) {
     .ds-com-luz:hover > .ds-luz-cursor { opacity: 1; }
-    :is(.ds-com-luz, .dark .ds-com-luz):hover { border-color: var(--ds-luz-borda); }
+    :is(.ds-com-luz, .dark .ds-com-luz):not(.ds-com-luz--sem-contorno):hover { border-color: var(--ds-luz-borda); }
   }
 
   /* ── 2. O card de frente ── */
@@ -2741,6 +2796,298 @@
 @keyframes ds-pilares-feixe-v { 0% { transform: translateY(-100%); } 62%, 100% { transform: translateY(181.82%); } }
 @keyframes ds-pilares-pulso { 0%, 20%, 100% { box-shadow: 0 0 0 0 transparent; } 32% { box-shadow: 0 0 0 var(--ds-pilares-halo) var(--ds-pilares-pulso); } }
 /* @ds-css-puro:lista-de-pilares:fim */
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   @ds-css-puro:card-convite:inicio
+   Só no DS Dani Moscatelli. CardDeConvite: o convite que fecha uma página (o modelo é o card "Vamos construir juntos?"
+   da Rede de Parceiros). Card branco grande e bem arredondado; à esquerda, a mídia num círculo com um anel rosa suave
+   (a foto de quem convida ou um ícone); à direita, a etiqueta de seção, o título, o texto (com um trecho em negrito, se
+   quiser), um divisor fino e, embaixo, a assinatura opcional (nome e uma linha) à esquerda e a ação à direita: a pílula
+   cheia na cor da marca e, se houver, um link secundário antes dela.
+   Título: todo na cor da marca; com um destaque (.ds-card-convite__destaque), o título fica na cor do texto e só o
+   destaque na cor da marca. Estas classes são a única fonte do desenho: o componente
+   em React (ui/card-de-convite.tsx) só monta o HTML e aplica estas mesmas classes; as páginas em HTML puro (as páginas
+   originais do site) usam as classes direto (htmlDoCardDeConvite monta o HTML).
+
+   <article class="ds-card-convite" aria-labelledby="convite-titulo">
+     <span class="ds-card-convite__luz" aria-hidden="true"></span>
+     <div class="ds-card-convite__foto"><img src="/dani-assinatura.webp" alt="" width="160" height="160"></div>
+       (ou, no lugar da foto: <div class="ds-card-convite__icone" aria-hidden="true"><svg>…</svg></div>)
+     <div class="ds-card-convite__conteudo">
+       <p class="ds-card-convite__selo"><span class="ds-etiqueta-secao"><span class="ds-etiqueta__texto">Um convite</span></span></p>
+       <h2 class="ds-card-convite__titulo" id="convite-titulo">Vamos construir juntos?</h2>
+       <p class="ds-card-convite__texto">Texto do convite, com <strong>o trecho principal</strong> em negrito.</p>
+       <div class="ds-card-convite__rodape">
+         <p class="ds-card-convite__assinatura"><strong>Dani Moscatelli</strong><span>Experience Design Studio</span></p>   (opcional)
+         <div class="ds-card-convite__acoes">
+           <a class="ds-card-convite__link" href="#guia">Tirar dúvidas no Guia</a>          (opcional, antes no HTML)
+           <a class="ds-card-convite__botao" href="…">Quero ser parceiro<svg aria-hidden="true">…</svg></a>
+         </div>
+       </div>
+     </div>
+   </article>
+
+   Celular (até 767 px): uma coluna, tudo centralizado, foto de 96 px; a assinatura em cima e a ação embaixo. Com o link
+   secundário, num rodapé de menos de 40rem, o botão e o link ficam na largura toda, o botão em cima. Do tablet em diante (768 px): foto de 160 px à
+   esquerda e o conteúdo à direita, alinhado à esquerda; assinatura e ação na mesma linha, a ação na ponta direita.
+   Raio de 36, 48 (640 px) e 56 px (1024 px). Sem sombra parada (card só com borda); a sombra difusa aparece com o mouse
+   em cima, do tablet em diante. Dentro de [data-tela=celular] (prévia do celular na documentação), sempre o desenho do
+   celular. Medidas do site que não são tokens ficam em variáveis do próprio bloco (--ds-card-convite-*).
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+@layer components {
+  .ds-card-convite {
+    --ds-card-convite-raio: 36px;              /* 36, 48 e 56 px (o site; sem token) */
+    --ds-card-convite-foto: 6rem;              /* 96 px no celular e 160 px do tablet em diante (foto ou ícone) */
+    --ds-card-convite-icone: 2.5rem;           /* ícone no círculo: 40 px no celular e 64 px do tablet em diante */
+    --ds-card-convite-titulo-cor: var(--primary);   /* 4,7:1 no branco, título grande */
+    --ds-card-convite-texto-cor: var(--graphite-500);
+    --ds-card-convite-apoio: 0.8125rem;        /* 13 px: linha da assinatura (o site; sem token) */
+    --ds-card-convite-botao-texto: 0.9375rem;  /* 15 px: texto do botão (o site; sem token) */
+    --ds-card-convite-sombra: 0 2px 8px color-mix(in srgb, var(--graphite-950) 3%, transparent), 0 24px 64px -16px color-mix(in srgb, var(--graphite-950) 14%, transparent);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--space-6);
+    padding: var(--space-8) var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: var(--ds-card-convite-raio);
+    background: var(--card);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    text-align: center;
+    transition: box-shadow var(--duration-normal) var(--ease-out);
+  }
+  .dark .ds-card-convite, .ds-card-convite.dark {
+    --ds-card-convite-titulo-cor: var(--primary-text);
+    --ds-card-convite-texto-cor: var(--muted-foreground);
+  }
+  /* brilho suave na cor da marca, no canto de baixo à esquerda */
+  .ds-card-convite__luz {
+    position: absolute;
+    z-index: -1;
+    left: -2.5rem;
+    bottom: -5rem;
+    width: 10rem;
+    height: 10rem;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--primary) 5%, transparent);
+    filter: blur(64px);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .ds-card-convite__foto img {
+    display: block;
+    width: var(--ds-card-convite-foto);
+    height: var(--ds-card-convite-foto);
+    max-width: 100%;
+    margin: 0 auto;
+    border: 3px solid var(--card);
+    border-radius: 9999px;
+    object-fit: cover;
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 10%, transparent); /* anel rosa suave */
+  }
+  /* ícone no lugar da foto: o mesmo círculo e o mesmo anel; base cinza e ícone na cor da marca (ícone informativo) */
+  .ds-card-convite__icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ds-card-convite-foto);
+    height: var(--ds-card-convite-foto);
+    margin: 0 auto;
+    border: 3px solid var(--card);
+    border-radius: 9999px;
+    background: var(--muted);
+    color: var(--primary-text);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 10%, transparent);
+  }
+  .ds-card-convite__icone svg { width: var(--ds-card-convite-icone); height: var(--ds-card-convite-icone); stroke-width: 1.75; }
+  .ds-card-convite__conteudo { min-width: 0; width: 100%; }
+  .ds-card-convite__selo { display: flex; justify-content: center; margin: 0 0 var(--space-4); }
+  .ds-card-convite__titulo {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-h3, 1.5rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ds-card-convite-titulo-cor);
+    text-wrap: pretty;
+  }
+  .ds-card-convite__titulo:has(.ds-card-convite__destaque) { color: var(--foreground); }
+  .ds-card-convite__destaque { color: var(--ds-card-convite-titulo-cor); }
+  .ds-card-convite__texto {
+    margin: 0;
+    font-size: var(--text-body-sm, 0.875rem);
+    line-height: 1.55;
+    color: var(--ds-card-convite-texto-cor);
+  }
+  .ds-card-convite__texto strong { font-weight: var(--font-weight-semibold); color: var(--foreground); }
+  .ds-card-convite__rodape {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    margin-top: 1.75rem;                       /* 28 px (o site) */
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border);
+    container: ds-card-convite-rodape / inline-size;
+  }
+  .ds-card-convite__assinatura { display: flex; flex-direction: column; align-items: center; margin: 0; }
+  .ds-card-convite__assinatura strong {
+    font-size: var(--text-body, 1rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+    color: var(--foreground);
+  }
+  .ds-card-convite__assinatura span { font-size: var(--ds-card-convite-apoio); line-height: 1.5; color: var(--ds-card-convite-texto-cor); }
+  /* ações: o link secundário (opcional) e o botão, na ponta direita. Com o link, num rodapé estreito (menos de 40rem),
+     os dois ficam na largura toda, um embaixo do outro, o botão em cima: o link nunca fica sozinho embaixo do botão. */
+  .ds-card-convite__acoes {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2) var(--space-5);
+  }
+  .ds-card-convite__botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: 3rem;
+    padding: 0 var(--space-6);
+    border: 1px solid var(--primary);
+    border-radius: 9999px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font: inherit;
+    font-size: var(--ds-card-convite-botao-texto);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+  .ds-card-convite__botao svg { width: 1.125rem; height: 1.125rem; flex: none; transition: transform var(--duration-fast) var(--ease-out); }
+  .ds-card-convite__botao:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .ds-card-convite__botao:hover svg { transform: translateX(2px); }
+  .ds-card-convite__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;                       /* alvo de toque de 44 px */
+    padding: 0 var(--space-2);
+    border-radius: 9999px;
+    color: var(--primary-text);
+    font-size: var(--ds-card-convite-botao-texto);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+    text-decoration: none;
+    text-underline-offset: 4px;
+  }
+  .ds-card-convite__link:hover { text-decoration: underline; }
+  .ds-card-convite__botao:focus-visible, .ds-card-convite__link:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--card), 0 0 0 4px color-mix(in srgb, var(--primary) 60%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-card-convite, .ds-card-convite__botao, .ds-card-convite__botao svg { transition: none; }
+    .ds-card-convite__botao:hover svg { transform: none; }
+  }
+
+  @media (min-width: 640px) {
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) { --ds-card-convite-raio: 48px; }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) .ds-card-convite__titulo { font-size: var(--text-display-md, 2.25rem); }
+  }
+  @media (min-width: 768px) {
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) {
+      --ds-card-convite-foto: 10rem;
+      --ds-card-convite-icone: 4rem;
+      grid-template-columns: auto minmax(0, 1fr);
+      justify-items: stretch;
+      align-items: start;
+      gap: var(--space-12);
+      padding: var(--space-12);
+      text-align: start;
+    }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite):hover { box-shadow: var(--ds-card-convite-sombra); }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) .ds-card-convite__selo { justify-content: flex-start; }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) .ds-card-convite__texto { font-size: var(--text-body, 1rem); line-height: 1.7; }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) .ds-card-convite__rodape { flex-direction: row; }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) .ds-card-convite__assinatura { align-items: flex-start; }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) .ds-card-convite__acoes { margin-inline-start: auto; justify-content: flex-end; }
+  }
+  @media (min-width: 1024px) {
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) { --ds-card-convite-raio: 56px; }
+  }
+  @container ds-card-convite-rodape (width < 40rem) {
+    .ds-card-convite__acoes:has(> :nth-child(2)) { flex-direction: column-reverse; align-items: stretch; width: 100%; margin-inline-start: 0; }
+  }
+}
+/* @ds-css-puro:card-convite:fim */
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   @ds-css-puro:painel-lateral:inicio
+   Faixas do painel lateral (SidePanel, ui/side-panel.tsx): o cabeçalho e a barra de ação ficam numa faixa clara que
+   se dissolve em degradê no conteúdo, sem linha divisória. Em cima, a faixa vai da cor cheia (na borda do painel) ao
+   transparente; embaixo, o espelho: do transparente à cor cheia, e o conteúdo rola por baixo do degradê, que o
+   apaga aos poucos antes do botão. Estas classes são a única fonte desse desenho: o SidePanel em React aplica as
+   mesmas classes, e páginas em HTML puro (as páginas originais do site) usam as classes direto. Também servem para
+   montar a mesma moldura num Sheet (ui/sheet.tsx). Bloco igual nos dois design systems (Dani Moscatelli e FindLook).
+   - .ds-painel-lateral__topo: no cabeçalho. 32 px de respiro embaixo, onde fica o degradê.
+   - .ds-painel-lateral__corpo: no corpo rolável. Quando há barra de ação depois dele, ganha 32 px a mais embaixo,
+     para o último campo sair inteiro de baixo do degradê ao rolar até o fim.
+   - .ds-painel-lateral__acoes: na barra de ação. Sobe 32 px sobre o corpo (o degradê); só o botão recebe o clique,
+     então a rolagem e o toque no degradê continuam chegando ao conteúdo.
+   - .ds-painel-lateral__rodape: a nota opcional embaixo do botão (cadeado + "Ambiente seguro."), centralizada, na
+     mesma faixa da barra de ação, sem linha entre as duas e sem nome de marca ao lado.
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Cor da faixa: cinza azulado claro no tema claro; no escuro, um grafite um tom acima do fundo do painel. */
+  --painel-lateral-faixa: var(--graphite-50);
+}
+.dark {
+  --painel-lateral-faixa: var(--graphite-800);
+}
+
+@layer components {
+  .ds-painel-lateral__topo {
+    padding-bottom: var(--space-8);
+    background: linear-gradient(to bottom, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%);
+  }
+  .ds-painel-lateral__corpo { padding-bottom: var(--space-4); }
+  .ds-painel-lateral__corpo:has(~ .ds-painel-lateral__acoes) { padding-bottom: calc(var(--space-4) + var(--space-8)); }
+  .ds-painel-lateral__acoes {
+    position: relative;
+    z-index: 10;
+    margin-top: calc(-1 * var(--space-8));
+    padding-top: calc(var(--space-8) + var(--space-3));
+    padding-bottom: var(--space-3);
+    background: linear-gradient(to top, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%);
+    pointer-events: none;
+  }
+  .ds-painel-lateral__acoes > * { pointer-events: auto; }
+  .ds-painel-lateral__rodape {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    padding-block: 0 var(--space-3);
+    background: var(--painel-lateral-faixa);
+    color: var(--muted-foreground);
+    font-size: var(--text-caption, 0.6875rem);
+    line-height: 1.5;
+    text-align: center;
+  }
+  .ds-painel-lateral__rodape svg { width: 12px; height: 12px; flex-shrink: 0; }
+}
+/* @ds-css-puro:painel-lateral:fim */
 
 /* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
    @ds-css-puro:beneficios-dos-dois-lados

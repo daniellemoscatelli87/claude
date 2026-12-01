@@ -403,34 +403,7 @@ main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: va
   font-size: .875rem; line-height: 1.625; color: var(--graphite-500); text-align: left; }
 .aviso-dados-icone { width: 1.25rem; height: 1.25rem; flex-shrink: 0; margin-top: .125rem; color: var(--warning-text); }
 
-/* ---------- Card de convite (DS: "Card de convite ao parceiro", horizontal, tamanho G, superfície card) ---------- */
-.convite-card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 1.5rem;
-  border-radius: 24px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); padding: 2rem;
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--graphite-950) 7%, transparent), 0 2px 6px color-mix(in srgb, var(--graphite-950) 5%, transparent); transition: box-shadow .2s ease; }
-.convite-card:hover { box-shadow: 0 8px 24px color-mix(in srgb, var(--graphite-950) 9%, transparent), 0 20px 48px color-mix(in srgb, var(--graphite-950) 7%, transparent); }
-@media (min-width: 640px) { .convite-card { flex-direction: row; align-items: center; padding: 3rem; } }
-.convite-luz { position: absolute; z-index: -1; pointer-events: none; border-radius: 9999px; filter: blur(64px); }
-.convite-luz-1 { right: -4rem; top: -4rem; width: 14rem; height: 14rem; background: var(--primary-muted); }
-.convite-luz-2 { left: -2.5rem; bottom: -5rem; width: 10rem; height: 10rem; background: color-mix(in srgb, var(--primary) 5%, transparent); }
-.convite-visual { flex-shrink: 0; width: 6rem; height: 6rem; border-radius: 18px; background: var(--primary-suave); color: var(--primary); display: flex; align-items: center; justify-content: center; }
-.convite-visual svg { width: 3rem; height: 3rem; }
-@media (min-width: 640px) { .convite-visual { order: 2; } }
-.convite-conteudo { min-width: 0; flex: 1; }
-/* "Programa Projeto Piloto": etiqueta de seção do DS (29/11/2026); aqui só o lugar */
-.convite-selo { display: flex; margin: 0 0 .75rem; }
-.convite-titulo { margin: 0; font-size: 2rem; line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; color: var(--foreground); text-wrap: balance; }
-@media (min-width: 640px) { .convite-titulo { font-size: 2.5rem; } }
-.convite-texto { margin: .5rem 0 0; max-width: 65ch; font-size: 1.0625rem; line-height: 1.625; color: var(--graphite-500); }
-.convite-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.5rem; }
-.convite-cta { display: inline-flex; align-items: center; gap: .5rem; height: 3rem; padding: 0 1.5rem; border: 0; border-radius: 9999px; background: var(--primary); color: var(--primary-foreground);
-  font: inherit; font-size: .9375rem; font-weight: 600; cursor: pointer; box-shadow: 0 1px 3px color-mix(in srgb, var(--graphite-950) 7%, transparent), 0 2px 6px color-mix(in srgb, var(--graphite-950) 5%, transparent); transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
-.convite-cta:hover { transform: translateY(-2px); background: var(--primary-hover); box-shadow: 0 4px 12px color-mix(in srgb, var(--graphite-950) 8%, transparent), 0 12px 36px color-mix(in srgb, var(--graphite-950) 6%, transparent); }
-.convite-cta:focus-visible, .convite-link:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--card), 0 0 0 4px color-mix(in srgb, var(--primary) 60%, transparent); border-radius: 9999px; }
-.convite-seta { width: 1.25rem; height: 1.25rem; transition: transform .2s ease; }
-.convite-cta:hover .convite-seta { transform: translateX(2px); }
-.convite-link { font-size: .8125rem; font-weight: 600; color: var(--primary); text-underline-offset: 4px; }
-.convite-link:hover { text-decoration: underline; }
-@media (max-width: 639px) { .convite-card { text-align: center; align-items: center; } .convite-acoes { justify-content: center; } .convite-texto { margin-left: auto; margin-right: auto; } }
+/* ---------- Card de convite: o CardDeConvite do DS (.ds-card-convite, virtual:pecas-ds.css), o mesmo tipo do "Vamos construir juntos?" da Rede de Parceiros ---------- */
 /* Gaveta do cadastro: o formulário ocupa a largura da gaveta */
 #cadastro-gaveta .cadastro-corpo form .grid { gap: 1rem; }
 /* Gaveta do cadastro fica fora do <main>: mesmas cores AA do formulário de antes (crimson-500 / -600) */
@@ -446,7 +419,7 @@ main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: va
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     -webkit-mask-image: linear-gradient(to top, #000 40%, transparent); mask-image: linear-gradient(to top, #000 40%, transparent);
     opacity: 0; transition: opacity .3s ease; }
-  body:has(.cta-flutuante.visivel) .faixa-flutuante, body:has(.botao-subir.visivel) .faixa-flutuante { opacity: 1; }
+  body:has(.cta-flutuante.visivel) .faixa-flutuante, body:has(.botao-subir.visivel) .faixa-flutuante, body:has(.ds-aviso-whatsapp:not([hidden])) .faixa-flutuante { opacity: 1; }
 }
 /* Card do hero sem a borda animada (desktop e celular) */
 .hero-card::after { display: none !important; }
@@ -1218,7 +1191,7 @@ main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: va
 footer.relative { padding-top: 4rem; }
 /* rodapé escuro sobe e fica parcialmente por baixo do card de convite */
 #inscricao { position: relative; z-index: 2; padding-bottom: 0 !important; background: linear-gradient(to bottom, transparent calc(100% - 9rem), var(--foreground) calc(100% - 9rem)) , var(--graphite-50) !important; }
-#inscricao .convite-card { position: relative; z-index: 1; }
+#inscricao .ds-card-convite { position: relative; z-index: 1; }
 main + footer.relative { margin-top: 0; padding-top: 4rem !important; }
 @media (max-width: 767px) { #inscricao { background: linear-gradient(to bottom, transparent calc(100% - 6rem), var(--foreground) calc(100% - 6rem)), var(--graphite-50) !important; } }
 /* rodapé com o mesmo fundo da seção escura (Escopo): base #0D1119 com as manchas de luz vinho e grafite */
@@ -1239,11 +1212,9 @@ main + footer.relative { padding-top: 6rem !important; }
   #inscricao { padding-top: 1rem !important; background: linear-gradient(to bottom, transparent calc(100% - 9rem), var(--graphite-950) calc(100% - 9rem)), var(--graphite-50) !important; }
   main + footer.relative { padding-top: 4.5rem !important; }
 }
-/* Convite com o mesmo arredondamento dos blocos grandes da página (hero e painel do programa: 32px a partir de 768px) */
-@media (min-width: 768px) { .convite-card { border-radius: 32px; } }
 /* Convite com a mesma largura do painel "Programa Projeto Piloto" */
-@media (max-width: 639px) { #inscricao .convite-card { margin-inline: .5rem; } }
-@media (min-width: 640px) and (max-width: 1023px) { #inscricao .convite-card { margin-inline: 1rem; } }
+@media (max-width: 639px) { #inscricao .ds-card-convite { margin-inline: .5rem; } }
+@media (min-width: 640px) and (max-width: 1023px) { #inscricao .ds-card-convite { margin-inline: 1rem; } }
 /* Títulos dos lados do painel um pouco menores */
 
 /* =========================================================================
@@ -1383,7 +1354,7 @@ main + footer.relative { padding-top: 6rem !important; }
 html body main h2 { line-height: 1.2 !important; letter-spacing: -0.02em !important; }
 html body main h2 span { font-size: inherit !important; }
 @media (min-width: 768px) { html body main h2 { font-size: 2.25rem !important; } }
-html body main h2:not(.secao-escura h2) { color: var(--foreground); }
+html body main h2:not(.secao-escura h2, .ds-card-convite h2) { color: var(--foreground); } /* o título do card de convite do DS fica na cor da marca */
 /* Guia de participação: título com linhas equilibradas quando quebra (sem palavra solta na 2ª linha) */
 #guia-titulo { text-wrap: balance; }
 
@@ -1422,5 +1393,4 @@ html body #accordion-group .accordion-item.active .accordion-chevron { transform
 
 /* ---------- Regra dos cards do DS (D-064): cards só com borda, sem sombra parada. A sombra do passar do mouse
    continua; quem não tinha borda ganha o contorno do DS (--border) por dentro, sem mudar o tamanho do card. ---------- */
-html body .convite-card:not(:hover),
 html body .depois-convite { box-shadow: none !important; }

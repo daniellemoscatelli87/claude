@@ -6,7 +6,7 @@ export const TIPOS_DE_NEGOCIO = [
   { valor: "Um produto/serviço digital", titulo: "Um produto/serviço digital", descricao: "(SaaS, E-commerce, Marketplace, APP, Sistema, Software, etc.)" },
   { valor: "Um Negócio Físico", titulo: "Um Negócio Físico", descricao: "(Clínicas, Salões, Petshops, Hotéis, Restaurantes, Cafés e Bares, etc.)" },
   { valor: "Um Negócio Físico e Digital", titulo: "Um Negócio Físico e Digital" },
-  { valor: "Outro", titulo: "Outro:" },
+  { valor: "Outro", titulo: "Outro" },
 ] as const;
 
 export const ASSUNTOS = ["Diagnóstico ou orçamento de projeto", "Palestra, aula ou conteúdo", "Parceria ou colaboração", "Imprensa ou divulgação", "Outro"];
@@ -35,6 +35,8 @@ export function errosDoContato(d: DadosDoContato): (keyof DadosDoContato)[] {
   if (!t(d.empresa)) e.push("empresa");
   if (!t(d.cargo)) e.push("cargo");
   if (!d.tipo_negocio) e.push("tipo_negocio");
+  // "Outro" pede a descrição; com outra opção, o campo some e não conta.
+  if (d.tipo_negocio === "Outro" && !t(d.tipo_negocio_outro)) e.push("tipo_negocio_outro");
   if (!d.assunto) e.push("assunto");
   if (!t(d.mensagem)) e.push("mensagem");
   if (!d.dias.length) e.push("dias");

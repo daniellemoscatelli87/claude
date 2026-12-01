@@ -17,7 +17,7 @@ body.parceiros-inicio { font-family: "Plus Jakarta Sans", sans-serif; background
 
 /* Selo (DS "Selo", tom primário) */
 /* Etiquetas das seções e do topo: tipos do DS (.ds-etiqueta-secao e .ds-etiqueta-marcador, 29/11/2026); aqui só o lugar */
-.rp-selo, .rp-carta-selo { display: inline-flex; vertical-align: middle; margin: 0 0 1rem; }
+.rp-selo { display: inline-flex; vertical-align: middle; margin: 0 0 1rem; }
 
 /* Botões (DS primário e link secundário) */
 .rp-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 2rem; }
@@ -137,7 +137,7 @@ body.parceiros-inicio { font-family: "Plus Jakarta Sans", sans-serif; background
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     -webkit-mask-image: linear-gradient(to top, #000 40%, transparent); mask-image: linear-gradient(to top, #000 40%, transparent);
     opacity: 0; transition: opacity .3s ease; }
-  body:has(.cta-flutuante.visivel) .faixa-flutuante, body:has(.botao-subir.visivel) .faixa-flutuante { opacity: 1; }
+  body:has(.cta-flutuante.visivel) .faixa-flutuante, body:has(.botao-subir.visivel) .faixa-flutuante, body:has(.ds-aviso-whatsapp:not([hidden])) .faixa-flutuante { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .cta-flutuante, .botao-subir, .faixa-flutuante { transition: none; } }
 
@@ -253,65 +253,9 @@ html.cadastro-aberto { overflow: hidden; }
 .rp-hero-unico .rp-lead { margin-left: auto; margin-right: auto; }
 .rp-hero-unico .rp-acoes { justify-content: center; }
 
-/* ---------- Carta-convite da Dani (DS: superfície grafite escura, como o card "E depois") ---------- */
+/* ---------- Carta-convite: agora o card de convite do DS (.ds-card-convite, virtual:pecas-ds.css) ---------- */
 .rp-secao-carta { padding-top: 1rem; }
 @media (min-width: 1024px) { .rp-secao-carta { padding-top: 2rem; } }
-.rp-carta { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 1.5rem; padding: 2rem 1.5rem; border-radius: 24px;
-  background: var(--graphite-950); border: 1px solid color-mix(in srgb, var(--card) 10%, transparent); color: var(--primary-foreground); box-shadow: 0 4px 12px color-mix(in srgb, var(--graphite-950) 8%, transparent), 0 12px 36px color-mix(in srgb, var(--graphite-950) 6%, transparent); }
-@media (min-width: 768px) { .rp-carta { grid-template-columns: auto 1fr; gap: 3rem; padding: 3.5rem; align-items: start; } }
-.rp-carta-luz { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.rp-carta-luz span { position: absolute; border-radius: 9999px; filter: blur(70px); }
-.rp-carta-luz span:nth-child(1) { width: 260px; height: 260px; top: -80px; left: -60px; background: color-mix(in srgb, var(--crimson-600) 45%, transparent); animation: carta-a 18s ease-in-out infinite alternate; }
-.rp-carta-luz span:nth-child(2) { width: 240px; height: 240px; top: 30%; right: -60px; background: color-mix(in srgb, var(--graphite-600) 60%, transparent); animation: carta-b 22s ease-in-out infinite alternate; }
-.rp-carta-luz span:nth-child(3) { width: 200px; height: 200px; bottom: -80px; left: 35%; background: color-mix(in srgb, var(--primary) 18%, transparent); animation: carta-c 16s ease-in-out infinite alternate; }
-@keyframes carta-a { to { transform: translate(40px, 30px); } }
-@keyframes carta-b { to { transform: translate(-50px, 40px); } }
-@keyframes carta-c { to { transform: translate(30px, -30px); } }
-@media (prefers-reduced-motion: reduce) { .rp-carta-luz span { animation: none; } }
-.rp-carta-foto img { display: block; width: 6rem; height: 6rem; border-radius: 9999px; object-fit: cover; border: 3px solid color-mix(in srgb, var(--card) 15%, transparent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 15%, transparent); }
-@media (min-width: 768px) { .rp-carta-foto img { width: 10rem; height: 10rem; } }
-.rp-carta h2 { margin: 0 0 1rem; font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--primary-foreground); }
-@media (min-width: 640px) { .rp-carta h2 { font-size: 2.25rem; } }
-.rp-carta h2 span { color: var(--primary); }
-.rp-carta-conteudo > p { margin: 0; font-size: 1rem; line-height: 1.7; color: color-mix(in srgb, var(--primary-foreground) 75%, transparent); }
-.rp-carta-conteudo > p + p { margin-top: .875rem; }
-.rp-carta-conteudo strong { color: var(--primary-foreground); font-weight: 600; }
-.rp-carta-rodape { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--card) 10%, transparent); }
-.rp-carta-assinatura { margin: 0; display: flex; flex-direction: column; }
-.rp-carta-assinatura strong { font-size: 1rem; color: var(--primary-foreground); }
-.rp-carta-assinatura span { font-size: .8125rem; color: color-mix(in srgb, var(--primary-foreground) 60%, transparent); }
-.rp-carta-cta { display: inline-flex; align-items: center; gap: .5rem; height: 3rem; padding: 0 1.5rem; border-radius: 9999px; border: 1.5px solid var(--primary); color: var(--primary);
-  font-size: .9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
-.rp-carta-cta svg { width: 1.125rem; height: 1.125rem; }
-.rp-carta-cta:hover { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
-.rp-carta-cta:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--graphite-950), 0 0 0 4px color-mix(in srgb, var(--primary) 60%, transparent); }
-@media (max-width: 767px) { .rp-carta { text-align: left; } .rp-carta-rodape { flex-direction: column; align-items: flex-start; } }
-.rp-carta-conteudo > p.rp-carta-selo { margin-bottom: 1rem; }
-.rp-carta-conteudo > p.rp-carta-selo + h2 { margin-top: 0; }
-/* Carta-convite no fim da página (no lugar do card de convite) */
-#cadastro .rp-carta { margin-top: 3rem; }
-
-/* Carta-convite em modo claro: superfície "tint" do Card de convite ao parceiro do DS (rosa claro) */
-.rp-carta { background: var(--primary-suave); border: 1px solid color-mix(in srgb, var(--primary) 15%, transparent); color: var(--foreground);
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--graphite-950) 7%, transparent), 0 2px 6px color-mix(in srgb, var(--graphite-950) 5%, transparent); transition: box-shadow .2s ease; }
-.rp-carta:hover { box-shadow: 0 8px 24px color-mix(in srgb, var(--graphite-950) 9%, transparent), 0 20px 48px color-mix(in srgb, var(--graphite-950) 7%, transparent); }
-.rp-carta-luz span { animation: none; filter: blur(64px); }
-.rp-carta-luz span:nth-child(1) { width: 14rem; height: 14rem; top: -4rem; left: auto; right: -4rem; background: var(--primary-muted); }
-.rp-carta-luz span:nth-child(2) { width: 10rem; height: 10rem; top: auto; right: auto; bottom: -5rem; left: -2.5rem; background: color-mix(in srgb, var(--primary) 5%, transparent); }
-.rp-carta-luz span:nth-child(3) { display: none; }
-.rp-carta-foto img { border-color: var(--card); box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 10%, transparent); }
-.rp-carta h2 { color: var(--foreground); }
-.rp-carta h2 span { color: var(--primary); }
-.rp-carta-conteudo > p { color: var(--graphite-500); }
-.rp-carta-conteudo strong { color: var(--foreground); }
-.rp-carta-rodape { border-top-color: color-mix(in srgb, var(--primary) 15%, transparent); }
-.rp-carta-assinatura strong { color: var(--foreground); }
-.rp-carta-assinatura span { color: var(--muted-foreground); }
-.rp-carta-cta { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); box-shadow: 0 1px 3px color-mix(in srgb, var(--graphite-950) 7%, transparent), 0 2px 6px color-mix(in srgb, var(--graphite-950) 5%, transparent); }
-.rp-carta-cta:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
-.rp-carta-cta:focus-visible { box-shadow: 0 0 0 2px var(--primary-suave), 0 0 0 4px color-mix(in srgb, var(--primary) 60%, transparent); }
-.rp-carta-assinatura span { color: var(--graphite-500); } /* AA sobre o rosa claro */
-@media (min-width: 768px) { #cadastro .rp-carta { margin-top: 5rem; } } /* mais respiro entre o checklist e o convite */
 
 /* ---------- Hero: texto à esquerda e "Lista animada" do DS à direita (perfis que a rede busca) ---------- */
 @media (min-width: 1024px) { .rp-hero-grade { grid-template-columns: 7fr 5fr; } }
@@ -366,13 +310,6 @@ html.cadastro-aberto { overflow: hidden; }
 .rp-checklist-caixas p { margin: 0; font-size: .9375rem; line-height: 1.65; color: var(--graphite-500); }
 .rp-checklist-caixas p strong { display: block; margin-bottom: .25rem; color: var(--foreground); font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
 @media (prefers-reduced-motion: reduce) { .rp-caixa path { transition: none; } .rp-checklist-caixas li.marcado .rp-caixa { animation: none; } }
-/* Celular: conteúdo do card de convite centralizado */
-@media (max-width: 767px) {
-  .rp-carta { text-align: center !important; justify-items: center; }
-  .rp-carta-foto img { margin: 0 auto; }
-  .rp-carta-rodape { align-items: center !important; }
-  .rp-carta-assinatura { align-items: center; }
-}
 
 /* ---------- Formatos de parceria como um espectro (da consultoria à execução): linha com marcos, sem aparência de botão ---------- */
 .rp-espectro { position: relative; display: grid; gap: 0; max-width: 64rem; margin: 0 auto; padding: 0; list-style: none; border: 0 !important; }
@@ -537,12 +474,10 @@ body.parceiros-inicio { background: var(--graphite-50) !important; }
 .rx-grade-saber > li:last-child { grid-column: 1 / -1; }
 @media (max-width: 767px) { .rx-grade-saber { grid-template-columns: 1fr; } .rx-grade-saber > li { padding: 1.25rem !important; } }
 
-/* Fechamento: convite como card branco arredondado (como o "Vamos conversar?" do EI3) */
+/* Fechamento: o card de convite do DS (.ds-card-convite) numa seção que avança sobre o rodapé */
 .rx-fechamento { padding: 1.5rem 0 4rem; }
-.rx-fechamento .rp-carta { margin: 0 auto !important; max-width: none; border-radius: 40px !important; background: var(--card) !important; border: 0 !important; box-shadow: 0 1px 2px color-mix(in srgb, var(--graphite-950) 3%, transparent), 0 20px 48px -28px color-mix(in srgb, var(--graphite-950) 16%, transparent) !important; }
-.rx-fechamento .rp-carta-luz { opacity: .6; }
 @media (min-width: 1024px) { .rx-fechamento > .rp-container { max-width: none; padding: 0 1rem; } }
-@media (max-width: 639px) { .rx-fechamento { padding: 1rem 0 3rem; } .rx-fechamento > .rp-container { padding: 0 .5rem; } .rx-fechamento .rp-carta { border-radius: 28px !important; } }
+@media (max-width: 639px) { .rx-fechamento { padding: 1rem 0 3rem; } .rx-fechamento > .rp-container { padding: 0 .5rem; } }
 /* rodapé sem curva */
 .parceiros-inicio footer.relative { padding-top: 4rem !important; }
 /* ajustes da versão EI3 */
@@ -1052,11 +987,8 @@ body.parceiros-inicio { background: var(--graphite-50) !important; }
    aqui o rodapé é sólido em cinza (Graphite 500 #495669), sem gradiente */
 .rx-fechamento { position: relative; z-index: 2; padding: 1.5rem 0 0 !important; background: linear-gradient(to bottom, transparent calc(100% - 9rem), var(--graphite-500) calc(100% - 9rem)) !important; }
 .rx-fechamento > .rp-container { max-width: 64rem !important; }
-.rx-fechamento .rp-carta { border-radius: 24px !important; border: 1px solid var(--border) !important; background: var(--card) !important; padding: 3rem !important; box-shadow: 0 1px 3px color-mix(in srgb, var(--graphite-950) 7%, transparent), 0 2px 6px color-mix(in srgb, var(--graphite-950) 5%, transparent) !important; transition: box-shadow .2s ease; }
-.rx-fechamento .rp-carta:hover { box-shadow: 0 8px 24px color-mix(in srgb, var(--graphite-950) 9%, transparent), 0 20px 48px color-mix(in srgb, var(--graphite-950) 7%, transparent) !important; }
 @media (max-width: 767px) {
   .rx-fechamento { background: linear-gradient(to bottom, transparent calc(100% - 6rem), var(--graphite-500) calc(100% - 6rem)) !important; }
-  .rx-fechamento .rp-carta { padding: 2rem 1.5rem !important; }
 }
 .rx-rodape { background: var(--graphite-500) !important; }
 .rx-rodape .fundo-gradiente { display: none !important; }
@@ -1077,10 +1009,6 @@ body.parceiros-inicio { background: var(--graphite-50) !important; }
 .rx-rodape .rodape-base span[aria-hidden] { color: var(--graphite-300) !important; }
 .rx-rodape .rodape-topo { border-bottom-color: color-mix(in srgb, var(--foreground) 12%, transparent) !important; }
 .rx-rodape .rodape-ds { color: var(--graphite-700) !important; text-decoration-color: color-mix(in srgb, var(--graphite-700) 40%, transparent) !important; }
-/* Convite com o mesmo arredondamento da folha branca de cima */
-.rx-fechamento .rp-carta { border-radius: 36px !important; }
-@media (min-width: 640px) { .rx-fechamento .rp-carta { border-radius: 48px !important; } }
-@media (min-width: 1024px) { .rx-fechamento .rp-carta { border-radius: 56px !important; } }
 /* Computador: o hero ocupa a tela toda e da folha branca de baixo aparece só um filete de 15px na dobra
    (altura = tela − cabeçalho − margem de 43px acima da folha − 15px). O texto fica centralizado e a foto continua apoiada na folha. */
 @media (min-width: 1024px) {
@@ -1329,16 +1257,16 @@ body.parceiros-inicio { background: var(--graphite-50) !important; }
   .rp-tampa { display: block; position: fixed; z-index: 21; left: 0; right: 0; top: var(--rp-tampa, 100vh); height: 28px; background: var(--card); border-radius: 28px 28px 0 0; pointer-events: none; }
 }
 @media (max-width: 1023px) { .rx-folha { z-index: 1 !important; } }
-/* celular: card "Vamos construir juntos?" sem cantos arredondados no topo, sem sombra e sem borda no topo */
+/* celular: card de convite do DS sem cantos arredondados no topo e sem borda no topo (emenda na folha de cima) */
 @media (max-width: 767px) {
-  html body .rx-fechamento .rp-carta, html body .rx-fechamento .rp-carta:hover { border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; box-shadow: none !important; border-top: 0 !important; }
+  html body .rx-fechamento .ds-card-convite { border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; border-top: 0 !important; }
 }
 /* celular: o card do convite emenda direto na folha branca de cima (sem a faixa de sombra entre eles) */
 @media (max-width: 767px) {
   html body .rx-folha { box-shadow: none !important; border-bottom: 0 !important; margin-bottom: 0 !important; }
   html body .rx-fechamento { padding-top: 0 !important; }
   html body .rx-fechamento > .rp-container { padding-left: 0 !important; padding-right: 0 !important; }
-  html body .rx-fechamento .rp-carta { border-left: 0 !important; border-right: 0 !important; }
+  html body .rx-fechamento .ds-card-convite { border-left: 0 !important; border-right: 0 !important; }
 }
 /* celular e tablet: o hero termina um pouco antes da dobra, para um pedacinho da folha branca aparecer acima do botão,
    emendando na foto dos personagens */
@@ -1356,9 +1284,9 @@ body.parceiros-inicio { background: var(--graphite-50) !important; }
 /* tempo de carreira no card da galeria */
 .rx-gal-tempo { margin: -.625rem 0 1rem; font-size: .8125rem; color: var(--muted-foreground); }
 
-/* Card "Vamos construir juntos?" na mesma largura do painel de especialidades (máx. 1088px, mesmas margens) */
+/* Card de convite do DS na mesma largura do painel de especialidades (máx. 1088px, mesmas margens) */
 @media (min-width: 1024px) {
-  html body .rx-fechamento .rp-carta { width: min(68rem, calc(100% - 4rem)); margin-inline: auto; box-sizing: border-box; }
+  html body .rx-fechamento .ds-card-convite { width: min(68rem, calc(100% - 4rem)); margin-inline: auto; box-sizing: border-box; }
 }
 
 /* "Onde buscamos": cabeçalho centralizado antes do gráfico de segmentos, no mesmo formato de "Quem buscamos" */
@@ -1738,8 +1666,6 @@ html body .rx-pilar h3 { margin: 0; font-size: 1.125rem !important; font-weight:
 .rx-gal-voce a:hover .rx-gal-voce-cta svg { transform: translateX(3px); }
 
 
-/* Card "Vamos construir juntos?": sem a luz vermelha do canto superior direito (perto da foto) */
-html body .rp-carta-luz span:nth-child(1) { display: none !important; }
 
 /* Celular: galeria de profissionais vira carrossel (deslizar para o lado; o próximo card aparece na borda) */
 @media (max-width: 639px) {
@@ -1753,10 +1679,6 @@ html body .rp-carta-luz span:nth-child(1) { display: none !important; }
 /* Celular: "Possíveis atribuições" sem as linhas divisórias entre os itens */
 @media (max-width: 639px) { html body .rx-numerada li, html body .rx-numerada li:last-child { border-top: 0 !important; border-bottom: 0 !important; } }
 
-/* Card "Vamos construir juntos?": sombra mais difusa (a mesma do card "Clientes atendidos" da home) */
-@media (min-width: 768px) {
-  html body .rx-fechamento .rp-carta, html body .rx-fechamento .rp-carta:hover { box-shadow: 0 2px 8px color-mix(in srgb, var(--graphite-950) 3%, transparent), 0 24px 64px -16px color-mix(in srgb, var(--graphite-950) 14%, transparent) !important; }
-}
 
 /* Celular e tablet: a foto do trio um pouco mais para cima no topo */
 @media (max-width: 1023px) { html body .rp-hero .rp-hero-modelo { margin-top: -1.25rem !important; } }
@@ -3593,8 +3515,6 @@ html body .rx-mv-grade li.novo, html body .rx-mv-fila li.vez { box-shadow: 0 4px
 }
 /* celular: "Ver simulação" alinhado à direita, rente à borda direita do card "Em colaboração" */
 @media (max-width: 1023px) { html body .rx-mt-palco[data-match] .rx-mt-simular { align-self: flex-end; margin-left: 0; margin-right: .875rem; } }
-/* convite: divisor acima da assinatura em cinza (borda do DS) */
-html body .rp-carta-rodape { border-top-color: var(--border); }
 /* celular: "Ver simulação" centralizado */
 @media (max-width: 1023px) { html body .rx-mt-palco[data-match] .rx-mt-simular { align-self: center; margin-left: 0; margin-right: 0; } }
 /* "Sobre a rede": sem conectores entre os cards (celular e computador) */
@@ -3631,5 +3551,4 @@ html body .rx-pilar:not(:last-child)::after { content: none !important; display:
 
 /* ---------- Regra dos cards do DS (D-064): cards só com borda, sem sombra parada. A sombra do passar do mouse
    continua; quem não tinha borda ganha o contorno do DS (--border) por dentro, sem mudar o tamanho do card. ---------- */
-html body .rx-pilar:not(:hover),
-html body .rx-fechamento .rp-carta { box-shadow: none !important; }
+html body .rx-pilar:not(:hover) { box-shadow: none !important; }

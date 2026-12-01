@@ -44,121 +44,140 @@ export function cabecalhoHtml(pagina: Pagina): string {
 </div>`;
 }
 
-export const GAVETA_HTML = `<!-- Gaveta de contato -->
-<div id="drawer-backdrop" aria-hidden="true" class="fixed inset-0 bg-ds-fg/40 backdrop-blur-sm z-40 transition-opacity duration-300 ease-in-out opacity-0 pointer-events-none"></div>
-<aside id="contact-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="fixed top-0 right-0 bottom-0 z-50 w-full sm:w-[500px] md:w-[540px] max-w-full bg-white text-ds-fg shadow-ds-xl transition-transform duration-300 ease-in-out flex flex-col justify-between overflow-hidden sm:rounded-l-3xl translate-x-full invisible">
-  <div id="drawer-header" class="gaveta-topo px-6 sm:px-8 pt-5 pb-3.5 flex items-start justify-between relative z-10">
-    <div>
-      <div class="inline-flex items-center gap-2 text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-ds-primary bg-ds-primary-muted rounded-full px-3 py-0.5 mb-1"><span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-ds-primary"></span> Contato &amp; Parcerias</div>
-      <h2 id="drawer-title" class="text-[1.5rem] sm:text-[1.875rem] font-extrabold text-ds-fg tracking-[-0.025em] leading-tight">Inicie uma conversa</h2>
-      <p class="text-[0.75rem] sm:text-[0.875rem] text-ds-muted-fg mt-1 leading-snug pr-6">Preencha os dados abaixo que em breve entrarei em contato para agendar uma conversa e apresentar uma proposta para o seu desafio.</p>
-    </div>
-    <button type="button" id="btn-close-drawer" aria-label="Fechar formulário de contato" data-ds-dica="Fechar" data-ds-dica-lado="esquerda" class="flex-shrink-0 -mr-2 -mt-1 w-9 h-9 flex items-center justify-center rounded-full text-ds-muted-fg hover:text-ds-fg hover:bg-ds-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ds-ring cursor-pointer">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"></path></svg>
-    </button>
+// Gaveta de contato (D-078, opção B aprovada em 01/12/2026): o mesmo desenho e o mesmo comportamento da gaveta da
+// prévia em React (apps/site/src/compartilhado/site/GavetaDeContato.tsx), montada em HTML puro com as peças do DS:
+// SidePanel (faixas .ds-painel-lateral__…), EtiquetaComMarcador (.ds-etiqueta-marcador, a mesma saída do
+// htmlDaEtiquetaComMarcador), Campo, CampoDeEmail, CampoDeTelefone, GradeDeCampos, RadioGroup + OpcaoDeRadio (lista de
+// opções), Select, Textarea, Checkbox, MensagemDeErro, Alert, BotaoDeEnvio, EstadoFinal e Button de contorno. O desenho
+// de cada peça fica em src/compartilhado/menu.css (classes .contato-…, só com os tokens do DS); o comportamento, em
+// src/compartilhado/menu.ts. Os atributos data-slot são os mesmos dos componentes do DS. Os nomes dos campos (name) e
+// os valores das opções são os de sempre: a linha gravada em "contatos" não muda.
+const svg = (corpo: string, classe: string, largura = 2) =>
+  `<svg class="${classe}" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${largura}" stroke-linecap="round" stroke-linejoin="round">${corpo}</svg>`;
+const ICONE_X = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>';
+const ICONE_SETA_BAIXO = '<path d="m6 9 6 6 6-6"/>';
+const ICONE_CHECK = '<path d="M20 6 9 17l-5-5"/>';
+const ICONE_ALERTA = '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>';
+const ICONE_SETA_DIREITA = '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>';
+const ICONE_CARREGANDO = '<path d="M21 12a9 9 0 1 1-6.219-8.56"/>';
+const ICONE_SUCESSO = '<circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/>';
+const ICONE_CADEADO = '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>';
+
+const ASTERISCO = '<span aria-hidden="true" class="contato-asterisco"> *</span>';
+/** MensagemDeErro do DS: escondida até a validação; o texto vem de menu.ts. */
+const erroHtml = (id: string) =>
+  `<p id="${id}-erro" class="contato-erro" data-slot="mensagem-de-erro" hidden><span aria-hidden="true" class="contato-erro__icone">!</span><span class="contato-erro__texto"></span></p>`;
+/** Campo do DS: rótulo, controle e mensagem de erro (o controle vem pronto). */
+const campoHtml = (id: string, rotulo: string, controle: string, depois = '') =>
+  `<div class="contato-campo" data-slot="campo">
+        <label for="${id}" class="contato-rotulo">${rotulo}${ASTERISCO}</label>
+        ${controle}${depois}
+        ${erroHtml(id)}
+      </div>`;
+const entradaHtml = (id: string, nome: string, atributos: string) =>
+  `<input id="${id}" name="${nome}" class="contato-controle" required ${atributos}>`;
+const selecaoHtml = (id: string, nome: string, vazio: string, opcoes: string[], extra = '') =>
+  `<div class="contato-selecao"><select id="${id}" name="${nome}" class="contato-controle contato-controle--selecao" required>
+          <option value="" disabled selected>${vazio}</option>
+          ${opcoes.map((o) => `<option>${o}</option>`).join('\n          ')}${extra}
+        </select>${svg(ICONE_SETA_BAIXO, 'contato-selecao__seta')}</div>`;
+
+const TIPOS_DE_NEGOCIO: { valor: string; descricao?: string }[] = [
+  { valor: 'Um produto/serviço digital', descricao: '(SaaS, E-commerce, Marketplace, APP, Sistema, Software, etc.)' },
+  { valor: 'Um Negócio Físico', descricao: '(Clínicas, Salões, Petshops, Hotéis, Restaurantes, Cafés e Bares, etc.)' },
+  { valor: 'Um Negócio Físico e Digital' },
+  { valor: 'Outro' },
+];
+/** OpcaoDeRadio do DS: rádio à esquerda (20 px; 44 px de toque), título na linha dele e descrição em cinza, sem borda. */
+const opcaoHtml = ({ valor, descricao }: { valor: string; descricao?: string }, i: number) => {
+  const id = `contato-negocio-${i + 1}`;
+  const descrito = descricao ? ` aria-describedby="${id}-descricao"` : '';
+  return `<div class="contato-opcao" data-slot="opcao-de-radio">
+            <span class="contato-opcao__marca"><input type="radio" id="${id}" name="tipo_negocio" value="${valor}" class="contato-opcao__radio" aria-labelledby="${id}-titulo"${descrito}><span class="contato-opcao__circulo" data-slot="radio-group-circulo" aria-hidden="true"></span></span>
+            <label for="${id}" class="contato-opcao__texto"><span id="${id}-titulo" class="contato-opcao__titulo">${valor}</span>${descricao ? `<span id="${id}-descricao" class="contato-opcao__descricao">${descricao}</span>` : ''}</label>
+          </div>`;
+};
+/** Checkbox do DS com o rótulo ao lado (os dias). */
+const diaHtml = (dia: string) =>
+  `<div class="contato-dia"><span class="contato-caixa"><input type="checkbox" id="contato-dia-${dia}" name="dias" value="${dia}" class="contato-caixa__input"><span class="contato-caixa__desenho" data-slot="checkbox-caixa" aria-hidden="true">${svg(ICONE_CHECK, 'contato-caixa__check', 3)}</span></span><label for="contato-dia-${dia}" class="contato-dia__rotulo">${dia}</label></div>`;
+
+export const GAVETA_HTML = `<!-- Gaveta de contato (componente compartilhado: src/compartilhado/partes.ts; desenho em menu.css, comportamento em menu.ts) -->
+<div id="drawer-backdrop" aria-hidden="true" class="contato-fundo fixed inset-0 z-40 transition-opacity duration-300 ease-in-out opacity-0 pointer-events-none"></div>
+<div id="contact-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-describedby="drawer-desc" class="contato-gaveta fixed top-0 right-0 bottom-0 z-50 w-full sm:w-[500px] md:w-[540px] max-w-full bg-white text-ds-fg shadow-ds-xl sm:rounded-l-3xl transition-transform duration-300 ease-in-out flex flex-col overflow-hidden translate-x-full invisible">
+  <div id="drawer-header" class="ds-painel-lateral__topo contato-topo" data-slot="side-panel-header">
+    <div class="contato-topo__etiqueta"><span class="ds-etiqueta-marcador ds-etiqueta-marcador--pequena"><span class="ds-etiqueta-marcador__ponto" aria-hidden="true"></span><span class="ds-etiqueta__texto">Contato &amp; Parcerias</span></span></div>
+    <h2 id="drawer-title" class="contato-topo__titulo">Inicie uma conversa</h2>
+    <p id="drawer-desc" class="contato-topo__descricao">Preencha os dados abaixo que em breve entrarei em contato para agendar uma conversa e apresentar uma proposta para o seu desafio.</p>
+    <button type="button" id="btn-close-drawer" aria-label="Fechar formulário de contato" data-ds-dica="Fechar" data-ds-dica-lado="esquerda" class="contato-fechar">${svg(ICONE_X, 'contato-fechar__icone')}</button>
   </div>
 
-  <div class="flex-1 overflow-y-auto px-6 sm:px-8 py-4 space-y-3 custom-scroll">
-    <form id="contact-form" novalidate class="gap-2.5 flex flex-col">
-      <input class="field" name="nome" placeholder="Nome completo *" aria-label="Nome completo" required type="text" autocomplete="name">
-      <input class="field" name="email" placeholder="E-mail corporativo *" aria-label="E-mail corporativo" required type="email" autocomplete="email">
-      <input class="field" name="telefone" placeholder="Telefone / WhatsApp *" aria-label="Telefone / WhatsApp" required type="tel" autocomplete="tel">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <input class="field" name="empresa" placeholder="Nome da Empresa *" aria-label="Nome da Empresa" required type="text" autocomplete="organization">
-        <input class="field" name="cargo" placeholder="Cargo / Função *" aria-label="Cargo / Função" required type="text" autocomplete="organization-title">
+  <div class="ds-painel-lateral__corpo contato-corpo custom-scroll" data-slot="side-panel-body">
+    <form id="contact-form" novalidate class="contato-form">
+      ${campoHtml('contato-nome', 'Nome completo', entradaHtml('contato-nome', 'nome', 'type="text" autocomplete="name"'))}
+      <div class="contato-campo-de-email" data-slot="campo-de-email">
+      ${campoHtml('contato-email', 'E-mail corporativo', entradaHtml('contato-email', 'email', 'type="email" inputmode="email" autocomplete="email" placeholder="nome@exemplo.com"'), `
+        <span class="ds-so-leitor" aria-live="polite"></span>
+        <div class="contato-sugestoes" data-slot="sugestoes-de-email" hidden></div>`)}
       </div>
+      ${campoHtml('contato-telefone', 'Telefone / WhatsApp', entradaHtml('contato-telefone', 'telefone', 'type="tel" inputmode="tel" autocomplete="tel" placeholder="(41) 99999-9999"'))}
+      <div class="contato-grade" data-slot="grade-de-campos"><div class="contato-grade__itens">
+      ${campoHtml('contato-empresa', 'Nome da Empresa', entradaHtml('contato-empresa', 'empresa', 'type="text" autocomplete="organization"'))}
+      ${campoHtml('contato-cargo', 'Cargo / Função', entradaHtml('contato-cargo', 'cargo', 'type="text" autocomplete="organization-title"'))}
+      </div></div>
 
-      <div id="accordion-business" class="rounded-[12px] border border-ds-border bg-ds-muted/40 transition-all overflow-hidden">
-        <button type="button" id="btn-toggle-business" aria-expanded="false" aria-controls="accordion-business-body" class="w-full p-3 flex items-center justify-between text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ds-ring transition-colors hover:bg-ds-accent/60 select-none">
-          <span class="biz-label text-ds-fg font-medium">Meu negócio é... *</span>
-          <svg id="accordion-business-icon" class="w-4 h-4 text-ds-muted-fg transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
-        </button>
-        <div id="accordion-business-body" class="px-3 pb-3 pt-2 space-y-1.5 border-t border-ds-border hidden">
-          <label class="flex items-start gap-2.5 p-2 rounded-[10px] bg-white/70 border border-ds-border hover:bg-white transition-all cursor-pointer">
-            <input class="mt-0.5 w-4 h-4 cursor-pointer flex-shrink-0 accent-ds-primary" name="tipo_negocio" type="radio" value="Um produto/serviço digital">
-            <div class="flex-1"><span class="block font-medium text-ds-fg leading-snug text-[0.8125rem]">Um produto/serviço digital</span><span class="block text-ds-muted-fg mt-0.5 leading-snug text-[0.6875rem]">(SaaS, E-commerce, Marketplace, APP, Sistema, Software, etc.)</span></div>
-          </label>
-          <label class="flex items-start gap-2.5 p-2 rounded-[10px] bg-white/70 border border-ds-border hover:bg-white transition-all cursor-pointer">
-            <input class="mt-0.5 w-4 h-4 cursor-pointer flex-shrink-0 accent-ds-primary" name="tipo_negocio" type="radio" value="Um Negócio Físico">
-            <div class="flex-1"><span class="block font-medium text-ds-fg leading-snug text-[0.8125rem]">Um Negócio Físico</span><span class="block text-ds-muted-fg mt-0.5 leading-snug text-[0.6875rem]">(Clínicas, Salões, Petshops, Hotéis, Restaurantes, Cafés e Bares, etc.)</span></div>
-          </label>
-          <label class="flex items-start gap-2.5 p-2 rounded-[10px] bg-white/70 border border-ds-border hover:bg-white transition-all cursor-pointer">
-            <input class="mt-0.5 w-4 h-4 cursor-pointer flex-shrink-0 accent-ds-primary" name="tipo_negocio" type="radio" value="Um Negócio Físico e Digital">
-            <div class="flex-1"><span class="block font-medium text-ds-fg leading-snug text-[0.8125rem]">Um Negócio Físico e Digital</span></div>
-          </label>
-          <div class="flex items-center gap-2 p-2 rounded-[10px] bg-white/70 border border-ds-border hover:bg-white transition-all">
-            <label class="flex items-center gap-2.5 cursor-pointer flex-shrink-0">
-              <input id="radio-business-outro" class="w-4 h-4 cursor-pointer flex-shrink-0 accent-ds-primary" name="tipo_negocio" type="radio" value="Outro">
-              <span class="font-medium text-ds-fg leading-snug text-[0.8125rem]">Outro:</span>
-            </label>
-            <input id="input-outro-descricao" name="tipo_negocio_outro" type="text" aria-label="Outro tipo de negócio" placeholder="Qual? Descreva brevemente..." class="flex-1 min-w-0 px-2.5 py-1 bg-white rounded-[8px] border border-ds-border text-ds-fg placeholder:text-ds-muted-fg focus:outline-none focus:border-ds-primary focus:ring-2 focus:ring-ds-ring transition-all text-[0.8125rem]">
-          </div>
+      <div id="contato-negocio-bloco" class="contato-grupo">
+        <span id="contato-negocio" class="contato-rotulo">Qual é o seu tipo de negócio?${ASTERISCO}</span>
+        <div role="radiogroup" aria-labelledby="contato-negocio" aria-required="true" class="contato-opcoes" data-slot="radio-group">
+          ${TIPOS_DE_NEGOCIO.map(opcaoHtml).join('\n          ')}
         </div>
+        <div id="contato-negocio-outro-bloco" class="contato-outro" hidden>
+          <input id="contato-negocio-outro" name="tipo_negocio_outro" type="text" class="contato-controle" aria-label="Descreva o seu tipo de negócio" placeholder="Descreva brevemente">
+          ${erroHtml('contato-negocio-outro')}
+        </div>
+        ${erroHtml('contato-negocio')}
       </div>
 
-      <div class="relative">
-        <select class="field" name="assunto" aria-label="Assunto" required>
-          <option disabled selected value="">Assunto *</option>
-          <option>Diagnóstico ou orçamento de projeto</option>
-          <option>Palestra, aula ou conteúdo</option>
-          <option>Parceria ou colaboração</option>
-          <option>Imprensa ou divulgação</option>
+      ${campoHtml('contato-assunto', 'Assunto', selecaoHtml('contato-assunto', 'assunto', 'Escolha o assunto', ['Diagnóstico ou orçamento de projeto', 'Palestra, aula ou conteúdo', 'Parceria ou colaboração', 'Imprensa ou divulgação'], `
           <!-- Oculta enquanto o Programa Projeto Piloto não estiver ativo: <option>Inscrição para o Programa Projeto Piloto</option> -->
-          <option>Outro</option>
-        </select>
-        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-ds-muted-fg"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></div>
-      </div>
+          <option>Outro</option>`))}
 
-      <textarea class="field resize-none h-[90px]" name="mensagem" rows="3" required aria-label="Conte um pouco sobre seu desafio" placeholder="Conte um pouco sobre seu desafio (Quais objetivos, dores ou ideias você gostaria de trabalhar conosco?) *"></textarea>
+      ${campoHtml('contato-mensagem', 'Conte um pouco sobre seu desafio', '<textarea id="contato-mensagem" name="mensagem" rows="3" class="contato-controle contato-controle--texto" required aria-describedby="contato-mensagem-ajuda"></textarea>', `
+        <p id="contato-mensagem-ajuda" class="contato-ajuda">Quais objetivos, dores ou ideias você gostaria de trabalhar conosco?</p>`)}
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <div id="days-box" class="flex flex-col justify-center px-3 py-2 rounded-[12px] border border-ds-border bg-ds-muted/40">
-          <div class="mb-1 flex items-center justify-between">
-            <span class="font-semibold text-ds-fg text-[0.75rem]">Melhor dia da semana *</span>
-            <span class="text-[0.625rem] text-ds-muted-fg">múltiplos</span>
+      <div class="contato-grade" data-slot="grade-de-campos"><div class="contato-grade__itens">
+        <fieldset id="contato-dias" class="contato-dias" aria-describedby="contato-dias-descricao">
+          <legend class="contato-rotulo">Melhor dia da semana para falar${ASTERISCO}</legend>
+          <p id="contato-dias-descricao" class="contato-ajuda contato-dias__descricao">Selecione uma ou mais opções conforme sua disponibilidade.</p>
+          <div class="contato-dias__opcoes">
+            ${['Seg', 'Ter', 'Qua', 'Qui', 'Sex'].map(diaHtml).join('\n            ')}
           </div>
-          <div class="flex items-center justify-between gap-1">
-            <label class="flex-1 text-center"><input type="checkbox" name="dias" value="Seg" class="sr-only peer"><span class="block py-1 font-semibold rounded-[8px] text-ds-muted-fg text-[0.75rem] hover:bg-ds-accent peer-checked:bg-ds-primary peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-ds-ring transition-colors cursor-pointer select-none">Seg</span></label>
-            <label class="flex-1 text-center"><input type="checkbox" name="dias" value="Ter" class="sr-only peer"><span class="block py-1 font-semibold rounded-[8px] text-ds-muted-fg text-[0.75rem] hover:bg-ds-accent peer-checked:bg-ds-primary peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-ds-ring transition-colors cursor-pointer select-none">Ter</span></label>
-            <label class="flex-1 text-center"><input type="checkbox" name="dias" value="Qua" class="sr-only peer"><span class="block py-1 font-semibold rounded-[8px] text-ds-muted-fg text-[0.75rem] hover:bg-ds-accent peer-checked:bg-ds-primary peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-ds-ring transition-colors cursor-pointer select-none">Qua</span></label>
-            <label class="flex-1 text-center"><input type="checkbox" name="dias" value="Qui" class="sr-only peer"><span class="block py-1 font-semibold rounded-[8px] text-ds-muted-fg text-[0.75rem] hover:bg-ds-accent peer-checked:bg-ds-primary peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-ds-ring transition-colors cursor-pointer select-none">Qui</span></label>
-            <label class="flex-1 text-center"><input type="checkbox" name="dias" value="Sex" class="sr-only peer"><span class="block py-1 font-semibold rounded-[8px] text-ds-muted-fg text-[0.75rem] hover:bg-ds-accent peer-checked:bg-ds-primary peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-ds-ring transition-colors cursor-pointer select-none">Sex</span></label>
-          </div>
-        </div>
-        <div class="relative h-full flex items-center">
-          <select class="field h-full" name="periodo" aria-label="Período de preferência" required>
-            <option disabled selected value="">Período (preferência) *</option>
-            <option>Manhã</option>
-            <option>Tarde</option>
-            <option>Flexível</option>
-          </select>
-          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-ds-muted-fg"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></div>
-        </div>
-      </div>
-      <p id="contact-error" role="alert" class="hidden text-[0.75rem] text-ds-error"></p>
+          ${erroHtml('contato-dias')}
+        </fieldset>
+        ${campoHtml('contato-periodo', 'Período (preferência)', selecaoHtml('contato-periodo', 'periodo', 'Escolha o período', ['Manhã', 'Tarde', 'Flexível']))}
+      </div></div>
+
+      <div id="contact-error" class="contato-alerta" data-slot="alert" role="alert" hidden>${svg(ICONE_ALERTA, 'contato-alerta__icone')}<div id="contact-error-texto" class="contato-alerta__titulo"></div></div>
     </form>
 
-    <div id="contact-success" class="hidden py-8 px-4 flex-col items-center text-center space-y-4">
-      <div class="w-14 h-14 rounded-full bg-ds-primary-muted flex items-center justify-center text-ds-primary"><svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg></div>
-      <div>
-        <h3 class="text-[1.25rem] font-bold text-ds-fg">Mensagem enviada com sucesso!</h3>
-        <p class="text-[0.875rem] text-ds-muted-fg mt-2 max-w-xs mx-auto">Entraremos em contato em breve para agendarmos a nossa conversa.</p>
-      </div>
-      <button type="button" id="btn-success-close" class="mt-4 px-6 py-2.5 rounded-full bg-ds-muted hover:bg-ds-accent text-ds-fg text-[0.75rem] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ds-ring cursor-pointer">Fechar</button>
+    <div id="contact-success" class="contato-sucesso" data-slot="estado-final" role="status" hidden>
+      <span class="contato-sucesso__icone" aria-hidden="true">${svg(ICONE_SUCESSO, 'contato-sucesso__svg')}</span>
+      <h3 id="contact-success-title" class="contato-sucesso__titulo" tabindex="-1">Mensagem enviada com sucesso!</h3>
+      <p class="contato-sucesso__texto">Entraremos em contato em breve para agendarmos a nossa conversa.</p>
+      <div class="contato-sucesso__acoes" data-slot="estado-acoes"><button type="button" id="btn-success-close" class="contato-botao-contorno">Fechar</button></div>
     </div>
   </div>
 
-  <div id="drawer-submit-bar" class="px-6 sm:px-8 py-3 bg-white border-t border-ds-border flex-shrink-0 z-10">
-    <button type="submit" form="contact-form" id="btn-submit-contact" class="w-full min-h-[44px] py-3 px-6 rounded-full bg-ds-primary text-white text-[0.875rem] font-semibold tracking-wide shadow-ds-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-ds-ring flex items-center justify-center gap-2 cursor-pointer disabled:opacity-80 disabled:cursor-wait">
-      <span id="btn-submit-label">Solicitar reunião</span>
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+  <!-- Faixas do painel lateral do DS (.ds-painel-lateral__acoes e __rodape, virtual:pecas-ds.css): sem linha acima do
+       botão; a barra de ação espelha o degradê do cabeçalho e o formulário rola por baixo dele. -->
+  <div id="drawer-submit-bar" class="ds-painel-lateral__acoes contato-acoes" data-slot="side-panel-actions">
+    <button type="submit" form="contact-form" id="btn-submit-contact" class="contato-enviar" data-slot="botao-de-envio" data-estado="parado">
+      <span class="contato-enviar__conteudo" data-estado="parado"><span id="btn-submit-label">Solicitar reunião</span>${svg(ICONE_SETA_DIREITA, 'contato-enviar__icone')}</span>
+      <span class="contato-enviar__conteudo" data-estado="enviando">${svg(ICONE_CARREGANDO, 'contato-enviar__icone contato-enviar__girando')}Enviando…</span>
+      <span class="ds-so-leitor" aria-live="polite" id="btn-submit-anuncio"></span>
     </button>
   </div>
-  <div class="px-6 sm:px-8 py-2.5 bg-ds-muted/60 border-t border-ds-border text-[0.6875rem] text-ds-muted-fg flex items-center justify-between gap-3">
-    <span class="inline-flex items-center gap-1.5"><svg class="w-3 h-3" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Ambiente seguro.</span>
-    <span class="font-medium text-ds-fg">Dani Moscatelli Studio</span>
-  </div>
-</aside>
+  <div id="drawer-footer" class="ds-painel-lateral__rodape contato-acoes" data-slot="side-panel-footer">${svg(ICONE_CADEADO, '')} Ambiente seguro.</div>
+</div>
 `;
 
 // Rodapé padrão (mesma estrutura em todas as páginas), em versão clara ou escura conforme o estilo de cada página.
@@ -218,7 +237,7 @@ const ICONE_WHATSAPP = '<svg class="ds-botao-whatsapp__icone" aria-hidden="true"
 export const BOTAO_WHATSAPP_HTML = `<!-- Botão flutuante do WhatsApp (BotaoWhatsApp do design system; src/compartilhado/partes.ts) -->
 <a class="ds-botao-whatsapp" data-whatsapp-flutuante href="https://wa.me/5541997485414?text=${encodeURIComponent(MENSAGEM_WHATSAPP)}" target="_blank" rel="noopener" aria-label="Conversar com a Dani no WhatsApp (abre em nova aba)" data-ds-dica="Conversar no WhatsApp" data-ds-dica-lado="esquerda">${ICONE_WHATSAPP}</a>`;
 
-// Aviso "Tem um projeto?" ao lado do botão do WhatsApp (só na página inicial): o AvisoDoWhatsApp do design system em
+// Aviso "Tem um projeto?" ao lado do botão do WhatsApp (em todas as páginas com o botão, desde 01/12/2026): o AvisoDoWhatsApp do design system em
 // HTML puro (o mesmo que htmlDoAvisoDoWhatsApp monta), com as classes .ds-aviso-whatsapp do bloco "@ds-css-puro". Desde
 // 30/11/2026 (decisão da dona do produto: "Pode atualizar para o modelo do tooltip do DS e fazer ele abrir do lado
 // esquerdo pra não ficar acima dos ícones de redes sociais"), é o balão do DS à esquerda do botão. Inserido no build no

@@ -27,6 +27,7 @@
   --color-ds-border: var(--border);
   --color-ds-primary: var(--primary);
   --color-ds-primary-muted: var(--primary-muted);
+  --color-ds-primary-text: var(--primary-text); /* texto vermelho sobre o rosa claro (5,1:1); o --primary dava 3,9:1 */
   --color-ds-ring: var(--ring);
   --color-ds-error: var(--error-text);
 
@@ -71,42 +72,252 @@
 @keyframes logo-icone-in { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .site-header.is-scrolled .logo-icone { animation: none; } }
 
-/* Aviso "Tem um projeto?" (página inicial): o AvisoDoWhatsApp do DS (classes .ds-aviso-whatsapp, virtual:pecas-ds.css) */
+/* Aviso "Tem um projeto?" (todas as páginas com o botão do WhatsApp): o AvisoDoWhatsApp do DS (classes .ds-aviso-whatsapp,
+   virtual:pecas-ds.css).
+   Some enquanto a página rola (html[data-aviso-rolando], ligado pelo script de src/compartilhado/menu.ts) e volta quando a rolagem para;
+   some também enquanto outro botão flutuante está ao lado do WhatsApp ("Cadastrar empresa" ou "Quero ser parceiro" (.cta-flutuante) e o voltar ao topo (.botao-subir)), para não disputar com ele, e volta quando ele sai. Esmaece na duração
+   do DS; com "menos movimento", some e volta na hora. O esmaecer usa filter: opacity(), porque a animação de entrada
+   do DS usa opacity e ficaria por cima. A memória da sessão (fechado não volta) e a espera pela resposta aos cookies
+   continuam. */
+.ds-aviso-whatsapp { transition: filter var(--duration-normal) var(--ease-out), visibility 0s; }
+html[data-aviso-rolando] .ds-aviso-whatsapp,
+body:has(.cta-flutuante.visivel) .ds-aviso-whatsapp,
+body:has(.botao-subir.visivel) .ds-aviso-whatsapp {
+  filter: opacity(0);
+  visibility: hidden;
+  pointer-events: none;
+  transition: filter var(--duration-normal) var(--ease-out), visibility 0s linear var(--duration-normal);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-aviso-whatsapp, html[data-aviso-rolando] .ds-aviso-whatsapp, body:has(.cta-flutuante.visivel) .ds-aviso-whatsapp, body:has(.botao-subir.visivel) .ds-aviso-whatsapp { transition: none; }
+}
 
 .custom-scroll::-webkit-scrollbar { width: 6px; }
 .custom-scroll::-webkit-scrollbar-track { background: transparent; }
 .custom-scroll::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 9999px; }
 .custom-scroll::-webkit-scrollbar-thumb:hover { background: var(--graphite-100); }
 
-/* Campos do formulário de contato: padrão do painel lateral do design system (SidePanel) */
-.field {
-  width: 100%;
-  padding: 0.625rem 1rem;
-  border-radius: 12px;
-  border: 1px solid var(--input);
-  background: color-mix(in srgb, var(--muted) 40%, transparent);
-  font-size: 0.8125rem;
-  color: var(--color-ds-fg);
-  line-height: 1.625;
-  outline: none;
-  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
-}
-.field::placeholder { color: var(--color-ds-muted-fg); }
-.field:focus {
-  background: var(--card);
-  border-color: var(--color-ds-primary);
-  box-shadow: 0 0 0 2px var(--color-ds-ring);
-}
-.field.invalid, .box-invalid { border-color: var(--color-ds-error) !important; }
-select.field { appearance: none; cursor: pointer; padding-right: 2.5rem; }
-select.field:invalid { color: var(--color-ds-muted-fg); }
-select.field option { color: var(--color-ds-fg); }
+/* =========================================================================
+   Gaveta de contato (D-078): o desenho das peças do DS da gaveta da prévia em React (GavetaDeContato), em CSS puro,
+   para as páginas originais. Só tokens do DS: as cores chegam pelo virtual:cores-ds.css; espaços, textos, pesos,
+   sombras e movimento são herdados das faixas do painel lateral (.ds-painel-lateral__…, virtual:pecas-ds.css). Os
+   tamanhos de texto que o bloco do DS não traz levam o valor do próprio token como reserva, como no DS.
+   Tudo começa por #contact-drawer, para o CSS próprio de cada página não mudar a gaveta.
+   ========================================================================= */
+#contact-drawer [hidden] { display: none !important; }
+#contact-drawer { line-height: 1.6; text-wrap: pretty; } /* como o body do DS: sem palavra sozinha na última linha */
+#contact-drawer fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+#contact-drawer legend { padding: 0; }
+#contact-drawer h2, #contact-drawer h3, #contact-drawer p { margin: 0; }
+#drawer-backdrop { background: var(--sobreposicao); }
 
-/* Celular: campos da gaveta com 16px evitam o zoom automático do iPhone */
-@media (max-width: 767px) {
-  #contact-drawer input, #contact-drawer select, #contact-drawer textarea, #contact-drawer .field, #contact-drawer .biz-label { font-size: 16px !important; }
+/* SidePanelHeader: etiqueta, título, descrição e o botão de fechar no canto */
+#contact-drawer .contato-topo { position: relative; z-index: 10; flex-shrink: 0; padding-top: var(--space-5); padding-left: var(--space-6); padding-right: calc(var(--space-12) + var(--space-2)); }
+#contact-drawer .contato-topo__etiqueta { margin-bottom: var(--space-2); }
+#contact-drawer .contato-topo__titulo { color: var(--foreground); font-size: var(--text-h3, 1.5rem); font-weight: 800; line-height: 1.25; letter-spacing: -0.025em; }
+#contact-drawer .contato-topo__descricao { margin-top: var(--space-1); color: var(--muted-foreground); font-size: var(--text-label, 0.75rem); line-height: 1.375; }
+/* Estado final (sucesso): do cabeçalho fica só o botão de fechar no canto (e o respiro de cima), como no SidePanel da prévia */
+#contact-drawer .contato-topo[data-estado="final"] { padding: var(--space-5) 0 0; background: none; }
+#contact-drawer .contato-topo[data-estado="final"] > :not(.contato-fechar) { display: none; }
+#contact-drawer .contato-fechar {
+  position: absolute; z-index: 20; top: var(--space-4); right: var(--space-4); display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0; border: 0; border-radius: 9999px; background: transparent; color: var(--muted-foreground); cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
 }
-#contact-drawer .biz-label { font-size: 13px; }
+#contact-drawer .contato-fechar:hover { background: var(--accent); color: var(--foreground); }
+#contact-drawer .contato-fechar:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ring); }
+#contact-drawer .contato-fechar__icone { width: 20px; height: 20px; }
+@media (max-width: 639.98px), (pointer: coarse) { #contact-drawer .contato-fechar { width: 44px; height: 44px; } }
+@media (min-width: 640px) {
+  #contact-drawer .contato-topo { padding-left: var(--space-8); padding-right: var(--space-16); }
+  #contact-drawer .contato-topo__titulo { font-size: var(--text-h2, 2rem); }
+  #contact-drawer .contato-topo__descricao { font-size: var(--text-body-sm, 0.875rem); }
+}
+
+/* SidePanelBody, SidePanelActions e SidePanelFooter: as margens laterais do painel */
+#contact-drawer .contato-corpo { flex: 1 1 0%; overflow-y: auto; padding-top: var(--space-4); padding-left: var(--space-6); padding-right: var(--space-6); }
+#contact-drawer .contato-acoes { flex-shrink: 0; padding-left: var(--space-6); padding-right: var(--space-6); }
+@media (min-width: 640px) {
+  #contact-drawer .contato-corpo { padding-left: var(--space-8); padding-right: var(--space-8); }
+  #contact-drawer .contato-acoes { padding-left: var(--space-8); padding-right: var(--space-8); }
+}
+#contact-drawer .contato-form { display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-2) 0; }
+
+/* Campo: rótulo, controle, ajuda e erro, 8 px entre eles */
+#contact-drawer .contato-campo, #contact-drawer .contato-grupo { min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+#contact-drawer .contato-campo-de-email { min-width: 0; }
+#contact-drawer .contato-rotulo { display: block; color: var(--foreground); font-size: var(--text-body-sm, 0.875rem); font-weight: var(--font-weight-semibold); line-height: 1.375; }
+#contact-drawer .contato-asterisco { color: var(--primary-text); }
+#contact-drawer .contato-ajuda { color: var(--muted-foreground); font-size: var(--text-body-sm, 0.875rem); line-height: 20px; }
+#contact-drawer [data-invalido] > .contato-rotulo, #contact-drawer [data-invalido] > legend.contato-rotulo { color: var(--error-text); }
+
+/* Input, Textarea e o gatilho do Select do DS: 40 px no computador, 44 px no toque, borda do campo do DS */
+#contact-drawer .contato-controle {
+  display: flex; width: 100%; min-width: 0; height: 40px; margin: 0; padding: var(--space-1) var(--space-3);
+  border: var(--input-borda-largura) solid var(--input-borda); border-radius: var(--radius); background: var(--card);
+  color: var(--foreground); font: inherit; font-size: var(--text-body, 1rem); line-height: 1.6; outline: none;
+  transition: color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+#contact-drawer .contato-controle::placeholder { color: var(--muted-foreground); opacity: 1; }
+#contact-drawer .contato-controle:focus-visible { border-color: var(--ring); box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ring); }
+#contact-drawer .contato-controle[aria-invalid="true"] { border-color: var(--error); background: var(--error-muted); box-shadow: 0 0 0 3px color-mix(in oklab, var(--error) 15%, transparent); }
+#contact-drawer .contato-controle[aria-invalid="true"]:focus-visible { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ring); }
+#contact-drawer .contato-controle--texto { display: block; height: auto; min-height: 64px; padding: var(--space-2) var(--space-3); line-height: 24px; resize: none; field-sizing: content; }
+#contact-drawer .contato-selecao { position: relative; }
+#contact-drawer .contato-controle--selecao {
+  appearance: none; -webkit-appearance: none; padding: var(--space-2) calc(var(--space-3) + 24px) var(--space-2) var(--space-3);
+  background: var(--input-background); font-size: var(--text-body-sm, 0.875rem); font-weight: var(--font-weight-semibold); line-height: 20px; cursor: pointer; text-overflow: ellipsis;
+}
+#contact-drawer .contato-controle--selecao:invalid { color: var(--muted-foreground); }
+#contact-drawer .contato-controle--selecao option { color: var(--foreground); }
+#contact-drawer .contato-selecao__seta { position: absolute; top: 50%; right: var(--space-3); width: 16px; height: 16px; margin-top: -8px; color: var(--muted-foreground); opacity: 0.5; pointer-events: none; }
+@media (max-width: 639.98px), (pointer: coarse) {
+  #contact-drawer .contato-controle:not(.contato-controle--texto) { height: 44px; }
+}
+/* Celular: 16 px na seleção, para o iPhone não aproximar a tela ao tocar nela (os outros campos já têm 16 px) */
+@media (max-width: 767px) {
+  #contact-drawer select { font-size: 16px !important; }
+}
+
+/* MensagemDeErro do DS: caixa clara no tom do erro, com o círculo "!" (nunca só a cor) */
+#contact-drawer .contato-erro {
+  display: flex; align-items: flex-start; gap: var(--space-2); margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius);
+  background: var(--error-muted); color: var(--error-text); font-size: var(--text-body-sm, 0.875rem); font-weight: var(--font-weight-semibold); line-height: 20px;
+  animation: contato-entra var(--duration-fast) var(--ease-out);
+}
+#contact-drawer .contato-erro__icone {
+  display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 18px; height: 18px; margin-top: 1px; border-radius: 9999px;
+  background: var(--error); color: var(--error-foreground); font-size: var(--text-caption, 0.6875rem); font-weight: 800; line-height: 1;
+}
+#contact-drawer .contato-erro__texto { min-width: 0; }
+@keyframes contato-entra { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* CampoDeEmail: sugestões de domínio em pílulas embaixo do campo */
+#contact-drawer .contato-sugestoes { display: flex; flex-wrap: wrap; gap: var(--space-2); animation: contato-entra var(--duration-fast) var(--ease-out); }
+#contact-drawer .contato-sugestao {
+  display: inline-flex; align-items: center; max-width: 100%; min-height: 36px; padding: 0 var(--space-4); border: 1px solid var(--input); border-radius: 9999px;
+  background: var(--card); color: var(--foreground); font: inherit; font-size: var(--text-body-sm, 0.875rem); font-weight: var(--font-weight-medium); cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+#contact-drawer .contato-sugestao span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#contact-drawer .contato-sugestao:hover { background: var(--accent); }
+#contact-drawer .contato-sugestao:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ring); }
+@media (min-width: 640px) { #contact-drawer .contato-sugestao { padding: 0 var(--space-3); } }
+@media (max-width: 639.98px), (pointer: coarse) { #contact-drawer .contato-sugestao { min-height: 44px; } }
+
+/* GradeDeCampos: um campo por linha; dois só quando cada um fica com 240 px ou mais */
+#contact-drawer .contato-grade { container-type: inline-size; min-width: 0; }
+#contact-drawer .contato-grade__itens { display: grid; gap: var(--space-6) var(--space-4); }
+@container (min-width: 31rem) { #contact-drawer .contato-grade__itens { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* RadioGroup + OpcaoDeRadio do DS (lista de opções): rádio à esquerda, título na linha dele, descrição em cinza, sem
+   borda. O rádio é o nativo (o formulário e as setas do teclado de sempre), escondido sobre o círculo do DS; no toque,
+   a área dele tem 44 × 44 px, sem mudar o desenho. */
+#contact-drawer .contato-opcoes { display: grid; gap: var(--space-1); }
+#contact-drawer .contato-opcao { display: flex; align-items: flex-start; gap: var(--space-3); }
+#contact-drawer .contato-opcao__marca, #contact-drawer .contato-caixa { position: relative; display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 20px; height: 20px; }
+#contact-drawer .contato-opcao__marca { margin-top: calc(var(--space-2) + 2px); } /* centrado na 1ª linha do título (24 px) */
+#contact-drawer .contato-opcao__radio, #contact-drawer .contato-caixa__input {
+  position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; appearance: none; -webkit-appearance: none;
+}
+@media (max-width: 639.98px), (pointer: coarse) {
+  #contact-drawer .contato-opcao__radio, #contact-drawer .contato-caixa__input { inset: calc(-1 * var(--space-3)); width: 44px; height: 44px; }
+}
+#contact-drawer .contato-opcao__circulo {
+  position: relative; display: flex; width: 20px; height: 20px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 9999px;
+  border: var(--input-borda-largura) solid var(--input-borda); background: var(--card); box-shadow: var(--shadow-xs);
+  transition: color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+#contact-drawer .contato-opcao__circulo::after { content: ""; width: 8px; height: 8px; border-radius: 9999px; background: var(--primary); transform: scale(0); }
+#contact-drawer .contato-opcao:hover .contato-opcao__circulo { border-color: var(--border-strong); }
+#contact-drawer .contato-opcao__radio:checked + .contato-opcao__circulo { border-color: var(--primary); }
+#contact-drawer .contato-opcao__radio:checked + .contato-opcao__circulo::after { transform: none; }
+#contact-drawer .contato-opcao__radio[aria-invalid="true"] + .contato-opcao__circulo { border-color: var(--error); }
+#contact-drawer .contato-opcao__radio:focus-visible + .contato-opcao__circulo,
+#contact-drawer .contato-caixa__input:focus-visible + .contato-caixa__desenho { border-color: var(--ring); box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ring); }
+#contact-drawer .contato-opcao__texto { flex: 1 1 0%; min-width: 0; min-height: 44px; padding: var(--space-2) 0; cursor: pointer; }
+#contact-drawer .contato-opcao__titulo { display: block; color: var(--foreground); font-size: var(--text-body, 1rem); font-weight: var(--font-weight-semibold); line-height: 24px; }
+#contact-drawer .contato-opcao__descricao { display: block; margin-top: var(--space-1); color: var(--muted-foreground); font-size: var(--text-body-sm, 0.875rem); font-weight: var(--font-weight-medium); line-height: 20px; }
+/* "Outro": o campo aparece alinhado ao título das opções (rádio de 20 px + 12 px), com a entrada suave do DS */
+#contact-drawer .contato-outro { display: flex; flex-direction: column; gap: var(--space-2); padding-left: var(--space-8); animation: contato-entra var(--duration-fast) var(--ease-out); }
+
+/* Checkbox do DS: quadrado de 20 px, cantos de 6 px; marcado em vermelho com o check branco */
+#contact-drawer .contato-caixa__desenho {
+  display: flex; width: 20px; height: 20px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: calc(var(--radius) - 6px);
+  border: var(--input-borda-largura) solid var(--input-borda); background: var(--input-background); color: var(--primary-foreground); box-shadow: var(--shadow-xs);
+  transition: box-shadow var(--duration-fast) var(--ease-out);
+}
+#contact-drawer .contato-caixa__check { width: 14px; height: 14px; visibility: hidden; }
+#contact-drawer .contato-caixa__input:checked + .contato-caixa__desenho { border-color: var(--primary); background: var(--primary); }
+#contact-drawer .contato-caixa__input:checked + .contato-caixa__desenho .contato-caixa__check { visibility: visible; }
+#contact-drawer .contato-caixa__input[aria-invalid="true"] + .contato-caixa__desenho { border-color: var(--error); }
+#contact-drawer .contato-dias__descricao { margin-top: var(--space-1); }
+#contact-drawer .contato-dias__opcoes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-4); }
+#contact-drawer .contato-dia { display: flex; align-items: center; gap: var(--space-2); }
+#contact-drawer .contato-dia__rotulo { color: var(--foreground); font-size: var(--text-body-sm, 0.875rem); font-weight: var(--font-weight-medium); line-height: 1.5; cursor: pointer; user-select: none; }
+#contact-drawer .contato-dias > .contato-erro { margin-top: var(--space-2); }
+
+/* Alert do DS, tom de erro: base do ícone com 44 px e o texto principal */
+#contact-drawer .contato-alerta {
+  display: grid; grid-template-columns: 2.75rem 1fr; column-gap: var(--space-4); align-items: start; padding: var(--space-5) var(--space-6);
+  border: 1px solid color-mix(in oklab, var(--error) 22%, transparent); border-radius: calc(var(--radius) + 4px);
+  background: linear-gradient(color-mix(in oklab, var(--error) 7%, transparent), color-mix(in oklab, var(--error) 7%, transparent)), var(--card);
+  color: var(--foreground); font-size: var(--text-body-sm, 0.875rem); line-height: 20px;
+}
+#contact-drawer .contato-alerta__icone {
+  box-sizing: border-box; width: 44px; height: 44px; padding: var(--space-3); border-radius: var(--radius);
+  background: color-mix(in oklab, var(--error) 18%, var(--card)); color: var(--error-text);
+}
+#contact-drawer .contato-alerta__titulo { padding-top: var(--space-1); color: var(--foreground); font-size: var(--text-body, 1rem); font-weight: var(--font-weight-bold); line-height: 1.35; }
+
+/* BotaoDeEnvio do DS (Button principal, em pílula como todo botão do DS): 40 px no computador, 44 px no toque; "Enviando…" com o ícone girando */
+#contact-drawer .contato-enviar {
+  position: relative; display: grid; place-items: center; width: 100%; height: 40px; padding: 0 var(--space-4); border: 0; border-radius: 9999px;
+  background: var(--primary); color: var(--primary-foreground); font: inherit; font-size: var(--text-button, 0.875rem); font-weight: var(--font-weight-semibold); line-height: 1.5;
+  cursor: pointer; transition: all var(--duration-fast) var(--ease-out);
+}
+#contact-drawer .contato-enviar:hover { background: var(--primary-hover); }
+#contact-drawer .contato-enviar:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ring); }
+#contact-drawer .contato-enviar[aria-busy="true"] { pointer-events: none; opacity: 0.8; }
+#contact-drawer .contato-enviar__conteudo { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: var(--space-2); }
+#contact-drawer .contato-enviar[data-estado="parado"] .contato-enviar__conteudo[data-estado="enviando"],
+#contact-drawer .contato-enviar[data-estado="enviando"] .contato-enviar__conteudo[data-estado="parado"] { visibility: hidden; }
+#contact-drawer .contato-enviar[data-estado="enviando"] .contato-enviar__conteudo[data-estado="enviando"] { animation: contato-sobe var(--duration-fast) var(--ease-out); }
+#contact-drawer .contato-enviar__icone { width: 16px; height: 16px; flex-shrink: 0; pointer-events: none; }
+#contact-drawer .contato-enviar__girando { animation: contato-gira 1s linear infinite; }
+@keyframes contato-gira { to { transform: rotate(360deg); } }
+@keyframes contato-sobe { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 639.98px), (pointer: coarse) { #contact-drawer .contato-enviar { height: 44px; } }
+
+/* EstadoFinal do DS (sucesso) e o Button de contorno */
+#contact-drawer .contato-corpo:has(> .contato-sucesso:not([hidden])) { display: flex; align-items: center; padding-bottom: var(--space-4); }
+#contact-drawer .contato-sucesso { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 32rem; margin: 0 auto; padding: var(--space-12) 0; text-align: center; }
+#contact-drawer .contato-sucesso__icone {
+  display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin-bottom: var(--space-5); border-radius: 9999px;
+  background: var(--success-muted); color: var(--success-text); animation: contato-surge var(--duration-slow) var(--ease-back);
+}
+#contact-drawer .contato-sucesso__svg { width: 32px; height: 32px; }
+#contact-drawer .contato-sucesso__titulo { color: var(--foreground); font-size: var(--text-h3, 1.5rem); font-weight: var(--font-weight-bold); line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; outline: none; }
+#contact-drawer .contato-sucesso__texto { margin-top: var(--space-3); color: var(--muted-foreground); font-size: var(--text-body, 1rem); line-height: 1.625; text-wrap: pretty; }
+#contact-drawer .contato-sucesso__acoes { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: var(--space-3); width: 100%; margin-top: var(--space-6); }
+@media (min-width: 26rem) { #contact-drawer .contato-sucesso__acoes { flex-direction: row; flex-wrap: wrap; align-items: center; } }
+@keyframes contato-surge { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: none; } }
+#contact-drawer .contato-botao-contorno {
+  display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 var(--space-5); border: 1px solid var(--input); border-radius: 9999px;
+  background: transparent; color: var(--foreground); font: inherit; font-size: var(--text-button, 0.875rem); font-weight: var(--font-weight-semibold); cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+#contact-drawer .contato-botao-contorno:hover { background: var(--accent); }
+#contact-drawer .contato-botao-contorno:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ring); }
+@media (max-width: 639.98px), (pointer: coarse) { #contact-drawer .contato-botao-contorno { height: 44px; } }
+
+/* Menos movimento: sem as entradas e sem o giro */
+@media (prefers-reduced-motion: reduce) {
+  #contact-drawer .contato-erro, #contact-drawer .contato-sugestoes, #contact-drawer .contato-outro, #contact-drawer .contato-sucesso__icone,
+  #contact-drawer .contato-enviar__conteudo, #contact-drawer .contato-enviar__girando { animation: none !important; }
+  #contact-drawer *, #drawer-backdrop { transition-duration: 0s !important; }
+}
+
 #contact-drawer, #menu-mobile { font-family: var(--font-sans); }
 
 /* Botão Contato do cabeçalho: contorno (outline). Branco sobre fundo escuro (cabeçalho rolado e sobre a foto do hero);
@@ -238,8 +449,9 @@ html.menu-aberto { overflow: hidden; }
 /* celular: descrição abaixo do título de cada seção no mesmo tamanho em todas as páginas (14px, como na Home) */
 @media (max-width: 767px) { html body .sec-desc { font-size: .875rem !important; line-height: 1.55 !important; } }
 
-/* Gavetas de contato e de cadastro: cabeçalho como o do cadastro do Seja Parceiro — fundo graphite-50 que se dissolve
-   num degradê sutil até o formulário, sem linha divisória */
+/* Gaveta de cadastro do Projeto Piloto: cabeçalho como o do cadastro do Seja Parceiro — fundo graphite-50 que se dissolve
+   num degradê sutil até o formulário, sem linha divisória. A gaveta de contato usa as faixas do painel lateral do DS
+   (.ds-painel-lateral__topo, __corpo e __acoes, virtual:pecas-ds.css) desde 30/11/2026. */
 html body .gaveta-topo { padding-bottom: 2rem !important; border-bottom: 0 !important;
   background: linear-gradient(180deg, var(--graphite-50) 0%, var(--graphite-50) 72%, transparent 100%) !important; }
 

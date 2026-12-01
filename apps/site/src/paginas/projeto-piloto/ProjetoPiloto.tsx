@@ -1,7 +1,7 @@
 // Programa Projeto Piloto (projeto-piloto/index.html), em React com o DS (D-053, lote S2). Mesmos textos, endereço,
 // cabeça e formulário. Peças do DS em cada seção: ver docs/engineering/SITE_REACT.md, seção 6.
 import { useEffect, useRef, useState } from "react";
-import { Building2, TrendingUp } from "lucide-react";
+import { Building, Building2, TrendingUp } from "lucide-react";
 import { BeneficiosDosDoisLados } from "@/components/ui/beneficios-dos-dois-lados";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BotaoSubir } from "@/components/ui/botao-subir";
@@ -13,7 +13,7 @@ import { Heading } from "@/components/ui/heading";
 import { LinkSaibaMais } from "@/components/ui/link-saiba-mais";
 import { ListaDePilares } from "@/components/ui/lista-de-pilares";
 import { LuzesDifusas } from "@/components/ui/luzes-difusas";
-import { PartnerCard } from "@/components/ui/partner-card";
+import { CardDeConvite } from "@/components/ui/card-de-convite";
 import { PilulaDeAcao } from "@/components/ui/pilula-de-acao";
 import { Prosa } from "@/components/ui/prosa";
 import { EtiquetaComMarcador } from "@/components/ui/etiqueta";
@@ -199,15 +199,14 @@ export function ProjetoPiloto() {
         {/* Convite */}
         <section id="inscricao" aria-label="Cadastro no Programa Projeto Piloto" className="scroll-mt-20 px-4 pb-20 sm:px-6 sm:pb-28 lg:px-8">
           <div ref={convite} className="mx-auto max-w-6xl">
-            <PartnerCard
-              orientation="horizontal"
-              size="g"
-              eyebrow="Programa Projeto Piloto"
-              title="Sua empresa pode ser o **próximo projeto piloto**."
-              description="Conte qual experiência você quer melhorar. Se o desafio tiver aderência ao programa, o Studio entra em contato para alinhar escopo, acessos e condições, sem custos de honorários profissionais."
-              cta={{ label: "Cadastrar minha empresa", onClick: abrir }}
-              secondary={{ label: "Tirar dúvidas no Guia", href: "#guia" }}
-              visual={<Building2 aria-hidden />}
+            <CardDeConvite
+              id="convite"
+              icone={<Building />}
+              selo="Programa Projeto Piloto"
+              titulo="Sua empresa pode ser o **próximo projeto piloto**."
+              texto="Conte qual experiência você quer melhorar. Se o desafio tiver aderência ao programa, o Studio entra em contato para alinhar escopo, acessos e condições, sem custos de honorários profissionais."
+              acao={{ rotulo: "Cadastrar minha empresa", onClick: abrir }}
+              secundaria={{ rotulo: "Tirar dúvidas no Guia", href: "#guia" }}
             />
           </div>
         </section>
