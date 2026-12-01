@@ -1645,7 +1645,9 @@
      parada. Num carrossel ou numa trilha com rolagem, deixe 16 px em cima e 80 px embaixo dos cards, antes dos
      controles, para a subida e a sombra não serem cortadas. Com "menos movimento": o card
      não sobe e a luz não segue o cursor (fica parada, vinda do alto do card). Em HTML puro, ligue o movimento da luz
-     com ligarLuzDoCursor() (ui/ligar-luz-do-cursor.ts); o componente em React já liga. */
+     com ligarLuzDoCursor() (ui/ligar-luz-do-cursor.ts); o componente em React já liga.
+     Tema escuro: o card vira o vidro do card com luz (o mesmo do card do "Escopo de atuação": vidro claro, borda clara e
+     o filete de luz no topo), com a luz do tema escuro; o tema claro não muda. */
   .ds-card-depoimento {
     box-sizing: border-box;
     position: relative;
@@ -1676,6 +1678,12 @@
   @media (prefers-reduced-motion: reduce) {
     .ds-card-depoimento { transition: none; }
   }
+  /* Tema escuro: o vidro do card com luz (o mesmo do card de frente, bloco "@ds-css-puro:card-com-luz"), com a luz do
+     tema escuro (--primary a 22%). No vidro, o divisor é o branco do vidro e o texto corrido fica um pouco mais claro,
+     para continuar com 4,5:1 ou mais com a luz por cima. */
+  :is(.dark .ds-card-depoimento, .ds-card-depoimento.dark) .ds-card-depoimento__pessoa { border-top-color: color-mix(in srgb, var(--primary-foreground) 7%, transparent); }
+  :is(.dark .ds-card-depoimento, .ds-card-depoimento.dark) .ds-card-depoimento__texto,
+  :is(.dark .ds-card-depoimento, .ds-card-depoimento.dark) .ds-card-depoimento__cargo { color: color-mix(in srgb, var(--muted-foreground) 65%, var(--foreground)); }
   .ds-card-depoimento__texto {
     position: relative;
     flex: 1 1 auto;
@@ -1749,6 +1757,107 @@
   }
   .ds-card-depoimento__origem { display: block; margin-top: var(--space-1); color: var(--primary-text); font-size: var(--text-label, 0.75rem); font-weight: var(--font-weight-medium); line-height: 1.33; }
   .ds-card-depoimento__perfil { display: flex; margin-top: var(--space-2); }
+
+  /* ── Carrossel de depoimentos (igual nos dois DS): os cards de depoimento lado a lado, com as setas embaixo ──
+     <div class="ds-carrossel-depoimentos">
+       <div class="ds-carrossel-depoimentos__trilha" id="depoimentos-trilha" role="region" aria-label="Depoimentos" tabindex="0">
+         <div class="ds-carrossel-depoimentos__item"><figure class="ds-card-depoimento ds-com-luz ds-com-luz--sem-contorno">…</figure></div>
+         …
+       </div>
+       <div class="ds-carrossel-depoimentos__nav">
+         <button type="button" class="ds-carrossel-depoimentos__botao" data-carrossel="anterior" aria-controls="depoimentos-trilha" aria-label="Depoimentos anteriores" data-ds-dica="Depoimentos anteriores"><svg (ArrowLeft da Lucide)…></button>
+         <button type="button" class="ds-carrossel-depoimentos__botao" data-carrossel="proximo" aria-controls="depoimentos-trilha" aria-label="Próximos depoimentos" data-ds-dica="Próximos depoimentos"><svg (ArrowRight)…></button>
+       </div>
+     </div>
+     Em HTML puro, as setas andam com ligarCarrosselDeDepoimentos() (ui/ligar-carrossel-de-depoimentos.ts); o
+     componente CarrosselDeDepoimentos (React) monta este mesmo HTML e liga sozinho.
+     Um card por tela no celular (88%, o próximo aparece na borda), dois a partir de 640 px e três a partir de 1024 px, com
+     o respiro entre eles (16 px no celular, 24 px a partir de 640 px; assim nenhuma fresta do card seguinte aparece na
+     borda) e a mesma altura (a do maior depoimento). A trilha rola para o lado (com o dedo, o mouse, as setas
+     ou o teclado) e para no começo de cada card.
+     Respiro para o hover (a regra do componente, também no tema escuro): 16 px em cima, para a subida de 6 px (a trilha
+     começa 16 px antes, sobre o que vem acima, e se apaga aos poucos ali, para a sombra não terminar numa linha); 96 px
+     embaixo, para a sombra --shadow-xl, com os controles subindo 48 px por cima do fim desse respiro (ficam 48 px entre
+     o card e as setas); e, dos lados, a trilha avança sobre o respiro da seção (--ds-carrossel-respiro: 16 px no
+     celular, 24 px a partir de 640 px) e se apaga aos poucos nesse respiro (máscara em degradê), para a sombra não
+     terminar numa linha nas laterais; os cards continuam alinhados ao texto (scroll-padding). A seção em volta precisa de pelo menos esse respiro dos lados.
+     Setas: botões redondos de contorno (o secundário do DS), 40 px com mouse e 44 px no toque, com a dica do DS;
+     ficam desabilitadas no começo e no fim. Com "menos movimento", a trilha anda sem rolagem suave. */
+  .ds-carrossel-depoimentos {
+    --ds-carrossel-respiro: var(--space-4, 1rem);
+    position: relative;
+  }
+  .ds-carrossel-depoimentos__trilha {
+    display: flex;
+    gap: var(--ds-carrossel-respiro);
+    margin: calc(-1 * var(--space-4, 1rem)) calc(-1 * var(--ds-carrossel-respiro)) calc(-1 * var(--space-12, 3rem));
+    padding: var(--space-8, 2rem) var(--ds-carrossel-respiro) var(--space-24, 6rem);
+    scroll-padding-inline: var(--ds-carrossel-respiro);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--ds-carrossel-respiro), #000 calc(100% - var(--ds-carrossel-respiro)), transparent), linear-gradient(to bottom, transparent, #000 var(--space-4, 1rem));
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 var(--ds-carrossel-respiro), #000 calc(100% - var(--ds-carrossel-respiro)), transparent), linear-gradient(to bottom, transparent, #000 var(--space-4, 1rem));
+    mask-composite: intersect;
+  }
+  .ds-carrossel-depoimentos__trilha::-webkit-scrollbar { display: none; }
+  .ds-carrossel-depoimentos__trilha:focus-visible { -webkit-mask-image: none; mask-image: none; }
+  .ds-carrossel-depoimentos__trilha:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; border-radius: var(--radius-md, 12px); }
+  .ds-carrossel-depoimentos__item {
+    flex: 0 0 88%;
+    min-width: 0;
+    display: flex;
+    scroll-snap-align: start;
+  }
+  .ds-carrossel-depoimentos__item > * { flex: 1 1 auto; min-width: 0; }
+  .ds-carrossel-depoimentos__nav {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3, 0.75rem);
+  }
+  .ds-carrossel-depoimentos__botao {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--input);
+    border-radius: 9999px;
+    background: var(--card);
+    color: var(--foreground);
+    cursor: pointer;
+    transition: background-color var(--duration-fast, 150ms) var(--ease-out, ease-out), border-color var(--duration-fast, 150ms) var(--ease-out, ease-out);
+  }
+  .ds-carrossel-depoimentos__botao svg { width: 1rem; height: 1rem; pointer-events: none; }
+  .ds-carrossel-depoimentos__botao:hover { background: var(--accent); border-color: var(--border-strong); }
+  .ds-carrossel-depoimentos__botao:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring); }
+  .ds-carrossel-depoimentos__botao:disabled { cursor: not-allowed; border-color: transparent; background: var(--disabled); color: var(--disabled-foreground); }
+  .dark .ds-carrossel-depoimentos__botao { background: color-mix(in srgb, var(--input-fundo) 30%, transparent); }
+  .dark .ds-carrossel-depoimentos__botao:hover { background: color-mix(in srgb, var(--input-fundo) 50%, transparent); }
+  .dark .ds-carrossel-depoimentos__botao:disabled { background: var(--disabled); }
+  @media (max-width: 639px), (pointer: coarse) {
+    .ds-carrossel-depoimentos__botao { width: 2.75rem; height: 2.75rem; }
+  }
+  @media (min-width: 640px) {
+    .ds-carrossel-depoimentos { --ds-carrossel-respiro: var(--space-6, 1.5rem); }
+    .ds-carrossel-depoimentos__item { flex-basis: calc((100% - var(--ds-carrossel-respiro)) / 2); }
+  }
+  @media (min-width: 1024px) {
+    .ds-carrossel-depoimentos__item { flex-basis: calc((100% - 2 * var(--ds-carrossel-respiro)) / 3); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-carrossel-depoimentos__trilha { scroll-behavior: auto; }
+    .ds-carrossel-depoimentos__botao { transition: none; }
+  }
 
   /* ── Dica em HTML puro (igual nos dois DS): o balão do padrão de tooltips para páginas sem React ──
      <button aria-label="Voltar ao topo" data-ds-dica="Voltar ao topo">…</button>
@@ -2515,14 +2624,15 @@
   }
 
   /* Tema escuro: vidro claro sobre o fundo escuro (o GlassCard translúcido do DS), com o filete de luz no topo. O
-     branco do vidro é o --primary-foreground (branco nos dois temas e nos dois DS). */
-  :is(.dark .ds-card-frente, .ds-card-frente.dark) {
+     branco do vidro é o --primary-foreground (branco nos dois temas e nos dois DS). O mesmo vidro vale para o card de
+     depoimento (.ds-card-depoimento) no tema escuro. */
+  :is(.dark .ds-card-frente, .ds-card-frente.dark, .dark .ds-card-depoimento, .ds-card-depoimento.dark) {
     border-color: color-mix(in srgb, var(--primary-foreground) 12%, transparent);
     background-color: color-mix(in srgb, var(--primary-foreground) 4%, transparent);
     -webkit-backdrop-filter: blur(10px) saturate(150%);
     backdrop-filter: blur(10px) saturate(150%);
   }
-  :is(.dark .ds-card-frente, .ds-card-frente.dark)::before {
+  :is(.dark .ds-card-frente, .ds-card-frente.dark, .dark .ds-card-depoimento, .ds-card-depoimento.dark)::before {
     content: "";
     position: absolute;
     top: 0;
@@ -2545,7 +2655,7 @@
   :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__subtitulo { color: color-mix(in srgb, var(--primary-text) 75%, var(--primary-foreground)); }
   :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__texto { color: color-mix(in srgb, var(--muted-foreground) 65%, var(--foreground)); }
   @media (prefers-reduced-transparency: reduce) {
-    :is(.dark .ds-card-frente, .ds-card-frente.dark) { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--secondary); }
+    :is(.dark .ds-card-frente, .ds-card-frente.dark, .dark .ds-card-depoimento, .ds-card-depoimento.dark) { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--secondary); }
   }
 
   /* Hover (só com mouse). */

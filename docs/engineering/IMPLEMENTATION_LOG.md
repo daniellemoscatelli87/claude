@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-01 · Carrossel de depoimentos do DS na página inicial (D-085, revisão do D-080)
+
+- **Status:** feito e testado localmente; branch `claude/carrossel-depoimentos` (a partir do `main` `ba27fef`); não publicado. DS: branch `claude/depoimento-vidro` do DS Dani Moscatelli (`fee2389`) e do FindLook (`edc388d`), não publicada.
+- **Arquivos:** `apps/site/src/styles/theme.css`, `apps/site/src/components/ui/carrossel-de-depoimentos.tsx`, `ligar-carrossel-de-depoimentos.ts` e `card-de-depoimento.tsx` (cópias do DS); `index.html` (trilha `.ds-carrossel-depoimentos__trilha` com os 21 cards em `.ds-carrossel-depoimentos__item` e as setas do DS; saem as larguras próprias, o `pt-4 pb-20`, os pontos e a seta vermelha); `src/em-breve.ts` (liga as setas com `ligarCarrosselDeDepoimentos()`); `src/em-breve.css` (sai o foco próprio da trilha; as setas não herdam o fundo transparente do reset de botões da IE-3); `public/inicio/ie3-secoes.js` (saem o `ei3Depo` e os pontos; a entrada ao rolar pega a navegação do DS); `apps/site/src/paginas/inicio/Inicio.tsx` (`CarrosselDeDepoimentos` no lugar do Carousel com contador); `apps/site/tests/navegador/inicio.cjs` (seta anterior desabilitada no começo e habilitada depois de avançar).
+- **Testes:** `apps/site`: tipos, testes (72) e conformidade; `apps/area-restrita`: tipos, testes (49) e conformidade; `npx tsc -b && npx vite build` e `npm --prefix apps/site run build`; `apps/site/tests/navegador/inicio.cjs` sem falhas (com axe). No navegador, página original e prévia a 390, 768 e 1280 px: no hover de cada card visível, salto de cor de no máximo 1 nível nas bordas do recorte (em cima, embaixo e dos lados: a sombra não é cortada); setas com o mesmo tamanho, borda, fundo, cor e espaço do DS (48 px do card às setas); seta anterior desabilitada no começo, a próxima anda um card e fica desabilitada no fim, com o último card alinhado; axe sem violações; sem rolagem horizontal; sem erros no console.
+
 ## 2026-12-01 · Timeline com círculos sem transparência (D-084)
 
 - **Status:** feito e testado localmente; branch `claude/timeline-opaca` (a partir do `main`); não publicado. DS: `1aa46e8` da branch `claude/principios-ds` do DS Dani Moscatelli, não publicada. Revisão: ao entrar na página, os passos já à vista aparecem junto com a linha.
