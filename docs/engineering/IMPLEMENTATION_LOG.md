@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-01 · Card de depoimento: borda animada, aspas em cinza, mesma altura e cargo em até duas linhas (D-075)
+
+- **Status:** feito e testado localmente; branch `claude/depoimento` (com o `main` `227583b` junto); não publicado. DS: commit `40e3eb2` da branch `claude/depoimento` do DS Dani Moscatelli (`fe5a9a3` no FindLook), não publicada.
+- **Arquivos:** `card-de-depoimento.tsx` e `styles/theme.css` de `apps/site` e `apps/area-restrita` (cópia do DS `40e3eb2`: no theme.css só mudam o bloco do CardDeDepoimento e o `@property` do ângulo da borda). A página original recebe o desenho pelo `virtual:pecas-ds.css`, sem mudar o HTML dos cards nem os scripts (o `ligarCargoDoDepoimento` da primeira versão saiu na correção de 01/12/2026). Na página original, a trilha de depoimentos (`index.html`) vira uma região com nome ("Depoimentos") e foco pelo teclado (`tabindex="0"`, anel em `src/em-breve.css`): o axe acusava `scrollable-region-focusable` também no site no ar.
+- **Testes executados:** ver o relatório desta entrega (build da raiz; `apps/site` typecheck, `vitest` e conformidade; navegador na página original e na prévia a 390, 768 e 1280 px, com e sem "menos movimento": mesma altura, divisores alinhados, cargo em até duas linhas sem dica nem foco, brilho da borda no hover, sem erros e sem rolagem horizontal; axe na trilha de depoimentos).
+
 ## 2026-12-01 · Card do Projeto Piloto: conteúdo de antes e ícone no lugar da foto (revisão do D-073)
 
 - **Status:** feito e testado localmente; branch `claude/card-convite-pp` (com o `main` `227583b` junto); não publicado. DS: branch `claude/card-convite-pp` do DS (`cd30df3`, com o `main` `9d1a694` junto), não publicada.
