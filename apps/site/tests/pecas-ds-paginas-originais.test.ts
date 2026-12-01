@@ -8,7 +8,8 @@ import { htmlDaEtiquetaComMarcador, htmlDaEtiquetaDeSecao } from "@/components/u
 import { htmlDoCampoComBotao } from "@/components/ui/campo-com-botao";
 import { htmlDoCardDeFrente } from "@/components/ui/card-frente";
 import { htmlDoCardDeConvite } from "@/components/ui/card-de-convite";
-import { AVISO_WHATSAPP_HTML, BOTAO_WHATSAPP_HTML } from "../../../src/compartilhado/partes";
+import { ASSUNTOS, DIAS, PERIODOS, TIPOS_DE_NEGOCIO } from "@/compartilhado/site/contato";
+import { AVISO_WHATSAPP_HTML, BOTAO_WHATSAPP_HTML, GAVETA_HTML } from "../../../src/compartilhado/partes";
 
 const raiz = (caminho: string) => readFileSync(new URL(`../../../${caminho}`, import.meta.url), "utf8");
 const inicio = raiz("index.html");
@@ -18,12 +19,29 @@ describe("Páginas originais: peças do DS em CSS puro", () => {
     const botao = BOTAO_WHATSAPP_HTML.replace(/^<!--[^\n]*-->\n/, "").replace(" data-whatsapp-flutuante", "");
     expect(botao).toBe(htmlDoBotaoWhatsApp());
   });
-  it("o aviso \"Tem um projeto?\" é o htmlDoAvisoDoWhatsApp do DS (balão à esquerda do botão, 30/11/2026), só na página inicial", () => {
+  it("o aviso \"Tem um projeto?\" é o htmlDoAvisoDoWhatsApp do DS (balão à esquerda do botão), em todas as páginas em que o botão do WhatsApp aparece (01/12/2026)", () => {
     const aviso = AVISO_WHATSAPP_HTML.replace(/^<!--[^\n]*-->\n/, "");
     expect(aviso).toBe(htmlDoAvisoDoWhatsApp({ titulo: "Tem um projeto?", texto: "Vamos conversar sobre ele." }));
-    expect(inicio.split("<!-- @aviso-whatsapp -->").length - 1).toBe(1);
-    for (const p of ["projeto-piloto/index.html", "rede-parceiros/index.html", "rede-parceiros/cadastro/index.html"]) expect(raiz(p), p).not.toContain("@aviso-whatsapp");
+    for (const p of ["index.html", "projeto-piloto/index.html", "rede-parceiros/index.html"]) expect(raiz(p).split("<!-- @aviso-whatsapp -->").length - 1, p).toBe(1);
+    // O cadastro sempre esconde o botão do WhatsApp (html.embutido), então não leva o aviso.
+    expect(raiz("rede-parceiros/cadastro/index.html")).not.toContain("@aviso-whatsapp");
     expect(raiz("src/compartilhado/partes.ts")).not.toContain("cta-contato-texto");
+  });
+  it("o aviso some enquanto a página rola e enquanto outro botão flutuante está ao lado do WhatsApp, nas páginas em HTML e na prévia em React (01/12/2026)", () => {
+    const menuTs = raiz("src/compartilhado/menu.ts");
+    expect(menuTs).toContain("data-aviso-rolando");
+    expect(menuTs).toMatch(/AVISO_VOLTA_DEPOIS_DE_PARAR_MS = 600/);
+    const menuCss = raiz("src/compartilhado/menu.css");
+    for (const regra of ["html[data-aviso-rolando] .ds-aviso-whatsapp", "body:has(.cta-flutuante.visivel) .ds-aviso-whatsapp", "body:has(.botao-subir.visivel) .ds-aviso-whatsapp"]) expect(menuCss, regra).toContain(regra);
+    const pecas = raiz("apps/site/src/compartilhado/PecasDoSite.tsx");
+    expect(pecas).toContain("data-aviso-rolando");
+    const siteCss = raiz("apps/site/src/styles/site.css");
+    for (const regra of ["html[data-aviso-rolando] .ds-aviso-whatsapp", 'body:has([data-slot="pilula-de-acao"][data-visivel="sim"]) .ds-aviso-whatsapp', 'body:has([data-slot="botao-subir"][data-visivel="sim"]) .ds-aviso-whatsapp']) expect(siteCss, regra).toContain(regra);
+    // Esmaece com os tokens de movimento do DS e, com "menos movimento", na hora.
+    for (const css of [menuCss, siteCss]) {
+      expect(css).toContain("transition: filter var(--duration-normal) var(--ease-out)");
+      expect(css).toMatch(/prefers-reduced-motion: reduce\)[\s\S]*?\.ds-aviso-whatsapp[^{]*\{ transition: none; \}/);
+    }
   });
   it("as páginas com o botão usam o do DS, e não o whatsapp.js", () => {
     for (const p of ["index.html", "projeto-piloto/index.html", "rede-parceiros/index.html", "rede-parceiros/cadastro/index.html"]) {
@@ -137,5 +155,28 @@ describe("Páginas originais: peças do DS em CSS puro", () => {
     expect(raiz("projeto-piloto/index.html")).not.toMatch(/convite-(card|visual|cta|link)/);
     expect(doCard("projeto-piloto/index.html")).not.toMatch(/dani-assinatura|ds-card-convite__assinatura/);
     expect(raiz("src/projeto-piloto.css")).not.toMatch(/\.convite-(card|visual|cta|link|titulo)/);
+  });
+  it("gaveta de contato (D-078, opção B): a da prévia em HTML puro, com a etiqueta do DS, as mesmas opções e os mesmos nomes de campo", () => {
+    expect(GAVETA_HTML).toContain(htmlDaEtiquetaComMarcador({ texto: "Contato & Parcerias", tamanho: "pequena" }));
+    // Faixas do painel lateral do DS e os data-slot das peças do DS
+    for (const c of ["ds-painel-lateral__topo", "ds-painel-lateral__corpo", "ds-painel-lateral__acoes", "ds-painel-lateral__rodape"]) expect(GAVETA_HTML).toContain(c);
+    for (const slot of ["campo", "campo-de-email", "grade-de-campos", "radio-group", "opcao-de-radio", "radio-group-circulo", "checkbox-caixa", "mensagem-de-erro", "alert", "botao-de-envio", "estado-final"]) expect(GAVETA_HTML, slot).toContain(`data-slot="${slot}"`);
+    // Mesmos textos e valores da prévia (contato.ts): tipo de negócio, assunto, dias e período
+    const valores = (nome: string) => [...GAVETA_HTML.matchAll(new RegExp(`name="${nome}" value="([^"]+)"`, "g"))].map((m) => m[1]);
+    expect(valores("tipo_negocio")).toEqual(TIPOS_DE_NEGOCIO.map((t) => t.valor));
+    expect(valores("dias")).toEqual(DIAS);
+    for (const t of TIPOS_DE_NEGOCIO) if ("descricao" in t) expect(GAVETA_HTML).toContain(`>${t.descricao}</span>`);
+    const opcoes = (id: string) => { const de = GAVETA_HTML.indexOf(`<select id="${id}"`); return [...GAVETA_HTML.slice(de, GAVETA_HTML.indexOf("</select>", de)).replace(/<!--[\s\S]*?-->/g, "").matchAll(/<option>([^<]+)<\/option>/g)].map((m) => m[1]); };
+    expect(opcoes("contato-assunto")).toEqual(ASSUNTOS);
+    expect(opcoes("contato-periodo")).toEqual(PERIODOS);
+    // "Outro" sem dois pontos; o campo dele sem título visível; dias com a descrição abaixo do rótulo
+    expect(GAVETA_HTML).not.toContain("Outro:");
+    expect(GAVETA_HTML).toContain('aria-label="Descreva o seu tipo de negócio"');
+    expect(GAVETA_HTML).toContain("Melhor dia da semana para falar");
+    expect(GAVETA_HTML).toContain("Selecione uma ou mais opções conforme sua disponibilidade.");
+    // Os nomes dos campos gravados em "contatos" continuam os mesmos
+    for (const n of ["nome", "email", "telefone", "empresa", "cargo", "tipo_negocio_outro", "assunto", "mensagem", "periodo"]) expect(GAVETA_HTML, n).toContain(`name="${n}"`);
+    // Sem a gaveta antiga (acordeão "Meu negócio é...", campos .field)
+    expect(GAVETA_HTML).not.toMatch(/Meu negócio é|accordion-business|class="field/);
   });
 });

@@ -6,17 +6,63 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
-## 2026-12-01 · Alertas na cor do tom e em peso regular (D-082, amplia o D-078)
+## 2026-12-01 · Alertas na cor do tom e em peso regular (D-086, amplia o D-085)
 
-- **Status:** feito e testado localmente; branch `claude/alerta-cor-do-tom` (a partir do `main` `6f23fb0`, com o D-078 trazido de `claude/obrigatorio-vermelho`); não publicado. DS: `ea73366` (Dani Moscatelli) e `b4102dd` (FindLook), branch `claude/alerta-cor-do-tom`, não publicados.
+- **Status:** feito e testado localmente; branch `claude/alerta-cor-do-tom` (a partir do `main` `6f23fb0`, com o D-085 trazido de `claude/obrigatorio-vermelho`); não publicado. DS: `ea73366` (Dani Moscatelli) e `b4102dd` (FindLook), branch `claude/alerta-cor-do-tom`, não publicados.
 - **Arquivos:** `components/ui/alert.tsx` e `alerta-com-acao.tsx` de `apps/site` e `apps/area-restrita` (cópia do DS); `projeto-piloto/index.html` (erro geral em peso regular), `src/pesquisa-moda.css` (`.pq-erro-geral` em peso regular), `rede-parceiros/cadastro/index.html` (`.draft-note` em --info-text).
 - **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes e conformidade; `npm run build` da raiz. No navegador (1280 e 390 px), gaveta de contato (prévia em React) e login da área restrita: alerta de erro com o texto em --error-text, peso 400 e o X no círculo; sem erros no console.
 
-## 2026-12-01 · Erro no formulário: a mensagem do alerta de erro em vermelho (D-078)
+## 2026-12-01 · Erro no formulário: a mensagem do alerta de erro em vermelho (D-085)
 
 - **Status:** feito e testado localmente; branch `claude/borda-campos` (junto com a borda dos campos, D-077); não publicado. DS: commit `8ded665` da branch `claude/borda-campos` do DS Dani Moscatelli (`e5b85a1` no FindLook), não publicada.
 - **Arquivos:** `components/ui/alert.tsx` e `alerta-com-acao.tsx` de `apps/site` e `apps/area-restrita` (cópia do DS `8ded665`); ícone de erro (CircleX) nos alertas de erro de `GavetaDeContato`, `GavetaDeCadastro`, `PesquisaModa`, `GaleriaAutorizar`, `Descadastro` e das telas da área restrita (`comum.tsx` usa o `tom` do Alert); `projeto-piloto/index.html` (erro geral e erros dos campos em `--error-text`).
 - **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes (49 e 70) e conformidade; `npm run build` da raiz. No navegador, a 390 e 1280 px: gaveta de contato (prévia em React) e login da área restrita com o formulário vazio, cor do texto medida (rgb(184, 40, 40)) e sem erros no console.
+
+## 2026-12-01 · Borda de 2 px só nos campos (D-083, correção do D-077)
+
+- **Status:** feito e testado localmente; branch `claude/borda-so-campos` (a partir do `main` `6f23fb0`, atualizada com o `main` de 01/12/2026); não publicado. DS e FindLook: branch `claude/borda-so-campos` nos três repositórios, não publicada.
+- **Revisão com as capturas da dona do produto (mesmo dia):** a escala de notas (`escala-de-notas.tsx`), o botão de busca do painel (`painel-shell.tsx`) e as caixas de nota da pesquisa (`src/pesquisa-moda.css`) voltam à versão do `main` (borda de 2 px, como no ar); continuam revertidos a escolha ordenada, a cápsula do campo com botão e as caixas da gaveta de contato (que está sendo trocada pelas listas abertas).
+- **Arquivos:** `apps/site` e `apps/area-restrita`: `styles/theme.css` (cápsula do CampoComBotao e o comentário da regra) e `components/ui/escolha-ordenada.tsx` (cópia do DS); páginas originais: `src/compartilhado/partes.ts` (caixas "Meu negócio é..." e "Melhor dia da semana").
+- **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes e conformidade; `npm run build` da raiz. No navegador (1280 e 390 px), cada peça medida contra as capturas da dona do produto: escala de notas, caixas de nota da pesquisa e busca do painel com 2 px rgb(233, 233, 236); escolha ordenada, cápsula do campo com botão e grupo Tipo com o contorno de antes; sem erros no console.
+
+## 2026-12-01 · Card de depoimento com a animação do card com luz (D-080, revisão do D-075)
+
+- **Status:** feito e testado localmente; branch `claude/depoimento-luz` (a partir do `main` `6f23fb0`); não publicado. DS: branch `claude/depoimento-luz` do DS Dani Moscatelli e do FindLook, não publicada.
+- **Arquivos:** `apps/site/src/components/ui/card-de-depoimento.tsx` e `apps/site/src/styles/theme.css` e `apps/site/src/components/ui/luz-do-cursor.tsx` (cópia do DS: sai o brilho da borda e o `@property` do ângulo; entra o hover do card com luz, sem contorno aceso: opção `contorno: false` / classe `.ds-com-luz--sem-contorno`); `index.html` (21 cards com `ds-com-luz ds-com-luz--sem-contorno` e a camada `ds-luz-cursor`; trilha com `pt-4 pb-20` e os controles logo abaixo, sem `mt-4`; dos lados, a trilha vai até a borda do card branco com `-mx-4 px-4 scroll-px-4` (6 no `sm`, 8 no `lg`), então a sombra não é cortada na lateral e os cards continuam alinhados ao texto); `src/em-breve.ts` (`ligarLuzDoCursor()` na trilha de depoimentos); `apps/site/src/paginas/inicio/Inicio.tsx` (carrossel com `pt-4 pb-20`, sem o `gap-6` antes dos controles).
+- **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes (49 e 70) e conformidade; `npm run build` da raiz. No navegador (1280 e 390 px, com e sem "menos movimento"), página inicial e prévia: no hover a luz acende e segue o cursor, a borda não muda e o card sobe 6 px, com a sombra inteira (80 px livres embaixo, a 390, 768 e 1280 px; setas e pontos conferidos); com "menos movimento", não sobe e a luz fica parada; cards com a mesma altura (388 px), aspas em cinza, cargo em duas linhas; sem rolagem lateral e sem erros no console. Vídeo de comparação com os cards do "Escopo de atuação".
+
+## 2026-12-01 · Aviso "Tem um projeto?" em todas as páginas com o botão do WhatsApp (D-079, revisão do D-069)
+
+- **Status:** feito e testado localmente; branch `claude/aviso-todas-paginas` (a partir do `main` `5377429`); não publicado.
+- **Causa:** o marcador `<!-- @aviso-whatsapp -->` estava só no `index.html` (D-069, "só na página inicial", com um teste que proibia nas outras páginas); na prévia em React, o `AvisoDoWhatsApp` estava só no `Inicio.tsx`.
+- **Revisão (mesmo dia):** o aviso some enquanto a página rola e volta 600 ms depois que ela para (`html[data-aviso-rolando]`, ligado por `src/compartilhado/menu.ts` nas páginas em HTML e por `PecasDoSite.tsx` na prévia; `AVISO_VOLTA_DEPOIS_DE_PARAR_MS`), e fica escondido enquanto outro botão flutuante está ao lado do WhatsApp (`.cta-flutuante.visivel` e `.botao-subir.visivel` em HTML; `PilulaDeAcao` e `BotaoSubir` com `data-visivel="sim"` no React). Esmaece com `filter: opacity()` na `--duration-normal` / `--ease-out` do DS (a animação de entrada do DS usa `opacity`), com `visibility: hidden` no fim; com "menos movimento", sem transição. Branch atualizada com o `main` (`6f23fb0`, borda dos campos).
+- **Arquivos:** `projeto-piloto/index.html` e `rede-parceiros/index.html` (marcador); `src/compartilhado/menu.css` (o aviso some ao rolar e dá a vez ao `.cta-flutuante.visivel` e ao `.botao-subir.visivel`); `src/projeto-piloto.css` e `src/rede-parceiros-inicio.css` (faixa do celular também com o aviso); comentários em `menu.ts`, `partes.ts` e `vite.config.ts`. React: `apps/site/src/compartilhado/PecasDoSite.tsx` (aviso junto do botão, depois da resposta aos cookies), `apps/site/src/paginas/inicio/Inicio.tsx` (sai dos flutuantes), `apps/site/src/styles/site.css` (some ao rolar e dá a vez à pílula de ação e ao voltar ao topo visíveis). Teste: `apps/site/tests/pecas-ds-paginas-originais.test.ts` (regras de rolagem e de outro botão nas páginas em HTML e na prévia).
+- **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes (71 e 49) e conformidade; `npm run build` da raiz. No navegador (1280 e 390 px), página inicial, Projeto Piloto, Seja Parceiro e prévias em React: visível no topo, escondido enquanto rola, de volta depois que a rolagem para, escondido enquanto o botão da página ou o voltar ao topo está na tela; oculto antes da resposta aos cookies, não volta depois de fechado; sem erros no console. A rolagem lateral de 1 px no Projeto Piloto original a 390 px já existia (vem dos títulos que surgem e da gaveta fora da tela, não do aviso). No celular, nas páginas originais do Projeto Piloto e do Seja Parceiro, o botão flutuante fica sempre na tela, então o aviso não aparece (ver D-079).
+
+## 2026-12-01 · Gaveta de contato do site: a da prévia nas páginas originais (D-078, opção B aprovada)
+
+- **Status:** feito e testado localmente; branch `claude/modal-b-publicar` (a partir do `main` `6f23fb0`, com a `claude/modal-contato-b` junta); não publicado. DS: branch `claude/modal-b-publicar` dos dois DS (a `claude/modal-contato-b` com o `main` de cada DS junto), não publicada.
+- **Arquivos:** `src/compartilhado/partes.ts` (`GAVETA_HTML` refeito com as peças do DS da prévia: etiqueta, título e descrição; campos com rótulo em cima; "Qual é o seu tipo de negócio?" em lista de opções; campo do "Outro" sem título, só com "Outro"; assunto e período em seleção; "Conte um pouco sobre seu desafio" com a ajuda; "Melhor dia da semana para falar" com a descrição e caixas de marcar; alerta, botão "Solicitar reunião" com "Enviando…" e o estado final); `src/compartilhado/menu.css` (desenho das peças, classes `.contato-…`, só tokens do DS; saem `.field` e `.biz-label`); `src/compartilhado/menu.ts` (erro embaixo de cada campo, alerta, foco no primeiro erro, "Outro", sugestões de e-mail como no CampoDeEmail, estado final que volta ao formulário ao fechar; envio, máscara do telefone, rascunho e medição de sempre); `src/em-breve.css` (sai a regra do `.biz-label`); teste `apps/site/tests/pecas-ds-paginas-originais.test.ts` (a gaveta usa a etiqueta do DS e as mesmas opções da prévia, `contato.ts`) e roteiro de navegador `apps/site/tests/navegador/gaveta-de-contato.cjs`.
+- **Testes executados:** ver o relatório desta entrega (build da raiz; `apps/site` e `apps/area-restrita`: tipos, testes e conformidade; navegador na página inicial, no Projeto Piloto e na Rede de Parceiros, a 390 e 1280 px, contra o `main` de antes: envio vazio com as 10 mensagens e o alerta, "Outro", dias, a mesma linha em `contatos` nos dois envios de teste, os mesmos eventos, estado final, sem erros no console, axe sem violações).
+
+## 2026-12-01 · Prévia da gaveta de contato: campo do "Outro" sem título próprio (revisão do D-078)
+
+- **Status:** implementado na prévia, aguardando aprovação; não publicado.
+- **Arquivos:** `apps/site/src/compartilhado/site/GavetaDeContato.tsx`: o campo que abre com "Outro" deixa de ter título visível; é o `Input` do DS, com o nome "Descreva o seu tipo de negócio" só para leitores de tela, obrigatório, e a `MensagemDeErro` do DS quando fica vazio.
+- **Testes executados:** `apps/site` typecheck e build sem erro; navegador na prévia a 390 × 844 e 1280 × 900: "Outro" abre o campo sem título e com o cursor nele; vazio no envio mostra o erro ligado ao campo (`aria-invalid`, `aria-describedby`).
+
+## 2026-12-01 · Prévia da gaveta de contato: "Outro" abre o campo e descrição dos dias (revisão do D-078)
+
+- **Status:** feito e testado localmente; branch `claude/modal-contato-b` (com o `main` `5377429` junto); não publicado.
+- **Arquivos:** `apps/site/src/compartilhado/site/contato.ts` ("Outro" sem dois pontos; descrição obrigatória só com "Outro"); `apps/site/src/compartilhado/site/GavetaDeContato.tsx` (campo "Descreva o seu tipo de negócio" só com "Outro", com entrada suave e foco; dias "para falar" com a descrição abaixo do rótulo).
+- **Testes executados:** build da raiz e do `apps/site` sem erro; `apps/site` typecheck sem erro, `vitest` 70/70, conformidade em zero; navegador na prévia a 390 × 844 e 1280 × 800: campo fechado no início, abre com "Outro" e recebe o foco, erro "Descreva o seu tipo de negócio." com o campo vazio, some com outra opção e volta com o texto guardado; descrição dos dias entre o rótulo e as caixas, ligada ao grupo; axe sem violações; sem erros no console.
+
+## 2026-11-30 · Prévia da gaveta de contato: lista de opções e dias em caixas de marcar (D-078)
+
+- **Status:** feito e testado localmente; branch `claude/modal-contato-b` (a partir de `0686a0d`); não publicado. DS: branch `claude/modal-contato-b` dos dois DS (a partir de `13a25b8` e `7692c48`), não publicada.
+- **Arquivos:** `apps/site/src/compartilhado/site/GavetaDeContato.tsx` (tipo de negócio com `RadioGroup` + `OpcaoDeRadio`, rótulo "Qual é o seu tipo de negócio?", campo "Outro" alinhado; dias em 5 colunas com erro); `radio-group.tsx` de `apps/site` e `apps/area-restrita` (cópia do DS). Página original sem mudança.
+- **Testes executados:** `apps/site` typecheck sem erro, `vitest` 69/69, conformidade em zero; `apps/area-restrita` tsc e conformidade; navegador na prévia (`/site/previa/`) a 390 × 844 e 1280 × 800: tipo de negócio com 4 opções, linhas de 44 px ou mais, rádio alinhado à 1ª linha do título; enviar vazio mostra 10 mensagens de erro, rádios e dias marcados como inválidos; escolha por clique no texto e pelas setas; dias por clique e pela barra de espaço; a página não rola por trás; axe sem violações na gaveta (com erros e com escolhas); sem erros no console.
+
 
 ## 2026-12-01 · Borda dos campos: #E9E9EC com 2 px (D-077)
 

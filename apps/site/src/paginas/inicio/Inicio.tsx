@@ -2,7 +2,6 @@
 // "Notificar lançamento" e eventos de medição. Peças do DS em cada seção: ver docs/engineering/SITE_REACT.md, seção 6c.
 import { useEffect, useState } from "react";
 import { Bell, CircleCheck, Handshake, Users } from "lucide-react";
-import { AvisoDoWhatsApp } from "@/components/ui/botao-whatsapp";
 import { CampoComBotao, type EstadoDoCampoComBotao } from "@/components/ui/campo-com-botao";
 import { CardDeArtigo } from "@/components/ui/card-de-artigo";
 import { CardDeDepoimento } from "@/components/ui/card-de-depoimento";
@@ -87,8 +86,9 @@ function Depoimentos() {
   const total = api ? api.scrollSnapList().length : DEPOIMENTOS.length;
 
   return (
-    <Carousel setApi={setApi} opts={{ align: "start" }} aria-label="Depoimentos" className="flex flex-col gap-6">
-      <CarouselContent className="items-stretch">
+    <Carousel setApi={setApi} opts={{ align: "start" }} aria-label="Depoimentos" className="flex flex-col">
+      {/* 16 px em cima e 80 px embaixo: a subida de 6 px e a sombra do hover não são cortadas pelo carrossel */}
+      <CarouselContent className="items-stretch pt-4 pb-20">
         {DEPOIMENTOS.map((d) => (
           <CarouselItem key={d.nome} className="sm:basis-1/2 lg:basis-1/3">
             <CardDeDepoimento nome={d.nome} cargo={d.cargo} foto={d.foto}>
@@ -115,16 +115,6 @@ export function Inicio() {
       atual="inicio"
       posicaoDoCabecalho="fixed"
       rodape="claro"
-      flutuantes={
-        // Balão do DS à esquerda do botão do WhatsApp (decisão da dona do produto, 30/11/2026); número e mensagem: os
-        // padrões do DS Dani Moscatelli. A chave da sessão é a mesma das páginas em HTML.
-        <AvisoDoWhatsApp
-          titulo="Tem um projeto?"
-          texto="Vamos conversar sobre ele."
-          chaveDaSessao="cta-contato-fechado"
-          onAcao={() => registrarEvento("clique_aviso_whatsapp")}
-        />
-      }
     >
       <main id="conteudo" className="bg-card">
         {/* Hero */}

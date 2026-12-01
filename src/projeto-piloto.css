@@ -419,7 +419,7 @@ main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: va
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     -webkit-mask-image: linear-gradient(to top, #000 40%, transparent); mask-image: linear-gradient(to top, #000 40%, transparent);
     opacity: 0; transition: opacity .3s ease; }
-  body:has(.cta-flutuante.visivel) .faixa-flutuante, body:has(.botao-subir.visivel) .faixa-flutuante { opacity: 1; }
+  body:has(.cta-flutuante.visivel) .faixa-flutuante, body:has(.botao-subir.visivel) .faixa-flutuante, body:has(.ds-aviso-whatsapp:not([hidden])) .faixa-flutuante { opacity: 1; }
 }
 /* Card do hero sem a borda animada (desktop e celular) */
 .hero-card::after { display: none !important; }

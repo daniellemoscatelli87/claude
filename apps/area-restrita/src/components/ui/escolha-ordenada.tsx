@@ -140,7 +140,7 @@ function EscolhaOrdenada({
                   "flex size-8 shrink-0 items-center justify-center rounded-full text-body-sm font-bold tabular-nums",
                   escolhida
                     ? "bg-primary text-primary-foreground motion-safe:animate-in motion-safe:zoom-in-75 motion-safe:duration-[var(--duration-fast)] motion-safe:ease-[var(--ease-out)]"
-                    : cn("border-(length:--input-borda-largura) bg-card", travada ? "border-[var(--border-strong)]" : "border-input-borda"),
+                    : cn("border-2 bg-card", travada ? "border-[var(--border-strong)]" : "border-input"),
                 )}
               >
                 {escolhida && (o.exclusiva ? <Check className="size-4" strokeWidth={3} /> : tx.selo(pos + 1))}
