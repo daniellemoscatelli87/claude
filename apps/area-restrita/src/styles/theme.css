@@ -2743,6 +2743,241 @@
 /* @ds-css-puro:lista-de-pilares:fim */
 
 /* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   @ds-css-puro:card-convite:inicio
+   Só no DS Dani Moscatelli. CardDeConvite: o convite que fecha uma página (o modelo é o card "Vamos construir juntos?"
+   da Rede de Parceiros). Card branco grande e bem arredondado; à esquerda, a mídia num círculo com um anel rosa suave
+   (a foto de quem convida ou um ícone); à direita, a etiqueta de seção, o título, o texto (com um trecho em negrito, se
+   quiser), um divisor fino e, embaixo, a assinatura opcional (nome e uma linha) à esquerda e a ação à direita: a pílula
+   cheia na cor da marca e, se houver, um link secundário antes dela.
+   Título: todo na cor da marca; com um destaque (.ds-card-convite__destaque), o título fica na cor do texto e só o
+   destaque na cor da marca. Estas classes são a única fonte do desenho: o componente
+   em React (ui/card-de-convite.tsx) só monta o HTML e aplica estas mesmas classes; as páginas em HTML puro (as páginas
+   originais do site) usam as classes direto (htmlDoCardDeConvite monta o HTML).
+
+   <article class="ds-card-convite" aria-labelledby="convite-titulo">
+     <span class="ds-card-convite__luz" aria-hidden="true"></span>
+     <div class="ds-card-convite__foto"><img src="/dani-assinatura.webp" alt="" width="160" height="160"></div>
+       (ou, no lugar da foto: <div class="ds-card-convite__icone" aria-hidden="true"><svg>…</svg></div>)
+     <div class="ds-card-convite__conteudo">
+       <p class="ds-card-convite__selo"><span class="ds-etiqueta-secao"><span class="ds-etiqueta__texto">Um convite</span></span></p>
+       <h2 class="ds-card-convite__titulo" id="convite-titulo">Vamos construir juntos?</h2>
+       <p class="ds-card-convite__texto">Texto do convite, com <strong>o trecho principal</strong> em negrito.</p>
+       <div class="ds-card-convite__rodape">
+         <p class="ds-card-convite__assinatura"><strong>Dani Moscatelli</strong><span>Experience Design Studio</span></p>   (opcional)
+         <div class="ds-card-convite__acoes">
+           <a class="ds-card-convite__link" href="#guia">Tirar dúvidas no Guia</a>          (opcional, antes no HTML)
+           <a class="ds-card-convite__botao" href="…">Quero ser parceiro<svg aria-hidden="true">…</svg></a>
+         </div>
+       </div>
+     </div>
+   </article>
+
+   Celular (até 767 px): uma coluna, tudo centralizado, foto de 96 px; a assinatura em cima e a ação embaixo. Com o link
+   secundário, num rodapé de menos de 40rem, o botão e o link ficam na largura toda, o botão em cima. Do tablet em diante (768 px): foto de 160 px à
+   esquerda e o conteúdo à direita, alinhado à esquerda; assinatura e ação na mesma linha, a ação na ponta direita.
+   Raio de 36, 48 (640 px) e 56 px (1024 px). Sem sombra parada (card só com borda); a sombra difusa aparece com o mouse
+   em cima, do tablet em diante. Dentro de [data-tela=celular] (prévia do celular na documentação), sempre o desenho do
+   celular. Medidas do site que não são tokens ficam em variáveis do próprio bloco (--ds-card-convite-*).
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+@layer components {
+  .ds-card-convite {
+    --ds-card-convite-raio: 36px;              /* 36, 48 e 56 px (o site; sem token) */
+    --ds-card-convite-foto: 6rem;              /* 96 px no celular e 160 px do tablet em diante (foto ou ícone) */
+    --ds-card-convite-icone: 2.5rem;           /* ícone no círculo: 40 px no celular e 64 px do tablet em diante */
+    --ds-card-convite-titulo-cor: var(--primary);   /* 4,7:1 no branco, título grande */
+    --ds-card-convite-texto-cor: var(--graphite-500);
+    --ds-card-convite-apoio: 0.8125rem;        /* 13 px: linha da assinatura (o site; sem token) */
+    --ds-card-convite-botao-texto: 0.9375rem;  /* 15 px: texto do botão (o site; sem token) */
+    --ds-card-convite-sombra: 0 2px 8px color-mix(in srgb, var(--graphite-950) 3%, transparent), 0 24px 64px -16px color-mix(in srgb, var(--graphite-950) 14%, transparent);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--space-6);
+    padding: var(--space-8) var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: var(--ds-card-convite-raio);
+    background: var(--card);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    text-align: center;
+    transition: box-shadow var(--duration-normal) var(--ease-out);
+  }
+  .dark .ds-card-convite, .ds-card-convite.dark {
+    --ds-card-convite-titulo-cor: var(--primary-text);
+    --ds-card-convite-texto-cor: var(--muted-foreground);
+  }
+  /* brilho suave na cor da marca, no canto de baixo à esquerda */
+  .ds-card-convite__luz {
+    position: absolute;
+    z-index: -1;
+    left: -2.5rem;
+    bottom: -5rem;
+    width: 10rem;
+    height: 10rem;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--primary) 5%, transparent);
+    filter: blur(64px);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .ds-card-convite__foto img {
+    display: block;
+    width: var(--ds-card-convite-foto);
+    height: var(--ds-card-convite-foto);
+    max-width: 100%;
+    margin: 0 auto;
+    border: 3px solid var(--card);
+    border-radius: 9999px;
+    object-fit: cover;
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 10%, transparent); /* anel rosa suave */
+  }
+  /* ícone no lugar da foto: o mesmo círculo e o mesmo anel; base cinza e ícone na cor da marca (ícone informativo) */
+  .ds-card-convite__icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ds-card-convite-foto);
+    height: var(--ds-card-convite-foto);
+    margin: 0 auto;
+    border: 3px solid var(--card);
+    border-radius: 9999px;
+    background: var(--muted);
+    color: var(--primary-text);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 10%, transparent);
+  }
+  .ds-card-convite__icone svg { width: var(--ds-card-convite-icone); height: var(--ds-card-convite-icone); stroke-width: 1.75; }
+  .ds-card-convite__conteudo { min-width: 0; width: 100%; }
+  .ds-card-convite__selo { display: flex; justify-content: center; margin: 0 0 var(--space-4); }
+  .ds-card-convite__titulo {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-h3, 1.5rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ds-card-convite-titulo-cor);
+    text-wrap: pretty;
+  }
+  .ds-card-convite__titulo:has(.ds-card-convite__destaque) { color: var(--foreground); }
+  .ds-card-convite__destaque { color: var(--ds-card-convite-titulo-cor); }
+  .ds-card-convite__texto {
+    margin: 0;
+    font-size: var(--text-body-sm, 0.875rem);
+    line-height: 1.55;
+    color: var(--ds-card-convite-texto-cor);
+  }
+  .ds-card-convite__texto strong { font-weight: var(--font-weight-semibold); color: var(--foreground); }
+  .ds-card-convite__rodape {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    margin-top: 1.75rem;                       /* 28 px (o site) */
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border);
+    container: ds-card-convite-rodape / inline-size;
+  }
+  .ds-card-convite__assinatura { display: flex; flex-direction: column; align-items: center; margin: 0; }
+  .ds-card-convite__assinatura strong {
+    font-size: var(--text-body, 1rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+    color: var(--foreground);
+  }
+  .ds-card-convite__assinatura span { font-size: var(--ds-card-convite-apoio); line-height: 1.5; color: var(--ds-card-convite-texto-cor); }
+  /* ações: o link secundário (opcional) e o botão, na ponta direita. Com o link, num rodapé estreito (menos de 40rem),
+     os dois ficam na largura toda, um embaixo do outro, o botão em cima: o link nunca fica sozinho embaixo do botão. */
+  .ds-card-convite__acoes {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2) var(--space-5);
+  }
+  .ds-card-convite__botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: 3rem;
+    padding: 0 var(--space-6);
+    border: 1px solid var(--primary);
+    border-radius: 9999px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font: inherit;
+    font-size: var(--ds-card-convite-botao-texto);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+  .ds-card-convite__botao svg { width: 1.125rem; height: 1.125rem; flex: none; transition: transform var(--duration-fast) var(--ease-out); }
+  .ds-card-convite__botao:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .ds-card-convite__botao:hover svg { transform: translateX(2px); }
+  .ds-card-convite__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;                       /* alvo de toque de 44 px */
+    padding: 0 var(--space-2);
+    border-radius: 9999px;
+    color: var(--primary-text);
+    font-size: var(--ds-card-convite-botao-texto);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+    text-decoration: none;
+    text-underline-offset: 4px;
+  }
+  .ds-card-convite__link:hover { text-decoration: underline; }
+  .ds-card-convite__botao:focus-visible, .ds-card-convite__link:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--card), 0 0 0 4px color-mix(in srgb, var(--primary) 60%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-card-convite, .ds-card-convite__botao, .ds-card-convite__botao svg { transition: none; }
+    .ds-card-convite__botao:hover svg { transform: none; }
+  }
+
+  @media (min-width: 640px) {
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) { --ds-card-convite-raio: 48px; }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) .ds-card-convite__titulo { font-size: var(--text-display-md, 2.25rem); }
+  }
+  @media (min-width: 768px) {
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) {
+      --ds-card-convite-foto: 10rem;
+      --ds-card-convite-icone: 4rem;
+      grid-template-columns: auto minmax(0, 1fr);
+      justify-items: stretch;
+      align-items: start;
+      gap: var(--space-12);
+      padding: var(--space-12);
+      text-align: start;
+    }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite):hover { box-shadow: var(--ds-card-convite-sombra); }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) .ds-card-convite__selo { justify-content: flex-start; }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) .ds-card-convite__texto { font-size: var(--text-body, 1rem); line-height: 1.7; }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) .ds-card-convite__rodape { flex-direction: row; }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) .ds-card-convite__assinatura { align-items: flex-start; }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) .ds-card-convite__acoes { margin-inline-start: auto; justify-content: flex-end; }
+  }
+  @media (min-width: 1024px) {
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) { --ds-card-convite-raio: 56px; }
+  }
+  @container ds-card-convite-rodape (width < 40rem) {
+    .ds-card-convite__acoes:has(> :nth-child(2)) { flex-direction: column-reverse; align-items: stretch; width: 100%; margin-inline-start: 0; }
+  }
+}
+/* @ds-css-puro:card-convite:fim */
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
    @ds-css-puro:painel-lateral:inicio
    Faixas do painel lateral (SidePanel, ui/side-panel.tsx): o cabeçalho e a barra de ação ficam numa faixa clara que
    se dissolve em degradê no conteúdo, sem linha divisória. Em cima, a faixa vai da cor cheia (na borda do painel) ao
