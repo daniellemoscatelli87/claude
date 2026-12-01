@@ -743,6 +743,12 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
 - **Números:** D-084 e SITE-24 já estão na branch `claude/timeline-opaca`, então esta decisão é a D-085 e o item é o SITE-25.
 - **Trade-offs:** sem pontos nem contador, a posição na lista aparece só pelas setas desabilitadas nas pontas e pelo card seguinte aparecendo na borda no celular; no fim da lista a seta não volta ao começo. Nas bordas laterais, o card que está passando também se apaga um pouco durante a rolagem.
 
+## D-084 · 01/12/2026 · Timeline com círculos sem transparência (DS `claude/principios-ds` 1aa46e8)
+
+- **Origem:** correção da dona do produto (01/12/2026): "os círculos da timeline não podem ter transparência, senão dá para ver a linha por baixo do círculo. Se precisar, corrija o componente Timeline e atualize em todos os DS e projetos que o usam."
+- **Decisão:** no DS, o marcador das etapas que ainda não chegaram (e o da linha parada) usa a cor do card sobre o fundo da página (no escuro, o --card é translúcido); as etapas feitas e a atual seguem em --primary, opaca. No site: cópia do `timeline.tsx` do DS em `apps/site` (usado na prévia do Projeto Piloto) e em `apps/area-restrita` (usado na tela de inteligência das pesquisas). A cópia traz também, do DS, o nível do título das etapas (opcional) e a descrição que aceita blocos.
+- **Revisão (mesmo dia):** "Quando entra na tela, se a timeline já aparece, o primeiro card também já tem que estar lá, senão fica estranho." Ao entrar na página, os passos que já estão à vista aparecem junto com a linha; os seguintes continuam aparecendo com a rolagem.
+
 ## D-083 · 01/12/2026 · Borda de 2 px só nos campos (correção do D-077; DS `claude/borda-so-campos`)
 
 - **Origem:** correção da dona do produto (01/12/2026), com o D-077 já no ar: "A regra era só para campos e não para cards, menus ou outros elementos visuais."
