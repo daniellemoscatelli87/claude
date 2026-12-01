@@ -131,7 +131,7 @@ html body #ie3-home #depoimentos { border-top: 0 !important; }
 
 /* ---------- Espaçamento entre as seções da home: o mesmo respiro entre o fim de uma seção e o começo da próxima ---------- */
 html body #ie3-home #depoimentos, html body #ie3-home #artigos { padding-top: 5rem !important; padding-bottom: 5rem !important; }
-html body #ie3-home #depoimentos .relative.mb-10 { margin-bottom: 1.5rem !important; }   /* carrossel → card "Veja todas" */
+html body #ie3-home #depoimentos .ds-carrossel-depoimentos { margin-bottom: 1.5rem !important; }   /* carrossel → card "Veja todas" */
 html body #ie3-home #artigos { padding-top: 3rem !important; }   /* o card "Veja todas" já tem respiro (sombra) embaixo */
 @media (max-width: 767px) {
   html body #ie3-home #depoimentos, html body #ie3-home #artigos { padding-top: 3.5rem !important; padding-bottom: 3.5rem !important; }
@@ -254,7 +254,7 @@ html body #ie3-home :is([class^="ds-"], [class*=" ds-"]) {
 }
 html body #ie3-home :is([class^="ds-"], [class*=" ds-"]) strong { font-weight: revert-layer; }
 html body #ie3-home .ds-card-rede-social__descricao { margin: revert-layer; }
+/* Setas do carrossel de depoimentos do DS: o reset de botões da IE-3 (#ie3-home button, fundo transparente) não vale
+   para elas; o fundo volta a ser o do DS (card, cinza quando desabilitada, accent no hover). */
+html body #ie3-home .ds-carrossel-depoimentos__botao { background-color: revert-layer; background-image: revert-layer; }
 
-/* Trilha de depoimentos: rolagem lateral pelo teclado (região com nome e foco, D-075). O anel de foco fica por dentro,
-   para não ser cortado pela própria rolagem. */
-#testimonials-track:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
