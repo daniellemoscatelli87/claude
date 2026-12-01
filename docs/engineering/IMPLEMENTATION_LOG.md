@@ -6,6 +6,24 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-01 · Prévia da gaveta de contato: campo do "Outro" sem título próprio (revisão do D-078)
+
+- **Status:** implementado na prévia, aguardando aprovação; não publicado.
+- **Arquivos:** `apps/site/src/compartilhado/site/GavetaDeContato.tsx`: o campo que abre com "Outro" deixa de ter título visível; é o `Input` do DS, com o nome "Descreva o seu tipo de negócio" só para leitores de tela, obrigatório, e a `MensagemDeErro` do DS quando fica vazio.
+- **Testes executados:** `apps/site` typecheck e build sem erro; navegador na prévia a 390 × 844 e 1280 × 900: "Outro" abre o campo sem título e com o cursor nele; vazio no envio mostra o erro ligado ao campo (`aria-invalid`, `aria-describedby`).
+
+## 2026-12-01 · Prévia da gaveta de contato: "Outro" abre o campo e descrição dos dias (revisão do D-078)
+
+- **Status:** feito e testado localmente; branch `claude/modal-contato-b` (com o `main` `5377429` junto); não publicado.
+- **Arquivos:** `apps/site/src/compartilhado/site/contato.ts` ("Outro" sem dois pontos; descrição obrigatória só com "Outro"); `apps/site/src/compartilhado/site/GavetaDeContato.tsx` (campo "Descreva o seu tipo de negócio" só com "Outro", com entrada suave e foco; dias "para falar" com a descrição abaixo do rótulo).
+- **Testes executados:** build da raiz e do `apps/site` sem erro; `apps/site` typecheck sem erro, `vitest` 70/70, conformidade em zero; navegador na prévia a 390 × 844 e 1280 × 800: campo fechado no início, abre com "Outro" e recebe o foco, erro "Descreva o seu tipo de negócio." com o campo vazio, some com outra opção e volta com o texto guardado; descrição dos dias entre o rótulo e as caixas, ligada ao grupo; axe sem violações; sem erros no console.
+
+## 2026-11-30 · Prévia da gaveta de contato: lista de opções e dias em caixas de marcar (D-078)
+
+- **Status:** feito e testado localmente; branch `claude/modal-contato-b` (a partir de `0686a0d`); não publicado. DS: branch `claude/modal-contato-b` dos dois DS (a partir de `13a25b8` e `7692c48`), não publicada.
+- **Arquivos:** `apps/site/src/compartilhado/site/GavetaDeContato.tsx` (tipo de negócio com `RadioGroup` + `OpcaoDeRadio`, rótulo "Qual é o seu tipo de negócio?", campo "Outro" alinhado; dias em 5 colunas com erro); `radio-group.tsx` de `apps/site` e `apps/area-restrita` (cópia do DS). Página original sem mudança.
+- **Testes executados:** `apps/site` typecheck sem erro, `vitest` 69/69, conformidade em zero; `apps/area-restrita` tsc e conformidade; navegador na prévia (`/site/previa/`) a 390 × 844 e 1280 × 800: tipo de negócio com 4 opções, linhas de 44 px ou mais, rádio alinhado à 1ª linha do título; enviar vazio mostra 10 mensagens de erro, rádios e dias marcados como inválidos; escolha por clique no texto e pelas setas; dias por clique e pela barra de espaço; a página não rola por trás; axe sem violações na gaveta (com erros e com escolhas); sem erros no console.
+
 ## 2026-12-01 · Borda dos campos: #E9E9EC com 2 px (D-077)
 
 - **Status:** feito e testado localmente; branch `claude/borda-campos`; não publicado. DS: commit `2c206bc` da branch `claude/borda-campos` do DS Dani Moscatelli (`f00c813` no FindLook), não publicada.
