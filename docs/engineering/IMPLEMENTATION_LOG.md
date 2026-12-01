@@ -6,6 +6,13 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-01 · Aviso "Tem um projeto?" em todas as páginas com o botão do WhatsApp (D-079, revisão do D-069)
+
+- **Status:** feito e testado localmente; branch `claude/aviso-todas-paginas` (a partir do `main` `5377429`); não publicado.
+- **Causa:** o marcador `<!-- @aviso-whatsapp -->` estava só no `index.html` (D-069, "só na página inicial", com um teste que proibia nas outras páginas); na prévia em React, o `AvisoDoWhatsApp` estava só no `Inicio.tsx`.
+- **Arquivos:** `projeto-piloto/index.html` e `rede-parceiros/index.html` (marcador); `src/compartilhado/menu.css` (o aviso dá a vez ao `.cta-flutuante.visivel`); `src/projeto-piloto.css` e `src/rede-parceiros-inicio.css` (faixa do celular também com o aviso); comentários em `menu.ts`, `partes.ts` e `vite.config.ts`. React: `apps/site/src/compartilhado/PecasDoSite.tsx` (aviso junto do botão, depois da resposta aos cookies), `apps/site/src/paginas/inicio/Inicio.tsx` (sai dos flutuantes), `apps/site/src/styles/site.css` (dá a vez à pílula de ação visível). Teste: `apps/site/tests/pecas-ds-paginas-originais.test.ts`.
+- **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes (49 e 70) e conformidade; `npm run build` da raiz. No navegador (1280 e 390 px), página inicial, Projeto Piloto, Seja Parceiro, privacidade, 404 e prévias em React: oculto antes da resposta aos cookies, visível depois, some quando o botão flutuante da página aparece, não volta depois de fechado e recarregado; sem erros no console. No celular, nas páginas originais do Projeto Piloto e do Seja Parceiro, o botão flutuante fica sempre na tela, então o aviso não aparece (ver D-079).
+
 ## 2026-12-01 · Card de depoimento: borda animada, aspas em cinza, mesma altura e cargo em até duas linhas (D-075)
 
 - **Status:** feito e testado localmente; branch `claude/depoimento` (com o `main` `227583b` junto); não publicado. DS: commit `40e3eb2` da branch `claude/depoimento` do DS Dani Moscatelli (`fe5a9a3` no FindLook), não publicada.

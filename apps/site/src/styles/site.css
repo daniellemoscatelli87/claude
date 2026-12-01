@@ -3,3 +3,8 @@
    próprio fonts.css), como nas páginas de HTML, para não atrasar a primeira pintura com um @import encadeado. */
 @import './tailwind.css';
 @import './theme.css';
+
+/* Aviso "Tem um projeto?" (AvisoDoWhatsApp, em PecasDoSite): enquanto a pílula de ação da página ("Cadastrar empresa",
+   "Quero ser parceiro") está na tela, ela ocupa o mesmo lugar, à esquerda do WhatsApp; o aviso dá a vez e volta
+   quando a pílula sai. O mesmo das páginas em HTML (src/compartilhado/menu.css). */
+body:has([data-slot="pilula-de-acao"][data-visivel="sim"]) .ds-aviso-whatsapp { display: none; }

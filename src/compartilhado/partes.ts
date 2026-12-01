@@ -219,7 +219,7 @@ const ICONE_WHATSAPP = '<svg class="ds-botao-whatsapp__icone" aria-hidden="true"
 export const BOTAO_WHATSAPP_HTML = `<!-- Botão flutuante do WhatsApp (BotaoWhatsApp do design system; src/compartilhado/partes.ts) -->
 <a class="ds-botao-whatsapp" data-whatsapp-flutuante href="https://wa.me/5541997485414?text=${encodeURIComponent(MENSAGEM_WHATSAPP)}" target="_blank" rel="noopener" aria-label="Conversar com a Dani no WhatsApp (abre em nova aba)" data-ds-dica="Conversar no WhatsApp" data-ds-dica-lado="esquerda">${ICONE_WHATSAPP}</a>`;
 
-// Aviso "Tem um projeto?" ao lado do botão do WhatsApp (só na página inicial): o AvisoDoWhatsApp do design system em
+// Aviso "Tem um projeto?" ao lado do botão do WhatsApp (em todas as páginas com o botão, desde 01/12/2026): o AvisoDoWhatsApp do design system em
 // HTML puro (o mesmo que htmlDoAvisoDoWhatsApp monta), com as classes .ds-aviso-whatsapp do bloco "@ds-css-puro". Desde
 // 30/11/2026 (decisão da dona do produto: "Pode atualizar para o modelo do tooltip do DS e fazer ele abrir do lado
 // esquerdo pra não ficar acima dos ícones de redes sociais"), é o balão do DS à esquerda do botão. Inserido no build no

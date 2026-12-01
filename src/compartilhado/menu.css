@@ -72,7 +72,10 @@
 @keyframes logo-icone-in { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .site-header.is-scrolled .logo-icone { animation: none; } }
 
-/* Aviso "Tem um projeto?" (página inicial): o AvisoDoWhatsApp do DS (classes .ds-aviso-whatsapp, virtual:pecas-ds.css) */
+/* Aviso "Tem um projeto?" (todas as páginas com o botão do WhatsApp): o AvisoDoWhatsApp do DS (classes .ds-aviso-whatsapp,
+   virtual:pecas-ds.css). Enquanto o botão flutuante da página ("Cadastrar empresa", "Quero ser parceiro") está na tela, ele
+   ocupa o mesmo lugar, à esquerda do WhatsApp: o aviso dá a vez e volta quando o botão sai. */
+body:has(.cta-flutuante.visivel) .ds-aviso-whatsapp { display: none; }
 
 .custom-scroll::-webkit-scrollbar { width: 6px; }
 .custom-scroll::-webkit-scrollbar-track { background: transparent; }

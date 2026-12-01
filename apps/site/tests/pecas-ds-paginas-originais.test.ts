@@ -18,11 +18,12 @@ describe("Páginas originais: peças do DS em CSS puro", () => {
     const botao = BOTAO_WHATSAPP_HTML.replace(/^<!--[^\n]*-->\n/, "").replace(" data-whatsapp-flutuante", "");
     expect(botao).toBe(htmlDoBotaoWhatsApp());
   });
-  it("o aviso \"Tem um projeto?\" é o htmlDoAvisoDoWhatsApp do DS (balão à esquerda do botão, 30/11/2026), só na página inicial", () => {
+  it("o aviso \"Tem um projeto?\" é o htmlDoAvisoDoWhatsApp do DS (balão à esquerda do botão), em todas as páginas em que o botão do WhatsApp aparece (01/12/2026)", () => {
     const aviso = AVISO_WHATSAPP_HTML.replace(/^<!--[^\n]*-->\n/, "");
     expect(aviso).toBe(htmlDoAvisoDoWhatsApp({ titulo: "Tem um projeto?", texto: "Vamos conversar sobre ele." }));
-    expect(inicio.split("<!-- @aviso-whatsapp -->").length - 1).toBe(1);
-    for (const p of ["projeto-piloto/index.html", "rede-parceiros/index.html", "rede-parceiros/cadastro/index.html"]) expect(raiz(p), p).not.toContain("@aviso-whatsapp");
+    for (const p of ["index.html", "projeto-piloto/index.html", "rede-parceiros/index.html"]) expect(raiz(p).split("<!-- @aviso-whatsapp -->").length - 1, p).toBe(1);
+    // O cadastro sempre esconde o botão do WhatsApp (html.embutido), então não leva o aviso.
+    expect(raiz("rede-parceiros/cadastro/index.html")).not.toContain("@aviso-whatsapp");
     expect(raiz("src/compartilhado/partes.ts")).not.toContain("cta-contato-texto");
   });
   it("as páginas com o botão usam o do DS, e não o whatsapp.js", () => {
