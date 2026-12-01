@@ -153,8 +153,8 @@
   --card-foreground:  var(--graphite-900);
   --popover:          #FFFFFF;
   --popover-foreground: var(--graphite-900);
-  /* Contorno das peças em que se clica ou digita: campos, seleção, caixa de marcar, opção, botão de contorno, chip e o
-     interruptor desligado. Contorno leve: #B0B8C4 (metade do grafite 400 #627288 misturado ao branco): 2,0:1 no
+  /* Contorno das peças de contorno que não são campos: botão de contorno, chip, alternador e o interruptor
+     desligado (os campos usam o --input-borda, abaixo). Contorno leve: #B0B8C4 (metade do grafite 400 #627288 misturado ao branco): 2,0:1 no
      branco e 1,75:1 no fundo da página (#EDF0F5), abaixo dos 3:1 do WCAG 1.4.11, por escolha
      consciente de desenho. O campo desativado continua mais claro: --border-strong (1,4:1) com 50% de opacidade. O --border-strong
      continua nos cards e divisores. O tema escuro não mudou. */
@@ -163,6 +163,13 @@
   /* Preenchimento dos campos no tema escuro: o --input passou a ser só o contorno. No claro, igual ao
      --input-background. Campo, seleção, caixa de marcar e botão de contorno usam dark:bg-input-fundo/30. */
   --input-fundo:       #FFFFFF;
+  /* Borda dos campos (campo de texto, área de texto, seleção, combobox, data, telefone, e-mail, busca, campo com botão,
+     código, opção e caixa de marcar): cinza suave #E9E9EC com 2 px. Contraste de 1,21:1 no branco, abaixo dos 3:1 do
+     WCAG 1.4.11, por escolha de desenho: o campo sempre tem rótulo visível em cima e o foco (anel) e o erro (borda e
+     fundo na cor de erro, com mensagem) são fortes. O --input continua no botão de contorno, chip, alternador e
+     interruptor, que não são campos. */
+  --input-borda:         #E9E9EC;
+  --input-borda-largura: 2px;
   --switch-background: var(--graphite-400);   /* interruptor desligado: trilho 4,9:1 no branco; bolinha branca 4,9:1 no trilho */
   --ring:             rgba(212, 77, 77, 0.35);
 
@@ -293,6 +300,7 @@
   --input:            var(--graphite-400);
   --input-background: rgba(19, 26, 39, 0.6);
   --input-fundo:       rgba(19, 26, 39, 0.6);
+  --input-borda:       var(--graphite-700);   /* borda dos campos no escuro: o mesmo tom suave do claro, 1,35:1 no card */
   --switch-background: var(--graphite-400);   /* interruptor desligado no escuro: o mesmo grafite do contorno */
   --ring:             rgba(212, 77, 77, 0.4);
 
@@ -408,6 +416,7 @@
   --color-input: var(--input);
   --color-input-background: var(--input-background);
   --color-input-fundo: var(--input-fundo);
+  --color-input-borda: var(--input-borda);
   --color-switch-background: var(--switch-background);
   --color-ring: var(--ring);
   --color-sobreposicao: var(--sobreposicao);
@@ -2109,7 +2118,8 @@
      </div>
      Cápsula: branco a 95% (--card), sombra --shadow-md, 8 px de respiro e 8 px entre as peças. Celular: cantos de 16 px,
      campo do DS com borda (44 px, texto de 16 px) e botão na largura inteira embaixo. A partir de 640 px: pílula, campo
-     sem borda (40 px; 44 px em tela de dedo) e botão à direita; o anel de foco e a borda de erro passam para a cápsula.
+     sem borda (40 px; 44 px em tela de dedo) e botão à direita; a borda do campo (--input-borda, 2 px), o anel de foco e
+     a borda de erro passam para a cápsula.
      Botão: pílula de 44 px; data-estado "ocioso" | "enviando" (a cor dele a 80%, giro, sem clique) | "sucesso" (verde
      de sucesso com o check) | "erro" (volta ao texto de sempre; o motivo vai nas mensagens). O React (CampoComBotao)
      usa a cápsula e as mensagens destas classes, com o Input e o Button (variant="suave") do DS por dentro. */
@@ -2143,7 +2153,7 @@
     height: 44px;
     margin: 0;
     padding: 0 var(--space-3);
-    border: 1px solid var(--input);
+    border: var(--input-borda-largura) solid var(--input-borda);
     border-radius: var(--radius);
     background-color: var(--input-background);
     color: var(--foreground);
@@ -2212,7 +2222,7 @@
   .ds-campo-com-botao__mensagem--erro { display: flex; align-items: flex-start; gap: var(--space-2); color: var(--error-text); font-weight: var(--font-weight-medium); }
   .ds-campo-com-botao__mensagem--erro svg { display: block; flex: none; width: 16px; height: 16px; margin-top: 2px; }
   @media (min-width: 640px) {
-    .ds-campo-com-botao { flex-direction: row; align-items: center; border-radius: 9999px; }
+    .ds-campo-com-botao { flex-direction: row; align-items: center; border-radius: 9999px; border-width: var(--input-borda-largura); border-color: var(--input-borda); }
     .ds-campo-com-botao:has(input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
     .ds-campo-com-botao:has(input[aria-invalid="true"]) { border-color: var(--error); }
     .ds-campo-com-botao__campo {

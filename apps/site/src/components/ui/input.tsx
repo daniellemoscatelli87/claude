@@ -20,9 +20,9 @@ type InputProps = React.ComponentProps<"input"> & {
 };
 
 const classesDoCampo = cn(
-        "file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input-fundo/30 border-input flex h-10 toque:h-11 w-full min-w-0 rounded-md border px-3 py-1 text-body bg-input-background transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:border-[var(--border-strong)]",
+        "file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input-fundo/30 border-input-borda flex h-10 toque:h-11 w-full min-w-0 rounded-md border-(length:--input-borda-largura) px-3 py-1 text-body bg-input-background transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:border-[var(--border-strong)]",
         "focus-visible:border-ring focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2",
-        "aria-invalid:border-error aria-invalid:inset-ring aria-invalid:inset-ring-error aria-invalid:bg-error-muted aria-invalid:ring-3 aria-invalid:ring-error/15 dark:aria-invalid:ring-error/25",
+        "aria-invalid:border-error aria-invalid:bg-error-muted aria-invalid:ring-3 aria-invalid:ring-error/15 dark:aria-invalid:ring-error/25",
 );
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input({ className, type, prefixo, sufixo, "aria-describedby": descritos, ...props }, ref) {
@@ -42,7 +42,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input({ cl
         classesDoCampo,
         "cursor-text items-stretch gap-0 p-0",
         "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring has-[input:focus-visible]:ring-offset-2",
-        "has-[input[aria-invalid=true]]:border-error has-[input[aria-invalid=true]]:inset-ring has-[input[aria-invalid=true]]:inset-ring-error has-[input[aria-invalid=true]]:bg-error-muted has-[input[aria-invalid=true]]:ring-3 has-[input[aria-invalid=true]]:ring-error/15",
+        "has-[input[aria-invalid=true]]:border-error has-[input[aria-invalid=true]]:bg-error-muted has-[input[aria-invalid=true]]:ring-3 has-[input[aria-invalid=true]]:ring-error/15",
         "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50 has-[input:disabled]:border-[var(--border-strong)]",
         className,
       )}

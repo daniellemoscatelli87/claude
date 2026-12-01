@@ -72,7 +72,7 @@ function CampoDeEmails({ id, valor, onValorChange, placeholder = "nome@exemplo.c
       onClick={() => inputRef.current?.focus()}
       aria-disabled={desabilitado || undefined}
       className={cn(
-        "flex min-h-10 toque:min-h-11 w-full cursor-text flex-wrap items-center gap-2 rounded-md border border-input bg-input-background px-2 py-1 transition-[color,box-shadow]",
+        "flex min-h-10 toque:min-h-11 w-full cursor-text flex-wrap items-center gap-2 rounded-md border-(length:--input-borda-largura) border-input-borda bg-input-background px-2 py-1 transition-[color,box-shadow]",
         "focus-within:border-ring focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
         (invalido || algumInvalido) && "border-destructive",
         desabilitado && "cursor-not-allowed opacity-50",

@@ -94,7 +94,7 @@ function CaixaDeSelecao({ marcada, onMarcadaChange, rotulo }: { marcada: boolean
     >
       <span
         aria-hidden
-        className="flex size-5 items-center justify-center rounded-sm border border-input bg-input-background text-primary-foreground transition-colors group-data-[state=checked]/caixa:border-primary group-data-[state=checked]/caixa:bg-primary group-data-[state=indeterminate]/caixa:border-primary group-data-[state=indeterminate]/caixa:bg-primary"
+        className="flex size-5 items-center justify-center rounded-sm border-(length:--input-borda-largura) border-input-borda bg-input-background text-primary-foreground transition-colors group-data-[state=checked]/caixa:border-primary group-data-[state=checked]/caixa:bg-primary group-data-[state=indeterminate]/caixa:border-primary group-data-[state=indeterminate]/caixa:bg-primary"
       >
         <CheckIcon className="hidden size-3.5 group-data-[state=checked]/caixa:block" strokeWidth={3} />
         <MinusIcon className="hidden size-3.5 group-data-[state=indeterminate]/caixa:block" strokeWidth={3} />

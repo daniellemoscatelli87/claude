@@ -79,13 +79,14 @@
 .custom-scroll::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 9999px; }
 .custom-scroll::-webkit-scrollbar-thumb:hover { background: var(--graphite-100); }
 
-/* Campos do formulário de contato: padrão do painel lateral do design system (SidePanel) */
+/* Campos do formulário de contato: padrão do painel lateral do design system (SidePanel), com a borda dos campos do
+   DS (--input-borda, 2 px) sobre o campo branco (--input-background). */
 .field {
   width: 100%;
   padding: 0.625rem 1rem;
   border-radius: 12px;
-  border: 1px solid var(--input);
-  background: color-mix(in srgb, var(--muted) 40%, transparent);
+  border: var(--input-borda-largura) solid var(--input-borda);
+  background: var(--input-background);
   font-size: 0.8125rem;
   color: var(--color-ds-fg);
   line-height: 1.625;

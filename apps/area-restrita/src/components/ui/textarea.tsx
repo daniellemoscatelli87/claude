@@ -28,7 +28,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(function T
       onChange={(e) => { setQuantos(e.target.value.length); onChange?.(e); }}
       aria-describedby={contador && maxLength ? [descritos, idContador].filter(Boolean).join(" ") : descritos}
       className={cn(
-        "resize-none border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring aria-invalid:border-error aria-invalid:inset-ring aria-invalid:inset-ring-error aria-invalid:bg-error-muted aria-invalid:ring-3 aria-invalid:ring-error/15 dark:aria-invalid:ring-error/25 dark:bg-input-fundo/30 flex field-sizing-content min-h-16 w-full rounded-md border bg-input-background px-3 py-2 text-body leading-6 transition-[color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 disabled:border-[var(--border-strong)]",
+        "resize-none border-input-borda placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring aria-invalid:border-error aria-invalid:bg-error-muted aria-invalid:ring-3 aria-invalid:ring-error/15 dark:aria-invalid:ring-error/25 dark:bg-input-fundo/30 flex field-sizing-content min-h-16 w-full rounded-md border-(length:--input-borda-largura) bg-input-background px-3 py-2 text-body leading-6 transition-[color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 disabled:border-[var(--border-strong)]",
         className,
       )}
       {...props}
