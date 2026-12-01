@@ -2,8 +2,6 @@ import * as React from "react";
 import { Quote } from "lucide-react";
 import { cn } from "./utils";
 import { Avaliacao } from "./avaliacao";
-import { Dica } from "./tooltip";
-import { cargoCortado } from "./ligar-cargo-do-depoimento";
 
 /**
  * CardDeDepoimento (depoimento de cliente, par ou de quem usou a plataforma)
@@ -23,8 +21,9 @@ import { cargoCortado } from "./ligar-cargo-do-depoimento";
  * - Aspas em cinza (ícone decorativo). Hover (só com mouse) e foco pelo teclado dentro do card: a borda fica mais
  *   forte e o brilho do Shine Border corre por ela; no toque, nada; com "menos movimento", a borda fica parada na cor
  *   da marca.
- * - Cargo em uma linha, com reticências. Quando não cabe, o texto inteiro aparece na Dica do DS (mouse, teclado e
- *   toque); o cargo só recebe foco quando está cortado. Leitores de tela leem o cargo inteiro de qualquer jeito.
+ * - Cargo em até duas linhas, com reticências no fim da segunda; sem dica com o cargo inteiro. O texto completo fica
+ *   no HTML, então leitores de tela leem o cargo inteiro. A pessoa reserva a altura de um nome e de um cargo em duas
+ *   linhas cada, para os divisores ficarem alinhados.
  * - Depoimento num <blockquote>; trechos em <strong> ficam no texto principal. Pessoa num <figcaption>.
  * - perfil: "consumidor" (selo "Cliente") ou "lojista" (selo "Loja parceira"), na etiqueta de tema (.ds-etiqueta-tema).
  * - loja: o nome da loja, na linha do cargo. nota: a nota de 1 a 5 que a pessoa deu, na Avaliacao do DS (estrela e
@@ -54,29 +53,6 @@ const SELO_DO_PERFIL: Record<PerfilDoDepoimento, string> = { consumidor: "Client
 
 const iniciais = (nome: string) => nome.split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join("").toUpperCase();
 
-/** O cargo em uma linha; cortado, ganha foco e a Dica com o texto inteiro. */
-function CargoDoDepoimento({ texto }: { texto: string }) {
-  const ref = React.useRef<HTMLSpanElement>(null);
-  const [cortado, setCortado] = React.useState(false);
-  const [aberto, setAberto] = React.useState(false);
-  React.useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let ligado = true;
-    const medir = () => { if (ligado) setCortado(cargoCortado(el)); };
-    medir();
-    const observador = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(medir);
-    observador?.observe(el);
-    if (typeof document !== "undefined" && document.fonts?.ready) document.fonts.ready.then(medir);
-    return () => { ligado = false; observador?.disconnect(); };
-  }, [texto]);
-  return (
-    <Dica texto={texto} aberto={cortado && aberto} onAbertoChange={setAberto}>
-      <span ref={ref} className="ds-card-depoimento__cargo" tabIndex={cortado ? 0 : undefined}>{texto}</span>
-    </Dica>
-  );
-}
-
 function CardDeDepoimento({ nome, cargo, foto, origem, perfil, loja, nota, children, className, ...props }: CardDeDepoimentoProps) {
   const linha = [cargo, loja].filter(Boolean).join(" · ");
   return (
@@ -96,7 +72,7 @@ function CardDeDepoimento({ nome, cargo, foto, origem, perfil, loja, nota, child
         )}
         <span className="ds-card-depoimento__quem">
           <span className="ds-card-depoimento__nome">{nome}</span>
-          {linha && <CargoDoDepoimento texto={linha} />}
+          {linha && <span className="ds-card-depoimento__cargo">{linha}</span>}
           {origem && <span className="ds-card-depoimento__origem">{origem}</span>}
           {perfil && (
             <span className="ds-card-depoimento__perfil">

@@ -1628,10 +1628,10 @@
      React.
      Mesma altura: os cards lado a lado (grade, trilha ou carrossel) têm sempre a altura do maior depoimento. O card
      estica na célula (min-height: 100% dentro de um item; como item direto de uma grade ou trilha flex, o esticar
-     padrão, align-items: stretch) e a pessoa fica presa embaixo, então os divisores ficam na mesma linha.
-     Cargo: no máximo uma linha, com reticências. Quando o cargo não cabe, o texto inteiro aparece na dica do DS: em
-     React, a Dica; em HTML puro, ligarCargoDoDepoimento() de ui/ligar-cargo-do-depoimento.ts põe data-ds-dica e
-     tabindex="0" só nos cargos cortados (mouse, teclado e toque). O texto inteiro continua no HTML (leitores de tela).
+     padrão, align-items: stretch) e a pessoa fica presa embaixo, com a altura de um nome e de um cargo em duas linhas
+     cada, então os divisores ficam na mesma linha.
+     Cargo: no máximo duas linhas, com reticências no fim da segunda. Sem dica com o cargo inteiro; o texto completo
+     continua no HTML, então os leitores de tela leem o cargo inteiro.
      Hover (só com mouse) e foco pelo teclado dentro do card: a borda fica mais forte e um brilho na cor da marca corre
      por ela (o feixe do Shine Border do DS: 2 px, uma volta a cada 6 s). No toque, nada. Com "menos movimento", sem
      brilho: a borda fica parada na cor da marca. */
@@ -1732,8 +1732,8 @@
     font-size: var(--text-body-sm, 0.875rem);
     font-weight: var(--font-weight-bold);
   }
-  /* A pessoa tem sempre a altura de um nome em duas linhas mais o cargo (o nome nunca é cortado): assim um nome
-     comprido não sobe o divisor e os divisores dos cards lado a lado ficam na mesma linha. */
+  /* A pessoa tem sempre a altura de um nome em duas linhas mais o cargo em duas linhas (o nome nunca é cortado):
+     assim um nome ou um cargo comprido não sobe o divisor e os divisores dos cards lado a lado ficam na mesma linha. */
   .ds-card-depoimento__quem {
     position: relative;
     display: flex;
@@ -1741,23 +1741,24 @@
     flex-direction: column;
     justify-content: center;
     min-width: 0;
-    min-height: calc(var(--text-body-sm, 0.875rem) * 1.43 * 2 + var(--text-label, 0.75rem) * 1.33);
+    min-height: calc(var(--text-body-sm, 0.875rem) * 1.43 * 2 + var(--text-label, 0.75rem) * 1.33 * 2);
   }
   .ds-card-depoimento__nome { display: block; color: var(--foreground); font-size: var(--text-body-sm, 0.875rem); font-weight: var(--font-weight-bold); line-height: 1.43; }
-  /* Cargo em uma linha, com reticências. O texto inteiro fica na dica do DS (nunca no title do navegador, que não
-     abre no toque nem no teclado): o cargo cortado recebe data-ds-dica e tabindex="0" (script ou componente). A dica
-     se posiciona pela pessoa (__quem), para não ser cortada junto com o texto. */
+  /* Cargo em até duas linhas, com reticências no fim da segunda (o texto inteiro fica no HTML). Reserva sempre as duas
+     linhas, para a origem e o selo do perfil ficarem na mesma altura em todos os cards e os divisores, alinhados. */
   .ds-card-depoimento__cargo {
-    display: block;
+    box-sizing: content-box;
+    display: -webkit-box;
+    min-height: calc(var(--text-label, 0.75rem) * 1.33 * 2);
     overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
     color: var(--muted-foreground);
     font-size: var(--text-label, 0.75rem);
     line-height: 1.33;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
   }
-  .ds-card-depoimento__cargo[data-ds-dica] { position: static; }
-  .ds-card-depoimento__cargo:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: var(--radius-sm, 4px); }
   .ds-card-depoimento__origem { display: block; margin-top: var(--space-1); color: var(--primary-text); font-size: var(--text-label, 0.75rem); font-weight: var(--font-weight-medium); line-height: 1.33; }
   .ds-card-depoimento__perfil { display: flex; margin-top: var(--space-2); }
 
@@ -2806,6 +2807,63 @@
 @keyframes ds-pilares-feixe-v { 0% { transform: translateY(-100%); } 62%, 100% { transform: translateY(181.82%); } }
 @keyframes ds-pilares-pulso { 0%, 20%, 100% { box-shadow: 0 0 0 0 transparent; } 32% { box-shadow: 0 0 0 var(--ds-pilares-halo) var(--ds-pilares-pulso); } }
 /* @ds-css-puro:lista-de-pilares:fim */
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   @ds-css-puro:painel-lateral:inicio
+   Faixas do painel lateral (SidePanel, ui/side-panel.tsx): o cabeçalho e a barra de ação ficam numa faixa clara que
+   se dissolve em degradê no conteúdo, sem linha divisória. Em cima, a faixa vai da cor cheia (na borda do painel) ao
+   transparente; embaixo, o espelho: do transparente à cor cheia, e o conteúdo rola por baixo do degradê, que o
+   apaga aos poucos antes do botão. Estas classes são a única fonte desse desenho: o SidePanel em React aplica as
+   mesmas classes, e páginas em HTML puro (as páginas originais do site) usam as classes direto. Também servem para
+   montar a mesma moldura num Sheet (ui/sheet.tsx). Bloco igual nos dois design systems (Dani Moscatelli e FindLook).
+   - .ds-painel-lateral__topo: no cabeçalho. 32 px de respiro embaixo, onde fica o degradê.
+   - .ds-painel-lateral__corpo: no corpo rolável. Quando há barra de ação depois dele, ganha 32 px a mais embaixo,
+     para o último campo sair inteiro de baixo do degradê ao rolar até o fim.
+   - .ds-painel-lateral__acoes: na barra de ação. Sobe 32 px sobre o corpo (o degradê); só o botão recebe o clique,
+     então a rolagem e o toque no degradê continuam chegando ao conteúdo.
+   - .ds-painel-lateral__rodape: a nota opcional embaixo do botão (cadeado + "Ambiente seguro."), centralizada, na
+     mesma faixa da barra de ação, sem linha entre as duas e sem nome de marca ao lado.
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Cor da faixa: cinza azulado claro no tema claro; no escuro, um grafite um tom acima do fundo do painel. */
+  --painel-lateral-faixa: var(--graphite-50);
+}
+.dark {
+  --painel-lateral-faixa: var(--graphite-800);
+}
+
+@layer components {
+  .ds-painel-lateral__topo {
+    padding-bottom: var(--space-8);
+    background: linear-gradient(to bottom, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%);
+  }
+  .ds-painel-lateral__corpo { padding-bottom: var(--space-4); }
+  .ds-painel-lateral__corpo:has(~ .ds-painel-lateral__acoes) { padding-bottom: calc(var(--space-4) + var(--space-8)); }
+  .ds-painel-lateral__acoes {
+    position: relative;
+    z-index: 10;
+    margin-top: calc(-1 * var(--space-8));
+    padding-top: calc(var(--space-8) + var(--space-3));
+    padding-bottom: var(--space-3);
+    background: linear-gradient(to top, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%);
+    pointer-events: none;
+  }
+  .ds-painel-lateral__acoes > * { pointer-events: auto; }
+  .ds-painel-lateral__rodape {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    padding-block: 0 var(--space-3);
+    background: var(--painel-lateral-faixa);
+    color: var(--muted-foreground);
+    font-size: var(--text-caption, 0.6875rem);
+    line-height: 1.5;
+    text-align: center;
+  }
+  .ds-painel-lateral__rodape svg { width: 12px; height: 12px; flex-shrink: 0; }
+}
+/* @ds-css-puro:painel-lateral:fim */
 
 /* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
    @ds-css-puro:beneficios-dos-dois-lados

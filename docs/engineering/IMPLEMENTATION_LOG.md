@@ -6,11 +6,23 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
-## 2026-11-30 · Card de depoimento: borda animada, aspas em cinza, mesma altura e cargo em uma linha (D-074)
+## 2026-12-01 · Card de depoimento: borda animada, aspas em cinza, mesma altura e cargo em até duas linhas (D-075)
 
-- **Status:** feito e testado localmente; branch `claude/depoimento` (a partir do `main` `29ef33c`); não publicado. DS: commit `de2b009` da branch `claude/depoimento` do DS Dani Moscatelli (`34c0fcf` no FindLook), não publicada.
-- **Arquivos:** `card-de-depoimento.tsx`, `ligar-cargo-do-depoimento.ts` (novo) e `styles/theme.css` de `apps/site` e `apps/area-restrita` (cópia do DS `de2b009`: só o bloco do CardDeDepoimento e o `@property` do ângulo da borda mudam no theme.css); `src/em-breve.ts` chama `ligarCargoDoDepoimento()` na seção de depoimentos. A página original recebe o desenho pelo `virtual:pecas-ds.css`, sem mudar o HTML dos cards.
-- **Testes executados:** build da raiz (`npm run build`, com `apps/area-restrita` e `apps/site`) sem erro; `apps/site`: typecheck sem erro, `vitest` 69/69, conformidade em zero; navegador na página original (390, 768 e 1280 px, com e sem "menos movimento"): 21 cards com a mesma altura, divisores alinhados, cargo em uma linha, dica e foco só nos cargos cortados, brilho da borda no hover (`ds-card-depoimento-borda`) e borda parada com "menos movimento", nada no toque, sem erros no console e sem rolagem horizontal; prévia em React (390, 768 e 1280 px): mesmas conferências e a `Dica` abre no mouse e no teclado; axe sem violações na trilha de depoimentos (original e prévia, 390 e 1280 px).
+- **Status:** feito e testado localmente; branch `claude/depoimento` (com o `main` `227583b` junto); não publicado. DS: commit `40e3eb2` da branch `claude/depoimento` do DS Dani Moscatelli (`fe5a9a3` no FindLook), não publicada.
+- **Arquivos:** `card-de-depoimento.tsx` e `styles/theme.css` de `apps/site` e `apps/area-restrita` (cópia do DS `40e3eb2`: no theme.css só mudam o bloco do CardDeDepoimento e o `@property` do ângulo da borda). A página original recebe o desenho pelo `virtual:pecas-ds.css`, sem mudar o HTML dos cards nem os scripts (o `ligarCargoDoDepoimento` da primeira versão saiu na correção de 01/12/2026). Na página original, a trilha de depoimentos (`index.html`) vira uma região com nome ("Depoimentos") e foco pelo teclado (`tabindex="0"`, anel em `src/em-breve.css`): o axe acusava `scrollable-region-focusable` também no site no ar.
+- **Testes executados:** ver o relatório desta entrega (build da raiz; `apps/site` typecheck, `vitest` e conformidade; navegador na página original e na prévia a 390, 768 e 1280 px, com e sem "menos movimento": mesma altura, divisores alinhados, cargo em até duas linhas sem dica nem foco, brilho da borda no hover, sem erros e sem rolagem horizontal; axe na trilha de depoimentos).
+
+## 2026-11-30 · Nota "Ambiente seguro." centralizada, sem linha e sem marca (revisão do D-074)
+
+- **Status:** feito e testado localmente; branch `claude/modal-contato`; não publicado. DS: commit `13a25b8` da branch `claude/modal-contato` do DS Dani Moscatelli (e `7692c48` no DS FindLook), não publicados.
+- **Arquivos:** `src/compartilhado/partes.ts` (nota com `.ds-painel-lateral__rodape`, sem "Dani Moscatelli Studio"); `apps/site/src/compartilhado/site/GavetaDeContato.tsx` (prévia em React: `SidePanelFooter` só com o cadeado e o texto); `side-panel.tsx` e `styles/theme.css` de `apps/site` e `apps/area-restrita` (cópia do DS `13a25b8`).
+- **Testes executados:** ver o relatório desta entrega (build da raiz, `apps/site` typecheck, `npm test` e conformidade, `apps/area-restrita` tsc e conformidade, navegador a 390 e 1280 px com axe).
+
+## 2026-11-30 · Gaveta de contato sem a linha acima do botão, faixas do painel lateral do DS (D-074)
+
+- **Status:** feito e testado localmente; branch `claude/modal-contato`; não publicado. DS: commit `001083f` da branch `claude/modal-contato` do DS Dani Moscatelli (e `4489c21` no DS FindLook), não publicados. O build da raiz depende do bloco `@ds-css-puro:painel-lateral`, que só existe nessa branch do DS: publicar o DS junto.
+- **Arquivos:** `src/compartilhado/partes.ts` (cabeçalho, corpo e barra de ação da gaveta com `.ds-painel-lateral__topo`, `__corpo` e `__acoes`; sem `border-t` e sem fundo na barra; contêiner `<div>`; etiqueta em `text-ds-primary-text`); `src/compartilhado/menu.css` (`--color-ds-primary-text`; a regra `.gaveta-topo` fica só para a gaveta do Projeto Piloto); `vite.config.ts` (sétimo bloco no `virtual:pecas-ds.css`); `side-panel.tsx` e `styles/theme.css` de `apps/site` e `apps/area-restrita` (cópia do DS `001083f`).
+- **Testes executados:** build da raiz (`tsc -b` + `vite build`) sem erro; `apps/site` typecheck sem erro, `vitest` 69/69, conformidade em zero; `apps/area-restrita` tsc sem erro e conformidade em zero; navegador na página inicial (Contato) a 390 × 844 e 1280 × 720: barra sem linha, degradê presente, formulário por baixo do degradê, botão visível e clicável, último campo sai inteiro de baixo do degradê ao rolar até o fim, sem erros no console, axe sem violações na gaveta (antes: 2, `aria-allowed-role` e contraste da etiqueta).
 
 ## 2026-11-30 · Pilares: o círculo do ícone acende por fora, como o nó (revisão do D-072)
 
