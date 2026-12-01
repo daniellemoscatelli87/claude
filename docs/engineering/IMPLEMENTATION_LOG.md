@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-01 · Timeline com círculos sem transparência (D-084)
+
+- **Status:** feito e testado localmente; branch `claude/timeline-opaca` (a partir do `main`); não publicado. DS: `83766e9` da branch `claude/principios-ds` do DS Dani Moscatelli, não publicada.
+- **Arquivos:** `apps/site/src/components/ui/timeline.tsx` e `apps/area-restrita/src/components/ui/timeline.tsx` (cópia do DS).
+- **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes e conformidade; `npm run build` da raiz. No navegador (1280 e 390 px), prévia do Projeto Piloto: os círculos da Timeline com fundo opaco em todos os estados; sem erros no console.
+
 ## 2026-12-01 · Borda de 2 px só nos campos (D-083, correção do D-077)
 
 - **Status:** feito e testado localmente; branch `claude/borda-so-campos` (a partir do `main` `6f23fb0`, atualizada com o `main` de 01/12/2026); não publicado. DS e FindLook: branch `claude/borda-so-campos` nos três repositórios, não publicada.

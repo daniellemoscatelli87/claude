@@ -33,6 +33,8 @@ export type TimelineProps = React.HTMLAttributes<HTMLOListElement> & {
   checkNasFeitas?: boolean;
   /** Liga ou desliga a animação de rolagem. */
   animar?: boolean;
+  /** Nível do título de cada etapa (padrão 4). Use 2 quando a linha do tempo vem logo depois do título da página. */
+  nivel?: 2 | 3 | 4;
 };
 
 function usePrefersReducedMotion() {
@@ -46,7 +48,12 @@ function usePrefersReducedMotion() {
   return r;
 }
 
-export function Timeline({ etapas, alternar = true, limite = 0.6, checkNasFeitas = false, animar = true, className, ...props }: TimelineProps) {
+/* Fundo do marcador sem transparência: a cor do card sobre o fundo da página. No tema escuro o --card é translúcido; sem
+   o fundo por baixo, a linha apareceria dentro do círculo. As etapas feitas e a atual usam --primary, que já é opaca. */
+const FUNDO_OPACO = "[background:linear-gradient(var(--card),var(--card)),var(--background)]";
+
+export function Timeline({ etapas, alternar = true, limite = 0.6, checkNasFeitas = false, animar = true, nivel = 4, className, ...props }: TimelineProps) {
+  const Titulo = `h${nivel}` as "h2" | "h3" | "h4";
   const reduzir = usePrefersReducedMotion();
   const ativo = animar && !reduzir;
   const refs = React.useRef<(HTMLSpanElement | null)[]>([]);
@@ -118,9 +125,9 @@ export function Timeline({ etapas, alternar = true, limite = 0.6, checkNasFeitas
               ref={(el) => { refs.current[i] = el; }}
               aria-hidden
               className={cn(
-                "relative z-[1] col-start-1 row-start-1 flex h-[var(--marco)] w-[var(--marco)] items-center justify-center rounded-full border-2 bg-card [&_svg]:h-[22px] [&_svg]:w-[22px] md:col-start-2 md:[&_svg]:h-6 md:[&_svg]:w-6",
+                "relative z-[1] col-start-1 row-start-1 flex h-[var(--marco)] w-[var(--marco)] items-center justify-center rounded-full border-2 [&_svg]:h-[22px] [&_svg]:w-[22px] md:col-start-2 md:[&_svg]:h-6 md:[&_svg]:w-6",
                 "transition-[background-color,border-color,color,transform,box-shadow] duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)]",
-                feita || ehAtual ? "border-primary bg-primary text-primary-foreground shadow-[var(--shadow-md)]" : ativo ? "border-[var(--graphite-200)] text-[var(--graphite-400)] dark:border-[var(--graphite-700)]" : "border-primary text-primary-text shadow-[var(--shadow-md)]",
+                feita || ehAtual ? "border-primary bg-primary text-primary-foreground shadow-[var(--shadow-md)]" : ativo ? cn(FUNDO_OPACO, "border-[var(--graphite-200)] text-muted-foreground dark:border-[var(--graphite-700)]") : cn(FUNDO_OPACO, "border-primary text-primary-text shadow-[var(--shadow-md)]"),
                 ehAtual && "scale-[1.15]",
               )}
             >
@@ -140,8 +147,9 @@ export function Timeline({ etapas, alternar = true, limite = 0.6, checkNasFeitas
               )}
             >
               <div className="min-w-0">
-                <h4 className="mb-1 text-body-lg font-bold leading-[1.3] tracking-[-0.02em] text-foreground" style={{ fontFamily: "var(--font-sans)" }}>{e.titulo}</h4>
-                <p className="m-0 text-body leading-normal text-muted-foreground">{e.descricao}</p>
+                <Titulo className="mb-1 text-body-lg font-bold leading-[1.3] tracking-[-0.02em] text-foreground" style={{ fontFamily: "var(--font-sans)" }}>{e.titulo}</Titulo>
+                {/* div (e não p): a descrição pode ter blocos, como uma lista ou um botão */}
+                <div className="m-0 text-body leading-normal text-muted-foreground">{e.descricao}</div>
               </div>
             </div>
           </li>

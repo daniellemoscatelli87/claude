@@ -735,6 +735,11 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
 - **Origem:** conferência do site no ar depois da D-069: na primeira visita, a faixa de cookies cobria metade do aviso (a 1280 px). Pergunta à dona do produto ("Quer que o aviso só apareça depois que a pessoa responder sobre os cookies?"), resposta: "Sim" (30/11/2026).
 - **Decisão:** enquanto a pessoa não responde à faixa de cookies, o aviso fica escondido; ao tocar em Aceitar ou Recusar, ele aparece com a animação de entrada de sempre. Com a resposta já guardada no navegador, o aviso aparece direto, como antes. Fechado no X, continua sem voltar na sessão. `public/analytics.js` avisa a página (evento `dm-cookies-respondido`); `src/compartilhado/menu.ts` espera por ele.
 - **Trade-offs:** quem nunca responde à faixa não vê o aviso (o botão do WhatsApp continua à vista); sem armazenamento no navegador, a faixa aparece a cada visita e o aviso, depois de cada resposta.
+## D-084 · 01/12/2026 · Timeline com círculos sem transparência (DS `claude/principios-ds` 83766e9)
+
+- **Origem:** correção da dona do produto (01/12/2026): "os círculos da timeline não podem ter transparência, senão dá para ver a linha por baixo do círculo. Se precisar, corrija o componente Timeline e atualize em todos os DS e projetos que o usam."
+- **Decisão:** no DS, o marcador das etapas que ainda não chegaram (e o da linha parada) usa a cor do card sobre o fundo da página (no escuro, o --card é translúcido); as etapas feitas e a atual seguem em --primary, opaca. No site: cópia do `timeline.tsx` do DS em `apps/site` (usado na prévia do Projeto Piloto) e em `apps/area-restrita` (usado na tela de inteligência das pesquisas). A cópia traz também, do DS, o nível do título das etapas (opcional) e a descrição que aceita blocos.
+
 ## D-083 · 01/12/2026 · Borda de 2 px só nos campos (correção do D-077; DS `claude/borda-so-campos`)
 
 - **Origem:** correção da dona do produto (01/12/2026), com o D-077 já no ar: "A regra era só para campos e não para cards, menus ou outros elementos visuais."
