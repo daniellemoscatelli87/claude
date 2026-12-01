@@ -2,6 +2,7 @@ import * as React from "react";
 import { Quote } from "lucide-react";
 import { cn } from "./utils";
 import { Avaliacao } from "./avaliacao";
+import { LuzDoCursor, useLuzDoCursor } from "./luz-do-cursor";
 
 /**
  * CardDeDepoimento (depoimento de cliente, par ou de quem usou a plataforma)
@@ -18,9 +19,10 @@ import { Avaliacao } from "./avaliacao";
  * - Card do DS só com borda (sem sombra parada). Mesma altura: os cards lado a lado (grade, trilha ou carrossel) têm
  *   sempre a altura do maior depoimento; a pessoa fica presa embaixo, então os divisores ficam na mesma linha. Numa
  *   GradeDeCards, use layout="grade" (a troca automática para lista não vale para depoimentos).
- * - Aspas em cinza (ícone decorativo). Hover (só com mouse) e foco pelo teclado dentro do card: a borda fica mais
- *   forte e o brilho do Shine Border corre por ela; no toque, nada; com "menos movimento", a borda fica parada na cor
- *   da marca.
+ * - Aspas em cinza (ícone decorativo). Hover: a animação do card com luz (LuzDoCursor, a mesma do CardDeFrente do
+ *   "Escopo de atuação"): a luz suave na cor da marca segue o cursor, o contorno acende e o card sobe 6 px com a sombra
+ *   --shadow-xl. Só com mouse; no toque, nada; foco pelo teclado num link dentro do card acende a luz parada; com
+ *   "menos movimento", o card não sobe e a luz fica parada.
  * - Cargo em até duas linhas, com reticências no fim da segunda; sem dica com o cargo inteiro. O texto completo fica
  *   no HTML, então leitores de tela leem o cargo inteiro. A pessoa reserva a altura de um nome e de um cargo em duas
  *   linhas cada, para os divisores ficarem alinhados.
@@ -53,10 +55,12 @@ const SELO_DO_PERFIL: Record<PerfilDoDepoimento, string> = { consumidor: "Client
 
 const iniciais = (nome: string) => nome.split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join("").toUpperCase();
 
-function CardDeDepoimento({ nome, cargo, foto, origem, perfil, loja, nota, children, className, ...props }: CardDeDepoimentoProps) {
+function CardDeDepoimento({ nome, cargo, foto, origem, perfil, loja, nota, children, className, onPointerMove, ...props }: CardDeDepoimentoProps) {
   const linha = [cargo, loja].filter(Boolean).join(" · ");
+  const luz = useLuzDoCursor<HTMLElement>(onPointerMove);
   return (
-    <figure data-slot="card-de-depoimento" className={cn("ds-card-depoimento", className)} {...props}>
+    <figure data-slot="card-de-depoimento" {...props} className={cn("ds-card-depoimento", luz.className, className)} onPointerMove={luz.onPointerMove}>
+      <LuzDoCursor />
       <blockquote className="ds-card-depoimento__texto">
         <span className="ds-card-depoimento__topo">
           <Quote aria-hidden="true" className="ds-card-depoimento__aspas" />

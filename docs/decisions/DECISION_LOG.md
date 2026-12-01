@@ -735,6 +735,13 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
 - **Origem:** conferência do site no ar depois da D-069: na primeira visita, a faixa de cookies cobria metade do aviso (a 1280 px). Pergunta à dona do produto ("Quer que o aviso só apareça depois que a pessoa responder sobre os cookies?"), resposta: "Sim" (30/11/2026).
 - **Decisão:** enquanto a pessoa não responde à faixa de cookies, o aviso fica escondido; ao tocar em Aceitar ou Recusar, ele aparece com a animação de entrada de sempre. Com a resposta já guardada no navegador, o aviso aparece direto, como antes. Fechado no X, continua sem voltar na sessão. `public/analytics.js` avisa a página (evento `dm-cookies-respondido`); `src/compartilhado/menu.ts` espera por ele.
 - **Trade-offs:** quem nunca responde à faixa não vê o aviso (o botão do WhatsApp continua à vista); sem armazenamento no navegador, a faixa aparece a cada visita e o aviso, depois de cada resposta.
+## D-080 · 01/12/2026 · Card de depoimento com a animação do card com luz (revisão do D-075; DS `claude/depoimento-luz`)
+
+- **Origem:** pedido da dona do produto (01/12/2026), no card reaberto "Alteração no componente de depoimentos": "Não gostei da animação de borda. Deixe a animação igual à dos cards da seção 'escopo de atuação' da página Projeto Piloto, só que na versão light mode."
+- **Decisão:** sai o brilho do Shine Border na borda (D-075). O CardDeDepoimento do DS passa a usar as peças do card com luz (D-071): no hover com mouse, a luz suave na cor da marca segue o cursor (no claro, `--primary` a 8%), o contorno acende e o card sobe 6 px com a sombra `--shadow-xl`, como o card do "Escopo de atuação". No site: cópia do `card-de-depoimento.tsx` e do `theme.css` do DS em `apps/site`; na página inicial original, os 21 cards ganham `ds-com-luz` e a camada da luz, e o `em-breve.ts` liga o movimento com o `ligarLuzDoCursor()` do DS; a trilha e o carrossel da prévia ganham um respiro em cima e embaixo para o card subir sem ser cortado.
+- **Mantido:** mesma altura dos cards, cargo em até duas linhas com reticências e sem dica, aspas em cinza. Com "menos movimento", o card não sobe e a luz fica parada.
+- **Trade-offs:** no tema claro a luz é sutil (8%), como no card com luz do DS; o destaque maior vem do contorno e da subida.
+
 ## D-077 · 01/12/2026 · Borda dos campos: cinza suave #E9E9EC com 2 px, sobre o campo branco (DS `claude/borda-campos` 2c206bc)
 
 - **Origem:** decisão da dona do produto (01/12/2026): "Inputs, selects, radios, checkbox, campos no geral, devem ter a borda na cor #E9E9EC." Depois de ver as opções, ela escolheu a B2: borda #E9E9EC com 2 px e o campo branco, sem fundo cinza. "Todos os campos existentes nos DSs e projetos devem ser atualizados."

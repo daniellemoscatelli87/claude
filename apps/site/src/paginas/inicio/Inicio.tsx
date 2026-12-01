@@ -88,7 +88,7 @@ function Depoimentos() {
 
   return (
     <Carousel setApi={setApi} opts={{ align: "start" }} aria-label="Depoimentos" className="flex flex-col gap-6">
-      <CarouselContent className="items-stretch">
+      <CarouselContent className="items-stretch pt-2 pb-6">
         {DEPOIMENTOS.map((d) => (
           <CarouselItem key={d.nome} className="sm:basis-1/2 lg:basis-1/3">
             <CardDeDepoimento nome={d.nome} cargo={d.cargo} foto={d.foto}>
