@@ -5,7 +5,7 @@
 // - PerguntaDeConfirmacao: AlertDialog do DS (com a palavra de confirmação para ações definitivas), no lugar do
 //   Admin.confirmDialog das páginas de HTML.
 import * as React from "react";
-import { CircleAlert, CircleCheck, Inbox } from "lucide-react";
+import { Inbox } from "lucide-react";
 import { EstadoVazio } from "@/components/ui/estado-vazio";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
@@ -24,8 +24,7 @@ export function Mensagem({ aviso, className }: { aviso: Aviso; className?: strin
   return (
     <div aria-live="polite" className={className}>
       {aviso && (
-        <Alert variant={aviso.tom === "erro" ? "error" : "success"}>
-          {aviso.tom === "erro" ? <CircleAlert aria-hidden /> : <CircleCheck aria-hidden />}
+        <Alert tom={aviso.tom}>
           <AlertDescription>{aviso.texto}</AlertDescription>
         </Alert>
       )}

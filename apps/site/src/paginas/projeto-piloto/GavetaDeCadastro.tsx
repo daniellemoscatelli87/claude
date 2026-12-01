@@ -3,7 +3,7 @@
 // Peças do DS: SidePanel, Campo, CampoDeEmail, CampoDeTelefone, Select, Textarea, Checkbox, Label, MensagemDeErro,
 // Alert, BotaoDeEnvio, EstadoFinal, Button.
 import { useEffect, useRef, useState } from "react";
-import { ChevronRight, CircleAlert } from "lucide-react";
+import { ChevronRight, CircleX } from "lucide-react";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { BotaoDeEnvio, type EstadoDoEnvio } from "@/components/ui/botao-de-envio";
 import { Button } from "@/components/ui/button";
@@ -135,7 +135,7 @@ export function GavetaDeCadastro({ aberta, aoMudar }: { aberta: boolean; aoMudar
               </div>
               {geral && (
                 <Alert variant="error">
-                  <CircleAlert aria-hidden />
+                  <CircleX aria-hidden />
                   <AlertTitle>{geral}</AlertTitle>
                 </Alert>
               )}

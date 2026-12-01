@@ -5,7 +5,7 @@
 // Badge, Button (exclusao-contorno), EstadoVazio, Skeleton e a pergunta de confirmação (AlertDialog).
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, CheckCheck, ChevronDown, CircleAlert, Clock, FileText, Image, LoaderCircle, Mail, MailOpen, MailQuestionMark, MousePointerClick, Send, ShieldCheck, Trash2, UserRound } from "lucide-react";
+import { ArrowLeft, CheckCheck, ChevronDown, CircleAlert, CircleX, Clock, FileText, Image, LoaderCircle, Mail, MailOpen, MailQuestionMark, MousePointerClick, Send, ShieldCheck, Trash2, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -379,7 +379,7 @@ function Lgpd({ r }: { r: Parceiro }) {
           </Collapsible>
         )}
         {erro && (
-          <Alert variant="error"><CircleAlert aria-hidden /><AlertTitle>Não foi possível excluir</AlertTitle><AlertDescription>{erro}</AlertDescription></Alert>
+          <Alert variant="error"><CircleX aria-hidden /><AlertTitle>Não foi possível excluir</AlertTitle><AlertDescription>{erro}</AlertDescription></Alert>
         )}
         <Separator />
         <div className="flex flex-wrap items-center justify-between gap-3">

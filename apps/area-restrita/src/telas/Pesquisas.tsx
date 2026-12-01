@@ -10,7 +10,7 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router-dom";
-import { ArrowLeft, Check, CircleAlert, ClipboardList, Clock, ExternalLink, FileDown, LoaderCircle, Pause, Play, QrCode, Share2, Sparkles, Trash2 } from "lucide-react";
+import { ArrowLeft, Check, CircleX, ClipboardList, Clock, ExternalLink, FileDown, LoaderCircle, Pause, Play, QrCode, Share2, Sparkles, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -52,7 +52,7 @@ function Lista() {
     <div className="grid gap-6">
       <CabecalhoDaPagina titulo="Pesquisas" descricao="Pesquisas do Studio: acompanhe as respostas, compartilhe o link e deixe offline quando quiser." />
       {!r ? <Skeleton aria-busy="true" aria-label="Carregando as pesquisas" className="h-40 rounded-xl" />
-        : "erro" in r ? <Alert variant="error" role="alert"><CircleAlert aria-hidden /><AlertTitle>Não foi possível carregar</AlertTitle><AlertDescription>{r.erro}</AlertDescription></Alert>
+        : "erro" in r ? <Alert variant="error" role="alert"><CircleX aria-hidden /><AlertTitle>Não foi possível carregar</AlertTitle><AlertDescription>{r.erro}</AlertDescription></Alert>
         : !r.pesquisas.length ? <Card><CardContent className="pt-6"><EstadoVazio icone={<ClipboardList />} titulo="Nenhuma pesquisa ainda" descricao="Quando houver uma pesquisa, ela aparece aqui." /></CardContent></Card>
         : (
           <Card className="overflow-hidden py-0">
@@ -116,7 +116,7 @@ function Painel({ slug }: { slug: string }) {
   if (erro) return (
     <div className="grid gap-6">
       <Voltar />
-      <Alert variant="error" role="alert"><CircleAlert aria-hidden /><AlertTitle>Não foi possível carregar</AlertTitle><AlertDescription>{erro}</AlertDescription></Alert>
+      <Alert variant="error" role="alert"><CircleX aria-hidden /><AlertTitle>Não foi possível carregar</AlertTitle><AlertDescription>{erro}</AlertDescription></Alert>
     </div>
   );
   if (!d) return <div className="grid gap-6"><Voltar /><Skeleton aria-busy="true" aria-label="Carregando a pesquisa" className="h-96 rounded-xl" /></div>;
