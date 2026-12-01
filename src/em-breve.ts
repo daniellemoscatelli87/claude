@@ -1,6 +1,7 @@
 import './em-breve.css';
 import { insert, sugerirEmail, EMAIL_RE } from './compartilhado/menu';
 import { textosSurgem } from './compartilhado/textos-surgem';
+import { ligarLuzDoCursor } from '../apps/site/src/components/ui/ligar-luz-do-cursor';
 
 textosSurgem({
   titulos: 'main h1, main h2',
@@ -185,3 +186,7 @@ sugerirEmail(notifyEmail, true);
   };
   requestAnimationFrame(passo);
 })();
+
+// Depoimentos: a luz que segue o cursor do card com luz do DS (CardDeDepoimento com .ds-com-luz; só com mouse e sem
+// "menos movimento"), a mesma dos cards do "Escopo de atuação" do Projeto Piloto.
+ligarLuzDoCursor(document.getElementById('testimonials-track') ?? document);
