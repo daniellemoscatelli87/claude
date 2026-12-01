@@ -8,7 +8,8 @@ import { htmlDaEtiquetaComMarcador, htmlDaEtiquetaDeSecao } from "@/components/u
 import { htmlDoCampoComBotao } from "@/components/ui/campo-com-botao";
 import { htmlDoCardDeFrente } from "@/components/ui/card-frente";
 import { htmlDoCardDeConvite } from "@/components/ui/card-de-convite";
-import { AVISO_WHATSAPP_HTML, BOTAO_WHATSAPP_HTML } from "../../../src/compartilhado/partes";
+import { ASSUNTOS, DIAS, PERIODOS, TIPOS_DE_NEGOCIO } from "@/compartilhado/site/contato";
+import { AVISO_WHATSAPP_HTML, BOTAO_WHATSAPP_HTML, GAVETA_HTML } from "../../../src/compartilhado/partes";
 
 const raiz = (caminho: string) => readFileSync(new URL(`../../../${caminho}`, import.meta.url), "utf8");
 const inicio = raiz("index.html");
@@ -137,5 +138,28 @@ describe("Páginas originais: peças do DS em CSS puro", () => {
     expect(raiz("projeto-piloto/index.html")).not.toMatch(/convite-(card|visual|cta|link)/);
     expect(doCard("projeto-piloto/index.html")).not.toMatch(/dani-assinatura|ds-card-convite__assinatura/);
     expect(raiz("src/projeto-piloto.css")).not.toMatch(/\.convite-(card|visual|cta|link|titulo)/);
+  });
+  it("gaveta de contato (D-078, opção B): a da prévia em HTML puro, com a etiqueta do DS, as mesmas opções e os mesmos nomes de campo", () => {
+    expect(GAVETA_HTML).toContain(htmlDaEtiquetaComMarcador({ texto: "Contato & Parcerias", tamanho: "pequena" }));
+    // Faixas do painel lateral do DS e os data-slot das peças do DS
+    for (const c of ["ds-painel-lateral__topo", "ds-painel-lateral__corpo", "ds-painel-lateral__acoes", "ds-painel-lateral__rodape"]) expect(GAVETA_HTML).toContain(c);
+    for (const slot of ["campo", "campo-de-email", "grade-de-campos", "radio-group", "opcao-de-radio", "radio-group-circulo", "checkbox-caixa", "mensagem-de-erro", "alert", "botao-de-envio", "estado-final"]) expect(GAVETA_HTML, slot).toContain(`data-slot="${slot}"`);
+    // Mesmos textos e valores da prévia (contato.ts): tipo de negócio, assunto, dias e período
+    const valores = (nome: string) => [...GAVETA_HTML.matchAll(new RegExp(`name="${nome}" value="([^"]+)"`, "g"))].map((m) => m[1]);
+    expect(valores("tipo_negocio")).toEqual(TIPOS_DE_NEGOCIO.map((t) => t.valor));
+    expect(valores("dias")).toEqual(DIAS);
+    for (const t of TIPOS_DE_NEGOCIO) if ("descricao" in t) expect(GAVETA_HTML).toContain(`>${t.descricao}</span>`);
+    const opcoes = (id: string) => { const de = GAVETA_HTML.indexOf(`<select id="${id}"`); return [...GAVETA_HTML.slice(de, GAVETA_HTML.indexOf("</select>", de)).replace(/<!--[\s\S]*?-->/g, "").matchAll(/<option>([^<]+)<\/option>/g)].map((m) => m[1]); };
+    expect(opcoes("contato-assunto")).toEqual(ASSUNTOS);
+    expect(opcoes("contato-periodo")).toEqual(PERIODOS);
+    // "Outro" sem dois pontos; o campo dele sem título visível; dias com a descrição abaixo do rótulo
+    expect(GAVETA_HTML).not.toContain("Outro:");
+    expect(GAVETA_HTML).toContain('aria-label="Descreva o seu tipo de negócio"');
+    expect(GAVETA_HTML).toContain("Melhor dia da semana para falar");
+    expect(GAVETA_HTML).toContain("Selecione uma ou mais opções conforme sua disponibilidade.");
+    // Os nomes dos campos gravados em "contatos" continuam os mesmos
+    for (const n of ["nome", "email", "telefone", "empresa", "cargo", "tipo_negocio_outro", "assunto", "mensagem", "periodo"]) expect(GAVETA_HTML, n).toContain(`name="${n}"`);
+    // Sem a gaveta antiga (acordeão "Meu negócio é...", campos .field)
+    expect(GAVETA_HTML).not.toMatch(/Meu negócio é|accordion-business|class="field/);
   });
 });

@@ -155,15 +155,33 @@ function travarFoco(painel: HTMLElement, aberto: () => boolean) {
 })();
 
 /* ---------- Gaveta de contato ---------- */
+// O comportamento da gaveta da prévia em React (GavetaDeContato, D-078): erro embaixo de cada campo e o alerta no fim,
+// "Outro" que abre o campo de descrição, dias em caixas de marcar, botão com "Enviando…" e o estado final de sucesso.
+// A linha gravada em "contatos", os eventos de medição e o rascunho no navegador são os de sempre.
 const backdrop = $('drawer-backdrop');
 const drawer = $('contact-drawer');
 const contactForm = $<HTMLFormElement>('contact-form');
 const success = $('contact-success');
 const submitBar = $('drawer-submit-bar');
+const footer = $('drawer-footer');
+const header = $('drawer-header');
 const submitBtn = $<HTMLButtonElement>('btn-submit-contact');
-const submitLabel = $('btn-submit-label');
+const submitAnuncio = $('btn-submit-anuncio');
 const contactError = $('contact-error');
 let lastFocus: HTMLElement | null = null;
+let enviando = false;
+
+const MENSAGEM_DE_ERRO = 'Preencha os campos obrigatórios (*) e confira o e-mail e o telefone.';
+const MENSAGEM_DE_FALHA = 'Não foi possível enviar sua mensagem. Verifique sua conexão e tente novamente.';
+
+/** Volta do estado final ao formulário (ao fechar a gaveta depois de enviar, como na prévia). */
+function mostrarFormulario() {
+  success.hidden = true;
+  contactForm.hidden = false;
+  delete header.dataset.estado;
+  submitBar.hidden = false;
+  footer.hidden = false;
+}
 
 function openDrawer() {
   (window as any).dmEvento?.('contato_aberto');
@@ -175,7 +193,7 @@ function openDrawer() {
   });
   document.body.style.overflow = 'hidden';
   setTimeout(() => {
-    if (success.classList.contains('hidden')) contactForm.querySelector<HTMLInputElement>('input')?.focus();
+    if (success.hidden) contactForm.querySelector<HTMLInputElement>('input')?.focus();
   }, 300);
 }
 
@@ -186,6 +204,7 @@ function closeDrawer() {
     backdrop.classList.add('pointer-events-none');
     drawer.classList.add('invisible');
     document.body.style.overflow = '';
+    if (!success.hidden) mostrarFormulario();
     // Se o botão de origem sumiu (Contato dentro do menu sanduíche), o foco volta para o botão do menu.
     (lastFocus && lastFocus.offsetParent ? lastFocus : document.getElementById('menu-botao'))?.focus();
   }, 300);
@@ -200,20 +219,18 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !drawer.classList.contains('translate-x-full')) closeDrawer();
 });
 
-/* Acordeão "Meu negócio é..." */
-const accBody = $('accordion-business-body');
-const accIcon = $('accordion-business-icon');
-const accToggle = $<HTMLButtonElement>('btn-toggle-business');
-function setAccordion(open: boolean) {
-  accBody.classList.toggle('hidden', !open);
-  accIcon.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
-  accToggle.setAttribute('aria-expanded', String(open));
+/* Tipo de negócio: "Outro" abre o campo de descrição embaixo das opções, com o foco nele, e só então ele é obrigatório.
+   Com outra opção, o campo some (o texto fica guardado, se a pessoa voltar ao "Outro"). */
+const outroBloco = $('contato-negocio-outro-bloco');
+const outroInput = $<HTMLInputElement>('contato-negocio-outro');
+const tipoEscolhido = () => contactForm.querySelector<HTMLInputElement>('input[name="tipo_negocio"]:checked')?.value ?? '';
+function atualizarOutro(focar: boolean) {
+  const outro = tipoEscolhido() === 'Outro';
+  outroBloco.hidden = !outro;
+  outroInput.required = outro;
+  if (outro && focar) requestAnimationFrame(() => outroInput.focus());
 }
-accToggle.addEventListener('click', () => setAccordion(accBody.classList.contains('hidden')));
-const outroInput = $<HTMLInputElement>('input-outro-descricao');
-outroInput.addEventListener('focus', () => {
-  $<HTMLInputElement>('radio-business-outro').checked = true;
-});
+contactForm.querySelectorAll<HTMLInputElement>('input[name="tipo_negocio"]').forEach((r) => r.addEventListener('change', () => atualizarOutro(true)));
 
 /* Máscara de telefone: (41) 99999-9999 ou (41) 3333-4444 */
 const phoneInput = contactForm.querySelector<HTMLInputElement>('input[name="telefone"]')!;
@@ -231,53 +248,88 @@ phoneInput.addEventListener('input', () => {
 });
 const phoneDigits = () => phoneInput.value.replace(/\D/g, '').length;
 
-/* Validação e envio */
-const scroller = drawer.querySelector<HTMLElement>('.overflow-y-auto')!;
+/* Validação: as mesmas regras de sempre (obrigatórios, e-mail e telefone com DDD) e, com "Outro", a descrição.
+   Cada campo com problema ganha a mensagem do DS embaixo dele, o rótulo em vermelho e aria-invalid. */
+type Erro = { id: string; texto: string; ok: () => boolean; controles: () => HTMLElement[]; bloco?: string };
+const valor = (nome: string) => String(new FormData(contactForm).get(nome) ?? '').trim();
+const campo = (id: string) => () => [$(id)];
+const ERROS: Erro[] = [
+  { id: 'contato-nome', texto: 'Informe o seu nome.', ok: () => !!valor('nome'), controles: campo('contato-nome') },
+  { id: 'contato-email', texto: 'Informe um e-mail válido.', ok: () => EMAIL_RE.test(valor('email')), controles: campo('contato-email') },
+  { id: 'contato-telefone', texto: 'Informe um telefone com DDD.', ok: () => phoneDigits() >= 10, controles: campo('contato-telefone') },
+  { id: 'contato-empresa', texto: 'Informe o nome da empresa.', ok: () => !!valor('empresa'), controles: campo('contato-empresa') },
+  { id: 'contato-cargo', texto: 'Informe o seu cargo ou função.', ok: () => !!valor('cargo'), controles: campo('contato-cargo') },
+  { id: 'contato-negocio', texto: 'Escolha o tipo do seu negócio.', ok: () => !!tipoEscolhido(), bloco: 'contato-negocio-bloco',
+    controles: () => [...contactForm.querySelectorAll<HTMLElement>('input[name="tipo_negocio"]')] },
+  { id: 'contato-negocio-outro', texto: 'Descreva o seu tipo de negócio.', ok: () => tipoEscolhido() !== 'Outro' || !!valor('tipo_negocio_outro'), controles: campo('contato-negocio-outro') },
+  { id: 'contato-assunto', texto: 'Escolha o assunto.', ok: () => !!valor('assunto'), controles: campo('contato-assunto') },
+  { id: 'contato-mensagem', texto: 'Conte um pouco sobre o seu desafio.', ok: () => !!valor('mensagem'), controles: campo('contato-mensagem') },
+  { id: 'contato-dias', texto: 'Escolha pelo menos um dia.', ok: () => !!contactForm.querySelector('input[name="dias"]:checked'), bloco: 'contato-dias',
+    controles: () => [...contactForm.querySelectorAll<HTMLElement>('input[name="dias"]')] },
+  { id: 'contato-periodo', texto: 'Escolha o período.', ok: () => !!valor('periodo'), controles: campo('contato-periodo') },
+];
 
-// Leva o primeiro campo com erro para a área visível da gaveta, se ele estiver fora dela.
-function revealFirstInvalid() {
-  const first = contactForm.querySelector<HTMLElement>('.invalid, .box-invalid');
-  if (!first) return;
-  const box = scroller.getBoundingClientRect();
-  const r = first.getBoundingClientRect();
-  if (r.top < box.top || r.bottom > box.bottom) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  const focusable = first.matches('input, select, textarea') ? first : first.querySelector<HTMLElement>('input, button');
-  focusable?.focus({ preventScroll: true });
+/** Liga ou desliga o erro de um campo; o aria-describedby de fora (ajuda, descrição) é mantido. */
+function marcarErro(e: Erro, ruim: boolean) {
+  const msg = $(`${e.id}-erro`);
+  const idErro = `${e.id}-erro`;
+  if (ruim && msg.hidden) msg.querySelector('.contato-erro__texto')!.textContent = e.texto;
+  msg.hidden = !ruim;
+  const bloco = e.bloco ? $(e.bloco) : $(e.id).closest<HTMLElement>('.contato-campo');
+  if (bloco) bloco.toggleAttribute('data-invalido', ruim);
+  // O grupo (rádios, dias) leva o erro na descrição; cada campo, no seu próprio aria-describedby (o erro primeiro).
+  const descritos = e.bloco ? [$(e.bloco).querySelector<HTMLElement>('[role="radiogroup"]') ?? $(e.bloco)] : e.controles();
+  for (const el of descritos) {
+    const ids = (el.getAttribute('aria-describedby') ?? '').split(' ').filter((x) => x && x !== idErro);
+    const novos = ruim ? [idErro, ...ids] : ids;
+    if (novos.length) el.setAttribute('aria-describedby', novos.join(' ')); else el.removeAttribute('aria-describedby');
+  }
+  for (const el of e.controles()) {
+    if (ruim) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  }
+  // A ajuda do campo de mensagem dá lugar ao erro (Campo do DS)
+  if (e.id === 'contato-mensagem') $('contato-mensagem-ajuda').hidden = ruim;
 }
 
 function validate(): boolean {
   let ok = true;
-  contactForm.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('.field').forEach((f) => {
-    const v = f.value.trim();
-    const bad = (f.required && !v) || (f.type === 'email' && !!v && !EMAIL_RE.test(v)) || (f === phoneInput && !!v && phoneDigits() < 10);
-    f.classList.toggle('invalid', bad);
-    if (bad) ok = false;
-  });
-  const hasBusiness = !!contactForm.querySelector('input[name="tipo_negocio"]:checked');
-  $('accordion-business').classList.toggle('box-invalid', !hasBusiness);
-  if (!hasBusiness) { ok = false; setAccordion(true); }
-  const hasDay = !!contactForm.querySelector('input[name="dias"]:checked');
-  $('days-box').classList.toggle('box-invalid', !hasDay);
-  if (!hasDay) ok = false;
+  for (const e of ERROS) {
+    const ruim = !e.ok();
+    marcarErro(e, ruim);
+    if (ruim) ok = false;
+  }
   return ok;
 }
 
-contactForm.addEventListener('input', () => {
-  if (!contactError.classList.contains('hidden')) validate();
-});
-contactForm.addEventListener('change', () => {
-  if (!contactError.classList.contains('hidden')) validate();
-});
+// Depois da primeira tentativa, os erros acompanham o que a pessoa corrige.
+let tentou = false;
+contactForm.addEventListener('input', () => { if (tentou) validate(); });
+contactForm.addEventListener('change', () => { if (tentou) validate(); });
+
+function mostrarAlerta(texto: string) {
+  $('contact-error-texto').textContent = texto;
+  contactError.hidden = false;
+}
+
+function estadoDoBotao(estado: 'parado' | 'enviando') {
+  enviando = estado === 'enviando';
+  submitBtn.dataset.estado = estado;
+  if (enviando) { submitBtn.setAttribute('aria-busy', 'true'); submitBtn.setAttribute('aria-disabled', 'true'); }
+  else { submitBtn.removeAttribute('aria-busy'); submitBtn.removeAttribute('aria-disabled'); }
+  submitAnuncio.textContent = enviando ? 'Enviando…' : '';
+}
 
 contactForm.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (enviando) return;
+  tentou = true;
   if (!validate()) {
-    contactError.textContent = 'Preencha os campos obrigatórios (*) e confira o e-mail e o telefone.';
-    contactError.classList.remove('hidden');
-    revealFirstInvalid();
+    mostrarAlerta(MENSAGEM_DE_ERRO);
+    // Leva o foco (e a rolagem da gaveta) ao primeiro campo com problema.
+    requestAnimationFrame(() => contactForm.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
     return;
   }
-  contactError.classList.add('hidden');
+  contactError.hidden = true;
   const fd = new FormData(contactForm);
   const text = (k: string) => String(fd.get(k) ?? '').trim();
   const tipo = text('tipo_negocio');
@@ -294,27 +346,71 @@ contactForm.addEventListener('submit', async (e) => {
     dias_preferidos: fd.getAll('dias').map(String),
     periodo: text('periodo'),
   };
-  submitBtn.disabled = true;
-  submitLabel.textContent = 'Enviando…';
+  estadoDoBotao('enviando');
   try {
     await insert('contatos', row);
     contactForm.reset();
+    tentou = false;
+    for (const erro of ERROS) marcarErro(erro, false);
+    atualizarOutro(false);
     try { localStorage.removeItem('dm-contato-rascunho'); } catch { /* sem armazenamento */ }
-    contactForm.classList.add('hidden');
-    submitBar.classList.add('hidden');
-    $('drawer-header').classList.add('hidden');
+    contactForm.hidden = true;
+    submitBar.hidden = true;
+    footer.hidden = true;
+    header.dataset.estado = 'final'; // só o botão de fechar continua, no canto
     (window as any).dmEvento?.('contato_enviado');
-    success.classList.remove('hidden');
-    success.classList.add('flex');
+    success.hidden = false;
+    $('contact-success-title').focus({ preventScroll: true });
   } catch (err) {
     console.error(err);
-    contactError.textContent = 'Não foi possível enviar sua mensagem. Verifique sua conexão e tente novamente.';
-    contactError.classList.remove('hidden');
+    mostrarAlerta(MENSAGEM_DE_FALHA);
   } finally {
-    submitBtn.disabled = false;
-    submitLabel.textContent = 'Solicitar reunião';
+    estadoDoBotao('parado');
   }
 });
+
+/* CampoDeEmail do DS: sugestões de domínio em pílulas embaixo do campo, enquanto ele tem o foco. */
+// Os mesmos domínios do sugerirEmail, logo abaixo (DOMINIOS).
+function sugestoesDeEmail(v: string) {
+  const at = v.indexOf('@');
+  const usuario = at < 0 ? v : v.slice(0, at), dom = at < 0 ? '' : v.slice(at + 1).toLowerCase();
+  if (!usuario || /\s/.test(usuario)) return [];
+  return DOMINIOS.filter((d) => d.startsWith(dom) && d !== dom).slice(0, 4).map((d) => `${usuario}@${d}`);
+}
+(() => {
+  const inp = $<HTMLInputElement>('contato-email');
+  const bloco = inp.closest<HTMLElement>('.contato-campo-de-email')!;
+  const caixa = bloco.querySelector<HTMLElement>('.contato-sugestoes')!;
+  const anuncio = bloco.querySelector<HTMLElement>('[aria-live]')!;
+  let emFoco = false;
+  const atualizar = () => {
+    const opcoes = emFoco ? sugestoesDeEmail(inp.value.trim()) : [];
+    caixa.replaceChildren(...opcoes.map((o) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'contato-sugestao';
+      const t = document.createElement('span');
+      t.textContent = o;
+      b.append(t);
+      b.addEventListener('mousedown', (e) => e.preventDefault());
+      b.addEventListener('click', () => {
+        inp.value = o;
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        emFoco = false;
+        atualizar();
+        inp.focus();
+      });
+      return b;
+    }));
+    caixa.hidden = !opcoes.length;
+    anuncio.textContent = opcoes.length ? `${opcoes.length} ${opcoes.length === 1 ? 'sugestão de e-mail' : 'sugestões de e-mail'}` : '';
+  };
+  inp.addEventListener('input', atualizar);
+  bloco.addEventListener('focusin', () => { emFoco = true; atualizar(); });
+  bloco.addEventListener('focusout', (e) => {
+    if (!bloco.contains(e.relatedTarget as Node)) { emFoco = false; atualizar(); }
+  });
+})();
 
 /* ---------- Sugestão de domínio nos campos de e-mail ---------- */
 const DOMINIOS = ['gmail.com', 'outlook.com', 'hotmail.com', 'icloud.com', 'yahoo.com.br', 'live.com', 'uol.com.br', 'terra.com.br'];
@@ -349,7 +445,6 @@ export function sugerirEmail(inp: HTMLInputElement, flutuante: boolean) {
   inp.addEventListener('blur', () => setTimeout(() => box.classList.add('hidden'), 150));
 }
 
-sugerirEmail(contactForm.querySelector<HTMLInputElement>('input[name="email"]')!, false);
 
 /* ---------- Rascunho do formulário de contato (fica só neste navegador) ---------- */
 const RASCUNHO = 'dm-contato-rascunho';
@@ -373,7 +468,7 @@ function restaurarRascunho() {
     if (el instanceof HTMLInputElement && (el.type === 'checkbox' || el.type === 'radio')) el.checked = Array.isArray(v) && v.includes(el.value);
     else el.value = String(v);
   });
-  if (contactForm.querySelector<HTMLInputElement>('input[name="tipo_negocio"]:checked')) setAccordion(true);
+  atualizarOutro(false);
 }
 restaurarRascunho();
 contactForm.addEventListener('input', salvarRascunho);

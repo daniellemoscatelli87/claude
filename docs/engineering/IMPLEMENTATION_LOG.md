@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-01 · Gaveta de contato do site: a da prévia nas páginas originais (D-078, opção B aprovada)
+
+- **Status:** feito e testado localmente; branch `claude/modal-b-publicar` (a partir do `main` `6f23fb0`, com a `claude/modal-contato-b` junta); não publicado. DS: branch `claude/modal-b-publicar` dos dois DS (a `claude/modal-contato-b` com o `main` de cada DS junto), não publicada.
+- **Arquivos:** `src/compartilhado/partes.ts` (`GAVETA_HTML` refeito com as peças do DS da prévia: etiqueta, título e descrição; campos com rótulo em cima; "Qual é o seu tipo de negócio?" em lista de opções; campo do "Outro" sem título, só com "Outro"; assunto e período em seleção; "Conte um pouco sobre seu desafio" com a ajuda; "Melhor dia da semana para falar" com a descrição e caixas de marcar; alerta, botão "Solicitar reunião" com "Enviando…" e o estado final); `src/compartilhado/menu.css` (desenho das peças, classes `.contato-…`, só tokens do DS; saem `.field` e `.biz-label`); `src/compartilhado/menu.ts` (erro embaixo de cada campo, alerta, foco no primeiro erro, "Outro", sugestões de e-mail como no CampoDeEmail, estado final que volta ao formulário ao fechar; envio, máscara do telefone, rascunho e medição de sempre); `src/em-breve.css` (sai a regra do `.biz-label`); teste `apps/site/tests/pecas-ds-paginas-originais.test.ts` (a gaveta usa a etiqueta do DS e as mesmas opções da prévia, `contato.ts`) e roteiro de navegador `apps/site/tests/navegador/gaveta-de-contato.cjs`.
+- **Testes executados:** ver o relatório desta entrega (build da raiz; `apps/site` e `apps/area-restrita`: tipos, testes e conformidade; navegador na página inicial, no Projeto Piloto e na Rede de Parceiros, a 390 e 1280 px, contra o `main` de antes: envio vazio com as 10 mensagens e o alerta, "Outro", dias, a mesma linha em `contatos` nos dois envios de teste, os mesmos eventos, estado final, sem erros no console, axe sem violações).
+
 ## 2026-12-01 · Prévia da gaveta de contato: campo do "Outro" sem título próprio (revisão do D-078)
 
 - **Status:** implementado na prévia, aguardando aprovação; não publicado.
