@@ -137,7 +137,8 @@ async function alvos(page, nome) {
 async function bordas(page, nome) {
   const r = await page.evaluate(() => {
     const main = document.querySelector("main");
-    const h1 = main.querySelector(":scope h1:not([data-slot=card] h1), :scope > * > a, :scope a[data-slot=button]");
+    // A seta de "voltar" da trilha do DS fica 12 px para fora de propósito (o desenho da seta alinha com a borda); não entra.
+    const h1 = main.querySelector(":scope h1:not([data-slot=card] h1), :scope > * > a, :scope a[data-slot=button]:not([data-slot=trilha-voltar] *)");
     const blocos = [...main.querySelectorAll('[data-slot="card"]')].filter((c) => !c.parentElement.closest('[data-slot="card"]') && c.offsetParent);
     return { h1: h1 ? Math.round(h1.getBoundingClientRect().left) : null, blocos: [...new Set(blocos.map((c) => Math.round(c.getBoundingClientRect().left)))] };
   });
@@ -162,9 +163,13 @@ async function parceiros(page, L, reg, celular) {
   ok(await page.getByText("Segmentos atendidos").isVisible(), `${L} Dashboard: segmentos atendidos (legado convertido)`);
   ok(await page.getByText("A rede é forte em pesquisa.").isVisible() && await page.getByText("Há cadastros novos ou alterados desde a última análise.").isVisible(), `${L} Dashboard: análise da rede guardada e aviso de desatualizada`);
   ok(await page.locator("strong", { hasText: "75%" }).count() >= 1, `${L} Dashboard: números da análise em negrito`);
-  await page.getByRole("tab", { name: /Lacunas/ }).click();
+  // Análise da rede (dentro do card): pílula no computador; no celular, com 3 grupos, sanfona (AbasOuAcordeao do DS).
+  const analise = page.locator("[data-slot=abas-ou-acordeao]");
+  ok((await analise.getAttribute("data-modo")) === (celular ? "acordeao" : "abas"), `${L} Dashboard: análise da rede em ${celular ? "sanfona no celular" : "abas em pílula"}`);
+  const item = (nome) => (celular ? analise.getByRole("button", { name: nome }) : page.getByRole("tab", { name: nome }));
+  await item(/Lacunas/).click();
   ok(await page.getByText("Poucos em tecnologia").isVisible() && await page.evaluate(() => localStorage.getItem("ai-aba")) === "lacunas", `${L} Dashboard: abas da análise e a escolhida guardada (ai-aba)`);
-  await page.getByRole("tab", { name: /Pontos fortes/ }).click();
+  await item(/Pontos fortes/).click();
   ok(await page.locator("[data-perfil-card]").count() === 4 && (await page.locator("[data-pc-contagem]").innerText()) === "4 parceiros", `${L} Dashboard: 4 perfis no padrão da galeria`);
   const ordem = await page.locator("[data-perfil-card] h3").allInnerTexts();
   ok(ordem[0] === "Fábio Lima", `${L} Dashboard: perfis pelo tempo na especialidade (${ordem.join(", ")})`);

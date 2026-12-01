@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 153 arquivos de componentes em `src/app/components/ui/` com 471 componentes exportados · 90 templates e padrões ainda só em demonstração · 48 seções com marcação feita à mão · 174 tokens · 34 páginas e 285 âncoras no site (https://designsystem.danimoscatelli.com.br) · 79 propostas de componente.
+**Resumo:** 155 arquivos de componentes em `src/app/components/ui/` com 477 componentes exportados · 95 templates e padrões ainda só em demonstração · 47 seções com marcação feita à mão · 176 tokens · 34 páginas e 293 âncoras no site (https://designsystem.danimoscatelli.com.br) · 83 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -20,6 +20,14 @@ Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemp
 ## 1. Componentes importáveis
 
 Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe de `../ui/<arquivo>` (ou `@/app/components/ui/<arquivo>`). No produto, use a cópia que chega pela sincronização do design system (`design-system/arquivos.txt` do produto), nunca uma cópia feita à mão.
+
+### abas-ou-acordeao
+
+- **Arquivo:** [src/app/components/ui/abas-ou-acordeao.tsx](src/app/components/ui/abas-ou-acordeao.tsx)
+- **Quando usar:** AbasOuAcordeao: as abas em pílula de dentro de um card que, no celular, viram sanfona (Accordion do DS) quando são três ou mais.
+- **Componentes:**
+  - `AbasOuAcordeao` (props: `itens`, `rotulo`, `valor`, `valorInicial`, `onValueChange`, `modo`, `className`)
+- **Onde ver:** Feedback › Abas (`feedback#tabs`) · Rótulos (`badges`, fora das seções)
 
 ### accordion
 
@@ -220,7 +228,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### breadcrumb
 
 - **Arquivo:** [src/app/components/ui/breadcrumb.tsx](src/app/components/ui/breadcrumb.tsx)
-- **Quando usar:** Trilha que mostra onde a página está na hierarquia.
+- **Quando usar:** Trilha que mostra onde a página está na hierarquia (Trilha: página atual, itens longos do meio cortados, seta de voltar abaixo de 1280 px).
 - **Componentes:**
   - `Breadcrumb`
   - `BreadcrumbList` (props: `className`)
@@ -229,7 +237,8 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `BreadcrumbPage` (props: `className`)
   - `BreadcrumbSeparator` (props: `children`, `className`)
   - `BreadcrumbEllipsis` (props: `className`)
-- **Onde ver:** Overlays › Breadcrumb (`overlays#breadcrumb`)
+  - `Trilha` (props: `itens`, `modo`, `componenteDeLink`, `rotulo`, `maximo`, `textos`, `className`): Trilha: o caminho até a página atual, montado com as peças do Breadcrumb. Regras: - a última é a página atual: sem link, em --foreground, com aria-current="page";
+- **Onde ver:** Overlays › Trilha (breadcrumb) (`overlays#breadcrumb`)
 
 ### button
 
@@ -239,7 +248,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `Button` (props: `className`, `variant`, `size`, `forma`, `quebra`, `asChild`, `carregando`, `textoCarregando`, `children`, `onClick`): forwardRef: com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger, DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o seletor de data dentro de uma …
 - **Funções e constantes:** `buttonVariants`, `classeDoCarregando`
 - **Variantes:** `variant` = `default` · `destructive` · `secondary` · `outline` · `suave` · `exclusao-contorno` · `ghost` · `link`; `size` = `default` · `sm` · `lg` · `icon` · `icon-lg`; `forma` = `pilula` · `quadrado` · `padrao`; `quebra` = `celular` · `nunca` · `sempre`; `camadas` = `sim` · `nao`
-- **Onde ver:** Botões › Variantes de botão (`buttons#buttons`) · Desenvolvimento › Consulte o catálogo antes de montar qualquer peça (`develop#dev-catalogo`) · Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · e mais 78 seções (ver `catalogo.json`)
+- **Onde ver:** Botões › Variantes de botão (`buttons#buttons`) · Desenvolvimento › Consulte o catálogo antes de montar qualquer peça (`develop#dev-catalogo`) · Usabilidade › Hierarquia de ações (`usability#ux-hierarchy`) · e mais 79 seções (ver `catalogo.json`)
 
 ### cabecalho-do-site
 
@@ -301,7 +310,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `CampoDeTelefone` (props: `valor`, `onValorChange`, `placeholder`): Telefone com DDD; teclado numérico no celular.
   - `CampoDeCnpj` (props: `valor`, `onValorChange`, `placeholder`): CNPJ com a máscara; teclado numérico no celular. A validação (cnpjValido) fica a cargo do formulário.
 - **Funções e constantes:** `irAoPrimeiroErro`, `mascaraTelefone`, `mascaraCnpj`, `cnpjValido`
-- **Onde ver:** Campos › Campo e máscaras (`campos#campos-campo`) · Campos › Campo de horário (`campos#campos-horario`) · Campos › Cartões de escolha (`campos#campos-escolha`) · e mais 9 seções (ver `catalogo.json`)
+- **Onde ver:** Campos › Campo e máscaras (`campos#campos-campo`) · Campos › Campo de horário (`campos#campos-horario`) · Campos › Cartões de escolha (`campos#campos-escolha`) · e mais 10 seções (ver `catalogo.json`)
 
 ### campo-com-botao
 
@@ -384,7 +393,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `CardAction` (props: `className`)
   - `CardContent` (props: `className`)
   - `CardFooter` (props: `className`, `children`): Rodapé do card: a linha da ação. As ações ficam no lado DIREITO; no celular (abaixo de 640 px), os botões ocupam a largura toda, um embaixo do outro, o principal em cima (escreva a secundária antes da principal).
-- **Onde ver:** Cards › Como escolher (`cards#card-escolher`) · Cards › Card sólido (`cards#card-solido`) · Cards › Anatomia do card (`cards#card-anatomy`) · e mais 40 seções (ver `catalogo.json`)
+- **Onde ver:** Cards › Como escolher (`cards#card-escolher`) · Cards › Card sólido (`cards#card-solido`) · Cards › Anatomia do card (`cards#card-anatomy`) · e mais 42 seções (ver `catalogo.json`)
 
 ### card-de-artigo
 
@@ -409,7 +418,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/card-de-depoimento.tsx](src/app/components/ui/card-de-depoimento.tsx)
 - **Quando usar:** CardDeDepoimento (depoimento de cliente, par ou de quem usou a plataforma): O cartão padrão de depoimento nos dois design systems: o ícone de aspas, o depoimento em cima e, depois de um divisor, a pessoa (foto ou iniciais, nome, cargo e, opcional, a origem, como "Recomendação no LinkedIn"). No Dani Moscatelli, os depoimentos da página inicial (`testimonial-card`) e das páginas de apresentação;
 - **Componentes:**
-  - `CardDeDepoimento` (props: `nome`, `cargo`, `foto`, `origem`, `perfil`, `loja`, `nota`, `children`, `className`)
+  - `CardDeDepoimento` (props: `nome`, `cargo`, `foto`, `origem`, `perfil`, `loja`, `nota`, `children`, `className`, `onPointerMove`)
 - **Onde ver:** Seções do site › Card de depoimento (`secoes-site#secoes-depoimentos`) · Templates › Landing page (`templates#template-landing`)
 
 ### card-de-navegacao
@@ -512,7 +521,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Chip de estado (a etiqueta de estado): o estado de um item (mensagem, candidatura, pedido) sempre em texto e com um ícone, no tom do estado. Regra: estado nunca só por cor ou forma; o texto é obrigatório. Vai na coluna do fim de uma LinhaDeLista (tags e ações), que no celular desce para uma linha própria embaixo do texto.
 - **Componentes:**
   - `ChipDeEstado` (props: `tom`, `icone`, `tamanho`, `ponto`, `className`, `children`)
-- **Onde ver:** Exibição de dados › Tabela (`data#table`) · Rótulos › Etiqueta de estado (`badges#etiqueta-de-estado`) · Campos › Item marcável (`campos#item-marcavel`) · e mais 12 seções (ver `catalogo.json`)
+- **Onde ver:** Exibição de dados › Tabela (`data#table`) · Rótulos › Etiqueta de estado (`badges#etiqueta-de-estado`) · Campos › Item marcável (`campos#item-marcavel`) · e mais 13 seções (ver `catalogo.json`)
 
 ### chip-filtravel
 
@@ -787,7 +796,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `GradeDeCards` (props: `colunas`, `larguraMinima`, `limiteDeDiferenca`, `layout`, `onLayoutChange`, `className`, `style`, `children`)
   - `ItemDaGrade` (props: `className`): ItemDaGrade: item com um rótulo em cima do card. Estica o último filho (o card) até a base da linha, para os cards da linha terem a mesma altura.
 - **Funções e constantes:** `LIMITE_DE_DIFERENCA`, `FATOR_DE_VOLTA`, `passaDoLimite`, `useOrientacaoDoCard`
-- **Onde ver:** Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) · Design Tokens › O que são tokens (`tokens#tokens-intro`) · Usabilidade › Status do sistema (`usability#ux-feedback`) · e mais 145 seções (ver `catalogo.json`)
+- **Onde ver:** Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) · Design Tokens › O que são tokens (`tokens#tokens-intro`) · Usabilidade › Status do sistema (`usability#ux-feedback`) · e mais 150 seções (ver `catalogo.json`)
 
 ### grade-de-miniaturas
 
@@ -934,7 +943,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Label. `obrigatorio` põe o asterisco logo depois do texto, na mesma linha e quebrando junto com ele: o Label é flex (para a caixa de marcar ao lado do texto), e um asterisco solto virava outro item e ia para a ponta direita num rótulo longo. O asterisco é só visual (aria-hidden); o campo leva required ou aria-required.
 - **Componentes:**
   - `Label` (props: `className`, `obrigatorio`, `children`)
-- **Onde ver:** Campos › Campo e máscaras (`campos#campos-campo`) · Campos › Prefixo, sufixo e desabilitado (`campos#campo-com-prefixo`) · Templates › Configurações (`templates#template-settings`) · e mais 7 seções (ver `catalogo.json`)
+- **Onde ver:** Campos › Campo e máscaras (`campos#campos-campo`) · Campos › Prefixo, sufixo e desabilitado (`campos#campo-com-prefixo`) · Templates › Configurações (`templates#template-settings`) · e mais 8 seções (ver `catalogo.json`)
 
 ### ligar-luz-do-cursor
 
@@ -1029,6 +1038,15 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
   - `LuzesDifusas` (props: `variante`, `dissolver`, `className`)
 - **Onde ver:** Seções do site › Cartão flutuante e luzes (`secoes-site#secoes-flutuantes`)
 
+### mais-acoes
+
+- **Arquivo:** [src/app/components/ui/mais-acoes.tsx](src/app/components/ui/mais-acoes.tsx)
+- **Quando usar:** Mais ações (BotaoMaisAcoes e JanelaDeAcoes): as ações complementares de uma página ou de uma área grande, numa janela no estilo da busca do DS (Dialog + Command). O mesmo componente e a mesma API nos dois design systems.
+- **Componentes:**
+  - `JanelaDeAcoes` (props: `aberta`, `onAbertaChange`, `acoes`, `titulo`, `descricao`, `componenteDeLink`, `gatilho`, `textos`)
+  - `BotaoMaisAcoes` (props: `acoes`, `rotulo`, `forma`, `titulo`, `descricao`, `componenteDeLink`, `desabilitado`, `textos`, `className`)
+- **Onde ver:** Overlays › Mais ações (`overlays#mais-acoes`)
+
 ### menu-da-conta
 
 - **Arquivo:** [src/app/components/ui/menu-da-conta.tsx](src/app/components/ui/menu-da-conta.tsx)
@@ -1113,10 +1131,11 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### painel-cabecalho
 
 - **Arquivo:** [src/app/components/ui/painel-cabecalho.tsx](src/app/components/ui/painel-cabecalho.tsx)
-- **Quando usar:** Cabeçalho da página do painel (o padrão dos painéis; trazido do FindLook Design System, ui/painel-cabecalho.tsx, com as cores e o Heading deste DS): saudação opcional, título (Heading tamanho "page", com o destaque entre ** ** em --primary-text), descrição, ações e, opcionalmente, as abas da página. Fica fora de qualquer card, direto no fundo cinza da página;
+- **Quando usar:** Cabeçalho da página (CabecalhoDaPagina): o cabeçalho único das telas administrativas, o mesmo componente e a mesma API nos dois design systems; só os tokens mudam. Um componente modular: só o título é obrigatório, e cada parte que falta sai sem deixar espaço vazio. Fica fora de qualquer card, direto no fundo da página; o conteúdo vem embaixo.
 - **Componentes:**
-  - `CabecalhoDaPagina` (props: `saudacao`, `titulo`, `descricao`, `acoes`, `abas`, `nivel`, `idDoTitulo`, `className`): Texto primeiro, com largura garantida (base de 36rem): as ações ficam no alto, à direita, quando cabem na mesma linha; quando não cabem, descem juntas para baixo do texto, sem apertar o título.
-- **Onde ver:** Templates › Painel (`templates#template-painel`) · Templates › Peças do painel (`templates#template-painel-pecas`) · Templates › Dashboard (`templates#template-dashboard`) · e mais 1 seções (ver `catalogo.json`)
+  - `CabecalhoDaPagina` (props: `titulo`, `preTitulo`, `saudacao`, `descricao`, `trilha`, `acaoPrincipal`, `acaoSecundaria`, `maisAcoes`, `acoes`, `abas`, `componenteDeLink`, `barraNoCelular`, `modo`, `nivel`, `idDoTitulo`, `textos`, `className`): Cabeçalho
+  - `AbasDaPagina` (props: `abas`, `valor`, `onChange`, `rotulo`, `idBase`, `componenteDeLink`, `className`): AbasDaPagina: as abas sublinhadas do cabeçalho da página, com o mesmo desenho da TabsList estilo="sublinhado" (as classes abasSublinhadas de tabs.tsx).
+- **Onde ver:** Overlays › Cabeçalho da página (`overlays#cabecalho-pagina`) · Feedback › Abas (`feedback#tabs`) · Overlays › (`overlays#cabecalho-variacao-titulo`) · e mais 11 seções (ver `catalogo.json`)
 
 ### painel-dados
 
@@ -1255,7 +1274,8 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Componentes:**
   - `RadioGroup` (props: `className`)
   - `RadioGroupItem` (props: `className`): Opção de rádio: desenho de 20 px; no toque, área clicável de 44 × 44 px em volta, sem mudar o desenho.
-- **Onde ver:** Botões › Botão suave (`buttons#botao-suave`)
+  - `OpcaoDeRadio` (props: `valor`, `titulo`, `descricao`, `id`, `desabilitado`, `invalido`, `className`): Opção de rádio com título e descrição (lista de opções simples): o rádio à esquerda, o título em seminegrito na linha do rádio e a descrição embaixo, em cinza; sem borda e sem cartão.
+- **Onde ver:** Botões › Botão suave (`buttons#botao-suave`) · Campos › Lista de opções (`campos#campos-lista-opcoes`)
 
 ### recorte-de-foto
 
@@ -1454,7 +1474,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Controle deslizante para escolher um valor ou intervalo.
 - **Componentes:**
   - `Slider` (props: `className`, `defaultValue`, `value`, `min`, `max`)
-- **Onde ver:** Cards › Testar o vidro (`cards#card-glass-teste`)
+- **Onde ver:** Cards › Testar o vidro (`cards#card-glass-teste`) · Overlays › Cabeçalho da página (`overlays#cabecalho-pagina`)
 
 ### sonner
 
@@ -1517,13 +1537,14 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 ### tabs
 
 - **Arquivo:** [src/app/components/ui/tabs.tsx](src/app/components/ui/tabs.tsx)
-- **Quando usar:** Abas que trocam o conteúdo no mesmo lugar.
+- **Quando usar:** Dois estilos de abas, escolhidos pelo lugar onde ficam (regra do DS): - "pilula" (padrão): trilho cinza com a aba escolhida em branco. Só dentro de um card. - "sublinhado": rótulos soltos sobre uma linha divisória sutil, com a aba escolhida marcada por um indicador na cor da marca. Para abas direto no fundo da página, fora de cards.
 - **Componentes:**
   - `Tabs` (props: `className`)
-  - `TabsList` (props: `className`): Lista de abas: nunca rola para o lado. Quando as abas não cabem numa linha, quebram para a linha de baixo. No celular (abaixo de 640 px) viram uma grade de colunas iguais (quantas couberem com 8rem cada, em geral duas), na largura toda, e …
-  - `TabsTrigger` (props: `className`)
+  - `TabsList` (props: `className`, `estilo`, `children`): Lista de abas (pílula): nunca rola para o lado. Quando as abas não cabem numa linha, quebram para a linha de baixo. No celular (abaixo de 640 px) viram uma grade de colunas iguais (quantas couberem com 8rem cada, em geral duas), na largura …
+  - `TabsTrigger` (props: `className`, `children`)
   - `TabsContent` (props: `className`)
-- **Onde ver:** Feedback › Abas (`feedback#tabs`) · Templates › Peças do painel (`templates#template-painel-pecas`) · Templates › Configurações (`templates#template-settings`) · e mais 1 seções (ver `catalogo.json`)
+- **Funções e constantes:** `abasSublinhadas`
+- **Onde ver:** Feedback › Abas (`feedback#tabs`) · Rótulos (`badges`, fora das seções)
 
 ### textarea
 
@@ -1539,7 +1560,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Quando usar:** Timeline (linha do tempo) — portada da seção "Como funciona" do site do estúdio.
 - **Componentes:**
   - `Timeline` (props: `etapas`, `alternar`, `limite`, `checkNasFeitas`, `animar`, `className`)
-- **Onde ver:** Linha do tempo › Demonstração (`timeline#timeline-demo`) · Linha do tempo › Uso (`timeline#timeline-usage`) · Templates › Landing page (`templates#template-landing`)
+- **Onde ver:** Linha do tempo › Demonstração (`timeline#timeline-demo`) · Linha do tempo › Uso (`timeline#timeline-usage`) · Início › Novidades (`overview#whats-new`) · e mais 1 seções (ver `catalogo.json`)
 
 ### toggle
 
@@ -1610,7 +1631,7 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Arquivo:** [src/app/components/ui/utils.ts](src/app/components/ui/utils.ts)
 - **Quando usar:** O tailwind-merge precisa conhecer os tokens de tamanho de texto do DS (text-body, text-caption etc.); sem isso, ele os confundiria com cores (text-primary) e jogaria um deles fora ao juntar as classes.
 - **Funções e constantes:** `cn`
-- **Onde ver:** Grid e espaçamento › Grid de colunas (`grid#grid-colunas`) · Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) · Cards › Borda, sombra e raio (`cards#card-layout`) · e mais 8 seções (ver `catalogo.json`)
+- **Onde ver:** Grid e espaçamento › Grid de colunas (`grid#grid-colunas`) · Grid e espaçamento › Ritmo vertical (`grid#grid-ritmo`) · Cards › Borda, sombra e raio (`cards#card-layout`) · e mais 14 seções (ver `catalogo.json`)
 
 ## 2. Padrões ainda só em demonstração (não importáveis)
 
@@ -1624,25 +1645,25 @@ Telas inteiras montadas nas páginas de demonstração. Para uma tela parecida n
 
 | Padrão | Onde ver | Arquivo | Usa do DS | Marcação à mão |
 |---|---|---|---|---|
-| `PainelTemplate`<br>Template do painel: casca (barra superior, menu lateral recolhível, gaveta no celular) e a página Início. | Templates › Painel (`templates#template-painel`) | [src/app/components/showcase/PainelTemplates.tsx:151](src/app/components/showcase/PainelTemplates.tsx#L151) | `AlertaComAcao`, `BarraSuperiorDoPainel`, `BotaoDeNotificacoes`, `BotaoDoAlerta`, `Button`, `CabecalhoDaPagina`, `CardComCabecalho`, `CardIndicador` +18 | 1 |
-| `CascaDoTemplate`<br>Casca dos templates: a mesma do template do Painel, com o menu montado a partir de uma lista de itens. | Templates › Dashboard (`templates#template-dashboard`) (+1) | [src/app/components/showcase/TemplatesResponsivos.tsx:55](src/app/components/showcase/TemplatesResponsivos.tsx#L55) | `BarraSuperiorDoPainel`, `BotaoDeNotificacoes`, `Button`, `GatilhoDaConta`, `GrupoDoMenu`, `IconeComBase`, `ItemDoMenu`, `MenuLateral` +7 | 1 |
-| `DashboardTemplate` | Templates › Dashboard (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesResponsivos.tsx:139](src/app/components/showcase/TemplatesResponsivos.tsx#L139) | `BarraSuperiorDoPainel`, `BotaoDeNotificacoes`, `Button`, `CabecalhoDaPagina`, `CardComCabecalho`, `CardIndicador`, `ChipDeEstado`, `ConteudoDaDicaDeGrafico` +14 | 0 |
-| `SettingsTemplate` | Templates › Configurações (`templates#template-settings`) | [src/app/components/showcase/TemplatesResponsivos.tsx:228](src/app/components/showcase/TemplatesResponsivos.tsx#L228) | `BarraSuperiorDoPainel`, `BotaoDeNotificacoes`, `Button`, `CabecalhoDaPagina`, `Card`, `CardComCabecalho`, `CardContent`, `CardFooter` +21 | 1 |
-| `InboxTemplate`<br>Caixa de entrada: a CaixaDeEntrada do DS. Lista e leitura lado a lado a partir de 42rem de largura da própria caixa; antes disso, uma coisa por vez, com Voltar. Abrir uma notificação marca como lida. | Templates › Caixa de entrada (`templates#template-inbox`) | [src/app/components/showcase/TemplatesResponsivos.tsx:378](src/app/components/showcase/TemplatesResponsivos.tsx#L378) | `Button`, `CaixaDeEntrada`, `ContadorDoPainel`, `EstadoVazio`, `IconeComBase`, `Select` | 2 |
-| `LandingTemplate` | Templates › Landing page (`templates#template-landing`) | [src/app/components/showcase/TemplatesResponsivos.tsx:504](src/app/components/showcase/TemplatesResponsivos.tsx#L504) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger`, `BarraDeNumeros`, `Button`, `Card`, `CardComCabecalho` +32 | 14 |
-| `AuthTemplate`<br>3. Login / Auth Template | Templates › Autenticação (`templates#template-auth`) | [src/app/components/showcase/TemplatesShowcase.tsx:87](src/app/components/showcase/TemplatesShowcase.tsx#L87) | `Button`, `Campo`, `EstadoFinal`, `MolduraDeConta` | 0 |
-| `TeamTemplate`<br>Equipe: card nunca rola para o lado. Abaixo de 40rem de largura, a tabela vira lista (LinhaDeLista, com função, situação e ações embaixo do texto); a partir dela, a tabela, com a coluna Entrada só a partir de 48rem. | Templates › Equipe (`templates#template-team`) | [src/app/components/showcase/TemplatesShowcase.tsx:199](src/app/components/showcase/TemplatesShowcase.tsx#L199) | `Button`, `ChipDeEstado`, `Input`, `LinhaDeLista`, `Pagination`, `PaginationContent`, `PaginationItem`, `PaginationLink` | 6 |
-| `PricingTemplate` | Templates › Preços (`templates#template-pricing`) | [src/app/components/showcase/TemplatesShowcase.tsx:392](src/app/components/showcase/TemplatesShowcase.tsx#L392) | `GradeDeCards`, `Select`, `Switch` | 8 |
-| `ContactTemplate` | Templates › Contato (`templates#template-contact`) | [src/app/components/showcase/TemplatesShowcase.tsx:567](src/app/components/showcase/TemplatesShowcase.tsx#L567) | `Button`, `Checkbox`, `Input`, `Label`, `Select`, `SelectContent`, `SelectItem`, `SelectTrigger` +2 | 9 |
+| `PainelTemplate`<br>Template do painel: casca (barra superior, menu lateral recolhível, gaveta no celular) e a página Início. | Templates › Painel (`templates#template-painel`) | [src/app/components/showcase/PainelTemplates.tsx:150](src/app/components/showcase/PainelTemplates.tsx#L150) | `AlertaComAcao`, `BarraSuperiorDoPainel`, `BotaoDeNotificacoes`, `BotaoDoAlerta`, `Button`, `CabecalhoDaPagina`, `CardComCabecalho`, `CardIndicador` +18 | 1 |
+| `CascaDoTemplate`<br>Casca dos templates: a mesma do template do Painel, com o menu montado a partir de uma lista de itens. | Templates › Dashboard (`templates#template-dashboard`) (+1) | [src/app/components/showcase/TemplatesResponsivos.tsx:54](src/app/components/showcase/TemplatesResponsivos.tsx#L54) | `BarraSuperiorDoPainel`, `BotaoDeNotificacoes`, `Button`, `GatilhoDaConta`, `GrupoDoMenu`, `IconeComBase`, `ItemDoMenu`, `MenuLateral` +7 | 1 |
+| `DashboardTemplate` | Templates › Dashboard (`templates#template-dashboard`) | [src/app/components/showcase/TemplatesResponsivos.tsx:138](src/app/components/showcase/TemplatesResponsivos.tsx#L138) | `BarraSuperiorDoPainel`, `BotaoDeNotificacoes`, `Button`, `CabecalhoDaPagina`, `CardComCabecalho`, `CardIndicador`, `ChipDeEstado`, `ConteudoDaDicaDeGrafico` +14 | 0 |
+| `SettingsTemplate` | Templates › Configurações (`templates#template-settings`) | [src/app/components/showcase/TemplatesResponsivos.tsx:228](src/app/components/showcase/TemplatesResponsivos.tsx#L228) | `AbasDaPagina`, `BarraSuperiorDoPainel`, `BotaoDeNotificacoes`, `Button`, `CabecalhoDaPagina`, `Card`, `CardComCabecalho`, `CardContent` +18 | 1 |
+| `InboxTemplate`<br>Caixa de entrada: a CaixaDeEntrada do DS. Lista e leitura lado a lado a partir de 42rem de largura da própria caixa; antes disso, uma coisa por vez, com Voltar. Abrir uma notificação marca como lida. | Templates › Caixa de entrada (`templates#template-inbox`) | [src/app/components/showcase/TemplatesResponsivos.tsx:386](src/app/components/showcase/TemplatesResponsivos.tsx#L386) | `Button`, `CaixaDeEntrada`, `ContadorDoPainel`, `EstadoVazio`, `IconeComBase`, `Select` | 2 |
+| `LandingTemplate` | Templates › Landing page (`templates#template-landing`) | [src/app/components/showcase/TemplatesResponsivos.tsx:512](src/app/components/showcase/TemplatesResponsivos.tsx#L512) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger`, `BarraDeNumeros`, `Button`, `Card`, `CardComCabecalho` +32 | 14 |
+| `AuthTemplate`<br>3. Login / Auth Template | Templates › Autenticação (`templates#template-auth`) | [src/app/components/showcase/TemplatesShowcase.tsx:89](src/app/components/showcase/TemplatesShowcase.tsx#L89) | `Button`, `Campo`, `EstadoFinal`, `MolduraDeConta` | 0 |
+| `TeamTemplate`<br>Equipe: card nunca rola para o lado. Abaixo de 40rem de largura, a tabela vira lista (LinhaDeLista, com função, situação e ações embaixo do texto); a partir dela, a tabela, com a coluna Entrada só a partir de 48rem. | Templates › Equipe (`templates#template-team`) | [src/app/components/showcase/TemplatesShowcase.tsx:201](src/app/components/showcase/TemplatesShowcase.tsx#L201) | `Button`, `CabecalhoDaPagina`, `ChipDeEstado`, `Input`, `LinhaDeLista`, `Pagination`, `PaginationContent`, `PaginationItem` +1 | 6 |
+| `PricingTemplate` | Templates › Preços (`templates#template-pricing`) | [src/app/components/showcase/TemplatesShowcase.tsx:396](src/app/components/showcase/TemplatesShowcase.tsx#L396) | `CabecalhoDaPagina`, `GradeDeCards`, `Select`, `Switch` | 8 |
+| `ContactTemplate` | Templates › Contato (`templates#template-contact`) | [src/app/components/showcase/TemplatesShowcase.tsx:574](src/app/components/showcase/TemplatesShowcase.tsx#L574) | `Button`, `Checkbox`, `Input`, `Label`, `Select`, `SelectContent`, `SelectItem`, `SelectTrigger` +2 | 9 |
 
-### 2.2 Padrões nas páginas de componentes (49)
+### 2.2 Padrões nas páginas de componentes (54)
 
 Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentro das páginas de componentes. São as primeiras candidatas a virar componente.
 
 | Padrão | Onde ver | Arquivo | Usa do DS | Marcação à mão |
 |---|---|---|---|---|
-| `PecasDoPainel` | Templates › Peças do painel (`templates#template-painel-pecas`) | [src/app/components/showcase/PainelTemplates.tsx:216](src/app/components/showcase/PainelTemplates.tsx#L216) | `Badge`, `BarraDeComposicao`, `BarraSuperiorDoPainel`, `BotaoDeNotificacoes`, `Button`, `CabecalhoDaPagina`, `CampoDeBuscaGlobal`, `Card` +20 | 5 |
-| `Secao` | Templates › Landing page (`templates#template-landing`) | [src/app/components/showcase/TemplatesResponsivos.tsx:490](src/app/components/showcase/TemplatesResponsivos.tsx#L490) |  | 1 |
+| `PecasDoPainel` | Templates › Peças do painel (`templates#template-painel-pecas`) | [src/app/components/showcase/PainelTemplates.tsx:215](src/app/components/showcase/PainelTemplates.tsx#L215) | `AbasDaPagina`, `Badge`, `BarraDeComposicao`, `BarraSuperiorDoPainel`, `BotaoDeNotificacoes`, `CabecalhoDaPagina`, `CampoDeBuscaGlobal`, `Card` +17 | 5 |
+| `Secao` | Templates › Landing page (`templates#template-landing`) | [src/app/components/showcase/TemplatesResponsivos.tsx:498](src/app/components/showcase/TemplatesResponsivos.tsx#L498) |  | 1 |
 | `RegraDoIconeComBase` | Templates › Ícone com base (`templates#template-icone-com-base`) | [src/app/components/showcase/shared/RegraDoIconeComBase.tsx:26](src/app/components/showcase/shared/RegraDoIconeComBase.tsx#L26) | `Card`, `GradeDeCards`, `IconeComBase` | 1 |
 | `CanvasRevealCard`<br>Cards com revelação em canvas (usado na página Cards › Animação). | Cards › Animação (`cards#card-animacao`) | [src/app/components/showcase/BackgroundsShowcase.tsx:502](src/app/components/showcase/BackgroundsShowcase.tsx#L502) | `SegmentedControl` | 4 |
 | `CenaDoVidro`<br>Cena do seletor: usa o fundo escolhido; fora do seletor, é a cena padrão (GlassScene). | Cards › Vidro: acabamentos (`cards#card-glass`) (+3) | [src/app/components/showcase/CardShowcase.tsx:114](src/app/components/showcase/CardShowcase.tsx#L114) | `DoodleTexture`, `GlassScene` | 2 |
@@ -1668,7 +1689,12 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `AlertaComAcaoDoc` | Feedback › Alerta com ação (`feedback#alerta-com-acao`) | [src/app/components/showcase/AlertaComAcaoShowcase.tsx:133](src/app/components/showcase/AlertaComAcaoShowcase.tsx#L133) | `AlertaComAcao`, `BotaoDoAlerta`, `GradeDeCards`, `LinkDoAlerta` | 1 |
 | `Alert` | Feedback › Alertas (`feedback#alerts`) | [src/app/components/showcase/FeedbackShowcase.tsx:80](src/app/components/showcase/FeedbackShowcase.tsx#L80) | `Alert`, `AlertDescription`, `AlertTitle` | 1 |
 | `ClaroEscuro`<br>Duas molduras lado a lado: o tema da página e o escuro (a classe .dark troca os tokens só dentro dela). | Rótulos › (`badges#badges`) (+5) | [src/app/components/showcase/shared/EtiquetasDocs.tsx:62](src/app/components/showcase/shared/EtiquetasDocs.tsx#L62) | `GradeDeCards`, `ItemDaGrade` | 1 |
-| `DrawerDemo`<br>Drawer | Overlays | [src/app/components/showcase/OverlaysShowcase.tsx:127](src/app/components/showcase/OverlaysShowcase.tsx#L127) | `Button`, `Sheet`, `SheetContent`, `SheetDescription`, `SheetFooter`, `SheetHeader`, `SheetTitle` | 2 |
+| `DrawerDemo`<br>Drawer | Overlays | [src/app/components/showcase/OverlaysShowcase.tsx:101](src/app/components/showcase/OverlaysShowcase.tsx#L101) | `Button`, `Sheet`, `SheetContent`, `SheetDescription`, `SheetFooter`, `SheetHeader`, `SheetTitle` | 2 |
+| `DataNaJanela`<br>Campo de data dentro de uma janela: o Popover com o Calendar abre ancorado no campo, por cima da janela. | Overlays › Diálogos (`overlays#dialogs`) | [src/app/components/showcase/OverlaysShowcase.tsx:150](src/app/components/showcase/OverlaysShowcase.tsx#L150) | `Button`, `Calendar`, `Dialog`, `DialogClose`, `DialogContent`, `DialogDescription`, `DialogTitle`, `Popover` +2 | 1 |
+| `FundoDaPagina`<br>Fundo da página do painel, onde o cabeçalho fica (sem card em volta). | Overlays › (`overlays#cabecalho-variacao-titulo`) (+4) | [src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx:69](src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx#L69) |  | 1 |
+| `MolduraAjustavel`<br>Moldura de largura ajustável (demonstração): no computador, o controle estreita a área do cabeçalho, para ver a ordem em que a linha de cima se ajusta (três pontinhos, trilha com 3, 2 e 1 nível e, por fim, o desenho compacto, com a barra … | Overlays › Cabeçalho da página (`overlays#cabecalho-pagina`) | [src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx:78](src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx#L78) | `Slider` | 1 |
+| `ConteudoDaAba`<br>Conteúdo de exemplo embaixo do cabeçalho (o painel da aba ativa). | Overlays › Cabeçalho da página (`overlays#cabecalho-pagina`) | [src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx:108](src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx#L108) | `Card`, `CardContent` | 3 |
+| `TelaDeExemplo`<br>Tela de exemplo: o cabeçalho com abas e conteúdo, numa moldura com rolagem própria. A moldura é marcada com data-destino-da-barra (e cria o próprio contexto de posição), então a barra flutuante do celular fica no pé dela. | Overlays › Cabeçalho da página (`overlays#cabecalho-pagina`) | [src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx:128](src/app/components/showcase/shared/CabecalhoDaPaginaDocs.tsx#L128) | `AbasDaPagina`, `CabecalhoDaPagina`, `Card`, `CardContent` | 1 |
 | `Ficha`<br>Quando não usar, variações, estados e acessibilidade de um tipo, em lista de definição. | Overlays › 1. Dica curta (`overlays#tooltip-curta`) (+6) | [src/app/components/showcase/shared/TooltipsDocs.tsx:27](src/app/components/showcase/shared/TooltipsDocs.tsx#L27) |  | 1 |
 | `Palco` | Overlays › 1. Dica curta (`overlays#tooltip-curta`) (+3) | [src/app/components/showcase/shared/TooltipsDocs.tsx:40](src/app/components/showcase/shared/TooltipsDocs.tsx#L40) |  | 1 |
 | `DemoCurta`<br>1. Dica curta | Overlays › 1. Dica curta (`overlays#tooltip-curta`) | [src/app/components/showcase/shared/TooltipsDocs.tsx:47](src/app/components/showcase/shared/TooltipsDocs.tsx#L47) | `Button`, `Dica` | 1 |
@@ -1677,8 +1703,8 @@ Peças de interface (cards, painéis, menus, controles) desenhadas à mão dentr
 | `SecaoEscopo`<br>A seção "Onde podemos atuar" do Projeto Piloto, como no site, com a entrada ao rolar (subir) do site. | Padrões do site › Entrada ao rolar (`site#site-entrada`) | [src/app/components/showcase/SitePatternsShowcase.tsx:462](src/app/components/showcase/SitePatternsShowcase.tsx#L462) | `CardDeFrente`, `CurvaSecao`, `EtiquetaDeSecao`, `GradeDeFrentes`, `SurgirAoRolar` | 1 |
 | `SecaoArtigos`<br>Cabeçalho da seção "Insights & Artigos" da Home, com o desfoque do site; os cards são blocos neutros. | Padrões do site › Entrada ao rolar (`site#site-entrada`) | [src/app/components/showcase/SitePatternsShowcase.tsx:510](src/app/components/showcase/SitePatternsShowcase.tsx#L510) | `CardDeArtigo`, `EtiquetaDeSecao`, `SurgirAoRolar`, `TituloQueSurge` | 1 |
 | `CardComLuzDocs` | Padrões do site › Card com luz (`site#site-frentes`) | [src/app/components/showcase/shared/CardComLuzDocs.tsx:50](src/app/components/showcase/shared/CardComLuzDocs.tsx#L50) | `Card`, `CardContent`, `CardDeFrente`, `CardDescription`, `CardHeader`, `CardTitle`, `GradeDeCards`, `GradeDeFrentes` +1 | 2 |
-| `DemoCampos` | Campos › Campo e máscaras (`campos#campos-campo`) | [src/app/components/showcase/CamposShowcase.tsx:42](src/app/components/showcase/CamposShowcase.tsx#L42) | `Button`, `Campo`, `CampoDeCnpj`, `CampoDeEmail`, `CampoDeTelefone`, `CampoEstadoCidade`, `GradeDeCampos`, `ResumoDeErros` +1 | 1 |
-| `DemoCalendario` | Campos › Seletor de data (Calendar) (`campos#campos-calendario`) | [src/app/components/showcase/CamposShowcase.tsx:199](src/app/components/showcase/CamposShowcase.tsx#L199) | `Calendar` | 1 |
+| `DemoCampos` | Campos › Campo e máscaras (`campos#campos-campo`) | [src/app/components/showcase/CamposShowcase.tsx:44](src/app/components/showcase/CamposShowcase.tsx#L44) | `Button`, `Campo`, `CampoDeCnpj`, `CampoDeEmail`, `CampoDeTelefone`, `CampoEstadoCidade`, `GradeDeCampos`, `ResumoDeErros` +1 | 1 |
+| `DemoCalendario` | Campos › Seletor de data (Calendar) (`campos#campos-calendario`) | [src/app/components/showcase/CamposShowcase.tsx:201](src/app/components/showcase/CamposShowcase.tsx#L201) | `Calendar` | 1 |
 | `Palco`<br>Palco cinza das demonstrações: a cápsula branca flutua sobre o fundo da página, como no site. | Campos › Campo com botão (`campos#campo-com-botao`) | [src/app/components/showcase/shared/SecaoCampoComBotao.tsx:25](src/app/components/showcase/shared/SecaoCampoComBotao.tsx#L25) |  | 1 |
 | `DemoCaixa`<br>Peças da área restrita: caixa de entrada, conversa, agenda do mês, cadastro em etapas e quadro. Todos os nomes e mensagens são de exemplo. | Peças da área restrita › Caixa de entrada (`pecas-admin#admin-caixa`) | [src/app/components/showcase/PecasAdminShowcase.tsx:24](src/app/components/showcase/PecasAdminShowcase.tsx#L24) | `Avatar`, `AvatarFallback`, `BalaoDaConversa`, `BotaoDeEnvio`, `CaixaDeEntrada`, `Campo`, `ChipDeEstado`, `Conversa` +1 | 1 |
 | `SecaoBeneficiosDosDoisLados` | Seções do site › Benefícios dos dois lados (`secoes-site#secoes-beneficios`) | [src/app/components/showcase/shared/SecaoBeneficiosDosDoisLados.tsx:22](src/app/components/showcase/shared/SecaoBeneficiosDosDoisLados.tsx#L22) | `BeneficiosDosDoisLados`, `GradeDeCards` | 2 |
@@ -1729,13 +1755,12 @@ Exemplos que ilustram uma regra (usabilidade, acessibilidade, movimento, marca, 
 | `OrbitCanvas` | Motion Design › Círculos orbitais (`motion#orbiting-circles`) | [src/app/components/showcase/MotionShowcase.tsx:1411](src/app/components/showcase/MotionShowcase.tsx#L1411) |  | 1 |
 | `AvatarOrbitCanvas` | Motion Design › Círculos orbitais (`motion#orbiting-circles`) | [src/app/components/showcase/MotionShowcase.tsx:1554](src/app/components/showcase/MotionShowcase.tsx#L1554) | `DicaDeAvatar` | 1 |
 
-### 2.4 Seções com marcação feita à mão no próprio corpo (48)
+### 2.4 Seções com marcação feita à mão no próprio corpo (47)
 
 Seções que montam peças direto na página, sem componente local, com 3 ou mais elementos de estilo próprio. Antes de copiar uma delas, confira se a peça já existe na seção 1.
 
 | Seção | Arquivo | Usa do DS | Marcação à mão |
 |---|---|---|---|
-| Início › Novidades (`overview#whats-new`) | [src/app/components/showcase/HomeShowcase.tsx:122](src/app/components/showcase/HomeShowcase.tsx#L122) |  | 3 |
 | Desenvolvimento › Plataformas (`develop#dev-platforms`) | [src/app/components/showcase/DevelopShowcase.tsx:227](src/app/components/showcase/DevelopShowcase.tsx#L227) |  | 3 |
 | Identidade de marca › Uso do símbolo (`brand#brand-symbol-usage`) | [src/app/components/showcase/BrandShowcase.tsx:323](src/app/components/showcase/BrandShowcase.tsx#L323) |  | 3 |
 | Identidade de marca › Responsividade (`brand#brand-responsive`) | [src/app/components/showcase/BrandShowcase.tsx:445](src/app/components/showcase/BrandShowcase.tsx#L445) |  | 17 |
@@ -1759,7 +1784,7 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Motion Design › Transições de layout (`motion#layout`) | [src/app/components/showcase/MotionShowcase.tsx:970](src/app/components/showcase/MotionShowcase.tsx#L970) |  | 6 |
 | Motion Design › Lista animada (`motion#animated-list`) | [src/app/components/showcase/MotionShowcase.tsx:1254](src/app/components/showcase/MotionShowcase.tsx#L1254) |  | 7 |
 | Motion Design › Círculos orbitais (`motion#orbiting-circles`) | [src/app/components/showcase/MotionShowcase.tsx:1601](src/app/components/showcase/MotionShowcase.tsx#L1601) |  | 6 |
-| Catálogo de componentes › Todos os componentes (`catalogo#catalogo-lista`) | [src/app/components/showcase/CatalogoShowcase.tsx:153](src/app/components/showcase/CatalogoShowcase.tsx#L153) | `Input` | 5 |
+| Catálogo de componentes › Todos os componentes (`catalogo#catalogo-lista`) | [src/app/components/showcase/CatalogoShowcase.tsx:154](src/app/components/showcase/CatalogoShowcase.tsx#L154) | `Input` | 5 |
 | Cards › Borda, sombra e raio (`cards#card-layout`) | [src/app/components/showcase/CardShowcase.tsx:610](src/app/components/showcase/CardShowcase.tsx#L610) | `Card`, `GradeDeCards` | 3 |
 | Cards › Estados (`cards#card-states`) | [src/app/components/showcase/CardShowcase.tsx:949](src/app/components/showcase/CardShowcase.tsx#L949) | `Button`, `Card`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle`, `GradeDeCards`, `ItemDaGrade` +1 | 3 |
 | Cards › Cards aninhados (`cards#card-nested`) | [src/app/components/showcase/CardShowcase.tsx:1095](src/app/components/showcase/CardShowcase.tsx#L1095) | `Card`, `CardDescription`, `CardTitle`, `GradeDeCards` | 5 |
@@ -1769,13 +1794,13 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Gráficos › Design de inteligência (`graficos#graficos-inteligencia`) | [src/app/components/showcase/GraficosShowcase.tsx:1130](src/app/components/showcase/GraficosShowcase.tsx#L1130) | `BarrasOrdenadas`, `DescobertaVisual` | 3 |
 | Exibição de dados › Gráficos (`data#charts`) | [src/app/components/showcase/DataShowcase.tsx:168](src/app/components/showcase/DataShowcase.tsx#L168) | `ConteudoDaDicaDeGrafico` | 3 |
 | Exibição de dados › Tabela (`data#table`) | [src/app/components/showcase/DataShowcase.tsx:261](src/app/components/showcase/DataShowcase.tsx#L261) | `Button`, `ChipDeEstado`, `LinhaDeLista`, `Pagination`, `PaginationContent`, `PaginationItem`, `PaginationLink` | 8 |
-| Feedback › Progresso (`feedback#progress`) | [src/app/components/showcase/FeedbackShowcase.tsx:335](src/app/components/showcase/FeedbackShowcase.tsx#L335) |  | 4 |
-| Feedback › Skeleton (`feedback#skeleton`) | [src/app/components/showcase/FeedbackShowcase.tsx:378](src/app/components/showcase/FeedbackShowcase.tsx#L378) | `Skeleton` | 7 |
-| Rótulos › Avatar (`badges#avatar`) | [src/app/components/showcase/FeedbackShowcase.tsx:455](src/app/components/showcase/FeedbackShowcase.tsx#L455) |  | 4 |
+| Feedback › Progresso (`feedback#progress`) | [src/app/components/showcase/FeedbackShowcase.tsx:287](src/app/components/showcase/FeedbackShowcase.tsx#L287) |  | 4 |
+| Feedback › Skeleton (`feedback#skeleton`) | [src/app/components/showcase/FeedbackShowcase.tsx:330](src/app/components/showcase/FeedbackShowcase.tsx#L330) | `Skeleton` | 7 |
+| Rótulos › Avatar (`badges#avatar`) | [src/app/components/showcase/FeedbackShowcase.tsx:407](src/app/components/showcase/FeedbackShowcase.tsx#L407) |  | 4 |
 | Rótulos › Etiqueta com marcador (`badges#etiqueta-com-marcador`) | [src/app/components/showcase/shared/EtiquetasDocs.tsx:209](src/app/components/showcase/shared/EtiquetasDocs.tsx#L209) | `Badge`, `EtiquetaComMarcador`, `GradeDeCards`, `ItemDaGrade` | 6 |
 | Ícones › Tamanhos e cores (`icons#icon-sizes`) | [src/app/components/showcase/IconsShowcase.tsx:123](src/app/components/showcase/IconsShowcase.tsx#L123) |  | 7 |
-| Overlays › Dropdown (`overlays#dropdown`) | [src/app/components/showcase/OverlaysShowcase.tsx:255](src/app/components/showcase/OverlaysShowcase.tsx#L255) | `DropdownMenu`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuSeparator`, `DropdownMenuTrigger` | 4 |
-| Overlays › Accordion (`overlays#accordion`) | [src/app/components/showcase/OverlaysShowcase.tsx:376](src/app/components/showcase/OverlaysShowcase.tsx#L376) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger` | 8 |
+| Overlays › Dropdown (`overlays#dropdown`) | [src/app/components/showcase/OverlaysShowcase.tsx:218](src/app/components/showcase/OverlaysShowcase.tsx#L218) | `DropdownMenu`, `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuSeparator`, `DropdownMenuTrigger` | 4 |
+| Overlays › Accordion (`overlays#accordion`) | [src/app/components/showcase/OverlaysShowcase.tsx:345](src/app/components/showcase/OverlaysShowcase.tsx#L345) | `Accordion`, `AccordionContent`, `AccordionItem`, `AccordionTrigger` | 8 |
 | Padrões do site › Elementos flutuantes (`site#site-flutuantes`) | [src/app/components/showcase/SitePatternsShowcase.tsx:200](src/app/components/showcase/SitePatternsShowcase.tsx#L200) | `AvisoDoWhatsApp`, `BotaoSubir`, `BotaoWhatsApp`, `Button`, `GradeDeCards`, `ItemDaGrade`, `PilulaDeAcao` | 15 |
 | Padrões do site › Divisores curvos (`site#site-curvas`) | [src/app/components/showcase/SitePatternsShowcase.tsx:626](src/app/components/showcase/SitePatternsShowcase.tsx#L626) | `CurvaSecao`, `EtiquetaDeSecao` | 3 |
 | Seções do site › Botão do WhatsApp (`secoes-site#secoes-botao-whatsapp`) | [src/app/components/showcase/shared/SecoesRedesEDestaques.tsx:238](src/app/components/showcase/shared/SecoesRedesEDestaques.tsx#L238) | `AvisoDoWhatsApp`, `BotaoWhatsApp`, `Button` | 10 |
@@ -1864,6 +1889,8 @@ Primitivas: servem de base para os tokens semânticos. Em componentes, prefira o
 | `--input` | `#B0B8C4` | `--graphite-400 (#627288)` |  |
 | `--input-background` | `#FFFFFF` | `rgba(19, 26, 39, 0.6)` |  |
 | `--input-fundo` | `#FFFFFF` | `rgba(19, 26, 39, 0.6)` |  |
+| `--input-borda` | `#E9E9EC` | `--graphite-700 (#283043)` | borda dos campos no escuro: o mesmo tom suave do claro, 1,35:1 no card |
+| `--input-borda-largura` | `2px` | igual |  |
 | `--switch-background` | `--graphite-400 (#627288)` | igual | interruptor desligado: trilho 4,9:1 no branco; bolinha branca 4,9:1 no trilho |
 | `--ring` | `rgba(212, 77, 77, 0.35)` | `rgba(212, 77, 77, 0.4)` |  |
 | `--destructive` | `--crimson-400 (#D44D4D)` | igual |  |
@@ -2006,8 +2033,8 @@ Regras documentadas no site. Antes de montar uma tela, leia as que valem para el
 - **Como escolher o card: pelo fundo, com borda ou com sombra** — Cards › Como escolher (`cards#card-escolher`) · [src/app/components/showcase/CardShowcase.tsx:527](src/app/components/showcase/CardShowcase.tsx#L527)
 - **Card: borda, sombra e raio** — Cards › Borda, sombra e raio (`cards#card-layout`) · [src/app/components/showcase/CardShowcase.tsx:610](src/app/components/showcase/CardShowcase.tsx#L610)
 - **Card: o que evitar** — Cards › O que evitar (`cards#card-guidelines`) · [src/app/components/showcase/CardShowcase.tsx:1280](src/app/components/showcase/CardShowcase.tsx#L1280)
-- **Alertas: tipos e quando usar cada um** — Feedback › Alertas (`feedback#alerts`) · [src/app/components/showcase/FeedbackShowcase.tsx:248](src/app/components/showcase/FeedbackShowcase.tsx#L248)
-- **Alerta com ação: ações sempre embaixo do texto** — Feedback › Alerta com ação (`feedback#alerta-com-acao`) · [src/app/components/showcase/FeedbackShowcase.tsx:284](src/app/components/showcase/FeedbackShowcase.tsx#L284)
+- **Alertas: tipos e quando usar cada um** — Feedback › Alertas (`feedback#alerts`) · [src/app/components/showcase/FeedbackShowcase.tsx:200](src/app/components/showcase/FeedbackShowcase.tsx#L200)
+- **Alerta com ação: ações sempre embaixo do texto** — Feedback › Alerta com ação (`feedback#alerta-com-acao`) · [src/app/components/showcase/FeedbackShowcase.tsx:236](src/app/components/showcase/FeedbackShowcase.tsx#L236)
 - **Grid de colunas: 4, 8 e 12 colunas por tela** — Grid e espaçamento › Grid de colunas (`grid#grid-colunas`) · [src/app/components/showcase/GridShowcase.tsx:143](src/app/components/showcase/GridShowcase.tsx#L143)
 - **Grid e espaçamento: como usar** — Grid e espaçamento › Como usar (`grid#grid-uso`) · [src/app/components/showcase/GridShowcase.tsx:244](src/app/components/showcase/GridShowcase.tsx#L244)
 - **Grid e espaçamento: o que evitar** — Grid e espaçamento › O que evitar (`grid#grid-evitar`) · [src/app/components/showcase/GridShowcase.tsx:287](src/app/components/showcase/GridShowcase.tsx#L287)
@@ -2112,12 +2139,16 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Tipos de etiqueta](propostas/2026-11-29-tipos-de-etiqueta.md) | — | decidida pela dona do produto (28 e 29/11/2026); prévia para aprovação: `etiquetas/visao-geral-dm.png` da pasta de trabalho |
 | [Aviso do WhatsApp no modelo dos balões do DS](propostas/2026-11-30-aviso-whatsapp.md) | — | aprovada (dona do produto, 30/11/2026) |
 | [Busca do site do design system: a correspondência exata primeiro](propostas/2026-11-30-busca-do-site.md) | — | implementada no branch, aguardando o "sim" da dona do produto |
+| [Cabeçalho da página (CabecalhoDaPagina e AbasDaPagina)](propostas/2026-11-30-cabecalho-da-pagina.md) | — | proposta |
 | [Card com luz](propostas/2026-11-30-card-com-luz.md) | — | proposta (decisão da dona do produto em 30/11/2026; publicação com o "sim" dela) |
 | [Card de convite (só no DS Dani Moscatelli)](propostas/2026-11-30-card-de-convite.md) | `CardDeConvite em src/app/components/ui/card-de-convite.tsx (e htmlDoCardDeConvite para HTML puro)` | proposta (pedido da dona do produto, 30/11/2026: "O tipo do card 'Programa Projeto Piloto' tem que ser no mesmo tipo do card 'Seja Parceiro'."). Publicação com o "sim" dela. |
+| [Card de depoimento: borda animada, aspas em cinza, mesma altura e cargo em até duas linhas](propostas/2026-11-30-card-de-depoimento-borda-e-altura.md) | `CardDeDepoimento em src/app/components/ui/card-de-depoimento.tsx (arquivo idêntico nos dois DS); classes .ds-card-depoimento no bloco @ds-css-puro do theme.css (igual nos dois DS).` | decisão da dona do produto (30/11/2026): "Era para o card de depoimento ter uma borda animada no hover e o ícone 'aspas' do canto inferior esquerdo ser cinza. E tem que ter uma regra: os cards sempre têm a mesma altura, que é definida a partir do comentário maior, desta forma não fica um card menor e outro maior. E o cargo da pessoa é sempre no máximo uma linha, aplicando reticências se ultrapassar." Depois, ela confirmou a posição das aspas: "É canto superior esquerdo". Correção de 01/12/2026: "Vamos deixar o cargo da pessoa em 2 linhas com reticências aplicado, porém não tem necessidade de mostrar um tooltip com o cargo completo." |
 | [Card de resultado e resumo de resultado](propostas/2026-11-30-card-de-resultado.md) | — | aprovada (dona do produto, 30/11/2026: "Modelo A" do modelo `resumo/opcoes-resumo.png`) |
 | [Pilares no modelo do site (só no DS Dani Moscatelli)](propostas/2026-11-30-pilares-modelo-do-site.md) | `ListaDePilares em src/app/components/ui/lista-de-pilares.tsx (refeito)` | decisão da dona do produto (30/11/2026): "no site ainda é diferente e eu quero que o modelo siga o do site que tem animação"; e, no mesmo dia: "Eu queria que o ícone ficasse dentro de um círculo que só tem contorno... aí quando a animação passa o círculo fica com fundo rosa, depois volta a ficar só o contorno"; revisão do mesmo dia: "Quero que a animação do círculo do ícone seja igual à animação do círculo menor, ou seja, ele acende por fora ao invés de ficar preenchido." Publicação com o "sim" dela. |
 | [Sincronia com a publicação conjunta do FindLook (30/11/2026)](propostas/2026-11-30-sincronia-publicacao-conjunta.md) | — | sem status |
 | [Tooltips: um padrão só (cinco tipos), motivo do botão desabilitado e mensagem abaixo](propostas/2026-11-30-tooltips.md) | — | aprovada (dona do produto, 29 e 30/11/2026: modelo `tooltip-modelo/tooltips-modelo.png` e as decisões do botão cinza e da mensagem abaixo) |
+| [Mais ações (BotaoMaisAcoes e JanelaDeAcoes)](propostas/2026-12-01-mais-acoes.md) | — | proposta |
+| [Trilha (breadcrumb)](propostas/2026-12-01-trilha.md) | `Trilha em src/app/components/ui/breadcrumb.tsx (o mesmo código nos dois DS), sobre as peças do Breadcrumb que já existiam` | proposta |
 
 ## 6. Páginas e âncoras do site
 
@@ -2141,13 +2172,13 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 - **Cards** (`cards`): `card-escolher` Como escolher · `card-solido` Card sólido · `card-anatomy` Anatomia do card · `card-fundos` Por fundo · `card-layout` Borda, sombra e raio · `card-orientacao` Vertical e horizontal · `card-mesma-altura` Mesma altura ou um por linha · `card-actions` Botões em cards · `card-ia` Arquitetura de informação · `card-states` Estados · `card-animacao` Animação · `card-shine` Shine Border · `card-nested` Cards aninhados · `card-partner` Card de convite ao parceiro · `card-vidro` Card de vidro · `card-glass` Vidro: acabamentos · `card-glass-fundos` Vidro por fundo · `card-glass-conteudo` Vidro com conteúdo · `card-testar` Testar o vidro · `card-glass-teste` Testar o vidro · `card-evitar` O que evitar · `card-guidelines` O que evitar · `card-accessibility` Acessibilidade do card · `card-tokens` Tokens de card · `card-acao` A ação no card · `card-publicacao` Card de publicação
 - **Gráficos** (`graficos`): `graficos-catalogo` Catálogo completo · `graficos-catalogo-comparacao` · `graficos-catalogo-tempo` · `graficos-catalogo-composicao` · `graficos-catalogo-relacoes` · `graficos-catalogo-distribuicao` · `graficos-catalogo-geografia` · `graficos-cores` Cores dos gráficos · `graficos-escolher` Como escolher · `graficos-rosca` Rosca · `graficos-recomendados` Gráficos recomendados · `graficos-inteligencia` Design de inteligência · `graficos-componentes` Componentes e props · `graficos-acessibilidade` Acessibilidade dos gráficos · `card-de-resultado` Card de resultado · `resumo-de-resultado` Resumo de resultado · `barras-destaque-e-funil` Escala em ordem e funil · `barras-com-link` Barras ordenadas com link
 - **Exibição de dados** (`data`): `kpi-cards` Cards de KPI · `charts` Gráficos · `table` Tabela · `linhas-colunas` Linhas com tags e ações · `data-tokens` Tokens · `grade-de-miniaturas` Grade de miniaturas
-- **Feedback** (`feedback`): `tabs` Abas · `alerts` Alertas · `alerta-sem-titulo` Alerta só com descrição · `alerta-com-acao` Alerta com ação · `toasts` Toasts · `progress` Progresso · `skeleton` Skeleton · `feedback-tokens` Tokens · `confete` Confete na conquista · `avatar-decorativo` Avatares de enfeite
+- **Feedback** (`feedback`): `alerts` Alertas · `alerta-sem-titulo` Alerta só com descrição · `alerta-com-acao` Alerta com ação · `toasts` Toasts · `progress` Progresso · `skeleton` Skeleton · `feedback-tokens` Tokens · `tabs` Abas · `confete` Confete na conquista · `avatar-decorativo` Avatares de enfeite
 - **Rótulos** (`badges`): `badges` · `chips-filtraveis` Chips de filtro · `rotulos-timeline` · `avatar` Avatar · `avatar-circles` Avatar Circles · `empty-states` Estados vazios · `badges-tokens` Tokens · `etiquetas` Etiquetas: os tipos · `etiqueta-com-marcador` Etiqueta com marcador · `etiqueta-de-secao` Etiqueta de seção · `pilula-de-destaque-tipo` Pílula de destaque · `etiqueta-de-tema` Etiqueta de tema · `etiqueta-de-estado` Etiqueta de estado · `badge-contador` Contadores (Badge)
 - **Ícones** (`icons`): `icon-sizes` Tamanhos e cores · `icon-library` Biblioteca · `icons-tokens` Tokens
-- **Overlays** (`overlays`): `breadcrumb` Breadcrumb · `pagination` Paginação · `dropdown` Dropdown · `dialogs` Diálogos · `accordion` Accordion · `overlays-tokens` Tokens · `menu-da-conta` Menu da conta · `janelas-e-cabecalho` Janela, busca e cabeçalho sem itens · `tooltips` Tooltips · `tooltip-curta` 1. Dica curta · `tooltip-longa` 2. Dica longa · `tooltip-informacional` 3. Tooltip informacional · `tooltip-grafico` 4. Tooltip de gráfico · `tooltip-avatar` 5. Tooltip do avatar · `bloqueio-e-validacao` Botão cinza e mensagem abaixo · `botao-com-motivo` Motivo do botão desabilitado · `mensagem-abaixo` Mensagem abaixo (validação)
+- **Overlays** (`overlays`): `pagination` Paginação · `dropdown` Dropdown · `dialogs` Diálogos · `accordion` Accordion · `overlays-tokens` Tokens · `cabecalho-pagina` Cabeçalho da página · `cabecalho-variacao-titulo` · `cabecalho-variacao-uma-acao` · `cabecalho-variacao-duas-acoes` · `cabecalho-variacao-secundaria` · `cabecalho-variacao-titulo-longo` · `mais-acoes` Mais ações · `menu-da-conta` Menu da conta · `janelas-e-cabecalho` Janela, busca e cabeçalho sem itens · `tooltips` Tooltips · `tooltip-curta` 1. Dica curta · `tooltip-longa` 2. Dica longa · `tooltip-informacional` 3. Tooltip informacional · `tooltip-grafico` 4. Tooltip de gráfico · `tooltip-avatar` 5. Tooltip do avatar · `bloqueio-e-validacao` Botão cinza e mensagem abaixo · `botao-com-motivo` Motivo do botão desabilitado · `mensagem-abaixo` Mensagem abaixo (validação) · `breadcrumb` Trilha (breadcrumb)
 - **Padrões do site** (`site`): `site-rodape` Rodapé · `site-flutuantes` Elementos flutuantes · `site-cookies` Aviso de cookies · `site-entrada` Entrada ao rolar · `site-frentes` Card com luz · `site-curvas` Divisores curvos
 - **Molduras e estados** (`molduras`): `molduras-cabecalho` Cabeçalho do site · `molduras-rodape` Rodapé do site · `molduras-conta` Moldura de conta · `molduras-estados` Vazio, final e erro · `molduras-erro` Página de erro (404) · `molduras-alerta-tom` Alerta por tom · `molduras-logo` Componente do logo · `molduras-links` Links de texto e pular para o conteúdo
-- **Campos** (`campos`): `campos-campo` Campo e máscaras · `campos-busca` Busca e copiar · `campos-emails` Vários e-mails · `campos-horario` Campo de horário · `campos-chips` Chips de filtro · `campos-escolha` Cartões de escolha · `campos-botoes` Botões de envio e exclusão · `campos-calendario` Seletor de data (Calendar) · `campos-endereco` Endereço com sugestões (CampoDeEndereco) · `campos-tabela` Tabela adaptável · `campo-com-prefixo` Prefixo, sufixo e desabilitado · `escolha-ordenada` Escolha ordenada · `escala-de-notas` Escala de notas · `item-marcavel` Item marcável · `tabela-linha-atual` Tabela com linha atual · `campos-consentimento` Caixa de consentimento · `campo-com-botao` Campo com botão
+- **Campos** (`campos`): `campos-campo` Campo e máscaras · `campos-busca` Busca e copiar · `campos-emails` Vários e-mails · `campos-horario` Campo de horário · `campos-chips` Chips de filtro · `campos-escolha` Cartões de escolha · `campos-lista-opcoes` Lista de opções · `campos-botoes` Botões de envio e exclusão · `campos-calendario` Seletor de data (Calendar) · `campos-endereco` Endereço com sugestões (CampoDeEndereco) · `campos-tabela` Tabela adaptável · `campo-com-prefixo` Prefixo, sufixo e desabilitado · `escolha-ordenada` Escolha ordenada · `escala-de-notas` Escala de notas · `item-marcavel` Item marcável · `tabela-linha-atual` Tabela com linha atual · `campos-consentimento` Caixa de consentimento · `campo-com-botao` Campo com botão
 - **Peças da área restrita** (`pecas-admin`): `admin-caixa` Caixa de entrada · `admin-conversa` Conversa · `admin-agenda` Agenda do mês · `admin-etapas` Etapas e cadastro · `admin-quadro` Quadro · `quadro-link-esticado` Quadro com link esticado
 - **Seções do site** (`secoes-site`): `secoes-depoimentos` Card de depoimento · `secoes-artigos` Card de artigo · `secoes-logos` Faixa de logos · `secoes-citacao` Citação · `secoes-pilares` Pilares · `secoes-beneficios` Benefícios dos dois lados · `secoes-convite` Card de convite · `secoes-flutuantes` Cartão flutuante e luzes · `secoes-simulacao` Simulação em etapas · `secoes-ecossistema` Diagrama do ecossistema · `secoes-numeros` Números e cards de navegação · `secoes-saiba-prosa` Saiba mais e texto longo · `secoes-redes-sociais` Links de redes sociais · `secoes-pilulas-destaque` Pílulas de destaque · `secoes-card-rede-social` Card de rede social · `secoes-botao-whatsapp` Botão do WhatsApp
 - **Navegação de landing page** (`navegacao-landing`): `nav-exemplo` Página de exemplo · `nav-hero-aba` Hero com a aba Saiba mais · `nav-curva` Curva entre seções · `nav-parallax` Parallax · `nav-menu-ancoras` Menu de âncoras · `nav-progresso` Progresso de leitura · `nav-secao-fixa` Seção fixa · `nav-surgir` Surgir ao rolar e voltar ao topo · `nav-classes` Classes de CSS puro

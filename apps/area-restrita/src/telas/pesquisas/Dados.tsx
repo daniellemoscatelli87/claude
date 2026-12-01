@@ -94,7 +94,7 @@ export function Dados({ d, abaInicial, excluir, pedir, exportarRespostas }: Prop
   return (
     <Tabs value={aba} onValueChange={(v) => { setAba(v as AbaDosDados); setSel(new Set()); }} className="grid gap-4">
       <div className="flex items-center justify-between gap-3">
-        <TabsList aria-label="Respostas, relatos e interessados">
+        <TabsList estilo="sublinhado" aria-label="Respostas, relatos e interessados">
           <TabsTrigger value="respostas">Respostas</TabsTrigger>
           <TabsTrigger value="relatos">Relatos</TabsTrigger>
           <TabsTrigger value="interessados">Interessados</TabsTrigger>

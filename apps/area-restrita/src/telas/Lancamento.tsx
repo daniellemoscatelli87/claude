@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { ChipDeEstado } from "@/components/ui/chip-de-estado";
 import { CampoDeBusca } from "@/components/ui/campo-de-busca";
 import { LinhaDeLista } from "@/components/ui/linha-de-lista";
+import { naTrilhaDaArea } from "@/casca/base";
 import { CabecalhoDaPagina } from "@/components/ui/painel-cabecalho";
 import { CardComCabecalho, IconeComBase } from "@/components/ui/painel-dados";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -114,7 +115,7 @@ export function Lancamento() {
   };
 
   const abas = (
-    <TabsList aria-label="Cadastros do lançamento">
+    <TabsList estilo="sublinhado" aria-label="Cadastros do lançamento">
       <TabsTrigger value="novas">Novas <Badge variant="outline" data-n="novas">{pendentes}</Badge></TabsTrigger>
       <TabsTrigger value="avisadas">Notificadas <Badge variant="outline" data-n="avisadas">{avisadas}</Badge></TabsTrigger>
     </TabsList>
@@ -122,7 +123,7 @@ export function Lancamento() {
 
   return (
     <Tabs value={aba} onValueChange={(v) => setAba(v as Aba)} className="grid gap-6">
-      <CabecalhoDaPagina titulo="Lançamento" descricao={todas ? resumoDoLancamento(lista) : undefined} abas={abas} />
+      <CabecalhoDaPagina {...naTrilhaDaArea()} titulo="Lançamento" descricao={todas ? resumoDoLancamento(lista) : undefined} abas={abas} />
 
       {erro && (
         <Alert variant="error">

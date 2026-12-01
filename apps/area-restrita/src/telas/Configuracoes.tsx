@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { LinhaDeLista } from "@/components/ui/linha-de-lista";
+import { naTrilhaDaArea } from "@/casca/base";
 import { CabecalhoDaPagina } from "@/components/ui/painel-cabecalho";
 import { CardComCabecalho, DivisorSuave, IconeComBase } from "@/components/ui/painel-dados";
 import { PasswordConfirm, PasswordInput } from "@/components/ui/password-field";
@@ -425,7 +426,7 @@ export function Configuracoes() {
   React.useEffect(() => { document.title = "Configurações | Área restrita"; }, []);
   return (
     <div className="grid gap-6">
-      <CabecalhoDaPagina titulo="Configurações" descricao="Seus dados, a gestão dos dados da plataforma e o log de ações." />
+      <CabecalhoDaPagina {...naTrilhaDaArea()} titulo="Configurações" descricao="Seus dados, a gestão dos dados da plataforma e o log de ações." />
       <div className="grid gap-6 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300">
         <DadosPessoais />
         <EmailDeAcesso />

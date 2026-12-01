@@ -2,6 +2,7 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
 import { resolverHref } from "@/rotas";
+import type { ItemDaTrilha } from "@/components/ui/painel-cabecalho";
 
 export const BaseContext = React.createContext("/admin");
 export const useBase = () => React.useContext(BaseContext);
@@ -16,3 +17,12 @@ export const LinkDaArea = React.forwardRef<HTMLAnchorElement, Props>(function Li
   const d = resolverHref(href, useBase());
   return d.interno ? <Link ref={ref} to={d.href} {...props} /> : <a ref={ref} href={d.href} {...props} />;
 });
+
+/**
+ * Trilha do CabecalhoDaPagina nas telas da área restrita (regra do DS: a trilha aparece sempre; numa tela de primeiro
+ * nível, a área e a tela). O último nível mostra o título da tela (o componente faz isso sozinho); os níveis do meio são
+ * as telas de onde a pessoa veio. No celular e no tablet, vira "voltar". O Início mostra só ele mesmo.
+ */
+export function naTrilhaDaArea(...meio: ItemDaTrilha[]) {
+  return { trilha: [{ rotulo: "Área restrita", href: "/admin/" }, ...meio, { rotulo: "" }], componenteDeLink: LinkDaArea };
+}

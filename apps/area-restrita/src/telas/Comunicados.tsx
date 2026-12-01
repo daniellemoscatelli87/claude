@@ -18,6 +18,7 @@ import { ChipDeEstado } from "@/components/ui/chip-de-estado";
 import { CampoDeBusca } from "@/components/ui/campo-de-busca";
 import { Label } from "@/components/ui/label";
 import { LinhaDeLista } from "@/components/ui/linha-de-lista";
+import { naTrilhaDaArea } from "@/casca/base";
 import { CabecalhoDaPagina } from "@/components/ui/painel-cabecalho";
 import { CardComCabecalho } from "@/components/ui/painel-dados";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -178,7 +179,7 @@ export function Comunicados() {
 
   return (
     <div className="grid gap-6">
-      <CabecalhoDaPagina titulo="Comunicados" descricao="Envie um e-mail para toda a Rede de Parceiros ou só para quem você escolher. Cada parceiro recebe o seu, sem ver os outros endereços." />
+      <CabecalhoDaPagina {...naTrilhaDaArea()} titulo="Comunicados" descricao="Envie um e-mail para toda a Rede de Parceiros ou só para quem você escolher. Cada parceiro recebe o seu, sem ver os outros endereços." />
 
       {erro && (
         <Alert variant="error">

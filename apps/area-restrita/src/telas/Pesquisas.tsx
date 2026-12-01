@@ -27,7 +27,7 @@ import { IconeComBase } from "@/components/ui/painel-dados";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { LinkDaArea } from "@/casca/base";
+import { naTrilhaDaArea, LinkDaArea } from "@/casca/base";
 import { useNotificacoes } from "@/casca/notificacoes";
 import { registrar, sb } from "@/lib/supabase";
 import {
@@ -50,7 +50,7 @@ function Lista() {
   React.useEffect(() => { document.title = "Pesquisas | Área restrita"; void carregarLista().then(setR); }, []);
   return (
     <div className="grid gap-6">
-      <CabecalhoDaPagina titulo="Pesquisas" descricao="Pesquisas do Studio: acompanhe as respostas, compartilhe o link e deixe offline quando quiser." />
+      <CabecalhoDaPagina {...naTrilhaDaArea()} titulo="Pesquisas" descricao="Pesquisas do Studio: acompanhe as respostas, compartilhe o link e deixe offline quando quiser." />
       {!r ? <Skeleton aria-busy="true" aria-label="Carregando as pesquisas" className="h-40 rounded-xl" />
         : "erro" in r ? <Alert variant="error" role="alert"><CircleAlert aria-hidden /><AlertTitle>Não foi possível carregar</AlertTitle><AlertDescription>{r.erro}</AlertDescription></Alert>
         : !r.pesquisas.length ? <Card><CardContent className="pt-6"><EstadoVazio icone={<ClipboardList />} titulo="Nenhuma pesquisa ainda" descricao="Quando houver uma pesquisa, ela aparece aqui." /></CardContent></Card>
@@ -215,8 +215,8 @@ function Painel({ slug }: { slug: string }) {
 
   return (
     <div className="grid gap-6">
-      <Voltar />
       <CabecalhoDaPagina
+        {...naTrilhaDaArea({ rotulo: "Pesquisas", href: "/admin/pesquisas/" })}
         titulo={P.titulo}
         descricao="Projeto do Dani Moscatelli Studio. Resultados analisados em conjunto; os nomes aparecem só na aba Dados."
         acoes={
@@ -260,7 +260,7 @@ function Painel({ slug }: { slug: string }) {
       </Card>
 
       <Tabs value={aba} onValueChange={(v) => mudarAba(v as Aba)} className="grid gap-6">
-        <TabsList aria-label="Seções da pesquisa">
+        <TabsList estilo="sublinhado" aria-label="Seções da pesquisa">
           <TabsTrigger value="resultados">Resultado</TabsTrigger>
           <TabsTrigger value="inteligencia">Inteligência</TabsTrigger>
           <TabsTrigger value="respostas">Dados</TabsTrigger>
