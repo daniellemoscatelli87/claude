@@ -806,3 +806,22 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
 - ~~**P-008**~~: aprovada em D-029.
 
 Outras pendências de produto (preço, nicho, provedor de IA etc.) estão na seção 14 da visão.
+
+## D-073 · 30/11/2026 · Card do Programa Projeto Piloto no mesmo tipo do card "Seja Parceiro": CardDeConvite do DS (DS 973e3d4; revisão: DS cd30df3)
+
+- **Origem:** card da dona do produto "Alteração no tipo do card" (30/11/2026): "O tipo do card 'Programa Projeto Piloto' tem que ser no mesmo tipo do card 'Seja Parceiro'."
+- **Decisão:**
+  - o DS não tinha esse tipo de card (o PartnerCard não tem a foto redonda nem a assinatura); ele nasce no DS Dani Moscatelli como `CardDeConvite` (`ui/card-de-convite.tsx`, `htmlDoCardDeConvite` para HTML puro), com o desenho nas classes `.ds-card-convite` (bloco `@ds-css-puro:card-convite`, só neste DS), seção "Seções do site › Card de convite", changelog, catálogo e proposta (`propostas/2026-11-30-card-de-convite.md`), branch `claude/card-convite-pp` do DS (`973e3d4`);
+  - medidas tiradas do card "Vamos construir juntos?" no ar a 390, 768 e 1280 px; a página original da Rede de Parceiros troca o `.rp-carta` pelas classes do DS sem mudar o desenho (posição e tamanho de cada peça iguais ao site no ar nas três larguras);
+  - o Projeto Piloto adota o mesmo tipo: mesma foto e mesma assinatura do modelo ("Dani Moscatelli / Experience Design Studio"), título todo na cor da marca (como o modelo aparece no ar), mesmos textos, o mesmo botão "Cadastrar minha empresa" (abre a gaveta do cadastro) e o link "Tirar dúvidas no Guia" antes dele, na ponta direita; sai o ícone de prédio;
+  - prévia em React: as duas páginas com o `CardDeConvite` (no lugar do PartnerCard); `virtual:pecas-ds.css` passa a juntar sete blocos.
+- **Trade-offs:**
+  - no Projeto Piloto, o destaque "próximo projeto piloto" deixa de ter outra cor: no modelo, o título aparece todo na cor da marca (no ar, o destaque "juntos" só aparecia com "menos movimento"; agora o título é todo na cor da marca nos dois casos);
+  - a foto passa a ser decorativa (texto alternativo vazio), porque a assinatura logo ao lado já diz o nome;
+  - com o link, num rodapé estreito (celular e o card de 768 px do Projeto Piloto), botão e link ficam na largura toda, um embaixo do outro (regra do DS: o link nunca fica sozinho embaixo do botão); a seta do botão anda 2 px com o mouse em cima (antes, na Rede de Parceiros, ficava parada);
+  - medidas do site que não são tokens (raios de 36/48/56 px, 13 e 15 px de texto, a sombra difusa) ficam como variáveis do bloco.
+- **Revisão (01/12/2026, DS `cd30df3`):** correção da dona do produto: "Eu pedi que o tipo do card 'Programa Projeto Piloto' tem que ser o mesmo tipo do card 'Seja Parceiro', mas não pedi para alterar o conteúdo e nem levar minha foto para o card. Onde tem a minha foto entraria o ícone da empresa. É muito mais sobre ser o mesmo tipo de card (cor/diagramação)."
+  - o `CardDeConvite` ganha a variação com ícone (no lugar da foto, no mesmo círculo com o mesmo anel rosa suave; base cinza e ícone na cor da marca, como manda a regra do ícone informativo), a assinatura opcional (sem ela, o rodapé tem só as ações) e o destaque no título (`**asteriscos**`);
+  - Projeto Piloto: conteúdo exatamente como antes (etiqueta, título com o destaque "próximo projeto piloto" na cor da marca e o resto na cor do texto, texto, "Cadastrar minha empresa →" e "Tirar dúvidas no Guia"); o ícone do prédio do card antigo no lugar da foto; sem foto e sem assinatura; continuam do tipo do "Seja Parceiro" a cor, a diagramação, o anel, a etiqueta, o divisor e o rodapé;
+  - cor do título: o tipo segue a linguagem do modelo (título na cor da marca quando não há destaque, como no "Seja Parceiro", que não muda); com um destaque, vale o padrão de título com destaque do site e do card antigo (título na cor do texto e só o destaque na cor da marca), para o destaque continuar sendo destaque.
+

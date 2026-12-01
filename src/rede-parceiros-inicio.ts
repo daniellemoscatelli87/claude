@@ -7,7 +7,7 @@ import { textosSurgem } from './compartilhado/textos-surgem';
 textosSurgem({
   titulos: 'main h1, main h2',
   cards: ['.rx-pilares > li.rx-pilar', '.rx-acc-item', '.rx-mt-topicos > li'],
-  blocos: ['.rp-hero-texto > *', '.rx-mt-intro', '.rx-mt-simular', '.rx-mt-dir', '.rx-kanban', '#galeria .rp-container > *', '.rp-carta-foto', '.rp-carta-conteudo > *'],
+  blocos: ['.rp-hero-texto > *', '.rx-mt-intro', '.rx-mt-simular', '.rx-mt-dir', '.rx-kanban', '#galeria .rp-container > *', '.ds-card-convite__foto', '.ds-card-convite__conteudo > *'],
 });
 
 /* ---------- Cadastro em janela de tela cheia (o formulário é a página /rede-parceiros/cadastro/, carregada dentro) ---------- */
@@ -48,7 +48,7 @@ window.addEventListener('message', (e) => { if (e.origin === location.origin && 
   const cta = document.getElementById('cta-flutuante');
   const subir = document.getElementById('botao-subir');
   const hero = document.querySelector('.rp-hero .rp-botao'); // aparece assim que o botão do topo sai da tela
-  const convite = document.querySelector('.rp-carta');
+  const convite = document.querySelector('.ds-card-convite');
   const rodape = document.querySelector('footer');
   if (!('IntersectionObserver' in window)) return;
   const mostrar = (el: HTMLElement | null, sim: boolean) => {

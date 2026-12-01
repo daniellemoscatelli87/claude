@@ -14,7 +14,7 @@ import { Heading } from "@/components/ui/heading";
 import { LinkSaibaMais } from "@/components/ui/link-saiba-mais";
 import { ListaDePilares } from "@/components/ui/lista-de-pilares";
 import { LuzesDifusas } from "@/components/ui/luzes-difusas";
-import { PartnerCard } from "@/components/ui/partner-card";
+import { CardDeConvite } from "@/components/ui/card-de-convite";
 import { PilulaDeAcao } from "@/components/ui/pilula-de-acao";
 import { Prosa } from "@/components/ui/prosa";
 import { EtiquetaComMarcador } from "@/components/ui/etiqueta";
@@ -216,19 +216,18 @@ export function RedeDeParceiros() {
         {/* Convite */}
         <section aria-label="Convite para a Rede de Parceiros" className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <div ref={convite} className="mx-auto max-w-6xl">
-            <PartnerCard
-              orientation="horizontal"
-              size="g"
-              eyebrow="Um convite"
-              title="Vamos construir **juntos**?"
-              description={
+            <CardDeConvite
+              id="convite"
+              foto="/dani-assinatura.webp"
+              selo="Um convite"
+              titulo="Vamos construir juntos?"
+              texto={
                 <>
                   São mais de 20 anos em Design e Service Design, conectando estratégia, pesquisa e tecnologia. Agora, quero reunir <strong>profissionais com competências complementares</strong> para colaborar em projetos, da pesquisa à implementação.
-                  <span className="mt-4 block text-foreground"><strong className="block">Dani Moscatelli</strong>Experience Design Studio</span>
                 </>
               }
-              cta={{ label: "Quero ser parceiro", href: CADASTRO }}
-              visual={<img src="/dani-assinatura.webp" alt="Dani Moscatelli" className="size-full rounded-full object-cover" />}
+              assinatura={{ nome: "Dani Moscatelli", descricao: "Experience Design Studio" }}
+              acao={{ rotulo: "Quero ser parceiro", href: CADASTRO }}
             />
           </div>
         </section>
