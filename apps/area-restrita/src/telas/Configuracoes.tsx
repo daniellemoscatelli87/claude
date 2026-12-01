@@ -9,9 +9,7 @@
 // - Alert (Mensagem) abaixo de cada ação; Toaster no fim da exclusão; Skeleton no carregamento.
 import * as React from "react";
 import { toast } from "sonner";
-import {
-  CalendarCheck, CircleAlert, Database, ImageUp, KeyRound, LoaderCircle, LogOut, Mail, Rocket, ScrollText, Settings, Trash2, UserRound, Users, X, type LucideIcon,
-} from "lucide-react";
+import { CalendarCheck, CircleX, Database, ImageUp, KeyRound, LoaderCircle, LogOut, Mail, Rocket, ScrollText, Settings, Trash2, UserRound, Users, X, type LucideIcon } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -384,7 +382,7 @@ function LogDaPlataforma({ versao }: { versao: number }) {
     <CardComCabecalho idDoTitulo="h-log" icone={<ScrollText />} titulo="Log da plataforma" descricao="Ações feitas na área restrita, da mais recente para a mais antiga." tom="neutro" sangria>
       {erro && (
         <div className="px-5 sm:px-6">
-          <Alert variant="error"><CircleAlert aria-hidden /><AlertDescription>{erro}</AlertDescription></Alert>
+          <Alert variant="error"><CircleX aria-hidden /><AlertDescription>{erro}</AlertDescription></Alert>
         </div>
       )}
       {!log && !erro && <Skeleton aria-busy="true" aria-label="Carregando o log" className="mx-5 h-60 rounded-lg sm:mx-6" />}

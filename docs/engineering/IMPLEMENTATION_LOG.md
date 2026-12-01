@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-01 · Erro no formulário: a mensagem do alerta de erro em vermelho (D-078)
+
+- **Status:** feito e testado localmente; branch `claude/borda-campos` (junto com a borda dos campos, D-077); não publicado. DS: commit `8ded665` da branch `claude/borda-campos` do DS Dani Moscatelli (`e5b85a1` no FindLook), não publicada.
+- **Arquivos:** `components/ui/alert.tsx` e `alerta-com-acao.tsx` de `apps/site` e `apps/area-restrita` (cópia do DS `8ded665`); ícone de erro (CircleX) nos alertas de erro de `GavetaDeContato`, `GavetaDeCadastro`, `PesquisaModa`, `GaleriaAutorizar`, `Descadastro` e das telas da área restrita (`comum.tsx` usa o `tom` do Alert); `projeto-piloto/index.html` (erro geral e erros dos campos em `--error-text`).
+- **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes (49 e 70) e conformidade; `npm run build` da raiz. No navegador, a 390 e 1280 px: gaveta de contato (prévia em React) e login da área restrita com o formulário vazio, cor do texto medida (rgb(184, 40, 40)) e sem erros no console.
+
 ## 2026-12-01 · Borda dos campos: #E9E9EC com 2 px (D-077)
 
 - **Status:** feito e testado localmente; branch `claude/borda-campos`; não publicado. DS: commit `2c206bc` da branch `claude/borda-campos` do DS Dani Moscatelli (`f00c813` no FindLook), não publicada.

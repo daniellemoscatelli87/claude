@@ -2,7 +2,7 @@
 // Mesmos textos, o mesmo link do e-mail (?t=) e o mesmo pedido ao Supabase.
 // Peças do DS: MolduraDeConta (logo com link para o início, título, texto), Alert, BotaoDeEnvio, EstadoFinal, Button.
 import { useEffect, useState } from "react";
-import { CircleAlert } from "lucide-react";
+import { CircleX } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { BotaoDeEnvio } from "@/components/ui/botao-de-envio";
 import { Button } from "@/components/ui/button";
@@ -81,7 +81,7 @@ export function Descadastro() {
         <div className="flex flex-col gap-6">
           {erro && (
             <Alert variant="error" className="text-left">
-              <CircleAlert aria-hidden />
+              <CircleX aria-hidden />
               <AlertTitle>{erro.titulo}</AlertTitle>
               {erro.texto && <AlertDescription>{erro.texto}</AlertDescription>}
             </Alert>

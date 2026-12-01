@@ -9,7 +9,7 @@
 // - ?id=: a candidatura (parceiros/Ficha.tsx).
 import * as React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Check, CircleAlert, CircleCheck, CircleX, Clock, Eye, Hourglass, Info, LayoutGrid, LoaderCircle, Minus, RefreshCw, SlidersHorizontal, Sparkles, Star, Target, TriangleAlert, UserX, Users, X, type LucideIcon } from "lucide-react";
+import { Check, CircleCheck, CircleX, Clock, Eye, Hourglass, Info, LayoutGrid, LoaderCircle, Minus, RefreshCw, SlidersHorizontal, Sparkles, Star, Target, TriangleAlert, UserX, Users, X, type LucideIcon } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertaComAcao, BotaoDoAlerta } from "@/components/ui/alerta-com-acao";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -126,7 +126,7 @@ function ListaDeParceiros() {
       />
       {erro && (
         <Alert variant="error">
-          <CircleAlert aria-hidden />
+          <CircleX aria-hidden />
           <AlertTitle>Não foi possível carregar</AlertTitle>
           <AlertDescription>{erro} Recarregue a página para tentar de novo.</AlertDescription>
         </Alert>

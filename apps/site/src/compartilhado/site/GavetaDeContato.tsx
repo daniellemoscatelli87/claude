@@ -4,7 +4,7 @@
 // CampoDeTelefone, GrupoDeCartoesDeEscolha + CartaoDeEscolha, Select, Textarea, Checkbox, Label, Alert, BotaoDeEnvio,
 // EstadoFinal, Button.
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, CircleAlert, Lock } from "lucide-react";
+import { ArrowRight, CircleX, Lock } from "lucide-react";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { BotaoDeEnvio, type EstadoDoEnvio } from "@/components/ui/botao-de-envio";
 import { Button } from "@/components/ui/button";
@@ -216,7 +216,7 @@ export function GavetaDeContato({ aberta, aoMudar }: { aberta: boolean; aoMudar:
 
                 {falha && (
                   <Alert variant="error">
-                    <CircleAlert aria-hidden />
+                    <CircleX aria-hidden />
                     <AlertTitle>{falha}</AlertTitle>
                   </Alert>
                 )}

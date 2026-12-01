@@ -5,7 +5,7 @@
 // Peças do DS: Logo, EtiquetaComMarcador, Heading, Skeleton, Alert, Campo (ajuda, Input prefixo "https://"), Select, RecorteDeFoto
 // (UploadDropzone + recorte), Card, Avatar, EtiquetaDeTema, Checkbox, Label, Dialog, BotaoDeEnvio, EstadoFinal (confete), Button.
 import { useEffect, useState } from "react";
-import { CheckCircle2, CircleAlert, ImageUp, Info, Trash2 } from "lucide-react";
+import { CheckCircle2, CircleX, ImageUp, Info, Trash2 } from "lucide-react";
 import { Linkedin } from "@/components/ui/icones-preservados";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -115,7 +115,7 @@ export function GaleriaAutorizar() {
           </div>
         </EstadoFinal>
       ) : erroGeral ? (
-        <Alert variant="error" className="mt-8"><CircleAlert aria-hidden /><AlertDescription>{erroGeral}</AlertDescription></Alert>
+        <Alert variant="error" className="mt-8"><CircleX aria-hidden /><AlertDescription>{erroGeral}</AlertDescription></Alert>
       ) : !d ? (
         <div role="status" aria-busy="true" className="mt-8 flex flex-col gap-4">
           <span className="sr-only">Carregando…</span>

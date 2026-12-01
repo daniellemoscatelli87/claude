@@ -3,7 +3,7 @@
 // isca `site`, respostas 409 e 410 e medição (só a do aviso de cookies). As regras ficam em logica.ts; as peças do DS
 // de cada parte estão em docs/engineering/SITE_REACT.md, seção 6f.
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, CircleAlert, Clock, Gift, Home, Lock, Share2, ShieldCheck, Sparkles, Star, UserCheck, Users } from "lucide-react";
+import { ArrowRight, CircleX, Clock, Gift, Home, Lock, Share2, ShieldCheck, Sparkles, Star, UserCheck, Users } from "lucide-react";
 import { abrirAvisoCookies } from "@/components/ui/aviso-cookies";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
@@ -482,7 +482,7 @@ export function PesquisaModa() {
             </div>
             {erroGeral && (
               <Alert variant="error" className="mt-6">
-                <CircleAlert aria-hidden />
+                <CircleX aria-hidden />
                 <AlertDescription>{erroGeral}</AlertDescription>
               </Alert>
             )}
@@ -490,7 +490,7 @@ export function PesquisaModa() {
             <div className="mt-8 flex flex-col gap-3">
               {falta && (
                 <Alert variant="error" role="alert">
-                  <CircleAlert aria-hidden />
+                  <CircleX aria-hidden />
                   <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
                     <span>{falta.msg}</span>
                     <Button type="button" variant="link" className="px-0" onClick={irAteFalta}>Ver</Button>

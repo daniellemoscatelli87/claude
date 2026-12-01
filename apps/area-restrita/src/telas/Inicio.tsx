@@ -11,7 +11,7 @@
 // - LinhaDeLista + IconeComBase + ChipDeEstado: cada linha com o estado em texto, na coluna do fim;
 // - Skeleton no carregamento e Alert no erro.
 import * as React from "react";
-import { CalendarCheck, CircleAlert, Eye, EyeOff, Mail, MailCheck, MailOpen, Rocket, Users, type LucideIcon } from "lucide-react";
+import { CalendarCheck, CircleX, Eye, EyeOff, Mail, MailCheck, MailOpen, Rocket, Users, type LucideIcon } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertaComAcao, BotaoDoAlerta, LinkDoAlerta } from "@/components/ui/alerta-com-acao";
 import { BarraDeComposicao } from "@/components/ui/barra-de-composicao";
@@ -173,7 +173,7 @@ export function Inicio() {
 
       {erro && (
         <Alert variant="error">
-          <CircleAlert aria-hidden />
+          <CircleX aria-hidden />
           <AlertTitle>Não foi possível carregar os dados</AlertTitle>
           <AlertDescription>{erro} Recarregue a página para tentar de novo.</AlertDescription>
         </Alert>

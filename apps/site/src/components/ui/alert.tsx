@@ -5,7 +5,7 @@ import { CircleAlert, CircleCheck, Info, CircleX } from "lucide-react";
 import { cn } from "./utils";
 
 /**
- * Alerta (padrão de todos os alertas, decisão da dona do produto de 23/11/2026)
+ * Alerta (padrão de todos os alertas)
  *
  * Mesma aparência do Alerta com ação (ui/alerta-com-acao): cantos de 16 px, respiro de 20 × 22 px, borda na cor do
  * estado a 22%, fundo do card com a cor do estado a 7% (9% no aviso), o svg filho vira o ícone com base
@@ -14,11 +14,14 @@ import { cn } from "./utils";
  * <AlertDescription>. Para pedir uma ação de quem lê, use o AlertaComAcao.
  * role: "alert" para aviso, erro e destructive; "status" para os demais (dá para trocar pela prop role).
  *
- * Alerta só com descrição (sem AlertTitle, 27/11/2026): a frase é a informação principal, então fica na cor do texto
- * principal (--foreground), ocupa as duas linhas da grade e fica centralizada na altura do ícone, com quebra de linha
+ * Mensagem principal (o AlertTitle ou, sem ele, a descrição): --foreground; no erro (error, destructive, tom "erro"),
+ * --error-text, a mesma cor da MensagemDeErro do campo, para o erro ter sempre o texto vermelho (5,5:1 ou mais no
+ * fundo rosado, nos temas claro e escuro). O texto de apoio continua em --alerta-texto-apoio.
+ * Alerta só com descrição (sem AlertTitle): a frase é a informação principal, então fica na cor da mensagem
+ * principal, ocupa as duas linhas da grade e fica centralizada na altura do ícone, com quebra de linha
  * equilibrada (text-pretty). É automático: basta não usar o AlertTitle.
  * Texto de apoio sobre os fundos coloridos (info, sucesso, aviso, erro): --muted-foreground com 15% de --foreground,
- * para passar de 4,5:1 também no fundo rosado do erro (27/11/2026). No alerta neutro continua --muted-foreground.
+ * para passar de 4,5:1 também no fundo rosado do erro. No alerta neutro continua --muted-foreground.
  */
 const alertVariants = cva(
   [
@@ -35,11 +38,11 @@ const alertVariants = cva(
         default:
           "border-border bg-none text-card-foreground [--alerta-texto-apoio:var(--muted-foreground)] [&>svg]:bg-muted [&>svg]:text-muted-foreground",
         destructive:
-          "[--alerta-cor:var(--error)] [--alerta-icone:var(--error-text)] [--alerta-fundo:7%] [--alerta-base:18%]",
+          "[--alerta-cor:var(--error)] [--alerta-icone:var(--error-text)] [--alerta-texto-principal:var(--error-text)] [--alerta-fundo:7%] [--alerta-base:18%]",
         success: "[--alerta-cor:var(--success)] [--alerta-icone:var(--success)] [--alerta-fundo:7%] [--alerta-base:18%]",
         info: "[--alerta-cor:var(--info)] [--alerta-icone:var(--info)] [--alerta-fundo:7%] [--alerta-base:18%]",
         warning: "[--alerta-cor:var(--warning)] [--alerta-icone:var(--warning-text)] [--alerta-fundo:9%] [--alerta-base:30%]",
-        error: "[--alerta-cor:var(--error)] [--alerta-icone:var(--error-text)] [--alerta-fundo:7%] [--alerta-base:18%]",
+        error: "[--alerta-cor:var(--error)] [--alerta-icone:var(--error-text)] [--alerta-texto-principal:var(--error-text)] [--alerta-fundo:7%] [--alerta-base:18%]",
       },
     },
     defaultVariants: {
@@ -49,9 +52,9 @@ const alertVariants = cva(
 );
 
 /**
- * tom (27/11/2026): o mesmo alerta em português e com o ícone do estado já colocado, para a mesma mensagem ter sempre
+ * tom: o mesmo alerta em português e com o ícone do estado já colocado, para a mesma mensagem ter sempre
  * o mesmo sinal (semiótica). "neutro" Info cinza · "info" Info · "sucesso" CircleCheck · "aviso" CircleAlert ("!" no círculo) ·
- * "erro" CircleX ("X" no círculo; mapa único dos dois DS, 27/11/2026). Se você passar um svg filho, ele vale no lugar do ícone padrão; `icone`
+ * "erro" CircleX ("X" no círculo; mapa único dos dois DS). Se você passar um svg filho, ele vale no lugar do ícone padrão; `icone`
  * troca o ícone (ou `icone={false}` tira), como no DS FindLook. Com `tom`, `variant` é ignorado.
  *   <Alert tom="erro"><AlertDescription>E-mail ou senha incorretos.</AlertDescription></Alert>
  */
@@ -96,7 +99,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="alert-title"
       className={cn(
-        "col-start-2 pt-1 text-body font-bold leading-[1.35] text-foreground",
+        "col-start-2 pt-1 text-body font-bold leading-[1.35] text-[color:var(--alerta-texto-principal,var(--foreground))]",
         className,
       )}
       {...props}
@@ -114,7 +117,7 @@ function AlertDescription({
       className={cn(
         "col-start-2 mt-1 grid justify-items-start gap-1 text-body-sm leading-[1.6] text-[color:var(--alerta-texto-apoio,var(--muted-foreground))] [&_p]:leading-[1.6] [&_strong]:font-semibold [&_strong]:text-foreground",
         // Sem AlertTitle: a descrição é a mensagem principal (cor do texto principal, centralizada na altura do ícone).
-        "[[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:row-span-2 [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:mt-0 [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:self-center [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:text-foreground [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:text-pretty",
+        "[[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:row-span-2 [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:mt-0 [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:self-center [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:text-[color:var(--alerta-texto-principal,var(--foreground))] [[data-slot=alert]:not(:has(>[data-slot=alert-title]))>&]:text-pretty",
         className,
       )}
       {...props}
