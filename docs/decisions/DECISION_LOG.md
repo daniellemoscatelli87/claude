@@ -735,7 +735,7 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
 - **Origem:** conferência do site no ar depois da D-069: na primeira visita, a faixa de cookies cobria metade do aviso (a 1280 px). Pergunta à dona do produto ("Quer que o aviso só apareça depois que a pessoa responder sobre os cookies?"), resposta: "Sim" (30/11/2026).
 - **Decisão:** enquanto a pessoa não responde à faixa de cookies, o aviso fica escondido; ao tocar em Aceitar ou Recusar, ele aparece com a animação de entrada de sempre. Com a resposta já guardada no navegador, o aviso aparece direto, como antes. Fechado no X, continua sem voltar na sessão. `public/analytics.js` avisa a página (evento `dm-cookies-respondido`); `src/compartilhado/menu.ts` espera por ele.
 - **Trade-offs:** quem nunca responde à faixa não vê o aviso (o botão do WhatsApp continua à vista); sem armazenamento no navegador, a faixa aparece a cada visita e o aviso, depois de cada resposta.
-## D-075 · 30/11/2026 · Prévia da gaveta de contato: tipo de negócio em lista de opções simples e dias em caixas de marcar (opção B, em avaliação)
+## D-076 · 30/11/2026 · Prévia da gaveta de contato: tipo de negócio em lista de opções simples e dias em caixas de marcar (opção B, em avaliação)
 
 - **Origem:** a dona do produto avalia trocar a gaveta da página original pela da prévia em React (opção B do levantamento) e pediu: "O componente tipo de negócio muda para algo semelhante ao print em anexo: radio button do lado esquerdo, título do item alinhado ao radio button, item sem borda, lista simples. O título do campo também muda. Quanto aos dias da semana, pode ser checkbox como estava no vídeo que você me mandou."
 - **Decisão:**
@@ -743,6 +743,15 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
   - na prévia (`GavetaDeContato`), "Meu negócio é..." vira "Qual é o seu tipo de negócio?", com a lista de opções (mesmos textos de antes); o asterisco segue o padrão do DS, depois do rótulo (no print, vinha antes); "Outro" abre o campo de texto alinhado ao título das opções;
   - os dias continuam em caixas de marcar (Checkbox do DS), agora em cinco colunas iguais (nenhum dia sozinho na linha de baixo no celular) e com o contorno de erro; os rótulos do tipo de negócio e dos dias ficam vermelhos com erro, como os dos outros campos.
 - **Trade-offs:** a página original continua com a gaveta de hoje até a dona do produto aprovar a opção B. O texto de cada opção é o rótulo (a linha não é um `<label>` inteiro, para o clique do campo escondido do formulário não voltar ao rádio sem fim).
+## D-075 · 01/12/2026 · Card de depoimento: borda animada, aspas em cinza, mesma altura e cargo em até duas linhas (DS `claude/depoimento` 40e3eb2)
+
+- **Origem:** pedido da dona do produto (30/11/2026), com capturas da página inicial: "Era para o card de depoimento ter uma borda animada no hover e o ícone 'aspas' do canto inferior esquerdo ser cinza. E tem que ter uma regra: os cards sempre têm a mesma altura, que é definida a partir do comentário maior, desta forma não fica um card menor e outro maior. E o cargo da pessoa é sempre no máximo uma linha, aplicando reticências se ultrapassar." Depois, ela confirmou: "É canto superior esquerdo" (as aspas ficam onde estão, só mudam para cinza). Correção (01/12/2026): "Vamos deixar o cargo da pessoa em 2 linhas com reticências aplicado, porém não tem necessidade de mostrar um tooltip com o cargo completo."
+- **Decisão (no DS, nos dois design systems, e no site):**
+  - hover com mouse e foco pelo teclado dentro do card: a borda fica mais forte e o feixe do Shine Border do DS corre por ela (2 px, uma volta a cada 6 s); no toque, nada; com "menos movimento", a borda fica parada na cor da marca;
+  - aspas em `--muted-foreground`, no canto superior esquerdo;
+  - mesma altura: o card troca `height: 100%` por `min-height: 100%` (com `height: 100%`, o card que é item direto da trilha da página inicial não esticava); todos os cards da trilha têm a altura do maior depoimento;
+  - cargo em até duas linhas, com reticências no fim da segunda, sem dica e sem foco no cargo; o texto inteiro continua no HTML (leitores de tela). O cargo reserva sempre as duas linhas e a pessoa reserva o nome em duas linhas, para os divisores ficarem alinhados. A primeira versão (uma linha, com dica e o script `ligarCargoDoDepoimento`) saiu do DS e do site.
+- **Trade-offs:** como a página inicial é um carrossel com 21 depoimentos, a altura de todos é a do maior deles, então os depoimentos curtos ficam com espaço livre entre o texto e o divisor (é a regra pedida). Um cargo de uma linha deixa uma linha livre embaixo (é o que mantém os divisores alinhados). Os nomes nunca são cortados.
 
 ## D-074 · 30/11/2026 · Gaveta de contato sem a linha acima do botão: a barra de ação espelha o degradê do cabeçalho (faixas do painel lateral do DS)
 
@@ -805,3 +814,22 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
 - ~~**P-008**~~: aprovada em D-029.
 
 Outras pendências de produto (preço, nicho, provedor de IA etc.) estão na seção 14 da visão.
+
+## D-073 · 30/11/2026 · Card do Programa Projeto Piloto no mesmo tipo do card "Seja Parceiro": CardDeConvite do DS (DS 973e3d4; revisão: DS cd30df3)
+
+- **Origem:** card da dona do produto "Alteração no tipo do card" (30/11/2026): "O tipo do card 'Programa Projeto Piloto' tem que ser no mesmo tipo do card 'Seja Parceiro'."
+- **Decisão:**
+  - o DS não tinha esse tipo de card (o PartnerCard não tem a foto redonda nem a assinatura); ele nasce no DS Dani Moscatelli como `CardDeConvite` (`ui/card-de-convite.tsx`, `htmlDoCardDeConvite` para HTML puro), com o desenho nas classes `.ds-card-convite` (bloco `@ds-css-puro:card-convite`, só neste DS), seção "Seções do site › Card de convite", changelog, catálogo e proposta (`propostas/2026-11-30-card-de-convite.md`), branch `claude/card-convite-pp` do DS (`973e3d4`);
+  - medidas tiradas do card "Vamos construir juntos?" no ar a 390, 768 e 1280 px; a página original da Rede de Parceiros troca o `.rp-carta` pelas classes do DS sem mudar o desenho (posição e tamanho de cada peça iguais ao site no ar nas três larguras);
+  - o Projeto Piloto adota o mesmo tipo: mesma foto e mesma assinatura do modelo ("Dani Moscatelli / Experience Design Studio"), título todo na cor da marca (como o modelo aparece no ar), mesmos textos, o mesmo botão "Cadastrar minha empresa" (abre a gaveta do cadastro) e o link "Tirar dúvidas no Guia" antes dele, na ponta direita; sai o ícone de prédio;
+  - prévia em React: as duas páginas com o `CardDeConvite` (no lugar do PartnerCard); `virtual:pecas-ds.css` passa a juntar sete blocos.
+- **Trade-offs:**
+  - no Projeto Piloto, o destaque "próximo projeto piloto" deixa de ter outra cor: no modelo, o título aparece todo na cor da marca (no ar, o destaque "juntos" só aparecia com "menos movimento"; agora o título é todo na cor da marca nos dois casos);
+  - a foto passa a ser decorativa (texto alternativo vazio), porque a assinatura logo ao lado já diz o nome;
+  - com o link, num rodapé estreito (celular e o card de 768 px do Projeto Piloto), botão e link ficam na largura toda, um embaixo do outro (regra do DS: o link nunca fica sozinho embaixo do botão); a seta do botão anda 2 px com o mouse em cima (antes, na Rede de Parceiros, ficava parada);
+  - medidas do site que não são tokens (raios de 36/48/56 px, 13 e 15 px de texto, a sombra difusa) ficam como variáveis do bloco.
+- **Revisão (01/12/2026, DS `cd30df3`):** correção da dona do produto: "Eu pedi que o tipo do card 'Programa Projeto Piloto' tem que ser o mesmo tipo do card 'Seja Parceiro', mas não pedi para alterar o conteúdo e nem levar minha foto para o card. Onde tem a minha foto entraria o ícone da empresa. É muito mais sobre ser o mesmo tipo de card (cor/diagramação)."
+  - o `CardDeConvite` ganha a variação com ícone (no lugar da foto, no mesmo círculo com o mesmo anel rosa suave; base cinza e ícone na cor da marca, como manda a regra do ícone informativo), a assinatura opcional (sem ela, o rodapé tem só as ações) e o destaque no título (`**asteriscos**`);
+  - Projeto Piloto: conteúdo exatamente como antes (etiqueta, título com o destaque "próximo projeto piloto" na cor da marca e o resto na cor do texto, texto, "Cadastrar minha empresa →" e "Tirar dúvidas no Guia"); o ícone do prédio do card antigo no lugar da foto; sem foto e sem assinatura; continuam do tipo do "Seja Parceiro" a cor, a diagramação, o anel, a etiqueta, o divisor e o rodapé;
+  - cor do título: o tipo segue a linguagem do modelo (título na cor da marca quando não há destaque, como no "Seja Parceiro", que não muda); com um destaque, vale o padrão de título com destaque do site e do card antigo (título na cor do texto e só o destaque na cor da marca), para o destaque continuar sendo destaque.
+

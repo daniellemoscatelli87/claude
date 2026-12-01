@@ -6,12 +6,32 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
-## 2026-11-30 · Prévia da gaveta de contato: lista de opções e dias em caixas de marcar (D-075)
+## 2026-11-30 · Prévia da gaveta de contato: lista de opções e dias em caixas de marcar (D-076)
 
 - **Status:** feito e testado localmente; branch `claude/modal-contato-b` (a partir de `0686a0d`); não publicado. DS: branch `claude/modal-contato-b` dos dois DS (a partir de `13a25b8` e `7692c48`), não publicada.
 - **Arquivos:** `apps/site/src/compartilhado/site/GavetaDeContato.tsx` (tipo de negócio com `RadioGroup` + `OpcaoDeRadio`, rótulo "Qual é o seu tipo de negócio?", campo "Outro" alinhado; dias em 5 colunas com erro); `radio-group.tsx` de `apps/site` e `apps/area-restrita` (cópia do DS). Página original sem mudança.
 - **Testes executados:** `apps/site` typecheck sem erro, `vitest` 69/69, conformidade em zero; `apps/area-restrita` tsc e conformidade; navegador na prévia (`/site/previa/`) a 390 × 844 e 1280 × 800: tipo de negócio com 4 opções, linhas de 44 px ou mais, rádio alinhado à 1ª linha do título; enviar vazio mostra 10 mensagens de erro, rádios e dias marcados como inválidos; escolha por clique no texto e pelas setas; dias por clique e pela barra de espaço; a página não rola por trás; axe sem violações na gaveta (com erros e com escolhas); sem erros no console.
 
+## 2026-12-01 · Card de depoimento: borda animada, aspas em cinza, mesma altura e cargo em até duas linhas (D-075)
+
+- **Status:** feito e testado localmente; branch `claude/depoimento` (com o `main` `227583b` junto); não publicado. DS: commit `40e3eb2` da branch `claude/depoimento` do DS Dani Moscatelli (`fe5a9a3` no FindLook), não publicada.
+- **Arquivos:** `card-de-depoimento.tsx` e `styles/theme.css` de `apps/site` e `apps/area-restrita` (cópia do DS `40e3eb2`: no theme.css só mudam o bloco do CardDeDepoimento e o `@property` do ângulo da borda). A página original recebe o desenho pelo `virtual:pecas-ds.css`, sem mudar o HTML dos cards nem os scripts (o `ligarCargoDoDepoimento` da primeira versão saiu na correção de 01/12/2026). Na página original, a trilha de depoimentos (`index.html`) vira uma região com nome ("Depoimentos") e foco pelo teclado (`tabindex="0"`, anel em `src/em-breve.css`): o axe acusava `scrollable-region-focusable` também no site no ar.
+- **Testes executados:** ver o relatório desta entrega (build da raiz; `apps/site` typecheck, `vitest` e conformidade; navegador na página original e na prévia a 390, 768 e 1280 px, com e sem "menos movimento": mesma altura, divisores alinhados, cargo em até duas linhas sem dica nem foco, brilho da borda no hover, sem erros e sem rolagem horizontal; axe na trilha de depoimentos).
+
+## 2026-12-01 · Card do Projeto Piloto: conteúdo de antes e ícone no lugar da foto (revisão do D-073)
+
+- **Status:** feito e testado localmente; branch `claude/card-convite-pp` (com o `main` `227583b` junto); não publicado. DS: branch `claude/card-convite-pp` do DS (`cd30df3`, com o `main` `9d1a694` junto), não publicada.
+- **Cópia do DS:** `styles/theme.css` (o do DS `main` + o bloco `@ds-css-puro:card-convite` revisto) e `components/ui/card-de-convite.tsx` em `apps/site` e `apps/area-restrita`; `design-system/CATALOGO.md`.
+- **Arquivos:** `projeto-piloto/index.html` (ícone do prédio do card antigo em `.ds-card-convite__icone`, título com `.ds-card-convite__destaque`, sem foto e sem assinatura); `apps/site/src/paginas/projeto-piloto/ProjetoPiloto.tsx` (`icone={<Building />}`, título com `**destaque**`, sem assinatura); `apps/site/tests/pecas-ds-paginas-originais.test.ts`. A Rede de Parceiros não muda.
+- **Testes executados:** ver o relatório desta entrega (build da raiz, `apps/site` typecheck, `npm test` e conformidade; navegador nas duas páginas a 390, 768 e 1280 px com axe e console; Rede de Parceiros comparada pixel a pixel com o site no ar).
+
+## 2026-11-30 · Card do Programa Projeto Piloto no tipo do "Seja Parceiro": CardDeConvite do DS (D-073)
+
+- **Status:** feito e testado localmente; branch `claude/card-convite-pp` (a partir do `main` `29ef33c`); não publicado. DS: branch `claude/card-convite-pp` do DS Dani Moscatelli (a partir do `main` `46368a3`, commit `973e3d4`), não publicada.
+- **Cópia do DS (só desta peça, o EI fica como está):** `apps/site` e `apps/area-restrita`: `styles/theme.css` (o do DS `main` + o bloco `@ds-css-puro:card-convite`) e `components/ui/card-de-convite.tsx`; `design-system/CATALOGO.md`.
+- **Páginas originais:** `rede-parceiros/index.html` (o `.rp-carta` vira `.ds-card-convite`, igual ao `htmlDoCardDeConvite`) e `projeto-piloto/index.html` (o `.convite-card` vira `.ds-card-convite`, com o link do Guia e o botão que abre a gaveta); `src/rede-parceiros-inicio.css` (saem todas as regras `.rp-carta`; ficam só o lugar do card na seção: largura no computador e o card emendado na folha de cima no celular); `src/projeto-piloto.css` (saem as regras `.convite-*`; o título do card fica fora da regra que pinta os títulos da página); `src/rede-parceiros-inicio.ts` e `src/projeto-piloto.ts` (seletores novos para a entrada dos textos e para esconder o botão flutuante); `vite.config.ts` (bloco novo em `virtual:pecas-ds.css`).
+- **Prévia em React:** `RedeDeParceiros.tsx` e `ProjetoPiloto.tsx` com o `CardDeConvite`; teste novo em `pecas-ds-paginas-originais.test.ts` (o card das duas páginas igual ao `htmlDoCardDeConvite`, sem as classes antigas).
+- **Testes executados:** `npm run build` da raiz sem erro; `apps/site` typecheck sem erro, `npm test` 70/70, conformidade em zero; navegador (dist local) nas duas páginas a 390, 768 e 1280 px, com e sem "menos movimento": axe 0 no card, nenhum erro no console, sem rolagem lateral (o 1 px do Projeto Piloto a 390 e 768 px já existe no ar); Rede de Parceiros: posição e tamanho de cada peça do card iguais ao site no ar nas três larguras, e as capturas local × no ar a 1280 e 390 px diferem em só 60 e 44 pixels (borda do botão).
 ## 2026-11-30 · Nota "Ambiente seguro." centralizada, sem linha e sem marca (revisão do D-074)
 
 - **Status:** feito e testado localmente; branch `claude/modal-contato`; não publicado. DS: commit `13a25b8` da branch `claude/modal-contato` do DS Dani Moscatelli (e `7692c48` no DS FindLook), não publicados.
