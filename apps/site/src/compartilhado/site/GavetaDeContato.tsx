@@ -1,7 +1,7 @@
 // Gaveta de contato do site (src/compartilhado/partes.ts e menu.ts), com as peças do DS. Mesmos textos, mesma tabela
 // ("contatos"), mesmo rascunho no navegador e os mesmos eventos de medição.
 // Peças do DS: SidePanel (cabeçalho, corpo, barra de ação, rodapé), Campo, GradeDeCampos, CampoDeEmail,
-// CampoDeTelefone, GrupoDeCartoesDeEscolha + CartaoDeEscolha, Select, Textarea, Checkbox, Label, Alert, BotaoDeEnvio,
+// CampoDeTelefone, RadioGroup + OpcaoDeRadio (lista de opções), Select, Textarea, Checkbox, Label, Alert, BotaoDeEnvio,
 // EstadoFinal, Button.
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, CircleAlert, Lock } from "lucide-react";
@@ -10,11 +10,12 @@ import { BotaoDeEnvio, type EstadoDoEnvio } from "@/components/ui/botao-de-envio
 import { Button } from "@/components/ui/button";
 import { Campo, CampoDeTelefone, GradeDeCampos, MensagemDeErro } from "@/components/ui/campo";
 import { CampoDeEmail } from "@/components/ui/campo-de-email";
-import { CartaoDeEscolha, GrupoDeCartoesDeEscolha } from "@/components/ui/cartao-de-escolha";
 import { Checkbox } from "@/components/ui/checkbox";
 import { EstadoFinal } from "@/components/ui/estado-vazio";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { cn } from "@/components/ui/utils";
+import { OpcaoDeRadio, RadioGroup } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SidePanel, SidePanelActions, SidePanelBody, SidePanelContent, SidePanelFooter, SidePanelHeader } from "@/components/ui/side-panel";
 import { Textarea } from "@/components/ui/textarea";
@@ -138,28 +139,33 @@ export function GavetaDeContato({ aberta, aoMudar }: { aberta: boolean; aoMudar:
                 </GradeDeCampos>
 
                 <div className="space-y-2" data-invalido={erro("tipo_negocio") ? "" : undefined}>
-                  <Label id="contato-negocio" obrigatorio className="text-body-sm font-semibold leading-snug">
-                    Meu negócio é...
+                  <Label id="contato-negocio" obrigatorio className={cn("text-body-sm font-semibold leading-snug", erro("tipo_negocio") && "text-error-text")}>
+                    Qual é o seu tipo de negócio?
                   </Label>
-                  <GrupoDeCartoesDeEscolha
+                  {/* Lista de opções do DS (RadioGroup + OpcaoDeRadio): rádio à esquerda, título e descrição, sem borda. */}
+                  <RadioGroup
                     aria-labelledby="contato-negocio"
                     aria-describedby={erro("tipo_negocio") ? "contato-negocio-erro" : undefined}
                     required
                     value={dados.tipo_negocio}
                     onValueChange={(v) => mudar("tipo_negocio", v)}
+                    className="gap-1"
                   >
                     {TIPOS_DE_NEGOCIO.map((t) => (
-                      <CartaoDeEscolha key={t.valor} valor={t.valor} titulo={t.titulo} descricao={"descricao" in t ? t.descricao : undefined} />
+                      <OpcaoDeRadio key={t.valor} valor={t.valor} titulo={t.titulo} descricao={"descricao" in t ? t.descricao : undefined} invalido={!!erro("tipo_negocio")} />
                     ))}
-                  </GrupoDeCartoesDeEscolha>
+                  </RadioGroup>
                   {dados.tipo_negocio === "Outro" && (
-                    <Input
-                      aria-label="Outro tipo de negócio"
-                      placeholder="Qual? Descreva brevemente..."
-                      value={dados.tipo_negocio_outro}
-                      onChange={(e) => mudar("tipo_negocio_outro", e.target.value)}
-                      className="bg-card"
-                    />
+                    // Alinhado ao título da opção (rádio de 20 px + 12 px de espaço).
+                    <div className="pl-8">
+                      <Input
+                        aria-label="Outro tipo de negócio"
+                        placeholder="Qual? Descreva brevemente..."
+                        value={dados.tipo_negocio_outro}
+                        onChange={(e) => mudar("tipo_negocio_outro", e.target.value)}
+                        className="bg-card"
+                      />
+                    </div>
                   )}
                   {erro("tipo_negocio") && <MensagemDeErro id="contato-negocio-erro">{erro("tipo_negocio")}</MensagemDeErro>}
                 </div>
@@ -183,14 +189,16 @@ export function GavetaDeContato({ aberta, aoMudar }: { aberta: boolean; aoMudar:
 
                 <GradeDeCampos>
                   <fieldset className="min-w-0 space-y-2" data-invalido={erro("dias") ? "" : undefined} aria-describedby={erro("dias") ? "contato-dias-erro" : "contato-dias-ajuda"}>
-                    <Label asChild className="text-body-sm font-semibold leading-snug">
+                    <Label asChild className={cn("text-body-sm font-semibold leading-snug", erro("dias") && "text-error-text")}>
                       <legend>Melhor dia da semana <span aria-hidden className="-ml-1 text-primary-text">*</span></legend>
                     </Label>
-                    <div className="flex flex-wrap gap-x-5 gap-y-3 pt-1">
+                    {/* Os cinco dias numa linha só, em colunas iguais (no celular também): nenhum dia sozinho na linha de baixo. */}
+                    <div className="grid grid-cols-5 gap-2 pt-1">
                       {DIAS.map((d) => (
                         <div key={d} className="flex items-center gap-2">
                           <Checkbox
                             id={`contato-dia-${d}`}
+                            aria-invalid={erro("dias") ? true : undefined}
                             checked={dados.dias.includes(d)}
                             onCheckedChange={(c) => mudar("dias", c ? [...dados.dias, d] : dados.dias.filter((x) => x !== d))}
                           />

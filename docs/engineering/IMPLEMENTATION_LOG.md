@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-11-30 · Prévia da gaveta de contato: lista de opções e dias em caixas de marcar (D-075)
+
+- **Status:** feito e testado localmente; branch `claude/modal-contato-b` (a partir de `0686a0d`); não publicado. DS: branch `claude/modal-contato-b` dos dois DS (a partir de `13a25b8` e `7692c48`), não publicada.
+- **Arquivos:** `apps/site/src/compartilhado/site/GavetaDeContato.tsx` (tipo de negócio com `RadioGroup` + `OpcaoDeRadio`, rótulo "Qual é o seu tipo de negócio?", campo "Outro" alinhado; dias em 5 colunas com erro); `radio-group.tsx` de `apps/site` e `apps/area-restrita` (cópia do DS). Página original sem mudança.
+- **Testes executados:** `apps/site` typecheck sem erro, `vitest` 69/69, conformidade em zero; `apps/area-restrita` tsc e conformidade; navegador na prévia (`/site/previa/`) a 390 × 844 e 1280 × 800: tipo de negócio com 4 opções, linhas de 44 px ou mais, rádio alinhado à 1ª linha do título; enviar vazio mostra 10 mensagens de erro, rádios e dias marcados como inválidos; escolha por clique no texto e pelas setas; dias por clique e pela barra de espaço; a página não rola por trás; axe sem violações na gaveta (com erros e com escolhas); sem erros no console.
+
 ## 2026-11-30 · Nota "Ambiente seguro." centralizada, sem linha e sem marca (revisão do D-074)
 
 - **Status:** feito e testado localmente; branch `claude/modal-contato`; não publicado. DS: commit `13a25b8` da branch `claude/modal-contato` do DS Dani Moscatelli (e `7692c48` no DS FindLook), não publicados.
