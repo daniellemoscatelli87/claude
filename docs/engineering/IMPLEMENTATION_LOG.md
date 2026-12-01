@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-01 · Prévia da gaveta de contato: campo do "Outro" sem título próprio (revisão do D-076)
+
+- **Status:** implementado na prévia, aguardando aprovação; não publicado.
+- **Arquivos:** `apps/site/src/compartilhado/site/GavetaDeContato.tsx`: o campo que abre com "Outro" deixa de ter título visível; é o `Input` do DS, com o nome "Descreva o seu tipo de negócio" só para leitores de tela, obrigatório, e a `MensagemDeErro` do DS quando fica vazio.
+- **Testes executados:** `apps/site` typecheck e build sem erro; navegador na prévia a 390 × 844 e 1280 × 900: "Outro" abre o campo sem título e com o cursor nele; vazio no envio mostra o erro ligado ao campo (`aria-invalid`, `aria-describedby`).
+
 ## 2026-12-01 · Prévia da gaveta de contato: "Outro" abre o campo e descrição dos dias (revisão do D-076)
 
 - **Status:** feito e testado localmente; branch `claude/modal-contato-b` (com o `main` `5377429` junto); não publicado.

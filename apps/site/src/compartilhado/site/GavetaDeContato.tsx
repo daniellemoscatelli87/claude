@@ -12,6 +12,7 @@ import { Campo, CampoDeTelefone, GradeDeCampos, MensagemDeErro } from "@/compone
 import { CampoDeEmail } from "@/components/ui/campo-de-email";
 import { Checkbox } from "@/components/ui/checkbox";
 import { EstadoFinal } from "@/components/ui/estado-vazio";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/components/ui/utils";
 import { OpcaoDeRadio, RadioGroup } from "@/components/ui/radio-group";
@@ -162,16 +163,20 @@ export function GavetaDeContato({ aberta, aoMudar }: { aberta: boolean; aoMudar:
                   {dados.tipo_negocio === "Outro" && (
                     // Só com "Outro" escolhido: o campo aparece (entrada suave do DS, parada com "menos movimento"),
                     // alinhado ao título das opções (rádio de 20 px + 12 px de espaço). Com outra opção, some.
-                    <div className="pl-8 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1">
-                      <Campo
+                    // Sem título próprio: o campo continua a opção "Outro" (nome só para leitores de tela).
+                    <div className="space-y-2 pl-8 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1">
+                      <Input
                         id="contato-negocio-outro"
-                        rotulo="Descreva o seu tipo de negócio"
-                        obrigatorio
+                        aria-label="Descreva o seu tipo de negócio"
+                        required
+                        aria-invalid={erro("tipo_negocio_outro") ? true : undefined}
+                        aria-describedby={erro("tipo_negocio_outro") ? "contato-negocio-outro-erro" : undefined}
                         placeholder="Descreva brevemente"
                         value={dados.tipo_negocio_outro}
                         onChange={(e) => mudar("tipo_negocio_outro", e.target.value)}
-                        erro={erro("tipo_negocio_outro")}
+                        className="h-10 bg-card toque:h-11"
                       />
+                      {erro("tipo_negocio_outro") && <MensagemDeErro id="contato-negocio-outro-erro">{erro("tipo_negocio_outro")}</MensagemDeErro>}
                     </div>
                   )}
                   {erro("tipo_negocio") && <MensagemDeErro id="contato-negocio-erro">{erro("tipo_negocio")}</MensagemDeErro>}
