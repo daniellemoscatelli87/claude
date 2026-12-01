@@ -117,7 +117,9 @@ function travarFoco(painel: HTMLElement, aberto: () => boolean) {
   requestAnimationFrame(() => requestAnimationFrame(posAlca)); // o espaço do topo de cada página é medido pelo script da própria página, logo depois
 })();
 
-/* ---------- Aviso "Tem um projeto?" (só na página inicial) ---------- */
+/* ---------- Aviso "Tem um projeto?" (todas as páginas com o botão do WhatsApp) ---------- */
+// Quanto tempo depois da última rolagem o aviso volta (o mesmo na prévia em React, PecasDoSite).
+const AVISO_VOLTA_DEPOIS_DE_PARAR_MS = 600;
 // O AvisoDoWhatsApp do DS em HTML puro (src/compartilhado/partes.ts), à esquerda do botão do WhatsApp. O balão todo abre
 // a conversa (é um link); o X fecha. Fechado (no X, no clique do aviso, no botão do WhatsApp ou no Contato), não volta
 // na mesma sessão. Na primeira visita, só aparece depois que a pessoa responde ao aviso de cookies (public/analytics.js),
@@ -152,6 +154,14 @@ function travarFoco(painel: HTMLElement, aberto: () => boolean) {
   aviso.querySelector('.ds-aviso-whatsapp__acao')?.addEventListener('click', () => { (window as any).dmEvento?.('clique_aviso_whatsapp'); esconder(); });
   whats?.addEventListener('click', esconder);
   document.querySelectorAll('[data-open-contact]').forEach((b) => b.addEventListener('click', esconder));
+  // Enquanto a página rola, o aviso some (menu.css: html[data-aviso-rolando]); volta quando a rolagem para.
+  const raiz = document.documentElement;
+  let parou = 0;
+  window.addEventListener('scroll', () => {
+    raiz.setAttribute('data-aviso-rolando', '');
+    clearTimeout(parou);
+    parou = window.setTimeout(() => raiz.removeAttribute('data-aviso-rolando'), AVISO_VOLTA_DEPOIS_DE_PARAR_MS);
+  }, { passive: true });
 })();
 
 /* ---------- Gaveta de contato ---------- */

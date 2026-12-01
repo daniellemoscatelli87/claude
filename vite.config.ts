@@ -132,7 +132,7 @@ function pecasDoDS(): Plugin {
   }
 }
 
-// Insere o cabeçalho, a gaveta de contato, o rodapé, o botão do WhatsApp e (na página inicial) o aviso ao lado dele, compartilhados em cada página (mesmo HTML no site todo).
+// Insere o cabeçalho, a gaveta de contato, o rodapé, o botão do WhatsApp e o aviso ao lado dele, compartilhados em cada página (mesmo HTML no site todo).
 function partesCompartilhadas(): Plugin {
   return {
     name: 'partes-compartilhadas',
