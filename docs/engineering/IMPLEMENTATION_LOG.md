@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-01 · Alertas na cor do tom e em peso regular (D-082, amplia o D-078)
+
+- **Status:** feito e testado localmente; branch `claude/alerta-cor-do-tom` (a partir do `main` `6f23fb0`, com o D-078 trazido de `claude/obrigatorio-vermelho`); não publicado. DS: `ea73366` (Dani Moscatelli) e `b4102dd` (FindLook), branch `claude/alerta-cor-do-tom`, não publicados.
+- **Arquivos:** `components/ui/alert.tsx` e `alerta-com-acao.tsx` de `apps/site` e `apps/area-restrita` (cópia do DS); `projeto-piloto/index.html` (erro geral em peso regular), `src/pesquisa-moda.css` (`.pq-erro-geral` em peso regular), `rede-parceiros/cadastro/index.html` (`.draft-note` em --info-text).
+- **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes e conformidade; `npm run build` da raiz. No navegador (1280 e 390 px), gaveta de contato (prévia em React) e login da área restrita: alerta de erro com o texto em --error-text, peso 400 e o X no círculo; sem erros no console.
+
 ## 2026-12-01 · Erro no formulário: a mensagem do alerta de erro em vermelho (D-078)
 
 - **Status:** feito e testado localmente; branch `claude/borda-campos` (junto com a borda dos campos, D-077); não publicado. DS: commit `8ded665` da branch `claude/borda-campos` do DS Dani Moscatelli (`e5b85a1` no FindLook), não publicada.
