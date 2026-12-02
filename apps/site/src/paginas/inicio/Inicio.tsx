@@ -181,11 +181,11 @@ export function Inicio() {
             </CabecalhoDeSecao>
             <SurgirAoRolar escalonar className="flex flex-col gap-6">
               {ARTIGOS.slice(0, 1).map((a) => (
-                <CardDeArtigo key={a.titulo} {...a} />
+                <CardDeArtigo key={a.titulo} {...a} textos={{ ler: "Visualizar" }} />
               ))}
               <GradeDeCards colunas={{ base: 1, md: 2 }}>
                 {ARTIGOS.slice(1).map((a) => (
-                  <CardDeArtigo key={a.titulo} {...a} formato="horizontal" />
+                  <CardDeArtigo key={a.titulo} {...a} formato="horizontal" textos={{ ler: "Visualizar" }} />
                 ))}
               </GradeDeCards>
             </SurgirAoRolar>

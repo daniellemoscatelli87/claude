@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-02 · Site: "Visualizar" nos cards de artigo (D-089), não publicado
+
+- **Status:** feito e testado localmente; branch `claude/visualizar`; não publicado.
+- **Arquivos:** `index.html`, `public/experience-intelligence-2/index.html`, `public/experience-intelligence-3/index.html` ("Ler artigo" → "Visualizar"); `apps/site/src/paginas/inicio/Inicio.tsx` (`textos={{ ler: "Visualizar" }}` no `CardDeArtigo`); `apps/site/tests/referencia/inicio.html` e `apps/site/tests/inicio.test.ts` (a referência e a lista de diferenças com a palavra nova).
+- **Testes executados:** `apps/site`: tipos sem erro, `vitest` 72/72, conformidade sem desvio novo, build sem erro; na prévia em React (`/site/previa/`), os 5 cards de artigo mostram "Visualizar" a 1280 e 390 px (antes: "Ler artigo"). O `npm run build` da raiz não foi rodado.
+
 ## 2026-12-01 · Alertas: mensagem em título + descrição (correção do D-086)
 
 - **Status:** feito e testado localmente; branch `claude/alerta-cor-do-tom` (com o `main` `747f9e3` junto); não publicado. DS: `0108522` (Dani Moscatelli) e `77ead6c` (FindLook), branch `claude/alerta-cor-do-tom`.

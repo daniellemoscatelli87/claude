@@ -12,9 +12,9 @@ const html = readFileSync(new URL(`../../../${PAGINAS_DO_SITE.find((p) => p.id =
 const principal = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
 
 // Diferenças de forma, de propósito (ver SITE_REACT.md, seção 6c): as setas "‹ ›" viram botões com ícone e nome
-// acessível; "Ler artigo" fica dentro do card inteiro clicável (o link é o título); as estrelas e o emoji das
+// acessível; "Visualizar" fica dentro do card inteiro clicável (o link é o título); as estrelas e o emoji das
 // etiquetas viram ícones; as aspas dos depoimentos viram o ícone do CardDeDepoimento; "Saiba mais" vem do LinkSaibaMais.
-const FORA = new Set(["‹", "›", "Ler artigo", "★", "Saiba mais"]);
+const FORA = new Set(["‹", "›", "Visualizar", "★", "Saiba mais"]);
 // As aspas dos depoimentos viram o ícone de aspas do CardDeDepoimento.
 const semEmoji = (f: string) => f.replace(/^\p{Extended_Pictographic}\s*/u, "").replace(/^“|”$/g, "");
 

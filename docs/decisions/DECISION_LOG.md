@@ -735,6 +735,14 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
 - **Origem:** conferência do site no ar depois da D-069: na primeira visita, a faixa de cookies cobria metade do aviso (a 1280 px). Pergunta à dona do produto ("Quer que o aviso só apareça depois que a pessoa responder sobre os cookies?"), resposta: "Sim" (30/11/2026).
 - **Decisão:** enquanto a pessoa não responde à faixa de cookies, o aviso fica escondido; ao tocar em Aceitar ou Recusar, ele aparece com a animação de entrada de sempre. Com a resposta já guardada no navegador, o aviso aparece direto, como antes. Fechado no X, continua sem voltar na sessão. `public/analytics.js` avisa a página (evento `dm-cookies-respondido`); `src/compartilhado/menu.ts` espera por ele.
 - **Trade-offs:** quem nunca responde à faixa não vê o aviso (o botão do WhatsApp continua à vista); sem armazenamento no navegador, a faixa aparece a cada visita e o aviso, depois de cada resposta.
+## D-089 · 02/12/2026 · "Visualizar" no lugar de "Ler artigo" no site do estúdio
+
+- **Origem:** Dona do produto (revisão dos cards: "Deixar só 'Visualizar' em todos os locais").
+- **Decisão:** o convite dos cards de artigo da página inicial passa a dizer "Visualizar", nas páginas originais em HTML (`index.html` e as variações `experience-intelligence-2` e `-3`) e na página inicial em React (`CardDeArtigo` com `textos={{ ler: "Visualizar" }}`, a mesma palavra que o DS adotou como padrão na branch `claude/revisao-cards`).
+- **Fundamento:** um só convite para todo card de publicação e de artigo, nos dois design systems e nos produtos.
+- **Alternativas consideradas:** sincronizar o DS inteiro no `apps/site` (traria a revisão inteira dos cards, que não vai para o site público agora).
+- **Impacto:** só o texto do convite; nenhuma mudança de layout. Quando o DS for sincronizado no site, o padrão do `CardDeArtigo` já será "Visualizar" e o `textos` pode sair.
+
 ## D-087 · 30/11/2026 · Abas: pílula só dentro de cards, sublinhadas no fundo da página (DS `claude/regra-abas` 2bf4d07; antes numerada D-073 e depois D-084, números que já estavam em uso)
 
 - **Origem:** regra da dona do produto (30/11/2026, card "Mudança na regra do uso das abas"): "Esse modelo de aba só deve ser usado dentro de cards. Quando se trata de colocar abas fora de cards, direto no background, você vai usar as abas sublinhadas. Essa regra deve estar nos DS. Efetuar troca em todos os lugares onde o uso está errado."
