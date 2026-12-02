@@ -11,12 +11,12 @@ import { buttonVariants } from "./button";
 /**
  * Calendar (seletor de data de um campo; para ver o mês com compromissos, use a AgendaDoMes)
  *
- * Biblioteca (28/11/2026, igual nos dois DS): react-day-picker 9, que funciona com React 16.8 a 19 (a 8 só aceitava
+ * Biblioteca (igual nos dois DS): react-day-picker 9, que funciona com React 16.8 a 19 (a 8 só aceitava
  * até o 18, e o produto FindLook usa o 19). As datas em português vêm do próprio react-day-picker
  * (`react-day-picker/locale`); não é preciso instalar o date-fns no produto. A API das props é a do DayPicker 9
  * (mode, selected, onSelect, defaultMonth, disabled, locale…); só a interface de classes mudou por dentro.
  *
- * Tamanho (27/11/2026, igual nos dois DS): no computador com mouse, dias de 32 px. No toque (celular ou tela de dedo),
+ * Tamanho (igual nos dois DS): no computador com mouse, dias de 32 px. No toque (celular ou tela de dedo),
  * o mês ocupa a largura que tem (até 320 px) e cada dia é um quadrado de até 40 px; a área de toque é sempre de
  * 44 × 44 px, centralizada no dia, e passa um pouco sobre o vizinho quando a coluna é mais estreita. Assim o mês cabe
  * inteiro num card de celular a partir de 320 px de tela, sem cortar a última coluna.

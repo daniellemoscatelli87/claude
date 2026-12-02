@@ -7,8 +7,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar";
 
 /**
- * Casca do painel (área restrita, painéis de produto): a moldura aprovada pela dona do produto para o site do design
- * system e para a área restrita, trazida do FindLook Design System (ui/painel-shell.tsx) com as cores deste DS.
+ * Casca do painel (área restrita, painéis de produto): a moldura padrão do site do design
+ * system e da área restrita, trazida do FindLook Design System (ui/painel-shell.tsx) com as cores deste DS.
  * BarraSuperiorDoPainel branca de ponta a ponta no alto (logo à esquerda; busca, notificações e perfil à direita) e,
  * embaixo dela, o menu lateral branco com linha à direita, sobre o fundo cinza da página (--background). No topo do
  * menu, o botão "≡ Menu" (BotaoRecolherMenu, dentro de TopoDoMenu) recolhe e expande: expandido (ícone + nome, 240 px)
@@ -153,7 +153,7 @@ const MenuLateral = React.forwardRef<HTMLElement, MenuLateralProps>(function Men
     const id = window.requestAnimationFrame(() => setMontado(true));
     return () => window.cancelAnimationFrame(id);
   }, []);
-  // Os nomes dos itens só entram com o esmaecer quando a pessoa abre ou recolhe o menu (27/11/2026). Quando quem muda
+  // Os nomes dos itens só entram com o esmaecer quando a pessoa abre ou recolhe o menu. Quando quem muda
   // é a largura da janela (o menu volta a expandir abaixo de 1024 px), eles aparecem prontos, sem repetir a animação.
   const [escolhaAnterior, setEscolhaAnterior] = React.useState(escolha);
   const [animar, setAnimar] = React.useState(false);
@@ -245,8 +245,7 @@ type ContadorDoPainelProps = React.ComponentProps<"span"> & {
  * Contador redondo do painel: fundo vermelho e número branco em negrito, números tabulares. Círculo de 20 px com um
  * algarismo; com dois ou mais, vira pílula com as pontas redondas (largura mínima de 20 px, nunca um oval alto).
  * Acima de 99, "99+". O mesmo contador do item do menu, do grupo e do sino de notificações.
- * Cor: --primary (#CC4545, 4,66:1 com o branco, desde a decisão de cores da dona do produto de 27/11/2026; antes, com
- * #D44D4D, o contador usava --primary-text). O ponto do menu recolhido, sem texto, também é --primary.
+ * Cor: --primary (#CC4545, 4,66:1 com o branco). O ponto do menu recolhido, sem texto, também é --primary.
  */
 function ContadorDoPainel({ valor, rotulo, anel, className, ...props }: ContadorDoPainelProps) {
   return (
@@ -362,7 +361,7 @@ const classeDoItem = (ativo: boolean | undefined, recolhido: boolean, dentro: bo
     dentro ? "min-h-9" : "min-h-11",
     "group relative flex w-full items-center gap-2 rounded-sm px-3 py-2 text-left text-body-sm font-medium transition-[background-color,color] duration-150",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-    // Regra dos rosas claros (dona do produto, 27/11/2026): ativo no rosa do meio (--primary-suave) com --primary-text,
+    // Regra dos rosas claros: ativo no rosa do meio (--primary-suave) com --primary-text,
     // e continua rosa com o mouse em cima; hover dos outros itens no cinza claro (--accent), nunca rosa.
     ativo ? "bg-[var(--primary-suave)] text-primary-text" : "text-muted-foreground hover:bg-accent hover:text-foreground",
     recolhido && "justify-center px-0",
@@ -557,8 +556,8 @@ type BotaoDeNotificacoesProps = React.ComponentProps<"button"> & {
 /**
  * Sino de notificações (botão redondo de 44 px, o alvo de toque mínimo). Com não lidas, o ContadorDoPainel fica acima e à
  * direita do sino, encostado no canto superior direito do ícone e cobrindo só uma ponta dele (cerca de 12% do desenho), com anel
- * de 2 px na cor do cabeçalho; com dois algarismos ou 99+, cresce para a direita, nunca por cima do sino (29/11/2026: antes o
- * contador ficava centrado no canto do ícone e escondia a cúpula do sino). O nome acessível diz quantas
+ * de 2 px na cor do cabeçalho; com dois algarismos ou 99+, cresce para a direita, nunca por cima do sino (centrado no canto do ícone,
+ * o contador escondia a cúpula do sino). O nome acessível diz quantas
  * ("Notificações, 7 não lidas"); o número visível é decorativo para leitores de tela.
  */
 const BotaoDeNotificacoes = React.forwardRef<HTMLButtonElement, BotaoDeNotificacoesProps>(function BotaoDeNotificacoes({ naoLidas = 0, indicador = "numero", className, ...props }, ref) {
@@ -581,7 +580,7 @@ const BotaoDeNotificacoes = React.forwardRef<HTMLButtonElement, BotaoDeNotificac
         // Ponto (10 px): esquerda 28 px, topo 8 px; encosta no canto do ícone sem cobrir a cúpula do sino.
         ? <span aria-hidden data-slot="ponto-do-contador" className="absolute right-1.5 top-2 h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-card" />
         // Contador (20 px de altura): esquerda 24 px, topo -2 px (sai 2 px do botão, 4 px com o anel). Cobre só a ponta de cima
-        // à direita da cúpula e, com dois algarismos ou 99+, cresce para a direita, para longe do sino (29/11/2026).
+        // à direita da cúpula e, com dois algarismos ou 99+, cresce para a direita, para longe do sino.
         : <ContadorDoPainel aria-hidden valor={naoLidas} anel className="absolute left-6 -top-0.5" />)}
     </button>
   );

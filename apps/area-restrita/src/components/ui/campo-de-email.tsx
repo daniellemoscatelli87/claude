@@ -17,7 +17,7 @@ import { Campo, type CampoProps } from "./campo";
  *   campo. Escolher uma devolve o foco ao campo.
  * - type="email", inputMode="email" e autoComplete="email" por padrão (teclado certo no celular).
  * Controlado: `valor` e `onValorChange`; o resto das props é do Campo (rotulo, ajuda, erro, obrigatorio…).
- * - Classes (28/11/2026): `className`, `classeDoBloco` e `inteiro` vão para o bloco de fora (o que ocupa o lugar na grade
+ * - Classes: `className`, `classeDoBloco` e `inteiro` vão para o bloco de fora (o que ocupa o lugar na grade
  *   ou na linha, como "w-full" ou "sm:col-span-2"); `classeDoCampo` vai para o campo de digitar.
  */
 

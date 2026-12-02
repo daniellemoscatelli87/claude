@@ -15,7 +15,7 @@ import { cn } from "./utils";
  * ficar sob a curva (no site, +3rem / +5rem / +6rem conforme a tela, a mesma altura da curva).
  * Altura padrão: 48 px, 80 px a partir de 640 px e 96 px a partir de 1024 px.
  *
- * Classe de CSS puro (páginas em HTML, 28/11/2026): svg.ds-curva-secao com data-posicao="topo" ou "base" e o mesmo
+ * Classe de CSS puro (páginas em HTML): svg.ds-curva-secao com data-posicao="topo" ou "base" e o mesmo
  * viewBox e caminho; a classe é a fonte única do tamanho e da posição (página Navegação de landing page). Mesma API
  * no DS FindLook.
  */

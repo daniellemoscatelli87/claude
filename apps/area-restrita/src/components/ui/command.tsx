@@ -30,7 +30,7 @@ function Command({
 }
 
 /**
- * CommandDialog (28/11/2026, igual nos dois DS): o título e a descrição ficam dentro da janela (escondidos na tela, lidos
+ * CommandDialog (igual nos dois DS): o título e a descrição ficam dentro da janela (escondidos na tela, lidos
  * por leitores de tela), como o Radix pede. Repassa para o Command as props de busca: `filter`, `shouldFilter`, `loop`,
  * `value` e `onValueChange` (por exemplo, shouldFilter={false} quando a lista já vem filtrada do servidor).
  */

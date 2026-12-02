@@ -4,7 +4,7 @@ import * as React from "react";
 import { cn } from "./utils";
 
 
-// No servidor (renderização no servidor) não existe layout: useEffect lá, useLayoutEffect no navegador (27/11/2026).
+// No servidor (renderização no servidor) não existe layout: useEffect lá, useLayoutEffect no navegador.
 const useLayoutSeguro = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
 /**
  * SurgirAoRolar e TituloQueSurge (entrada ao rolar)

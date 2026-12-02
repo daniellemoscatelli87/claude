@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { cn } from "./utils";
 
 /**
- * Luzes difusas (tema escuro). Trazido do FindLook Design System (27/11/2026), mesmo nome e mesma API, com as
+ * Luzes difusas (tema escuro). Trazido do FindLook Design System, mesmo nome e mesma API, com as
  * cores deste DS (primária, violeta e crimson-600). No site do estúdio: os círculos de luz atrás da foto do hero da
  * página inicial e do card "Empresas atendidas" (`ih-luz`).
  *

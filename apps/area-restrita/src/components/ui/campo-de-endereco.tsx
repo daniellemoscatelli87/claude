@@ -11,7 +11,7 @@ import { Input } from "./input";
  *
  * O campo de endereço que sugere enquanto a pessoa digita, como o "Presencial" do agendamento de reuniões da área
  * restrita (que sugeria endereços do OpenStreetMap e se perdeu na versão em React). Mesmo arquivo e mesma API nos dois
- * DS (27/11/2026).
+ * DS.
  *
  * - Quem busca é o produto: `buscar(texto, sinal)` devolve as sugestões ({ id, titulo, linha }). O DS não chama nenhum
  *   serviço sozinho. Para repetir o comportamento da área restrita em HTML, use `buscaNoPhoton()` (o serviço Photon,

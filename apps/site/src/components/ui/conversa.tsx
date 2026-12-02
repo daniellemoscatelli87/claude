@@ -19,7 +19,7 @@ import { cn } from "./utils";
  * marca de não lida e o estado do envio em ícone + texto: enviando, enviada, lida, aberto, clicado, não enviada), SeparadorDaConversa ("Hoje", "24 de novembro") e IndicadorDeDigitacao
  * (três pontos que pulsam; parados com "menos movimento").
  * Também: `rolagem` (a Conversa vira uma área com rolagem própria), `citacao` e `imagem` no balão e `texto`/`icone` no
- * IndicadorDeDigitacao (um balão de etapa no lugar dos pontos): mesmas props do DS FindLook (27/11/2026).
+ * IndicadorDeDigitacao (um balão de etapa no lugar dos pontos): mesmas props do DS FindLook.
  * Alinhamento: o balão tem no máximo 80% da largura (85% no celular); nome e hora ficam dentro do balão, na mesma
  * borda do texto. O avatar (opcional) fica fora, na borda de baixo do balão.
  */

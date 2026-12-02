@@ -6,7 +6,7 @@ import { Check, Loader2 } from "lucide-react";
 import { cn } from "./utils";
 
 /**
- * Seletor de etapa (28/11/2026, igual nos dois DS): mostra em que etapa um processo está (Cadastro → Treinamento →
+ * Seletor de etapa (igual nos dois DS): mostra em que etapa um processo está (Cadastro → Treinamento →
  * Ativa) e deixa mudar para outra com um toque. Veio da ficha da loja parceira no FindLook.
  * Por que não os que já existiam: o Stepper é o progresso de um assistente (as etapas futuras não abrem e não têm
  * explicação); o SegmentedControl troca uma vista, sem ordem nem etapas já passadas. Aqui cada etapa tem nome,

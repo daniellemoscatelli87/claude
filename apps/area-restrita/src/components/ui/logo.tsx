@@ -2,7 +2,7 @@
  * Logo (marca oficial do estúdio)
  *
  * O logo como componente, para nenhum produto precisar de cópia de imagem nem de <img> com caminho próprio
- * (inventário de 27/11/2026: "Logo como <img>"). É o desenho oficial (os mesmos traços dos arquivos de
+ * É o desenho oficial (os mesmos traços dos arquivos de
  * src/imports/svg/), em SVG dentro do código: chega ao produto pela sincronização, sem arquivos extras.
  *
  * variante:
@@ -50,7 +50,7 @@ const COR_DO_SIMBOLO = { marca: VERMELHO_SIMBOLO, branco: "rgb(255,255,255)", gr
 function Logo({ variante = "horizontal", superficie = "clara", rotulo, corDoSimbolo = "marca", href, comoLink, className, ...props }: LogoProps) {
   const comLink = Boolean(href);
   const acessivel = rotulo && !comLink ? { role: "img", "aria-label": rotulo } : { "aria-hidden": true as const };
-  // fill-rule evenodd (27/11/2026), como nos arquivos oficiais de src/imports/svg/: sem ele, os furos do D, do o e do a
+  // fill-rule evenodd, como nos arquivos oficiais de src/imports/svg/: sem ele, os furos do D, do o e do a
   // ficavam preenchidos. Quem precisar pode trocar com fillRule.
   const regra = { fillRule: "evenodd" as const, clipRule: "evenodd" as const };
   let desenho: React.ReactNode;

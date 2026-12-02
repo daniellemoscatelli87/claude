@@ -6,6 +6,14 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-02 · Cópia do DS atualizada de uma vez no site e na área restrita (D-088)
+
+- **Status:** feito e testado localmente; branch `claude/sincronizar-ds-completo` (a partir do `main` `0db5292`); não publicado.
+- **Arquivos:** `apps/site/src/components/ui/` (83 arquivos) e `apps/site/src/styles/theme.css`; `apps/area-restrita/src/components/ui/` (87 arquivos, 2 novos: `carrossel-de-depoimentos.tsx` e `ligar-carrossel-de-depoimentos.ts`) e `apps/area-restrita/src/styles/theme.css`; `design-system/CATALOGO.md` e `design-system/versao.txt` (`527f945141bf8a945fb31e47b6b88b4a0848cbb6`). Diferenças reais só em `card-de-depoimento.tsx`, `luz-do-cursor.tsx`, `hero-com-aba.tsx` e `theme.css`; o resto são comentários com data. Sem mudança em `apps/experience-intelligence` (o que o script mudou ali foi desfeito) nem no código das telas.
+- **Comando:** `DS_REF=527f945141bf8a945fb31e47b6b88b4a0848cbb6 bash scripts/sincronizar-design-system.sh`.
+- **Testes executados:** `apps/area-restrita`: `npm run typecheck` sem erro, `npm test` 50/50, `npm run conformidade` sem desvio novo, `npm run build` sem erro; `apps/site`: `npm run typecheck` sem erro, `npm test` 72/72, `npm run conformidade` sem desvio novo, `npm run build` sem erro; `npm run build` da raiz sem erro.
+- **Navegador:** capturas de página inteira antes (`main`) e depois (branch), a 1280 e 390 px com escala 2, de 18 páginas (página inicial original e prévia, Rede de Parceiros original e prévia, cadastro de parceiros, Projeto Piloto, pesquisa, privacidade, 404, login da área restrita e oito telas da área administrativa com uma sessão de teste local e dados vazios): 0 pixel diferente em 35 das 36; na Rede de Parceiros original a 1280 px, 316 pixels com variação de até 11/255 (suavização), que some ao repetir a captura. Console sem erros (só o 404 esperado da página 404).
+
 ## 2026-12-01 · Alertas: mensagem em título + descrição (correção do D-086)
 
 - **Status:** feito e testado localmente; branch `claude/alerta-cor-do-tom` (com o `main` `747f9e3` junto); não publicado. DS: `0108522` (Dani Moscatelli) e `77ead6c` (FindLook), branch `claude/alerta-cor-do-tom`.

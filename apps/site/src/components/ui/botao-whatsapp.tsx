@@ -10,11 +10,11 @@ import { Dica } from "./tooltip";
  * BotaoWhatsApp (botão flutuante do WhatsApp)
  *
  * Botão redondo de 56 px no canto inferior direito que abre a conversa no WhatsApp em nova aba, com uma mensagem
- * pronta. Mesmo componente e mesma API nos dois design systems (pedido da dona do produto, 28/11/2026), documentado
+ * pronta. Mesmo componente e mesma API nos dois design systems, documentado
  * junto das peças de redes sociais (LinkDeRedeSocial). Só os valores padrão mudam: o número e a mensagem de cada marca.
  *
- * - Cor: o verde oficial do WhatsApp (--marca-whatsapp, #25D366) com o ícone branco: exceção da dona do produto ao DS
- *   (19/11/2026). O ícone é o mesmo do LinkDeRedeSocial (IconeDeRedeSocial rede="whatsapp").
+ * - Cor: o verde oficial do WhatsApp (--marca-whatsapp, #25D366) com o ícone branco: exceção à paleta do DS, só
+ *   neste botão. O ícone é o mesmo do LinkDeRedeSocial (IconeDeRedeSocial rede="whatsapp").
  * - Posição: 20 px da borda (24 px a partir de 640 px), somando a área segura do aparelho (env(safe-area-inset-*)).
  *   Camada 45: acima das faixas fixas (43) e dos outros flutuantes (44). Para não cobrir o fim da página, o último
  *   bloco (o rodapé) leva a classe .ds-espaco-botao-whatsapp (96 px embaixo, mais a área segura).
@@ -22,14 +22,13 @@ import { Dica } from "./tooltip";
  * - Hover: cresce 5%; parado com "menos movimento".
  * - Uma fonte só do desenho: as classes .ds-botao-whatsapp (+ --na-caixa) do theme.css (bloco "@ds-css-puro"); as
  *   páginas em HTML puro usam as mesmas classes (HTML pronto em htmlDoBotaoWhatsApp).
- * - Dica (30/11/2026): o `titulo` aparece na Dica do DS, à esquerda; no HTML puro, no data-ds-dica (nunca o title).
+ * - Dica: o `titulo` aparece na Dica do DS, à esquerda; no HTML puro, no data-ds-dica (nunca o title).
  *
  * fixo — true (padrão): fixo na página. false: dentro de uma caixa (demonstrações), com a classe --na-caixa.
  *
- * AvisoDoWhatsApp (30/11/2026): o balão que chama para a conversa ("Tem um projeto? / Vamos conversar sobre ele."),
+ * AvisoDoWhatsApp: o balão que chama para a conversa ("Tem um projeto? / Vamos conversar sobre ele."),
  * no modelo dos balões do DS (Tooltip informacional) e sempre à esquerda do botão, com a seta apontando para ele.
- * Decisão da dona do produto, 30/11/2026: "Pode atualizar para o modelo do tooltip do DS e fazer ele abrir do lado
- * esquerdo pra não ficar acima dos ícones de redes sociais." Classes .ds-aviso-whatsapp (bloco "@ds-css-puro"); HTML
+ * Abre à esquerda para não cobrir os ícones de redes sociais. Classes .ds-aviso-whatsapp (bloco "@ds-css-puro"); HTML
  * pronto em htmlDoAvisoDoWhatsApp.
  */
 
@@ -132,8 +131,8 @@ export type AvisoDoWhatsAppProps = {
 /**
  * Aviso ao lado do botão do WhatsApp. A partir de 640 px: balão branco do padrão de balões (fundo --popover, borda fina
  * --border-strong, cantos --radius, sombra --shadow-md e a seta com a mesma borda), à esquerda do botão, centralizado
- * na altura dele. Até 639 px: o aviso de sempre do site, da margem esquerda até o botão (decisão da dona do produto,
- * 30/11/2026: "No desktop aprovado a mudança, no mobile deixar como está hj com 390px").
+ * na altura dele. Até 639 px: o aviso de sempre do site, da margem esquerda até o botão (no celular, o aviso
+ * mantém o desenho do site).
  * O balão todo abre a conversa; o X fecha. Fechado, não volta na mesma sessão; também some quando a pessoa clica nele.
  * Use junto de um BotaoWhatsApp com os mesmos `fixo` e o mesmo canto; um aviso por página.
  */

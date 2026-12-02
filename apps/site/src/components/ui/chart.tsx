@@ -103,7 +103,7 @@ ${colorConfig
   );
 };
 
-// Balão do gráfico (30/11/2026): o mesmo desenho do padrão de tooltips do DS (branco, borda fina, cantos de 12 px,
+// Balão do gráfico: o mesmo desenho do padrão de tooltips do DS (branco, borda fina, cantos de 12 px,
 // sombra média). Para o balão com a seta apontando para o ponto, use ConteudoDaDicaDeGrafico + propsDaDicaDeGrafico
 // (dica-de-grafico.tsx): <ChartTooltip {...propsDaDicaDeGrafico} content={<ConteudoDaDicaDeGrafico />} />.
 const ChartTooltip = RechartsPrimitive.Tooltip;

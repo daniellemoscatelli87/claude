@@ -6,7 +6,6 @@ import { cn } from "./utils";
  *
  * A pílula branca de "Me siga nas redes sociais" da página inicial do site (`ih-redes`): o ícone da rede na cor
  * oficial da marca, o texto em --foreground e a sombra suave (--shadow-suave). É um link: abre o perfil da rede.
- * Aprovados pela dona do produto em 28/11/2026.
  *
  * Uma fonte só do desenho: as classes .ds-link-rede-social (+ --md e --<rede>) e .ds-grupo-redes-sociais do
  * theme.css (bloco "@ds-css-puro"). Este componente só monta o HTML com essas classes; as páginas em HTML puro usam
@@ -22,8 +21,8 @@ import { cn } from "./utils";
  * Ícones: a marca de cada rede, aria-hidden (o nome da rede vem do texto). Instagram e YouTube são os desenhos da
  * Lucide 0.487.0 guardados em ui/icones-preservados (licença ISC); LinkedIn, Facebook e WhatsApp são as marcas cheias
  * que o site já usa (o WhatsApp é o mesmo do BotaoWhatsApp); TikTok e Behance vêm do Simple Icons (CC0). As marcas
- * pertencem aos seus donos e servem só para indicar a rede. Cor oficial de cada marca: exceção da dona do produto
- * (WhatsApp em 19/11/2026; redes e compartilhar em 28/11/2026), só no ícone.
+ * pertencem aos seus donos e servem só para indicar a rede. Cor oficial de cada marca: exceção à paleta do DS,
+ * só no ícone.
  */
 
 export type RedeSocial = "linkedin" | "instagram" | "whatsapp" | "facebook" | "youtube" | "tiktok" | "behance";

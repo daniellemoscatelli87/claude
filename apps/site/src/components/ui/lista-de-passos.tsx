@@ -5,7 +5,7 @@ import { Check } from "lucide-react";
 import { cn } from "./utils";
 
 /**
- * Lista de passos (28/11/2026, igual nos dois DS): instruções numeradas de cima para baixo, com qualquer conteúdo em
+ * Lista de passos (igual nos dois DS): instruções numeradas de cima para baixo, com qualquer conteúdo em
  * cada passo (texto, botões, um código, um controle segmentado). Veio dos passos do simulador do WhatsApp do FindLook.
  * Não é o Stepper (assistente de várias telas, com a etapa atual) nem a Timeline (página que conta uma história ao
  * rolar): aqui todos os passos estão abertos ao mesmo tempo, e a pessoa segue na ordem que quiser.

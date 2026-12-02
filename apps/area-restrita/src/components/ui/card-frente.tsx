@@ -8,9 +8,8 @@ import { cn } from "./utils";
 /**
  * CardDeFrente e GradeDeFrentes (card com luz: frentes de atuação, serviços, eixos de um programa)
  *
- * O card da seção "Escopo de atuação" do Projeto Piloto do site Dani Moscatelli, padrão dos dois DS desde 30/11/2026
- * (decisão da dona do produto: "Opção A.. torne padrão no DS esse modelo de card tanto para dark quanto light mode em
- * ambos os DS"). Ícone na base, título, subtítulo na cor da marca, texto e, depois de um divisor, as etiquetas de tema
+ * Card padrão dos dois DS, no claro e no escuro (modelo: seção "Escopo de atuação" do Projeto Piloto do site Dani
+ * Moscatelli). Ícone na base, título, subtítulo na cor da marca, texto e, depois de um divisor, as etiquetas de tema
  * (EtiquetaDeTema). Opcionais: o número grande no canto e a barra que cresce no topo.
  *
  * Hover (só com mouse): a luz suave na cor da marca segue o cursor por dentro do card e o contorno acende de leve
@@ -29,7 +28,7 @@ import { cn } from "./utils";
  *
  * Dentro de um SurgirAoRolar escalonado, o ícone "salta" e as etiquetas entram em cascata depois do card.
  *
- * GradeDeFrentes: 1 coluna até 767 px, um card embaixo do outro (sem rolagem lateral: regra do DS de 27/11/2026),
+ * GradeDeFrentes: 1 coluna até 767 px, um card embaixo do outro (sem rolagem lateral, como manda a regra de cards do DS),
  * 2 colunas a partir de 768 px e 3 a partir de 1024 px. Cards lado a lado sempre com a mesma altura.
  */
 

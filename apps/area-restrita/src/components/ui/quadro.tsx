@@ -7,8 +7,8 @@ import { cn } from "./utils";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "./dropdown-menu";
 
 /**
- * Quadro (colunas de etapas com cartões, estilo kanban). O mesmo arquivo nos dois DS (FindLook e Dani Moscatelli,
- * 27/11/2026), com dois jeitos de usar e as mesmas props:
+ * Quadro (colunas de etapas com cartões, estilo kanban). O mesmo arquivo nos dois DS (FindLook e Dani Moscatelli),
+ * com dois jeitos de usar e as mesmas props:
  *
  * 1. Cartões prontos (quadro de leitura, como o da Rede de Parceiros): cada coluna traz `cartoes` (título, uma linha de
  *    apoio, etiqueta e pessoa; com `href` ou `onClick` o cartão vira link ou botão). As colunas ficam lado a lado
@@ -20,7 +20,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
  *    uma embaixo da outra, e o título de cada coluna abre e fecha a lista (as que têm itens começam abertas). Mover:
  *    arrastar com o mouse (a coluna que aceita fica tracejada e, embaixo do item, no rosa de destaque) ou o botão
  *    "Mover para" de cada cartão (teclado, toque e leitores de tela), que lista só as colunas permitidas (`podeMover`).
- *    Link esticado (28/11/2026): o cartão pode ter um link que cobre o cartão inteiro (after:absolute after:inset-0); o
+ *    Link esticado: o cartão pode ter um link que cobre o cartão inteiro (after:absolute after:inset-0); o
  *    "Mover para" e os botões e campos de dentro do cartão ficam acima dele (relative z-10) e continuam clicáveis.
  *    `limitarAltura`: cada coluna mostra até 24rem e rola por dentro (só na vertical).
  *
@@ -129,7 +129,7 @@ function QuadroDeCartoes({ colunas, rotulo, textos, className }: Pick<QuadroProp
                     </>
                   );
                   const classe = "relative block w-full rounded-md border border-border bg-card p-3 text-left";
-                  // relative (28/11/2026): um link esticado dentro do cartão (after:absolute after:inset-0) fica no cartão.
+                  // relative: um link esticado dentro do cartão (after:absolute after:inset-0) fica no cartão.
                   const interativo = "transition-colors duration-[var(--duration-fast)] hover:border-[var(--border-strong)] hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
                   return (
                     <motion.li
@@ -251,7 +251,7 @@ function QuadroDeItens<K extends string, T>({
                           arrastando === chave(t) && "opacity-50",
                         )}
                       >
-                        {/* Controles dentro do cartão (28/11/2026): ficam acima de um link esticado (after:absolute after:inset-0),
+                        {/* Controles dentro do cartão: ficam acima de um link esticado (after:absolute after:inset-0),
                             para continuarem clicáveis; um link que não é o esticado leva data-acima-do-link. */}
                         <div className="min-w-0 flex-1 [&_:is(button,input,select,textarea,[role=button],[data-acima-do-link])]:relative [&_:is(button,input,select,textarea,[role=button],[data-acima-do-link])]:z-10">{cartao(t)}</div>
                         {destinos.length > 0 && (

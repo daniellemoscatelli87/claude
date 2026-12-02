@@ -8,17 +8,17 @@ import { IconeDeRedeSocial, svgDaRedeSocial, type RedeSocial } from "./link-de-r
  *
  * O card "Veja todas as 35 recomendações na íntegra" da seção de depoimentos da página inicial: o selo de verificado,
  * o título, o texto e o botão em pílula que abre a rede ("Acessar Recomendações no LinkedIn"). Só no DS Dani
- * Moscatelli (pedido da dona do produto, 28/11/2026), na área das redes sociais, junto do LinkDeRedeSocial.
+ * Moscatelli, na área das redes sociais, junto do LinkDeRedeSocial.
  *
  * Enquadrado no padrão dos cards do DS: card só de borda (sem sombra parada), cantos de 24 px e 24 px de respiro; o
  * ícone numa base de 44 px (cantos de 16 px) como a CardMidia; 16 px do ícone ao título, 4 px do título ao texto.
- * Card com ação: divisor e o botão (regra da dona do produto, 28/11/2026: no card estreito, o botão na largura inteira;
+ * Card com ação: divisor e o botão (regra da ação nos cards: no card estreito, o botão na largura inteira;
  * do tablet em diante, no canto inferior direito). No celular (abaixo de 640 px), vertical (ícone em cima);
  * do tablet em diante, horizontal (ícone à esquerda, o texto no resto da largura, o rodapé na largura inteira embaixo),
  * como o Card horizontal do DS.
  *
  * - rede (padrão "linkedin"): escolhe a cor do selo e o ícone do botão (os mesmos do LinkDeRedeSocial).
- * - Cor oficial da marca: o selo usa a cor da rede (exceção da dona do produto). O botão fica na cor da rede só quando
+ * - Cor oficial da marca: o selo usa a cor da rede (exceção à paleta do DS). O botão fica na cor da rede só quando
  *   o texto branco passa de 4,5:1 sobre ela (LinkedIn #0A66C2: 5,7:1); nas outras redes, a primária do DS.
  * - Um componente para qualquer rede (e não um "CardDeRecomendacoes" só do LinkedIn): o mesmo desenho serve para
  *   "veja todas as avaliações" em outra rede, sem um card novo.

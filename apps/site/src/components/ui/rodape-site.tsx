@@ -15,10 +15,10 @@ import { cn } from "./utils";
  * O botão "Preferências de cookies" chama `onPreferenciasCookies` (por exemplo, abrirAvisoCookies() do AvisoCookies).
  * Com `espacoFlutuante`, o rodapé reserva 96 px embaixo para o botão do WhatsApp não cobrir os links (como o site faz).
  *
- * Largura (regra do DS, 27/11/2026, pela largura do próprio rodapé): abaixo de 64rem, tudo alinhado à esquerda, com os
+ * Largura (regra do DS, pela largura do próprio rodapé): abaixo de 64rem, tudo alinhado à esquerda, com os
  * links numa grade de colunas alinhadas (2, 3 ou 4, conforme couber), para nenhum link ficar sozinho no meio de uma
  * linha; a partir de 64rem, logo e links lado a lado numa linha só. No toque, cada link tem 44 px de altura.
- * Colunas na largura do texto (27/11/2026): cada coluna tem a largura do link mais longo dela, então nenhum link quebra
+ * Colunas na largura do texto: cada coluna tem a largura do link mais longo dela, então nenhum link quebra
  * em duas linhas ("Preferências de cookies" quebrava na grade de 2 colunas iguais do celular). Abaixo de 24rem de
  * rodapé (telas de 320 a 383 px), uma coluna só; de 24rem em diante, 2; a partir de 36rem, 3; de 48rem, 4.
  */

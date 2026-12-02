@@ -9,7 +9,7 @@ import { classeDoBalao, SetaDoBalao } from "./tooltip";
 import { cn } from "./utils";
 
 /**
- * TooltipInformacional (tipo 3 do padrão de balões, decisão da dona do produto, 29 e 30/11/2026): um cartão pequeno com
+ * TooltipInformacional (tipo 3 do padrão de balões): um cartão pequeno com
  * título, números e uma ação, preso ao que foi escolhido por uma seta. O modelo é o bairro escolhido no mapa do
  * Mapeamento da FindLook ("Bairro selecionado / Hauer / Regional Boqueirão / 410 lojas no bairro / +11 para conferir /
  * Ver lojas do Hauer"). Mesmo desenho dos outros balões (branco, borda fina, cantos de 12 px, sombra média, seta com
