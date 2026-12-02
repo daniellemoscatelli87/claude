@@ -16,7 +16,7 @@ import { EtiquetaComMarcador } from "./etiqueta";
  * celular o card ocupa a largura toda com 16 px de margem e 24 px de respiro. O rodapé fica embaixo do formulário,
  * separado por um divisor, alinhado à mesma borda.
  * `lateral`: a coluna da marca à esquerda do formulário, do 768 px em diante (no celular ela some); `comoLink`: o
- * link do produto no logo. Mesma API da MolduraDeConta do DS FindLook (27/11/2026).
+ * link do produto no logo. Mesma API da MolduraDeConta do DS FindLook.
  * Acessibilidade: <main> com o título em <h1>; o link do logo tem nome ("Página inicial"); mensagens de erro e
  * sucesso vão num Alert dentro do formulário (aria-live no produto).
  */

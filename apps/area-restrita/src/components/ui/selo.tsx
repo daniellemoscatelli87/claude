@@ -2,10 +2,10 @@ import * as React from "react";
 import { EtiquetaComMarcador } from "./etiqueta";
 
 /**
- * Selo (tag do hero): OBSOLETO desde 29/11/2026. Use a EtiquetaComMarcador (ui/etiqueta.tsx).
+ * Selo (tag do hero): OBSOLETO. Use a EtiquetaComMarcador (ui/etiqueta.tsx).
  *
- * Decisão da dona do produto (29/11/2026): as etiquetas viram tipos com um desenho só ("Padronize as etiquetas do Hero
- * para que todas tenham o mesmo tamanho de tipografia altura cor"). O Selo continua existindo só para quem já o usa
+ * As etiquetas são tipos com um desenho só: todas as etiquetas do hero têm o mesmo tamanho de texto, a mesma altura
+ * e a mesma cor. O Selo continua existindo só para quem já o usa
  * não quebrar: ele desenha a EtiquetaComMarcador, com o mesmo tamanho, cor e altura.
  * - dot e icon viram o marcador (o ponto ou o ícone); dot={false} sem ícone continua com o ponto, porque o tipo sempre
  *   tem marcador;

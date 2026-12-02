@@ -3,7 +3,7 @@ import { cn } from "./utils";
 
 /**
  * Prosa (texto longo: Termos de uso, Política de privacidade, páginas de ajuda): mesma API nos dois DS (FindLook e
- * Dani Moscatelli, 27/11/2026). Aplica a tipografia do DS a um texto corrido em HTML simples (h1, h2, h3, p, ul, ol, a, strong,
+ * Dani Moscatelli). Aplica a tipografia do DS a um texto corrido em HTML simples (h1, h2, h3, p, ul, ol, a, strong,
  * blockquote, table, hr), sem classes em cada elemento.
  * - Coluna de leitura de até 768 px (--content-reading), texto de 16 px com entrelinha 1,7, parágrafos a 16 px um do
  *   outro, títulos com respiro acima maior que abaixo.

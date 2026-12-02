@@ -12,11 +12,11 @@ import { DicaDeAvatar } from "./tooltip";
  * o círculo "+N" usa `foreground`/`background`, e o "+N" só vira link quando `moreHref` é informado.
  * Cada avatar aceita `name` para o texto alternativo da imagem.
  *
- * Modo decorativo (`decorativo`, 28/11/2026): as fotos são só ilustração (por exemplo, ao lado de "800 pessoas já
+ * Modo decorativo (`decorativo`): as fotos são só ilustração (por exemplo, ao lado de "800 pessoas já
  * encontraram seus looks"), então não são links, não recebem foco e ficam fora dos leitores de tela (a frase ao lado
  * já diz o que importa). Também sem link: o avatar sem `profileUrl`, que vira só a foto com o nome no texto alternativo.
  *
- * Tooltip do avatar (30/11/2026, tipo 5 do padrão de balões): fora do modo decorativo, cada avatar com `name` mostra a
+ * Tooltip do avatar (tipo 5 do padrão de balões): fora do modo decorativo, cada avatar com `name` mostra a
  * DicaDeAvatar do DS (foto, nome e, com `papel`, o papel da pessoa) ao passar o mouse, focar ou tocar. Sem link, o
  * avatar recebe foco (tabIndex 0) só para a dica abrir no teclado. Nunca o title do navegador.
  */

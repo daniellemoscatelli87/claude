@@ -3,12 +3,12 @@ import { cn } from "./utils";
 import { EtiquetaComMarcador, htmlDaEtiquetaComMarcador } from "./etiqueta";
 
 /**
- * CardDePublicacao (artigo, novidade, notícia, promoção) — o card de publicação do DS (28/11/2026)
+ * CardDePublicacao (artigo, novidade, notícia) — o card de publicação do DS. Promoção de produtos tem card próprio: CardDePromocao (ui/card-de-promocao.tsx).
  *
  * O card de "Insights & artigos" da página inicial do site do estúdio, agora padrão dos dois design systems: foto com
  * etiqueta opcional ("Mais recente", a EtiquetaComMarcador pequena), categoria na cor da marca e data, título (o link), resumo com limite de linhas,
  * divisor e a linha da ação: a informação (tempo de leitura) à esquerda e "Ler artigo →" à DIREITA (regra da ação nos
- * cards, dona do produto, 28/11/2026). O CardDeArtigo (ui/card-de-artigo.tsx) é este mesmo card.
+ * cards). O CardDeArtigo (ui/card-de-artigo.tsx) é este mesmo card.
  *
  * formato:
  *   destaque   — foto e texto lado a lado (metade cada) a partir de 48rem do próprio card; título maior. Um por seção.
@@ -42,7 +42,7 @@ export type CardDePublicacaoProps = {
   formato?: FormatoDoCardDePublicacao;
   novaAba?: boolean;
   nivel?: 2 | 3 | 4;
-  /** ler: o convite à direita da linha da ação (padrão "Ler publicação"; no CardDeArtigo, "Ler artigo"). */
+  /** ler: o convite à direita da linha da ação (padrão "Visualizar"; no CardDeArtigo, "Ler artigo"). */
   textos?: { ler?: string; novaAba?: string };
   className?: string;
 };
@@ -55,7 +55,7 @@ const SETA = (
 );
 
 function CardDePublicacao({ titulo, href, resumo, imagem, alt = "", categoria, data, info, tempoDeLeitura, selo, formato = "vertical", novaAba = false, nivel = 3, textos, className }: CardDePublicacaoProps) {
-  const tx = { ler: "Ler publicação", novaAba: " (abre em nova aba)", ...textos };
+  const tx = { ler: "Visualizar", novaAba: " (abre em nova aba)", ...textos };
   const H = (`h${nivel}` as unknown) as React.ElementType;
   const alvo = novaAba ? { target: "_blank", rel: "noopener noreferrer" } : {};
   const aEsquerda = info ?? tempoDeLeitura;
@@ -65,7 +65,7 @@ function CardDePublicacao({ titulo, href, resumo, imagem, alt = "", categoria, d
         {imagem && (
           <div className="ds-card-publicacao__midia">
             <img className="ds-card-publicacao__foto" src={imagem} alt={alt} loading="lazy" />
-            {/* Etiqueta sobre a foto: a EtiquetaComMarcador pequena (tipos de etiqueta, 29/11/2026). */}
+            {/* Etiqueta sobre a foto: a EtiquetaComMarcador pequena (tipos de etiqueta). */}
             {selo && <EtiquetaComMarcador tamanho="pequena" className="ds-card-publicacao__selo">{selo}</EtiquetaComMarcador>}
           </div>
         )}
@@ -103,7 +103,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
  * "@ds-css-puro:cards-acao" do theme.css na página. Os textos são escapados.
  */
 function htmlDoCardDePublicacao({ titulo, href, resumo, imagem, alt = "", categoria, data, tempoDeLeitura, selo, formato = "vertical", novaAba = false, nivel = 3, textos }: Omit<CardDePublicacaoProps, "info" | "selo" | "className"> & { selo?: string }) {
-  const tx = { ler: "Ler publicação", novaAba: " (abre em nova aba)", ...textos };
+  const tx = { ler: "Visualizar", novaAba: " (abre em nova aba)", ...textos };
   const alvo = novaAba ? ' target="_blank" rel="noopener noreferrer"' : "";
   const midia = imagem
     ? `<div class="ds-card-publicacao__midia"><img class="ds-card-publicacao__foto" src="${esc(imagem)}" alt="${esc(alt)}" loading="lazy">${selo ? htmlDaEtiquetaComMarcador({ texto: selo, tamanho: "pequena" }).replace('class="ds-etiqueta-marcador', 'class="ds-card-publicacao__selo ds-etiqueta-marcador') : ""}</div>`

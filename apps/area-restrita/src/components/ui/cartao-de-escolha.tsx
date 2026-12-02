@@ -8,7 +8,7 @@ import { IconeComBase } from "./painel-dados";
 
 /**
  * Cartão de escolha (CartaoDeEscolha, dentro de um GrupoDeCartoesDeEscolha): escolha única entre poucas opções
- * grandes, com ícone, título e uma linha de explicação. Trazido do FindLook Design System (27/11/2026), com o mesmo
+ * grandes, com ícone, título e uma linha de explicação. Trazido do FindLook Design System, com o mesmo
  * nome e a mesma API; no DM, substitui os cartões selecionáveis feitos à mão (opções "não sei" do app EI, "Meu negócio
  * é…" da gaveta de contato do site).
  *
@@ -17,9 +17,9 @@ import { IconeComBase } from "./painel-dados";
  * Checkbox.
  *
  * Aparência: card com borda de 2 px; selecionado, a borda fica na primária com o brilho animado (BrilhoDeSelecionado;
- * parado com "menos movimento"), o fundo no rosa de selecionado (--primary-suave, regra dos rosas claros de 27/11/2026),
+ * parado com "menos movimento"), o fundo no rosa de selecionado (--primary-suave, regra dos rosas claros),
  * e o rádio à direita marcado. Não selecionado: borda neutra, fundo do card e hover cinza, e rádio vazio. A seleção aparece
- * na borda, no fundo e no rádio, nunca só na cor. O ícone segue a regra dos três estados (28/11/2026): o cartão se toca,
+ * na borda, no fundo e no rádio, nunca só na cor. O ícone segue a regra dos três estados: o cartão se toca,
  * então fica no tom clicável (colorido na base colorida), escolhido ou não; desabilitado, no tom desabilitado.
  *
  * Acessibilidade: cada cartão é o <label> de um rádio nativo do grupo (role="radiogroup", o mesmo `name`): o cartão
@@ -53,7 +53,7 @@ function GrupoDeCartoesDeEscolha({ value, defaultValue, onValueChange, colunas =
   };
   return (
     <ContextoDoGrupo.Provider value={{ valor, mudar, nome: name ?? auto, desabilitado: disabled, obrigatorio: required }}>
-      {/* Sem consulta de contêiner (28/11/2026): o grupo dentro de um <fieldset> sumia (0 × 0 px) no Chromium do celular
+      {/* Sem consulta de contêiner: o grupo dentro de um <fieldset> sumia (0 × 0 px) no Chromium do celular
           depois de um envio com erro, até alguma classe mudar. As duas colunas agora saem da própria grade: cada coluna
           tem no mínimo 13,625 rem (a metade de 28 rem menos o espaço entre elas) e no máximo metade da largura. */}
       <div className="min-w-0">

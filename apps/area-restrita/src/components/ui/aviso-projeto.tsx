@@ -6,9 +6,7 @@ import { AvisoDoWhatsApp } from "./botao-whatsapp";
 /**
  * AvisoProjeto (aviso flutuante "Tem um projeto?"): mantido só para quem já importava.
  *
- * @deprecated Desde 30/11/2026, use AvisoDoWhatsApp (ui/botao-whatsapp.tsx), igual nos dois DS. Decisão da dona do
- * produto, 30/11/2026: "Pode atualizar para o modelo do tooltip do DS e fazer ele abrir do lado esquerdo pra não ficar
- * acima dos ícones de redes sociais." O aviso agora é o balão do padrão de balões, sempre à esquerda do botão do
+ * @deprecated Use AvisoDoWhatsApp (ui/botao-whatsapp.tsx), igual nos dois DS. O aviso é o balão do padrão de balões, sempre à esquerda do botão do
  * WhatsApp. Este atalho monta o AvisoDoWhatsApp com os textos do site; `posicao` deixou de existir ("ao-lado" vira
  * `compacto`, o desenho do celular; "acima" e "auto" abrem à esquerda, como o resto).
  */

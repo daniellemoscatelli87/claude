@@ -8,7 +8,7 @@ import { cn } from "./utils";
  * na cor primária (`.destaque`). Escreva o destaque entre dois asteriscos:
  *   <Heading level={1}>Transforme a experiência das pessoas em **ativo estratégico** para o seu negócio.</Heading>
  * Regras: um destaque por título, de uma a três palavras, nunca o título inteiro. As linhas quebram com
- * text-wrap: pretty (sem palavra sozinha na última linha e sem primeira linha curta demais, 27/11/2026).
+ * text-wrap: pretty (sem palavra sozinha na última linha e sem primeira linha curta demais).
  */
 
 const sizes = {

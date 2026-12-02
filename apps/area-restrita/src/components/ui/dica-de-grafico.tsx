@@ -7,7 +7,7 @@ import { classeDoBalao, SetaDoBalao } from "./tooltip";
 import { cn } from "./utils";
 
 /**
- * DicaDeGrafico (tipo 4 do padrão de balões, decisão da dona do produto, 29 e 30/11/2026): o valor do ponto, da barra
+ * DicaDeGrafico (tipo 4 do padrão de balões): o valor do ponto, da barra
  * ou da fatia, com a cor da série, no mesmo balão dos outros tipos (branco, borda fina, cantos de 12 px, sombra média e
  * a seta com borda apontando para o ponto). Três peças, todas daqui:
  *

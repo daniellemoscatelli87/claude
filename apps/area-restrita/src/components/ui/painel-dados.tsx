@@ -7,7 +7,7 @@ import { AcoesDoCard } from "./acoes-do-card";
 
 /**
  * Dados do painel: ícone com base, card de indicador (KPI), card com cabeçalho de ícone, divisor suave e link "ver tudo";
- * desde 30/11/2026, também os cards de resumo, de nível e de informação, o anel de progresso e a lista de condições
+ * também os cards de resumo, de nível e de informação, o anel de progresso e a lista de condições
  * (vindos da publicação conjunta do FindLook, com os tons da regra de três estados).
  * Trazidos do FindLook Design System (ui/painel-dados.tsx) com as cores deste DS. Os cards são o Card do DS (só borda,
  * sem sombra parada, cantos do Card).
@@ -18,7 +18,7 @@ const display = "font-[family-name:var(--font-display)]";
 const superficieDoCard = "border border-border bg-card text-card-foreground";
 const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
-/* ── Ícone com base (regra da dona do produto, 28/11/2026: três estados) ──
+/* ── Ícone com base (três estados) ──
    Bloco igual nos dois DS (Dani Moscatelli e FindLook); só os tamanhos da base mudam de um para o outro. */
 /**
  * O tom diz o que o componente faz, nunca a importância do ícone:
@@ -104,7 +104,7 @@ function Variacao({ valor, comparacao, className }: { valor: number; comparacao?
 
 /* ── Explicação acessível (toque, teclado e mouse): a Dica longa do DS ── */
 function Explicacao({ termo, children }: { termo: string; children: React.ReactNode }) {
-  // Dica longa do DS (30/11/2026, padrão único de balões): abre no mouse, no foco e no toque, branca com borda e seta.
+  // Dica longa do DS (padrão único de balões): abre no mouse, no foco e no toque, branca com borda e seta.
   return (
     <Dica variante="longa" texto={children}>
       <button type="button" aria-label={`O que é ${termo}?`} data-alvo-compacto="" className={cn("relative inline-flex h-6 w-6 items-center after:absolute after:-inset-2.5 after:content-[''] justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground", foco)}>
@@ -127,7 +127,7 @@ type CardIndicadorProps = Omit<React.ComponentProps<"div">, "children"> & {
   total?: number;
   rotulo: string;
   /**
-   * Como o número aparece (28/11/2026): "numero" (padrão, 1.234) ou "percentual" (o valor em pontos: 67 vira "67%").
+   * Como o número aparece: "numero" (padrão, 1.234) ou "percentual" (o valor em pontos: 67 vira "67%").
    * Para outro formato (moeda, horas), passe `formatar`, que recebe o número e devolve o texto; ele vale também para o total.
    */
   formato?: "numero" | "percentual";
@@ -137,11 +137,13 @@ type CardIndicadorProps = Omit<React.ComponentProps<"div">, "children"> & {
   variacao?: number;
   comparacao?: string;
   explicacao?: React.ReactNode;
+  /** Minigráfico opcional (o MiniGrafico do DS: linha, área ou barras), entre o número e a variação. */
+  grafico?: React.ReactNode;
   /** Selo de estado embaixo do número (Badge do DS: "3 não respondidas"). */
   selo?: React.ReactNode;
-  /** Ação no rodapé do card (LinkVerTudo), separada por um DivisorSuave, à direita (regra da ação nos cards, 28/11/2026). */
+  /** Ação no rodapé do card (LinkVerTudo), separada por um DivisorSuave, à direita (regra da ação nos cards). */
   acao?: React.ReactNode;
-  /** Base do ícone pela regra dos três estados (28/11/2026): o card parado fica "informativo" (ícone colorido na base
+  /** Base do ícone pela regra dos três estados: o card parado fica "informativo" (ícone colorido na base
    *  cinza) e o card com href, "clicavel" (ícone colorido na base colorida), sozinho. Passe "desabilitado" para um
    *  indicador indisponível. Os nomes antigos ("marca", "neutro") continuam aceitos e seguem a mesma regra. */
   tom?: TomDoIcone;
@@ -170,7 +172,7 @@ type CardIndicadorProps = Omit<React.ComponentProps<"div">, "children"> & {
  * Use numa GradeDeCards com colunas pelo contêiner (não aperte: 4 lado a lado só com um contêiner de 66rem, cada card com
  * ~15,75rem e o rótulo numa linha; senão 2 × 2, e 1 no celular).
  */
-function CardIndicador({ icone, valor, semValor, rodape, total, rotulo, formato = "numero", formatar, apoio, variacao, comparacao, explicacao, selo, acao, tom = "informativo", href, as, compacto = false, soNumeroNoCelular = false, className, ...props }: CardIndicadorProps) {
+function CardIndicador({ icone, valor, semValor, rodape, total, rotulo, formato = "numero", formatar, apoio, variacao, comparacao, explicacao, grafico, selo, acao, tom = "informativo", href, as, compacto = false, soNumeroNoCelular = false, className, ...props }: CardIndicadorProps) {
   const mostrar = (n: number) => (formatar ? formatar(n) : formato === "percentual" ? `${formatarNumero(n)}%` : formatarNumero(n));
   const extra = soNumeroNoCelular ? "max-sm:hidden" : undefined;
   const palavras = rotulo.split(" ");
@@ -214,6 +216,7 @@ function CardIndicador({ icone, valor, semValor, rodape, total, rotulo, formato 
         </p>
         {valor == null && semValor && <p className="mt-2 text-label leading-snug text-muted-foreground">{semValor}</p>}
         {apoio && <p className={cn("mt-2 text-body-sm leading-snug text-muted-foreground", extra)}>{apoio}</p>}
+        {grafico && <div aria-hidden className={cn("mt-4 h-12", extra)}>{grafico}</div>}
         {variacao !== undefined && <div className={cn("mt-2", extra)}><Variacao valor={variacao} comparacao={comparacao} /></div>}
         {selo && <div className={cn("mt-3 flex flex-wrap gap-2", extra)}>{selo}</div>}
         {rodape && <p className={cn("mt-2 text-label leading-snug text-muted-foreground", extra)}>{rodape}</p>}
@@ -244,7 +247,7 @@ function DivisorSuave({ className }: { className?: string }) {
     <div
       aria-hidden
       data-slot="divisor-suave"
-      className={cn("h-px w-full shrink-0 bg-[linear-gradient(to_right,transparent,var(--border-strong)_18%,var(--border-strong)_82%,transparent)]", className)}
+      className={cn("h-px w-full shrink-0 bg-[linear-gradient(to_right,transparent,var(--ds-divisor-cor,var(--border-strong))_18%,var(--ds-divisor-cor,var(--border-strong))_82%,transparent)]", className)}
     />
   );
 }
@@ -253,7 +256,7 @@ function DivisorSuave({ className }: { className?: string }) {
 /**
  * Card das páginas do painel (Card do DS, só borda): ícone com base, título e uma linha opcional de descrição; ação
  * opcional à direita, no alto; depois, o conteúdo. Fica embaixo do CabecalhoDaPagina. Um card por assunto.
- * O card não é clicável, então o ícone fica informativo (colorido na base cinza, regra de 28/11/2026); tom="desabilitado"
+ * O card não é clicável, então o ícone fica informativo (colorido na base cinza); tom="desabilitado"
  * para um card indisponível. Os nomes antigos ("marca", "neutro") continuam aceitos e ficam informativos.
  * cabecalho: "divisor" (padrão): o cabeçalho é separado do conteúdo por um DivisorSuave. "simples": sem divisor.
  * "destaque": um traço vertical na cor da marca entre o ícone e o título, com o título maior, para o card que fecha ou
@@ -292,7 +295,7 @@ function CardComCabecalho({ icone, titulo, descricao, acao, tom = "informativo",
       <Card orientacao="vertical" className={cn("@container h-full min-w-0 gap-0 py-5 sm:py-6", fundo === "marca" && "border-primary/10 bg-[linear-gradient(160deg,var(--primary-muted),var(--card)_75%)]")}>
         {/* Ícone, texto e ação na mesma linha: a ação fica à direita, centralizada com o texto, e o texto quebra dentro da
             coluna dele. Em card estreito (menos de 20rem), a ação desce para baixo do texto, na mesma borda esquerda dele;
-            nunca volta para a borda do ícone (regra do DS, 27/11/2026). */}
+            nunca volta para a borda do ícone (regra do DS). */}
         <div data-slot="cabecalho-do-card" className={cn("grid items-center gap-x-3 gap-y-2 px-5 sm:px-6", destaque ? "grid-cols-[auto_auto_minmax(0,1fr)]" : "grid-cols-[auto_minmax(0,1fr)]", acao && (destaque ? "@xs:grid-cols-[auto_auto_minmax(0,1fr)_auto]" : "@xs:grid-cols-[auto_minmax(0,1fr)_auto]"), temConteudo && (cabecalho === "simples" || destaque) && "mb-5")}>
           <IconeComBase tom={tomSemClique(tom)} tamanho={iconeGrande || destaque ? "lg" : "md"} className="self-start">{icone}</IconeComBase>
           {destaque && <span aria-hidden className="w-0.5 self-stretch rounded-full bg-primary" />}
@@ -448,7 +451,7 @@ function ListaDeCondicoes({ itens, rotulos = { cumprido: "Cumprido: ", pendente:
 
 /* ── Card de informação (ícone grande + rótulo + valor em destaque) ── */
 /** Uma informação só, em destaque, com o ícone à esquerda (ex.: "Próxima avaliação · 1 de dezembro"). O card não se
- *  toca: ícone informativo (regra de 28/11/2026); tom="desabilitado" para uma informação indisponível. */
+ *  toca: ícone informativo; tom="desabilitado" para uma informação indisponível. */
 function CardDeInformacao({ icone, rotulo, valor, texto, tom = "informativo", className }: { icone: React.ReactNode; rotulo: React.ReactNode; valor: React.ReactNode; texto?: React.ReactNode; tom?: TomDoIcone; className?: string }) {
   return (
     <section data-slot="card-de-informacao" className={cn("@container flex items-center gap-4 rounded-xl p-5 @xl:px-6", superficieDoCard, className)}>

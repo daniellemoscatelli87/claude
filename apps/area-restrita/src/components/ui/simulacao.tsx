@@ -14,12 +14,12 @@ import { cn } from "./utils";
  *
  * - Abas de verdade (role="tablist"): o tópico escolhido fica no rosa de selecionado (--primary-suave) com a barra na
  *   primária à esquerda; hover cinza. Setas ↑/↓ (ou ←/→) trocam o tópico; cada cena é o painel da sua aba.
- * - Todas as cenas ficam no HTML desde o servidor (28/11/2026), uma por cima da outra; só a ativa aparece (as outras
+ * - Todas as cenas ficam no HTML desde o servidor, uma por cima da outra; só a ativa aparece (as outras
  *   ficam invisíveis, fora dos leitores de tela e sem foco). A tela tem a altura da maior cena, então não pula ao trocar.
  * - Avança sozinha a cada `intervalo` (padrão 6 s) quando está na tela, com a barra de progresso no tópico ativo;
  *   para ao passar o mouse, ao focar e pelo botão Pausar (44 px; WCAG 2.2.2). Com "menos movimento", não avança
  *   sozinha, não mostra o Pausar e as cenas trocam sem animação.
- * - Primeira pintura estável (28/11/2026): o servidor e a primeira pintura do navegador são iguais (o Pausar aparece e
+ * - Primeira pintura estável: o servidor e a primeira pintura do navegador são iguais (o Pausar aparece e
  *   nada avança); a preferência de "menos movimento" só é lida depois de montar. Antes, o Pausar dependia dela já na
  *   primeira pintura e quebrava a hidratação.
  * - Responsiva pela própria largura: tópicos à esquerda e tela à direita a partir de 48rem; abaixo, a tela vem

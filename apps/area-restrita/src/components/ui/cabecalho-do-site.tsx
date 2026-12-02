@@ -17,7 +17,7 @@ import { Button } from "./button";
  * Comportamento:
  * - Computador (a partir de 768 px): pílula clara que flutua no topo (modelo "pilula", padrão) com o símbolo, os links
  *   e a ação; ou faixa de ponta a ponta (modelo "faixa") com o logo completo, que vira símbolo ao rolar.
- * - Celular: faixa com o símbolo, a ação escondida e o botão Menu (44 px); sem `itens` (28/11/2026), sem o botão Menu e
+ * - Celular: faixa com o símbolo, a ação escondida e o botão Menu (44 px); sem `itens`, sem o botão Menu e
  *   com as ações na faixa. Transparente no topo; ao rolar, fundo do
  *   card a 85% com desfoque e borda. O menu abre uma folha inferior com os links (a página atual no rosa de
  *   selecionado, --primary-suave) e a ação em botão cheio.
@@ -54,7 +54,7 @@ export type CabecalhoDoSiteProps = {
   tela?: "auto" | "celular" | "computador";
   textos?: { principal?: string; menu?: string; abrirMenu?: string; fecharMenu?: string };
   className?: string;
-  /* Props em comum com o CabecalhoDoSite do DS FindLook (27/11/2026): os dois DS aceitam as mesmas; cada um mantém o
+  /* Props em comum com o CabecalhoDoSite do DS FindLook: os dois DS aceitam as mesmas; cada um mantém o
      seu modelo de marca (aqui, a pílula ou a faixa; no FindLook, a faixa). */
   /** Ação secundária, antes da principal (aqui, em texto; no FindLook, a pílula de contorno "Sou Lojista"). */
   acaoSecundaria?: AcaoDoCabecalho;
@@ -165,7 +165,7 @@ function CabecalhoDoSite({
     </nav>
   );
 
-  // Ações desenhadas pelo Button do DS (28/11/2026; antes, classes próprias): pílula de contorno escuro na ação,
+  // Ações desenhadas pelo Button do DS (antes, classes próprias): pílula de contorno escuro na ação,
   // pílula transparente na secundária; no menu do celular, botões de 48 px na largura toda.
   const contornoDaAcao = (sobreEscuro: boolean) => sobreEscuro
     ? "border-white/85 bg-transparent px-6 text-white hover:bg-white hover:text-graphite-900 dark:bg-transparent"
@@ -255,7 +255,7 @@ function CabecalhoDoSite({
       >
         <header className="flex h-16 w-full items-center justify-between gap-4 px-4">
           {linkInicio(simbolo)}
-          {/* Sem itens (28/11/2026): não há o que pôr no menu; o botão Menu some e as ações ficam na faixa. */}
+          {/* Sem itens: não há o que pôr no menu; o botão Menu some e as ações ficam na faixa. */}
           {itens.length === 0 ? (
             <div className="flex items-center gap-2">
               {acaoSecundaria && <BotaoDaAcao A={A} a={acaoSecundaria} variant="ghost" slot="cabecalho-acao-secundaria" className={cn("px-4", escuro ? "text-white hover:bg-white/15 hover:text-white" : "text-foreground")} />}

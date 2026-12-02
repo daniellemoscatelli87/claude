@@ -735,6 +735,14 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
 - **Origem:** conferência do site no ar depois da D-069: na primeira visita, a faixa de cookies cobria metade do aviso (a 1280 px). Pergunta à dona do produto ("Quer que o aviso só apareça depois que a pessoa responder sobre os cookies?"), resposta: "Sim" (30/11/2026).
 - **Decisão:** enquanto a pessoa não responde à faixa de cookies, o aviso fica escondido; ao tocar em Aceitar ou Recusar, ele aparece com a animação de entrada de sempre. Com a resposta já guardada no navegador, o aviso aparece direto, como antes. Fechado no X, continua sem voltar na sessão. `public/analytics.js` avisa a página (evento `dm-cookies-respondido`); `src/compartilhado/menu.ts` espera por ele.
 - **Trade-offs:** quem nunca responde à faixa não vê o aviso (o botão do WhatsApp continua à vista); sem armazenamento no navegador, a faixa aparece a cada visita e o aviso, depois de cada resposta.
+## D-088 · 02/12/2026 · Revisão e padronização dos cards na área restrita (DS `claude/revisao-cards` ac0aaa3)
+
+- **Origem:** Dona do produto (quadro de ajustes: "Tarefas de revisão e padronização dos cards"; o site público do estúdio fica de fora, só a área restrita recebe a atualização).
+- **Decisão:** a área restrita passa a usar o DS com a revisão dos cards: divisor suave em todos os cards (as pontas somem antes das laterais), linha da ação que empilha os botões em cards pequenos (centralizados, largura toda) e aceita a secundária em botão ícone, nunca dois botões link no mesmo card, card horizontal com a foto na altura inteira, títulos em até duas linhas, "Visualizar" no card de publicação e as peças novas (card de promoção, esqueleto do card e minigráfico).
+- **Fundamento:** consistência entre os cards do DS e os produtos; arquitetura da informação da documentação reorganizada no DS.
+- **Alternativas consideradas:** sincronizar também `apps/site` (fora do pedido: o site público não muda agora).
+- **Impacto:** só `apps/area-restrita` (estilos e `components/ui/`, cópia do DS `ac0aaa3`, com as mudanças do `main` do DS ainda não sincronizadas). `design-system/versao.txt` continua apontando a versão do site (`f883b66`), porque o site não foi sincronizado.
+
 ## D-087 · 30/11/2026 · Abas: pílula só dentro de cards, sublinhadas no fundo da página (DS `claude/regra-abas` 2bf4d07; antes numerada D-073 e depois D-084, números que já estavam em uso)
 
 - **Origem:** regra da dona do produto (30/11/2026, card "Mudança na regra do uso das abas"): "Esse modelo de aba só deve ser usado dentro de cards. Quando se trata de colocar abas fora de cards, direto no background, você vai usar as abas sublinhadas. Essa regra deve estar nos DS. Efetuar troca em todos os lugares onde o uso está errado."

@@ -670,6 +670,26 @@
     background: var(--hero-aba-cor);
   }
   .dark .ds-hero-com-aba { --aba-seta-borda: var(--border-strong); }
+  /* Tela cheia (data-tela-cheia, o padrão): o hero termina exatamente na dobra, a borda de baixo da primeira tela,
+     onde ficam só a aba "Saiba mais" e a borda arredondada do cartão da seção seguinte, sem nada do conteúdo dela; a
+     aba nunca fica no meio da tela. No celular e no tablet, o painel tem a altura da tela visível (--hero-tela: 100svh,
+     que não pula quando a barra do navegador some; 100vh nos navegadores sem svh) menos o que fica acima do hero
+     (--hero-topo: o cabeçalho do site, --altura-cabecalho; o componente React mede sozinho). Numa caixa com rolagem
+     própria, --hero-tela é a altura da caixa. Se o conteúdo for maior, o hero cresce e a aba vai junto.
+     Espiada (data-espiada): exceção do site Dani Moscatelli, que deixa 96 px da seção seguinte à mostra na dobra
+     (--hero-espiada). Fora desse site, não use. */
+  .ds-hero-com-aba {
+    --hero-tela: 100vh;
+    --hero-topo: var(--altura-cabecalho, 0px);
+    --hero-parada: var(--altura-cabecalho, 0px);
+    --hero-folga: var(--space-2);
+    --hero-espiada: 0px;
+  }
+  .ds-hero-com-aba[data-espiada] { --hero-espiada: var(--space-24); }
+  @supports (height: 100svh) {
+    .ds-hero-com-aba { --hero-tela: 100svh; }
+  }
+  .ds-hero-com-aba[data-tela-cheia] > .ds-hero-com-aba-painel { min-height: max(0px, calc(var(--hero-tela) - var(--hero-topo) - var(--hero-espiada))); }
   .ds-hero-com-aba-painel {
     position: relative;
     isolation: isolate;
@@ -709,6 +729,8 @@
     border-radius: var(--aba-raio) var(--aba-raio) 0 0;
     background: var(--hero-aba-cor);
     color: var(--foreground);
+    margin: 0;
+    appearance: none;
     font-family: var(--font-sans);
     font-size: var(--aba-fonte);
     font-weight: var(--font-weight-semibold);
@@ -751,7 +773,7 @@
     --aba-seta-icone: 14px;
   }
   .ds-hero-com-aba[data-tela="computador"] > .ds-hero-com-aba-painel { padding-bottom: calc(var(--aba-altura) + var(--space-5)); }
-  .ds-hero-com-aba[data-tela="computador"][data-tela-cheia] > .ds-hero-com-aba-painel { min-height: calc(100svh - 2 * var(--hero-respiro)); }
+  .ds-hero-com-aba[data-tela="computador"][data-tela-cheia] > .ds-hero-com-aba-painel { min-height: calc(var(--hero-tela) - 2 * var(--hero-respiro)); }
   .ds-hero-com-aba[data-tela="computador"] > .ds-hero-com-aba-painel::after { display: none; }
   .ds-hero-com-aba[data-tela="computador"] .ds-aba-saiba-mais { padding: var(--space-3); }
   .ds-hero-com-aba[data-tela="computador"] .ds-aba-saiba-mais::before { inset: 0; }
@@ -770,10 +792,85 @@
       --aba-seta-icone: 14px;
     }
     .ds-hero-com-aba:not([data-tela="celular"]) > .ds-hero-com-aba-painel { padding-bottom: calc(var(--aba-altura) + var(--space-5)); }
-    .ds-hero-com-aba:not([data-tela="celular"])[data-tela-cheia] > .ds-hero-com-aba-painel { min-height: calc(100svh - 2 * var(--hero-respiro)); }
+    .ds-hero-com-aba:not([data-tela="celular"])[data-tela-cheia] > .ds-hero-com-aba-painel { min-height: calc(var(--hero-tela) - 2 * var(--hero-respiro)); }
     .ds-hero-com-aba:not([data-tela="celular"]) > .ds-hero-com-aba-painel::after { display: none; }
     .ds-hero-com-aba:not([data-tela="celular"]) .ds-aba-saiba-mais { padding: var(--space-3); }
     .ds-hero-com-aba:not([data-tela="celular"]) .ds-aba-saiba-mais::before { inset: 0; }
+  }
+  /* Dois estados no celular e no tablet (data-sobe, o padrão). O hero fica parado atrás (sticky, logo abaixo do que
+     fica acima dele, --hero-topo) e a seção seguinte é um cartão que sobe por cima dele. O cartão começa pela tampa
+     (.ds-hero-com-aba-tampa, logo depois do hero): a borda arredondada na cor da aba, com a aba no centro, encaixada
+     na dobra. O que vem depois do hero ganha uma camada acima dele e, sem fundo próprio, o do card; por isso o hero e
+     as seções seguintes ficam no mesmo contêiner, e botões flutuantes ficam fora dele. Depois do hero, o contêiner
+     precisa de pelo menos uma tela de conteúdo. No computador, nada muda: o hero rola com a página.
+     Grudado: a tampa gruda com o topo da aba (que se sobrepõe 1 px à tampa) 8 px abaixo do cabeçalho (--hero-parada, a altura do cabeçalho; em CSS
+     puro, --altura-cabecalho; mais --hero-folga, 8 px), e o resto da página rola por baixo dela, sem passar por baixo
+     nem por cima do cabeçalho. O script do componente leva o cartão de um estado ao outro num movimento só, sem
+     arraste, marca data-aberto na tampa (a seta da aba vira para cima) e, quando ela gruda, data-colada no hero: ele
+     passa para a frente das seções, recortado na faixa do cabeçalho, da folga e dos cantos da tampa (o fundo do hero
+     continua atrás da aba e dos cantos). Um menu de âncoras fixo logo depois gruda abaixo da borda do cartão
+     (--hero-cartao-topo, medido pelo script), sem cobrir a aba. */
+  .ds-hero-com-aba-tampa {
+    --hero-aba-cor: var(--card);
+    --hero-tampa: 28px;
+    --aba-largura: 132px;
+    --aba-altura: 28px;
+    --aba-raio: 20px;
+    --aba-fonte: var(--text-label);
+    --aba-espaco: var(--space-2);
+    --aba-seta-largura: 14px;
+    --aba-seta-altura: 20px;
+    --aba-seta-icone: 10px;
+    --aba-seta-borda: var(--graphite-100);
+    --hero-parada: var(--altura-cabecalho, 0px);
+    --hero-folga: var(--space-2);
+    display: none;
+  }
+  .dark .ds-hero-com-aba-tampa { --aba-seta-borda: var(--border-strong); }
+  .ds-hero-com-aba-tampa .ds-aba-saiba-mais { bottom: calc(100% - 1px); }
+  /* estado grudado: a seta vira para cima (Saiba mais ↑) */
+  .ds-hero-com-aba-tampa .ds-aba-saiba-mais-seta svg { transition: rotate var(--duration-normal) var(--ease-out); }
+  .ds-hero-com-aba-tampa[data-aberto] .ds-aba-saiba-mais-seta svg { rotate: 180deg; }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-hero-com-aba-tampa .ds-aba-saiba-mais-seta svg { transition: none; }
+  }
+  @media (max-width: 1023.98px) {
+    .ds-hero-com-aba[data-sobe]:not([data-tela="computador"]) { position: sticky; top: var(--hero-topo, 0px); z-index: 0; }
+    .ds-hero-com-aba[data-sobe]:not([data-tela="computador"]) > .ds-hero-com-aba-painel::after { display: none; }
+    .ds-hero-com-aba[data-sobe]:not([data-tela="computador"]) > .ds-hero-com-aba-painel > .ds-aba-saiba-mais { display: none; }
+    .ds-hero-com-aba-tampa:not([data-tela="computador"]) {
+      display: block;
+      position: relative;
+      z-index: 1;
+      height: var(--hero-tampa);
+      margin-top: calc(-1 * var(--hero-tampa));
+      border-radius: var(--hero-tampa) var(--hero-tampa) 0 0;
+      background: var(--hero-aba-cor);
+    }
+    :where(.ds-hero-com-aba-tampa:not([data-tela="computador"]) ~ *) { position: relative; z-index: 1; background-color: var(--card); }
+    .ds-hero-com-aba-tampa:not([data-tela="computador"]) ~ .ds-menu-de-ancoras[data-fixo] { top: var(--hero-cartao-topo, var(--menu-ancoras-topo, var(--altura-cabecalho, 0px))); }
+    .ds-hero-com-aba-tampa:not([data-tela="computador"]) { position: sticky; top: calc(var(--hero-parada) + var(--hero-folga) + var(--aba-altura) - 1px); z-index: 3; }
+    .ds-hero-com-aba[data-sobe]:not([data-tela="computador"])[data-colada] { z-index: 2; clip-path: inset(calc(-1 * var(--hero-topo, 0px)) 0 calc(100% - var(--hero-parada) - var(--hero-folga) - var(--aba-altura) + 1px + var(--hero-topo, 0px) - var(--hero-tampa)) 0); }
+    .ds-hero-com-aba[data-sobe]:not([data-tela="computador"])[data-colada]::before { content: ""; position: absolute; inset-inline: 0; bottom: 100%; height: var(--hero-topo, 0px); background: var(--hero-fundo); }
+  }
+  @media all {
+    .ds-hero-com-aba[data-sobe][data-tela="celular"] { position: sticky; top: var(--hero-topo, 0px); z-index: 0; }
+    .ds-hero-com-aba[data-sobe][data-tela="celular"] > .ds-hero-com-aba-painel::after { display: none; }
+    .ds-hero-com-aba[data-sobe][data-tela="celular"] > .ds-hero-com-aba-painel > .ds-aba-saiba-mais { display: none; }
+    .ds-hero-com-aba-tampa[data-tela="celular"] {
+      display: block;
+      position: relative;
+      z-index: 1;
+      height: var(--hero-tampa);
+      margin-top: calc(-1 * var(--hero-tampa));
+      border-radius: var(--hero-tampa) var(--hero-tampa) 0 0;
+      background: var(--hero-aba-cor);
+    }
+    :where(.ds-hero-com-aba-tampa[data-tela="celular"] ~ *) { position: relative; z-index: 1; background-color: var(--card); }
+    .ds-hero-com-aba-tampa[data-tela="celular"] ~ .ds-menu-de-ancoras[data-fixo] { top: var(--hero-cartao-topo, var(--menu-ancoras-topo, var(--altura-cabecalho, 0px))); }
+    .ds-hero-com-aba-tampa[data-tela="celular"] { position: sticky; top: calc(var(--hero-parada) + var(--hero-folga) + var(--aba-altura) - 1px); z-index: 3; }
+    .ds-hero-com-aba[data-sobe][data-tela="celular"][data-colada] { z-index: 2; clip-path: inset(calc(-1 * var(--hero-topo, 0px)) 0 calc(100% - var(--hero-parada) - var(--hero-folga) - var(--aba-altura) + 1px + var(--hero-topo, 0px) - var(--hero-tampa)) 0); }
+    .ds-hero-com-aba[data-sobe][data-tela="celular"][data-colada]::before { content: ""; position: absolute; inset-inline: 0; bottom: 100%; height: var(--hero-topo, 0px); background: var(--hero-fundo); }
   }
   /* a aba grande sobe da base do painel (0,7 s, curva snappy, depois de 0,6 s), como no site; parada com menos movimento */
   @media (prefers-reduced-motion: no-preference) {
@@ -1038,15 +1135,18 @@
        <a class="ds-acoes-do-card__botao …" href="…">Saiba mais</a>          (secundária, antes no HTML)
        <a class="ds-acoes-do-card__botao …" href="…">Quero participar</a>    (principal, a última: fica na ponta direita)
      </div>
-     1. Divisor em cima (--border) e a ação no lado DIREITO; a informação (tempo de leitura, data, preço) à esquerda.
+     1. Divisor suave em cima (some antes das laterais, como o DivisorSuave) e a ação no lado DIREITO; a informação (tempo de leitura, data, preço) à esquerda.
         ds-acoes-do-card--sem-divisor tira o divisor (quando o card já tem um logo acima).
      2. Celular (tela abaixo de 640 px): os botões ocupam a largura toda do card; com 2 botões, um embaixo do outro, o
         principal em cima. A informação fica numa linha só dela, em cima, à esquerda. Um link de texto ("Ler artigo")
         continua à direita.
      3. Do tablet em diante: os botões lado a lado, à direita. Se não couberem, quebram para a linha de baixo, ainda à
         direita.
-     4. Com o BotaoDeAcoes (mais de 2 ações): a principal e o botão de ações ficam na mesma linha também no celular; a
-        principal ocupa o resto da largura.
+     4. Com o BotaoDeAcoes (mais de 2 ações) ou com a secundária em botão ícone (Button size="icon"): a principal e o botão
+        ficam na mesma linha também no celular; a principal ocupa o resto da largura.
+     5. Card pequeno (linha da ação com até 24rem, em qualquer tela): botões empilhados, centralizados, largura toda,
+        o principal em cima (consulta de contêiner "acoes-do-card").
+     6. Nunca dois botões link no mesmo card: um link sozinho, ou um link + uma pílula.
      O mesmo vale para o CardFooter do Card (data-slot="card-footer"). Em React, um Button do DS (data-slot="button")
      já conta como botão; no HTML puro, marque o botão com ds-acoes-do-card__botao. */
   .ds-acoes-do-card {
@@ -1058,9 +1158,14 @@
     gap: var(--space-2) var(--space-3);
     margin: 0;
     padding-top: var(--space-4);
-    border-top: 1px solid var(--border);
+    /* Divisor suave (o mesmo do DivisorSuave): some antes de chegar às laterais do card, nunca encosta nas bordas. */
+    border-top: 0;
+    /* A cor pode ser trocada por --ds-divisor-cor (por exemplo, num card escuro dentro do tema claro). */
+    background: linear-gradient(to right, transparent, var(--ds-divisor-cor, var(--border-strong)) 18%, var(--ds-divisor-cor, var(--border-strong)) 82%, transparent) top / 100% 1px no-repeat;
   }
-  .ds-acoes-do-card--sem-divisor { padding-top: 0; border-top: 0; }
+  .ds-acoes-do-card--sem-divisor { padding-top: 0; background: none; }
+  /* A linha da ação mede a própria largura: num card pequeno (até 24rem de linha), os botões se empilham. */
+  .ds-acoes-do-card, [data-slot=card-footer] { container: acoes-do-card / inline-size; }
   /* Sem informação à esquerda: quando os botões não cabem lado a lado (card estreito no computador), quebram de baixo
      para cima, e o principal (o último) fica em cima, como no celular. */
   .ds-acoes-do-card:not(:has(> .ds-acoes-do-card__info)) { flex-wrap: wrap-reverse; }
@@ -1073,46 +1178,64 @@
     line-height: 1rem;
   }
   @media (max-width: 639.98px) {
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) {
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> :is([data-slot=botao-de-acoes], [data-size^=icon]))) {
       flex-direction: column-reverse;
       flex-wrap: nowrap;
       align-items: stretch;
     }
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):not(:has(> [data-slot=botao-de-acoes])) > :is([data-slot=button], .ds-acoes-do-card__botao) {
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):not(:has(> :is([data-slot=botao-de-acoes], [data-size^=icon]))) > :is([data-slot=button], .ds-acoes-do-card__botao) {
       width: 100%;
     }
     /* informação e link de texto: numa linha só deles, em cima (column-reverse: a ordem maior fica em cima) */
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) > :not([data-slot=button], .ds-acoes-do-card__botao, [data-slot=card-divisor]) {
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> :is([data-slot=botao-de-acoes], [data-size^=icon]))) > :not([data-slot=button], .ds-acoes-do-card__botao, [data-slot=card-divisor]) {
       order: 1;
       align-self: flex-start;
     }
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) > a:not([data-slot=button], .ds-acoes-do-card__botao) {
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> :is([data-slot=botao-de-acoes], [data-size^=icon]))) > a:not([data-slot=button], .ds-acoes-do-card__botao) {
       align-self: flex-end;
     }
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) { flex-wrap: wrap; }
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > :is([data-slot=button], .ds-acoes-do-card__botao) { flex: 1 1 0; min-width: 0; }
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > .ds-acoes-do-card__info { flex: 1 1 100%; }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=botao-de-acoes], [data-size^=icon])) { flex-wrap: wrap; }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=botao-de-acoes], [data-size^=icon])) > :is([data-slot=button], .ds-acoes-do-card__botao):not([data-size^=icon]) { flex: 1 1 0; min-width: 0; }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=botao-de-acoes], [data-size^=icon])) > .ds-acoes-do-card__info { flex: 1 1 100%; }
+  }
+  /* Card pequeno (a linha da ação com até 24rem, em qualquer tela): os botões ficam um embaixo do outro, centralizados e
+     com a largura toda; o principal (o último no HTML) fica em cima. A informação fica em cima de tudo, numa linha só dela.
+     Secundária em botão ícone (data-size="icon"): fica ao lado da principal, que ocupa o resto da linha. */
+  @container acoes-do-card (max-width: 24rem) {
+    /* largura (e não a base do flex): vale na linha da ação em linha e também na coluna do celular */
+    :is(.ds-acoes-do-card, [data-slot=card-footer]) > :is([data-slot=button], .ds-acoes-do-card__botao):not([data-size^=icon], [data-slot=botao-de-acoes]) {
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+    }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-size^=icon], [data-slot=botao-de-acoes])) > :is([data-slot=button], .ds-acoes-do-card__botao):not([data-size^=icon], [data-slot=botao-de-acoes]) {
+      width: auto;
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]) > .ds-acoes-do-card__info { width: 100%; order: -2; }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> .ds-acoes-do-card__info) > :is([data-slot=button], .ds-acoes-do-card__botao):last-child { order: -1; }
   }
   /* Prévia "como fica no celular" na documentação: as mesmas regras dentro de [data-tela=celular]. */
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) {
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> :is([data-slot=botao-de-acoes], [data-size^=icon]))) {
     flex-direction: column-reverse;
     flex-wrap: nowrap;
     align-items: stretch;
   }
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):not(:has(> [data-slot=botao-de-acoes])) > :is([data-slot=button], .ds-acoes-do-card__botao) {
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):not(:has(> :is([data-slot=botao-de-acoes], [data-size^=icon]))) > :is([data-slot=button], .ds-acoes-do-card__botao) {
     width: 100%;
   }
   /* informação e link de texto: numa linha só deles, em cima (column-reverse: a ordem maior fica em cima) */
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) > :not([data-slot=button], .ds-acoes-do-card__botao, [data-slot=card-divisor]) {
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> :is([data-slot=botao-de-acoes], [data-size^=icon]))) > :not([data-slot=button], .ds-acoes-do-card__botao, [data-slot=card-divisor]) {
     order: 1;
     align-self: flex-start;
   }
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) > a:not([data-slot=button], .ds-acoes-do-card__botao) {
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> :is([data-slot=botao-de-acoes], [data-size^=icon]))) > a:not([data-slot=button], .ds-acoes-do-card__botao) {
     align-self: flex-end;
   }
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) { flex-wrap: wrap; }
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > :is([data-slot=button], .ds-acoes-do-card__botao) { flex: 1 1 0; min-width: 0; }
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > .ds-acoes-do-card__info { flex: 1 1 100%; }
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=botao-de-acoes], [data-size^=icon])) { flex-wrap: wrap; }
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=botao-de-acoes], [data-size^=icon])) > :is([data-slot=button], .ds-acoes-do-card__botao):not([data-size^=icon]) { flex: 1 1 0; min-width: 0; }
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=botao-de-acoes], [data-size^=icon])) > .ds-acoes-do-card__info { flex: 1 1 100%; }
 
   /* ── Card de publicação (CardDePublicacao; o CardDeArtigo é o mesmo card) ──
      <div class="ds-card-publicacao ds-card-publicacao--destaque">                    (--destaque | --horizontal | --vertical)
@@ -1286,6 +1409,72 @@
 }
 /* @ds-css-puro:cards-acao:fim */
 
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   @ds-css-puro:cards-esqueleto-e-minigrafico:inicio
+   O card enquanto carrega (EsqueletoDoCard, ui/esqueleto-do-card.tsx) e a entrada do minigráfico (MiniGrafico,
+   ui/mini-grafico.tsx). Bloco igual nos dois design systems; só tokens com o mesmo nome nos dois.
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+@layer components {
+  /* ── Esqueleto do card ──
+     Blocos num cinza feito do texto a 8% sobre o card (visível no claro e no escuro) e um brilho suave que atravessa da esquerda para a direita, devagar. Com
+     "menos movimento", os blocos ficam parados (sem brilho). */
+  .ds-esqueleto__bloco {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background-color: color-mix(in oklab, var(--foreground) 8%, var(--card));
+  }
+  .ds-esqueleto__bloco::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    translate: -100% 0;
+    background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--card) 55%, transparent), transparent);
+    animation: ds-esqueleto-brilho calc(var(--duration-xslow) * 2.5) var(--ease-in-out) infinite;
+  }
+  /* a linha da ação do esqueleto: o mesmo divisor suave e a ação à direita, como no card de verdade */
+  .ds-esqueleto__acoes {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: auto;
+    padding-top: var(--space-4);
+    background: linear-gradient(to right, transparent, var(--border-strong) 18%, var(--border-strong) 82%, transparent) top / 100% 1px no-repeat;
+  }
+
+  /* ── Minigráfico ──
+     A linha se desenha da esquerda para a direita, a área aparece logo depois e as barras crescem de baixo, uma depois
+     da outra. Com "menos movimento", tudo aparece parado. */
+  .ds-mini-grafico[data-animar] .ds-mini-grafico__linha {
+    clip-path: inset(-10% 100% -10% 0);
+    animation: ds-mini-grafico-traco calc(var(--duration-xslow) * 2) var(--ease-out) forwards;
+  }
+  .ds-mini-grafico[data-animar] .ds-mini-grafico__area,
+  .ds-mini-grafico[data-animar] .ds-mini-grafico__ponto {
+    opacity: 0;
+    animation: ds-mini-grafico-surge var(--duration-slow) var(--ease-out) var(--duration-xslow) forwards;
+  }
+  .ds-mini-grafico[data-animar] .ds-mini-grafico__ponto { animation-delay: calc(var(--duration-xslow) * 2); }
+  .ds-mini-grafico[data-animar] .ds-mini-grafico__barra {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    scale: 1 0;
+    animation: ds-mini-grafico-barra var(--duration-slow) var(--ease-snappy) calc(var(--i, 0) * 40ms) forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-esqueleto__bloco::after { animation: none; display: none; }
+    .ds-mini-grafico[data-animar] .ds-mini-grafico__linha,
+    .ds-mini-grafico[data-animar] .ds-mini-grafico__area,
+    .ds-mini-grafico[data-animar] .ds-mini-grafico__ponto,
+    .ds-mini-grafico[data-animar] .ds-mini-grafico__barra { animation: none; clip-path: none; opacity: 1; scale: none; }
+  }
+}
+@keyframes ds-esqueleto-brilho { to { translate: 100% 0; } }
+@keyframes ds-mini-grafico-traco { to { clip-path: inset(-10% -1% -10% 0); } }
+@keyframes ds-mini-grafico-surge { to { opacity: 1; } }
+@keyframes ds-mini-grafico-barra { to { scale: 1 1; } }
+/* @ds-css-puro:cards-esqueleto-e-minigrafico:fim */
+
 /* ── Movimento ──
    Durações e curvas oficiais (documentadas em Movimento > Tokens). As curvas --ease-out, --ease-in e --ease-in-out
    também passam a valer para as classes ease-out, ease-in e ease-in-out do Tailwind. */
@@ -1331,12 +1520,6 @@
   --marca-youtube: #FF0000;
   --marca-tiktok: #000000;
   --marca-behance: #1769FF;
-}
-/* Ângulo do brilho na borda do CardDeDepoimento (o mesmo feixe do Shine Border): registrado para poder ser animado. */
-@property --ds-card-depoimento-angulo {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
 }
 .dark {
   --shadow-suave: 0 10px 30px -5px rgba(0, 0, 0, 0.45), 0 4px 12px -2px rgba(0, 0, 0, 0.3);
@@ -1643,9 +1826,17 @@
      cada, então os divisores ficam na mesma linha.
      Cargo: no máximo duas linhas, com reticências no fim da segunda. Sem dica com o cargo inteiro; o texto completo
      continua no HTML, então os leitores de tela leem o cargo inteiro.
-     Hover (só com mouse) e foco pelo teclado dentro do card: a borda fica mais forte e um brilho na cor da marca corre
-     por ela (o feixe do Shine Border do DS: 2 px, uma volta a cada 6 s). No toque, nada. Com "menos movimento", sem
-     brilho: a borda fica parada na cor da marca. */
+     Hover: a mesma animação do card com luz (bloco "@ds-css-puro:card-com-luz", o card do "Escopo de atuação" do
+     Projeto Piloto). O card leva também .ds-com-luz e, como primeiro filho, <span class="ds-luz-cursor"
+     aria-hidden="true"></span>; a luz suave na cor da marca segue o cursor por dentro do card (no claro, --primary a
+     8%) e o card sobe 6 px com a sombra --shadow-xl; o contorno não acende (o card leva também
+     .ds-com-luz--sem-contorno). Só com mouse; no toque, nada. Foco pelo teclado num link dentro do card: a luz aparece
+     parada. Num carrossel ou numa trilha com rolagem, deixe 16 px em cima e 80 px embaixo dos cards, antes dos
+     controles, para a subida e a sombra não serem cortadas. Com "menos movimento": o card
+     não sobe e a luz não segue o cursor (fica parada, vinda do alto do card). Em HTML puro, ligue o movimento da luz
+     com ligarLuzDoCursor() (ui/ligar-luz-do-cursor.ts); o componente em React já liga.
+     Tema escuro: o card vira o vidro do card com luz (o mesmo do card do "Escopo de atuação": vidro claro, borda clara e
+     o filete de luz no topo), com a luz do tema escuro; o tema claro não muda. */
   .ds-card-depoimento {
     box-sizing: border-box;
     position: relative;
@@ -1661,44 +1852,27 @@
     color: var(--card-foreground);
     font-family: var(--font-sans);
     text-align: left;
-    transition: border-color var(--duration-normal) var(--ease-out);
+    transition: translate var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out), border-color var(--duration-normal) var(--ease-out);
   }
-  /* O brilho que corre pela borda: o feixe do Shine Border (cor da marca num arco de 30% da volta), 2 px a partir da
-     borda de fora (cobre a borda de 1 px). Aparece no hover (só com mouse) e no foco pelo teclado dentro do card. */
-  .ds-card-depoimento::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    box-sizing: border-box;
-    padding: 2px;
-    border-radius: inherit;
-    background-image: conic-gradient(from var(--ds-card-depoimento-angulo), transparent 0%, var(--primary) 6%, transparent 30%, transparent 100%);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--duration-normal) var(--ease-out);
-  }
+  /* O conteúdo fica acima da luz (.ds-luz-cursor, do card com luz). */
+  .ds-card-depoimento > :not(.ds-luz-cursor) { position: relative; z-index: 1; }
+  /* Hover como o do card de frente (card com luz): sombra --shadow-xl e, sem "menos movimento", sobe 6 px. A luz vem
+     do .ds-com-luz; o contorno não acende (.ds-com-luz--sem-contorno). */
   @media (hover: hover) and (pointer: fine) {
-    .ds-card-depoimento:hover { border-color: var(--border-strong); }
-    .ds-card-depoimento:hover::before { opacity: 1; animation: ds-card-depoimento-borda 6s linear infinite; }
+    .ds-card-depoimento:hover { box-shadow: var(--shadow-xl); }
   }
-  .ds-card-depoimento:focus-within { border-color: var(--border-strong); }
-  .ds-card-depoimento:focus-within::before { opacity: 1; animation: ds-card-depoimento-borda 6s linear infinite; }
-  @keyframes ds-card-depoimento-borda {
-    from { --ds-card-depoimento-angulo: 0deg; }
-    to { --ds-card-depoimento-angulo: 360deg; }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .ds-card-depoimento:hover { translate: 0 calc(var(--space-1) * -1.5); }
   }
   @media (prefers-reduced-motion: reduce) {
     .ds-card-depoimento { transition: none; }
-    .ds-card-depoimento::before { display: none; }
-    .ds-card-depoimento:focus-within { border-color: var(--primary); }
   }
-  @media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
-    .ds-card-depoimento:hover { border-color: var(--primary); }
-  }
+  /* Tema escuro: o vidro do card com luz (o mesmo do card de frente, bloco "@ds-css-puro:card-com-luz"), com a luz do
+     tema escuro (--primary a 22%). No vidro, o divisor é o branco do vidro e o texto corrido fica um pouco mais claro,
+     para continuar com 4,5:1 ou mais com a luz por cima. */
+  :is(.dark .ds-card-depoimento, .ds-card-depoimento.dark) .ds-card-depoimento__pessoa { border-top-color: color-mix(in srgb, var(--primary-foreground) 7%, transparent); }
+  :is(.dark .ds-card-depoimento, .ds-card-depoimento.dark) .ds-card-depoimento__texto,
+  :is(.dark .ds-card-depoimento, .ds-card-depoimento.dark) .ds-card-depoimento__cargo { color: color-mix(in srgb, var(--muted-foreground) 65%, var(--foreground)); }
   .ds-card-depoimento__texto {
     position: relative;
     flex: 1 1 auto;
@@ -1772,6 +1946,107 @@
   }
   .ds-card-depoimento__origem { display: block; margin-top: var(--space-1); color: var(--primary-text); font-size: var(--text-label, 0.75rem); font-weight: var(--font-weight-medium); line-height: 1.33; }
   .ds-card-depoimento__perfil { display: flex; margin-top: var(--space-2); }
+
+  /* ── Carrossel de depoimentos (igual nos dois DS): os cards de depoimento lado a lado, com as setas embaixo ──
+     <div class="ds-carrossel-depoimentos">
+       <div class="ds-carrossel-depoimentos__trilha" id="depoimentos-trilha" role="region" aria-label="Depoimentos" tabindex="0">
+         <div class="ds-carrossel-depoimentos__item"><figure class="ds-card-depoimento ds-com-luz ds-com-luz--sem-contorno">…</figure></div>
+         …
+       </div>
+       <div class="ds-carrossel-depoimentos__nav">
+         <button type="button" class="ds-carrossel-depoimentos__botao" data-carrossel="anterior" aria-controls="depoimentos-trilha" aria-label="Depoimentos anteriores" data-ds-dica="Depoimentos anteriores"><svg (ArrowLeft da Lucide)…></button>
+         <button type="button" class="ds-carrossel-depoimentos__botao" data-carrossel="proximo" aria-controls="depoimentos-trilha" aria-label="Próximos depoimentos" data-ds-dica="Próximos depoimentos"><svg (ArrowRight)…></button>
+       </div>
+     </div>
+     Em HTML puro, as setas andam com ligarCarrosselDeDepoimentos() (ui/ligar-carrossel-de-depoimentos.ts); o
+     componente CarrosselDeDepoimentos (React) monta este mesmo HTML e liga sozinho.
+     Um card por tela no celular (88%, o próximo aparece na borda), dois a partir de 640 px e três a partir de 1024 px, com
+     o respiro entre eles (16 px no celular, 24 px a partir de 640 px; assim nenhuma fresta do card seguinte aparece na
+     borda) e a mesma altura (a do maior depoimento). A trilha rola para o lado (com o dedo, o mouse, as setas
+     ou o teclado) e para no começo de cada card.
+     Respiro para o hover (a regra do componente, também no tema escuro): 16 px em cima, para a subida de 6 px (a trilha
+     começa 16 px antes, sobre o que vem acima, e se apaga aos poucos ali, para a sombra não terminar numa linha); 96 px
+     embaixo, para a sombra --shadow-xl, com os controles subindo 48 px por cima do fim desse respiro (ficam 48 px entre
+     o card e as setas); e, dos lados, a trilha avança sobre o respiro da seção (--ds-carrossel-respiro: 16 px no
+     celular, 24 px a partir de 640 px) e se apaga aos poucos nesse respiro (máscara em degradê), para a sombra não
+     terminar numa linha nas laterais; os cards continuam alinhados ao texto (scroll-padding). A seção em volta precisa de pelo menos esse respiro dos lados.
+     Setas: botões redondos de contorno (o secundário do DS), 40 px com mouse e 44 px no toque, com a dica do DS;
+     ficam desabilitadas no começo e no fim. Com "menos movimento", a trilha anda sem rolagem suave. */
+  .ds-carrossel-depoimentos {
+    --ds-carrossel-respiro: var(--space-4, 1rem);
+    position: relative;
+  }
+  .ds-carrossel-depoimentos__trilha {
+    display: flex;
+    gap: var(--ds-carrossel-respiro);
+    margin: calc(-1 * var(--space-4, 1rem)) calc(-1 * var(--ds-carrossel-respiro)) calc(-1 * var(--space-12, 3rem));
+    padding: var(--space-8, 2rem) var(--ds-carrossel-respiro) var(--space-24, 6rem);
+    scroll-padding-inline: var(--ds-carrossel-respiro);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--ds-carrossel-respiro), #000 calc(100% - var(--ds-carrossel-respiro)), transparent), linear-gradient(to bottom, transparent, #000 var(--space-4, 1rem));
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 var(--ds-carrossel-respiro), #000 calc(100% - var(--ds-carrossel-respiro)), transparent), linear-gradient(to bottom, transparent, #000 var(--space-4, 1rem));
+    mask-composite: intersect;
+  }
+  .ds-carrossel-depoimentos__trilha::-webkit-scrollbar { display: none; }
+  .ds-carrossel-depoimentos__trilha:focus-visible { -webkit-mask-image: none; mask-image: none; }
+  .ds-carrossel-depoimentos__trilha:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; border-radius: var(--radius-md, 12px); }
+  .ds-carrossel-depoimentos__item {
+    flex: 0 0 88%;
+    min-width: 0;
+    display: flex;
+    scroll-snap-align: start;
+  }
+  .ds-carrossel-depoimentos__item > * { flex: 1 1 auto; min-width: 0; }
+  .ds-carrossel-depoimentos__nav {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3, 0.75rem);
+  }
+  .ds-carrossel-depoimentos__botao {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--input);
+    border-radius: 9999px;
+    background: var(--card);
+    color: var(--foreground);
+    cursor: pointer;
+    transition: background-color var(--duration-fast, 150ms) var(--ease-out, ease-out), border-color var(--duration-fast, 150ms) var(--ease-out, ease-out);
+  }
+  .ds-carrossel-depoimentos__botao svg { width: 1rem; height: 1rem; pointer-events: none; }
+  .ds-carrossel-depoimentos__botao:hover { background: var(--accent); border-color: var(--border-strong); }
+  .ds-carrossel-depoimentos__botao:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring); }
+  .ds-carrossel-depoimentos__botao:disabled { cursor: not-allowed; border-color: transparent; background: var(--disabled); color: var(--disabled-foreground); }
+  .dark .ds-carrossel-depoimentos__botao { background: color-mix(in srgb, var(--input-fundo) 30%, transparent); }
+  .dark .ds-carrossel-depoimentos__botao:hover { background: color-mix(in srgb, var(--input-fundo) 50%, transparent); }
+  .dark .ds-carrossel-depoimentos__botao:disabled { background: var(--disabled); }
+  @media (max-width: 639px), (pointer: coarse) {
+    .ds-carrossel-depoimentos__botao { width: 2.75rem; height: 2.75rem; }
+  }
+  @media (min-width: 640px) {
+    .ds-carrossel-depoimentos { --ds-carrossel-respiro: var(--space-6, 1.5rem); }
+    .ds-carrossel-depoimentos__item { flex-basis: calc((100% - var(--ds-carrossel-respiro)) / 2); }
+  }
+  @media (min-width: 1024px) {
+    .ds-carrossel-depoimentos__item { flex-basis: calc((100% - 2 * var(--ds-carrossel-respiro)) / 3); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-carrossel-depoimentos__trilha { scroll-behavior: auto; }
+    .ds-carrossel-depoimentos__botao { transition: none; }
+  }
 
   /* ── Dica em HTML puro (igual nos dois DS): o balão do padrão de tooltips para páginas sem React ──
      <button aria-label="Voltar ao topo" data-ds-dica="Voltar ao topo">…</button>
@@ -2379,7 +2654,8 @@
    1. A luz que segue o cursor (.ds-com-luz + .ds-luz-cursor), que qualquer card pode usar: um brilho suave na cor da
       marca que acompanha o mouse por dentro do card e o contorno que acende de leve. Tema claro: --primary a 8% sobre o
       card branco. Tema escuro: --primary a 22% (a "Luz vermelha suave" da opção A). Contorno no hover: --primary-text
-      a 35% nos dois temas.
+      a 35% nos dois temas. Sem contorno aceso: .ds-com-luz--sem-contorno no card (a luz continua; a borda não muda),
+      como no card de depoimento.
    2. O card de frente (.ds-card-frente), o card do "Escopo de atuação" do Projeto Piloto: ícone na base, título,
       subtítulo na cor da marca, texto, divisor e as etiquetas de tema (.ds-etiqueta-tema), com a luz. Opcionais: o
       número grande no canto e a barra que cresce no topo.
@@ -2442,10 +2718,10 @@
   /* Foco pelo teclado num link ou botão dentro do card: a luz parada e o contorno aceso. */
   .ds-com-luz:has(:focus-visible) > .ds-luz-cursor { opacity: 1; }
   /* :is(…, .dark …) dá a força do vidro escuro, para o contorno aceso valer também lá. */
-  :is(.ds-com-luz, .dark .ds-com-luz):has(:focus-visible) { border-color: var(--ds-luz-borda); }
+  :is(.ds-com-luz, .dark .ds-com-luz):not(.ds-com-luz--sem-contorno):has(:focus-visible) { border-color: var(--ds-luz-borda); }
   @media (hover: hover) and (pointer: fine) {
     .ds-com-luz:hover > .ds-luz-cursor { opacity: 1; }
-    :is(.ds-com-luz, .dark .ds-com-luz):hover { border-color: var(--ds-luz-borda); }
+    :is(.ds-com-luz, .dark .ds-com-luz):not(.ds-com-luz--sem-contorno):hover { border-color: var(--ds-luz-borda); }
   }
 
   /* ── 2. O card de frente ── */
@@ -2537,14 +2813,15 @@
   }
 
   /* Tema escuro: vidro claro sobre o fundo escuro (o GlassCard translúcido do DS), com o filete de luz no topo. O
-     branco do vidro é o --primary-foreground (branco nos dois temas e nos dois DS). */
-  :is(.dark .ds-card-frente, .ds-card-frente.dark) {
+     branco do vidro é o --primary-foreground (branco nos dois temas e nos dois DS). O mesmo vidro vale para o card de
+     depoimento (.ds-card-depoimento) no tema escuro. */
+  :is(.dark .ds-card-frente, .ds-card-frente.dark, .dark .ds-card-depoimento, .ds-card-depoimento.dark) {
     border-color: color-mix(in srgb, var(--primary-foreground) 12%, transparent);
     background-color: color-mix(in srgb, var(--primary-foreground) 4%, transparent);
     -webkit-backdrop-filter: blur(10px) saturate(150%);
     backdrop-filter: blur(10px) saturate(150%);
   }
-  :is(.dark .ds-card-frente, .ds-card-frente.dark)::before {
+  :is(.dark .ds-card-frente, .ds-card-frente.dark, .dark .ds-card-depoimento, .ds-card-depoimento.dark)::before {
     content: "";
     position: absolute;
     top: 0;
@@ -2567,7 +2844,7 @@
   :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__subtitulo { color: color-mix(in srgb, var(--primary-text) 75%, var(--primary-foreground)); }
   :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__texto { color: color-mix(in srgb, var(--muted-foreground) 65%, var(--foreground)); }
   @media (prefers-reduced-transparency: reduce) {
-    :is(.dark .ds-card-frente, .ds-card-frente.dark) { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--secondary); }
+    :is(.dark .ds-card-frente, .ds-card-frente.dark, .dark .ds-card-depoimento, .ds-card-depoimento.dark) { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--secondary); }
   }
 
   /* Hover (só com mouse). */

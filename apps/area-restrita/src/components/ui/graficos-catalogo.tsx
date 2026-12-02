@@ -12,18 +12,18 @@ import {
 } from "./graficos-inteligencia";
 
 /**
- * Catálogo completo de gráficos (19/11/2026): os modelos do catálogo de referência que não estão entre os recomendados.
+ * Catálogo completo de gráficos: os modelos do catálogo de referência que não estão entre os recomendados.
  * Mesmas regras de graficos-inteligencia.tsx: componentes de apresentação (dados por props), só os tokens de gráfico
  * (--chart-1 a --chart-N, --chart-neutral, --chart-grid, --chart-seq-*; os tons de cada DS em graficos-paleta.ts) com as 5 regras da paleta
  * (um foco no tom 1, importância em ordem, contexto em cinza, no máximo 2 tons intensos, escalas do cinza ao vermelho),
  * valores e nomes escritos junto das marcas,
  * role="img" com aria-label que resume os dados, SVG desenhado na largura real do contêiner e nada anima com "menos movimento".
  *
- * Nenhum texto sobre a cor do gráfico (decisão da dona do produto, 19/11/2026, opção B): valores e rótulos ficam fora da
+ * Nenhum texto sobre a cor do gráfico: valores e rótulos ficam fora da
  * marca, sempre na mesma cor de texto. Linhas de referência (média, tendência) usam a cor do texto secundário, não uma cor nova.
  *
- * Áreas (área empilhada, streamgraph, violino, densidade e o preenchimento do radar) seguem o estilo aprovado em
- * 20/11/2026: linha fina na cor da série e preenchimento em degradê transparente (DegradeDaArea), curvas monotônicas.
+ * Áreas (área empilhada, streamgraph, violino, densidade e o preenchimento do radar) seguem o estilo das
+ * áreas: linha fina na cor da série e preenchimento em degradê transparente (DegradeDaArea), curvas monotônicas.
  */
 
 /* ── Cores e utilidades do catálogo ───────────────────────────────────────────────────────────────────── */

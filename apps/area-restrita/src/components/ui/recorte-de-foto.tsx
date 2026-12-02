@@ -28,13 +28,13 @@ import { UploadDropzone } from "./upload";
  *   troca de etapa não animam.
  */
 
-/** Dados do arquivo que a pessoa escolheu (28/11/2026). */
+/** Dados do arquivo que a pessoa escolheu. */
 export type ArquivoDoRecorte = { nome: string; tipo: string; nomeDoRecorte: string };
 
 export type RecorteDeFotoProps = {
   /** Recebe a foto recortada (Blob) e um endereço local (URL.createObjectURL) para a prévia; revogue-o quando não precisar. */
   /**
-   * Recebe o recorte (Blob), um endereço local para a prévia e, desde 28/11/2026, os dados do arquivo escolhido: `nome` e
+   * Recebe o recorte (Blob), um endereço local para a prévia e os dados do arquivo escolhido: `nome` e
    * `tipo` originais (para listas mostrarem o nome do arquivo) e `nomeDoRecorte` (o mesmo nome com a extensão do recorte).
    */
   onRecortar: (foto: Blob, url: string, arquivo: ArquivoDoRecorte) => void;

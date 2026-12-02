@@ -16,7 +16,7 @@ import { cn } from "./utils";
  *   mais de 5 s). Com "menos movimento", não corre: vira uma grade centralizada que quebra de linha.
  * - Cada logo tem texto alternativo (o nome da empresa); a cópia que fecha o laço é escondida dos leitores de tela.
  * - Altura padrão dos logos: 40 px, com largura proporcional.
- * - Silhueta (`silhueta`, 28/11/2026): para logos brancos ou muito coloridos, que somem ou gritam num fundo claro. O
+ * - Silhueta (`silhueta`): para logos brancos ou muito coloridos, que somem ou gritam num fundo claro. O
  *   desenho do logo vira uma silhueta lisa na cor --muted-foreground (máscara com o próprio arquivo do logo) e passa
  *   para --foreground ao passar o mouse ou focar. Vale para a faixa toda ou só para um logo (`silhueta` no item). O
  *   arquivo do logo precisa estar no mesmo site (ou liberar CORS), porque a máscara lê a imagem.
