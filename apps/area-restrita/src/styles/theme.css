@@ -1137,15 +1137,15 @@
      </div>
      1. Divisor suave em cima (some antes das laterais, como o DivisorSuave) e a ação no lado DIREITO; a informação (tempo de leitura, data, preço) à esquerda.
         ds-acoes-do-card--sem-divisor tira o divisor (quando o card já tem um logo acima).
-     2. Celular (tela abaixo de 640 px): os botões ocupam a largura toda do card; com 2 botões, um embaixo do outro, o
-        principal em cima. A informação fica numa linha só dela, em cima, à esquerda. Um link de texto ("Ler artigo")
-        continua à direita.
+     2. Celular (tela abaixo de 640 px): os botões ocupam a largura toda do card. Dois botões dividem a mesma linha quando
+        os rótulos cabem inteiros; quando não cabem, um embaixo do outro, o principal em cima. A informação fica numa
+        linha só dela, em cima. Um link de texto ("Visualizar") continua à direita.
      3. Do tablet em diante: os botões lado a lado, à direita. Se não couberem, quebram para a linha de baixo, ainda à
         direita.
      4. Com o BotaoDeAcoes (mais de 2 ações) ou com a secundária em botão ícone (Button size="icon"): a principal e o botão
         ficam na mesma linha também no celular; a principal ocupa o resto da largura.
-     5. Card pequeno (linha da ação com até 24rem, em qualquer tela): botões empilhados, centralizados, largura toda,
-        o principal em cima (consulta de contêiner "acoes-do-card").
+     5. Card pequeno (linha da ação com até 24rem, em qualquer tela): a mesma regra do celular (consulta de contêiner
+        "acoes-do-card").
      6. Nunca dois botões link no mesmo card: um link sozinho, ou um link + uma pílula.
      O mesmo vale para o CardFooter do Card (data-slot="card-footer"). Em React, um Button do DS (data-slot="button")
      já conta como botão; no HTML puro, marque o botão com ds-acoes-do-card__botao. */
@@ -1168,7 +1168,8 @@
   .ds-acoes-do-card, [data-slot=card-footer] { container: acoes-do-card / inline-size; }
   /* Sem informação à esquerda: quando os botões não cabem lado a lado (card estreito no computador), quebram de baixo
      para cima, e o principal (o último) fica em cima, como no celular. */
-  .ds-acoes-do-card:not(:has(> .ds-acoes-do-card__info)) { flex-wrap: wrap-reverse; }
+  :is(.ds-acoes-do-card, [data-slot=card-footer]):not(:has(> .ds-acoes-do-card__info)) { flex-wrap: wrap-reverse; }
+  [data-slot=card-footer]:has(> .ds-acoes-do-card__info) { flex-wrap: wrap; }
   .ds-acoes-do-card__info {
     min-width: 0;
     margin-inline-end: auto;
@@ -1177,65 +1178,47 @@
     font-weight: var(--font-weight-medium);
     line-height: 1rem;
   }
+  /* Celular e card pequeno: a linha da ação ocupa a largura toda do card.
+     - Dois botões dividem a linha (cada um com metade, ou o que o rótulo pedir), com o respiro do gap entre eles,
+       quando os dois rótulos cabem inteiros lado a lado; só quando não cabem, um vai para baixo do outro, cada um com
+       a largura toda, e o principal (o último no HTML) fica em cima (quebra de baixo para cima).
+     - Botão ícone (secundária) e botão de ações ficam do tamanho deles, ao lado da principal, que ocupa o resto.
+     - A informação (tempo, data, preço) fica numa linha só dela, em cima.
+     Celular: tela abaixo de 640 px. Card pequeno: a linha da ação com até 24rem, em qualquer tela. */
   @media (max-width: 639.98px) {
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> :is([data-slot=botao-de-acoes], [data-size^=icon]))) {
-      flex-direction: column-reverse;
-      flex-wrap: nowrap;
-      align-items: stretch;
-    }
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):not(:has(> :is([data-slot=botao-de-acoes], [data-size^=icon]))) > :is([data-slot=button], .ds-acoes-do-card__botao) {
-      width: 100%;
-    }
-    /* informação e link de texto: numa linha só deles, em cima (column-reverse: a ordem maior fica em cima) */
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> :is([data-slot=botao-de-acoes], [data-size^=icon]))) > :not([data-slot=button], .ds-acoes-do-card__botao, [data-slot=card-divisor]) {
-      order: 1;
-      align-self: flex-start;
-    }
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> :is([data-slot=botao-de-acoes], [data-size^=icon]))) > a:not([data-slot=button], .ds-acoes-do-card__botao) {
-      align-self: flex-end;
-    }
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=botao-de-acoes], [data-size^=icon])) { flex-wrap: wrap; }
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=botao-de-acoes], [data-size^=icon])) > :is([data-slot=button], .ds-acoes-do-card__botao):not([data-size^=icon]) { flex: 1 1 0; min-width: 0; }
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=botao-de-acoes], [data-size^=icon])) > .ds-acoes-do-card__info { flex: 1 1 100%; }
-  }
-  /* Card pequeno (a linha da ação com até 24rem, em qualquer tela): os botões ficam um embaixo do outro, centralizados e
-     com a largura toda; o principal (o último no HTML) fica em cima. A informação fica em cima de tudo, numa linha só dela.
-     Secundária em botão ícone (data-size="icon"): fica ao lado da principal, que ocupa o resto da linha. */
-  @container acoes-do-card (max-width: 24rem) {
-    /* largura (e não a base do flex): vale na linha da ação em linha e também na coluna do celular */
+    :is(.ds-acoes-do-card, [data-slot=card-footer]) { flex-wrap: wrap-reverse; }
     :is(.ds-acoes-do-card, [data-slot=card-footer]) > :is([data-slot=button], .ds-acoes-do-card__botao):not([data-size^=icon], [data-slot=botao-de-acoes]) {
-      width: 100%;
+      flex: 1 1 0;
+      min-width: fit-content;
+      max-width: 100%;
       justify-content: center;
       text-align: center;
     }
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-size^=icon], [data-slot=botao-de-acoes])) > :is([data-slot=button], .ds-acoes-do-card__botao):not([data-size^=icon], [data-slot=botao-de-acoes]) {
-      width: auto;
+    :is(.ds-acoes-do-card, [data-slot=card-footer]) > .ds-acoes-do-card__info { flex: 1 1 100%; }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]) > .ds-acoes-do-card__info { order: 99; }
+  }
+  @container acoes-do-card (max-width: 24rem) {
+    :is(.ds-acoes-do-card, [data-slot=card-footer]) > :is([data-slot=button], .ds-acoes-do-card__botao):not([data-size^=icon], [data-slot=botao-de-acoes]) {
       flex: 1 1 0;
-      min-width: 0;
+      min-width: fit-content;
+      max-width: 100%;
+      justify-content: center;
+      text-align: center;
     }
-    :is(.ds-acoes-do-card, [data-slot=card-footer]) > .ds-acoes-do-card__info { width: 100%; order: -2; }
-    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> .ds-acoes-do-card__info) > :is([data-slot=button], .ds-acoes-do-card__botao):last-child { order: -1; }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]) > .ds-acoes-do-card__info { flex: 1 1 100%; }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]) > .ds-acoes-do-card__info { order: -1; }
   }
   /* Prévia "como fica no celular" na documentação: as mesmas regras dentro de [data-tela=celular]. */
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> :is([data-slot=botao-de-acoes], [data-size^=icon]))) {
-    flex-direction: column-reverse;
-    flex-wrap: nowrap;
-    align-items: stretch;
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]) { flex-wrap: wrap-reverse; }
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]) > :is([data-slot=button], .ds-acoes-do-card__botao):not([data-size^=icon], [data-slot=botao-de-acoes]) {
+    flex: 1 1 0;
+    min-width: fit-content;
+    max-width: 100%;
+    justify-content: center;
+    text-align: center;
   }
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):not(:has(> :is([data-slot=botao-de-acoes], [data-size^=icon]))) > :is([data-slot=button], .ds-acoes-do-card__botao) {
-    width: 100%;
-  }
-  /* informação e link de texto: numa linha só deles, em cima (column-reverse: a ordem maior fica em cima) */
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> :is([data-slot=botao-de-acoes], [data-size^=icon]))) > :not([data-slot=button], .ds-acoes-do-card__botao, [data-slot=card-divisor]) {
-    order: 1;
-    align-self: flex-start;
-  }
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> :is([data-slot=botao-de-acoes], [data-size^=icon]))) > a:not([data-slot=button], .ds-acoes-do-card__botao) {
-    align-self: flex-end;
-  }
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=botao-de-acoes], [data-size^=icon])) { flex-wrap: wrap; }
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=botao-de-acoes], [data-size^=icon])) > :is([data-slot=button], .ds-acoes-do-card__botao):not([data-size^=icon]) { flex: 1 1 0; min-width: 0; }
-  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=botao-de-acoes], [data-size^=icon])) > .ds-acoes-do-card__info { flex: 1 1 100%; }
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]) > .ds-acoes-do-card__info { flex: 1 1 100%; }
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]) > .ds-acoes-do-card__info { order: 99; }
 
   /* ── Card de publicação (CardDePublicacao; o CardDeArtigo é o mesmo card) ──
      <div class="ds-card-publicacao ds-card-publicacao--destaque">                    (--destaque | --horizontal | --vertical)
@@ -1250,12 +1233,12 @@
            <p class="ds-card-publicacao__resumo">Resumo em até 3 linhas.</p>
            <div class="ds-acoes-do-card ds-card-publicacao__rodape">
              <span class="ds-acoes-do-card__info">10–12 min de leitura</span>
-             <span class="ds-card-publicacao__acao" aria-hidden="true">Ler artigo <svg …>→</svg></span>
+             <span class="ds-card-publicacao__acao" aria-hidden="true">Visualizar <svg …>→</svg></span>
            </div>
          </div>
        </article>
      </div>
-     O card inteiro é clicável pelo link do título (que se estende sobre o card); "Ler artigo" repete o convite só para
+     O card inteiro é clicável pelo link do título (que se estende sobre o card); "Visualizar" repete o convite só para
      quem vê e fica à DIREITA da linha da ação, depois do divisor; o tempo de leitura fica à esquerda.
      Formatos: destaque (foto e texto lado a lado, metade cada, a partir de 48rem do próprio card; título maior), horizontal
      (foto à esquerda, 2/5, a partir de 26rem) e vertical (foto em cima). Resumo: até 3 linhas (2 no horizontal).

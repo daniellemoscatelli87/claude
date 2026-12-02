@@ -7,7 +7,7 @@ import { EtiquetaComMarcador, htmlDaEtiquetaComMarcador } from "./etiqueta";
  *
  * O card de "Insights & artigos" da página inicial do site do estúdio, agora padrão dos dois design systems: foto com
  * etiqueta opcional ("Mais recente", a EtiquetaComMarcador pequena), categoria na cor da marca e data, título (o link), resumo com limite de linhas,
- * divisor e a linha da ação: a informação (tempo de leitura) à esquerda e "Ler artigo →" à DIREITA (regra da ação nos
+ * divisor e a linha da ação: a informação (tempo de leitura) à esquerda e "Visualizar →" à DIREITA (regra da ação nos
  * cards). O CardDeArtigo (ui/card-de-artigo.tsx) é este mesmo card.
  *
  * formato:
@@ -42,7 +42,7 @@ export type CardDePublicacaoProps = {
   formato?: FormatoDoCardDePublicacao;
   novaAba?: boolean;
   nivel?: 2 | 3 | 4;
-  /** ler: o convite à direita da linha da ação (padrão "Visualizar"; no CardDeArtigo, "Ler artigo"). */
+  /** ler: o convite à direita da linha da ação (padrão "Visualizar", também no CardDeArtigo). */
   textos?: { ler?: string; novaAba?: string };
   className?: string;
 };

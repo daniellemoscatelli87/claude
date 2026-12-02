@@ -8,8 +8,8 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ## 2026-12-02 · Área restrita: revisão dos cards do DS (D-088), não publicado
 
-- **Status:** feito e testado localmente; branch `claude/revisao-cards`; não publicado. DS: `ac0aaa3` (Dani Moscatelli), branch `claude/revisao-cards`, não publicada.
-- **Arquivos:** `apps/area-restrita/src/styles/` (index, fonts, tailwind, theme) e `apps/area-restrita/src/components/ui/` inteira, copiados do DS `ac0aaa3` conforme `design-system/arquivos.txt` (só as linhas da área restrita). `apps/site` e `apps/experience-intelligence` não mudaram.
+- **Status:** feito e testado localmente; branch `claude/revisao-cards`; não publicado. DS: `d7b27bf` (Dani Moscatelli), branch `claude/revisao-cards`, não publicada (o `d7b27bf` traz, sobre o `ac0aaa3`, os botões lado a lado no celular quando cabem e "Visualizar" no card de artigo).
+- **Arquivos:** `apps/area-restrita/src/styles/` (index, fonts, tailwind, theme) e `apps/area-restrita/src/components/ui/` inteira, copiados do DS `d7b27bf` conforme `design-system/arquivos.txt` (só as linhas da área restrita). `apps/site` e `apps/experience-intelligence` não mudaram.
 - **Testes executados:** `apps/area-restrita`: tipos sem erro, `vitest` 50/50, conformidade sem desvio novo, `vite build` sem erro. Navegador (prévia `/admin/app/`, Supabase simulado): `inicio.cjs` 41 verificações passaram; a única falha ("sem erros no console", 404 de páginas que só existem no build da raiz) e as falhas de `paginas.cjs` acontecem do mesmo jeito no `main` (`0db5292`) servido do mesmo jeito, sem relação com os cards. O `npm run build` da raiz não foi rodado.
 
 ## 2026-12-01 · Alertas: mensagem em título + descrição (correção do D-086)

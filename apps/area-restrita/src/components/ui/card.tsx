@@ -32,7 +32,7 @@ const horizontal = [
   "sm:data-[orientacao=horizontal]:*:data-[slot=card-content]:col-start-2 sm:data-[orientacao=horizontal]:*:data-[slot=card-content]:pb-6",
   // rodapé: embaixo, com o divisor em cima e as ações no canto inferior direito. Com foto, só na coluna do texto (a foto
   // ocupa a altura inteira à esquerda); com ícone ou sem mídia, na largura inteira do card
-  "sm:data-[orientacao=horizontal]:not-has-[>[data-tipo=imagem]]:*:data-[slot=card-footer]:col-[1/-1] sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:self-end sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:mt-0 sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:flex-wrap sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:justify-end sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:gap-x-2 sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:border-t-0 sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:pt-0",
+  "sm:data-[orientacao=horizontal]:not-has-[>[data-tipo=imagem]]:*:data-[slot=card-footer]:col-[1/-1] sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:self-end sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:mt-0 sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:justify-end sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:gap-x-2 sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:border-t-0 sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:pt-0",
   "sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:*:data-[slot=card-divisor]:block sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:*:data-[slot=card-divisor]:mb-4 sm:data-[orientacao=horizontal]:*:data-[slot=card-footer]:*:data-[slot=card-divisor]:basis-full",
 ].join(" ");
 
@@ -147,15 +147,16 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
 
 /**
  * Rodapé do card: a linha da ação. As ações ficam no lado DIREITO; no celular
- * (abaixo de 640 px), os botões ocupam a largura toda, um embaixo do outro, o principal em cima (escreva a secundária
- * antes da principal). Do tablet em diante, lado a lado, à direita. As mesmas regras do AcoesDoCard (theme.css, bloco
+ * (abaixo de 640 px) e em cards pequenos, os botões ocupam a largura toda: dois botões dividem a mesma linha quando os
+ * rótulos cabem, e só quando não cabem um fica embaixo do outro, o principal em cima (escreva a secundária antes da
+ * principal). Do tablet em diante, lado a lado, à direita. A quebra de linha vem do theme.css (de baixo para cima). As mesmas regras do AcoesDoCard (theme.css, bloco
  * "@ds-css-puro:cards-acao"). No Card horizontal, ganha o divisor do card em cima.
  */
 function CardFooter({ className, children, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-footer"
-      className={cn("mt-auto flex flex-wrap items-center justify-end gap-2 px-6 pb-6 [.border-t]:pt-6", className)}
+      className={cn("mt-auto flex items-center justify-end gap-2 px-6 pb-6 [.border-t]:pt-6", className)}
       {...props}
     >
       <DivisorDoCard className="hidden" />
