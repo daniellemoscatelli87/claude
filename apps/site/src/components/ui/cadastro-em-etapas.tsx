@@ -5,13 +5,13 @@ import { ArrowLeft, ArrowRight, XCircle } from "lucide-react";
 import { cn } from "./utils";
 import { Button } from "./button";
 import { Stepper, type StepperEtapa } from "./stepper";
-import { Alert, AlertDescription } from "./alert";
+import { Alert, AlertDescription, AlertTitle } from "./alert";
 import { IconeComBase } from "./painel-dados";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./accordion";
 import { Campo, ResumoDeErros, type ErroDoResumo } from "./campo";
 
 /**
- * Cadastro em etapas (trazido do FindLook Design System, 27/11/2026: mesmos nomes e mesma API; só as peças gerais,
+ * Cadastro em etapas (trazido do FindLook Design System: mesmos nomes e mesma API; só as peças gerais,
  * sem o formulário do lojista). Serve ao cadastro de parceiro da Rede de Parceiros e a qualquer formulário longo:
  * - MolduraDoCadastro: card com o Stepper do DS no topo.
  * - EtapaDoCadastro: título (recebe o foco a cada etapa), explicação, aviso de campos obrigatórios, erro geral,
@@ -63,6 +63,9 @@ type EtapaDoCadastroProps = {
   obrigatorios?: string;
   /** Erro geral da etapa (por exemplo, falha ao salvar), num Alerta de erro. */
   erro?: React.ReactNode;
+  /** Título do alerta de erro: o que aconteceu, curto (por exemplo, "Não foi possível salvar"). Com ele, `erro` vira a
+   *  descrição: o que a pessoa pode fazer. É o padrão de todo alerta (título + descrição). */
+  tituloDoErro?: React.ReactNode;
   /** Erros dos campos, para o resumo no topo. O resumo só aparece com 2 erros ou mais (com 1, basta o erro no campo). */
   resumoDeErros?: ErroDoResumo[];
   lateral?: React.ReactNode;
@@ -71,7 +74,7 @@ type EtapaDoCadastroProps = {
   children?: React.ReactNode;
 };
 
-function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, resumoDeErros, lateral, barra, onSubmit, children }: EtapaDoCadastroProps) {
+function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, tituloDoErro, resumoDeErros, lateral, barra, onSubmit, children }: EtapaDoCadastroProps) {
   return (
     <form data-slot="etapa-do-cadastro" onSubmit={(e) => (onSubmit ? onSubmit(e) : e.preventDefault())} noValidate className="@container/etapa">
       <div
@@ -89,6 +92,7 @@ function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, re
           {erro && (
             <Alert variant="error" className="mt-5">
               <XCircle aria-hidden />
+              {tituloDoErro && <AlertTitle>{tituloDoErro}</AlertTitle>}
               <AlertDescription>{erro}</AlertDescription>
             </Alert>
           )}
@@ -112,7 +116,7 @@ type BarraDaEtapaProps = {
   desativado?: boolean;
   /**
    * id do texto que explica o Continuar (por exemplo, "Você revisa tudo antes de publicar" ou o motivo de estar
-   * desativado): vira o aria-describedby do botão principal (27/11/2026).
+   * desativado): vira o aria-describedby do botão principal.
    */
   descricaoDoContinuar?: string;
   /** Troca os botões padrão. */
@@ -131,7 +135,7 @@ function BarraDaEtapa({ onVoltar, rotuloVoltar = "Voltar", rotuloContinuar, carr
               <ArrowLeft aria-hidden className="@min-[40rem]/etapa:hidden" /> {rotuloVoltar}
             </Button>
           )}
-          {/* Carregando = o Button carregando (28/11/2026): na cor do botão, um pouco esmaecido, com o giro; nunca o cinza de desativado. */}
+          {/* Carregando = o Button carregando: na cor do botão, um pouco esmaecido, com o giro; nunca o cinza de desativado. */}
           <Button type="submit" size="lg" className={botao} disabled={desativado} carregando={carregando} textoCarregando={textoCarregando} aria-describedby={descricaoDoContinuar}>
             {rotuloContinuar ?? (
               <>

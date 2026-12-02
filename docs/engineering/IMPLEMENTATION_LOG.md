@@ -6,6 +6,30 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-01 · Alertas: mensagem em título + descrição (correção do D-086)
+
+- **Status:** feito e testado localmente; branch `claude/alerta-cor-do-tom` (com o `main` `747f9e3` junto); não publicado. DS: `0108522` (Dani Moscatelli) e `77ead6c` (FindLook), branch `claude/alerta-cor-do-tom`.
+- **Arquivos:** `components/ui/alert.tsx` e `cadastro-em-etapas.tsx` de `apps/site` e `apps/area-restrita` (cópia do DS `0108522`); `src/compartilhado/alerta.css` (novo: o Alert do DS em CSS para as páginas originais), `partes.ts`, `menu.ts` e `menu.css` (gaveta); `projeto-piloto/index.html` e `src/projeto-piloto.ts`; `pesquisa/moda-curitiba/index.html`, `src/pesquisa-moda.ts` e `.css`; `apps/site`: `compartilhado/mensagem-do-alerta.ts` (novo), `compartilhado/site/contato.ts` e `GavetaDeContato.tsx`, `paginas/projeto-piloto/cadastro.ts` e `GavetaDeCadastro.tsx`, `paginas/pesquisa-moda/PesquisaModa.tsx`, `paginas/galeria-autorizar/GaleriaAutorizar.tsx`, `paginas/rede-parceiros-cadastro/CadastroDeParceiro.tsx`; `apps/area-restrita`: `lib/mensagem-do-alerta.ts` (novo), `telas/comum.tsx` (`Mensagem` com título e descrição), `telas/Acesso.tsx`, `telas/Configuracoes.tsx`, `telas/email.tsx`; testes ajustados aos textos novos.
+- **Testes executados:** `apps/site`: tipos sem erro, `vitest` 72/72, conformidade sem desvio novo; `apps/area-restrita`: tipos sem erro, `vitest` 50/50, conformidade sem desvio novo; `npm run build` da raiz sem erro. Navegador: área restrita `inicio`, `paginas` e `parceiros-pesquisas` passaram; site `inicio`, `rede-parceiros` e `pesquisa-moda` passaram; `rede-parceiros-cadastro` (Esc na gaveta), `projeto-piloto` ("Qua" repetido na gaveta) e `paginas` (404, descadastro, contraste do aviso do WhatsApp) falham do mesmo jeito no build anterior, sem relação com os alertas; `gaveta-de-contato` e `galeria-autorizar` precisam do build de HTML antigo para comparar e não foram rodados até o fim. Medição a 1280 e 390 px: título 700, descrição 400, 5,5:1 no fundo do alerta, sem erros no console (gaveta nas páginas originais e na prévia em React, cadastro do Projeto Piloto, pesquisa com a falha simulada, login da área restrita).
+
+## 2026-12-01 · Alertas: título em negrito, botão do alerta cheio no tom e base do ícone em sRGB (revisão do D-086)
+
+- **Status:** feito e testado localmente; branch `claude/alerta-cor-do-tom` (com o `main` `ba27fef` junto); não publicado. DS: `b1fb77b` (Dani Moscatelli) e `0a2cd32` (FindLook), branch `claude/alerta-cor-do-tom` (com o `main` de cada DS junto), não publicadas. FindLook: `claude/alerta-cor-do-tom`, com o `alert.tsx` do DS `0a2cd32`. Correção no mesmo dia: o alerta de uma frase só volta ao peso regular (só o título é negrito).
+- **Arquivos:** `components/ui/alert.tsx` e `alerta-com-acao.tsx` de `apps/site` e `apps/area-restrita` (cópia do DS; `alert.tsx` do `b1fb77b`); `src/compartilhado/partes.ts` (X no círculo no alerta da gaveta de contato) e `src/compartilhado/menu.css` (mensagem do alerta em `--error-text`, em peso regular e no tamanho da descrição do DS, base do ícone em sRGB); `projeto-piloto/index.html` e `src/pesquisa-moda.css` (erros gerais em peso regular); `GavetaDeContato.tsx` (a falha como descrição do alerta).
+- **Testes executados:** ver o relatório desta entrega (`apps/site` e `apps/area-restrita`: tipos, testes e conformidade; `npm run build` da raiz; navegador a 390 e 1280 px na gaveta de contato das páginas originais e no login da área restrita; contraste medido no navegador).
+
+## 2026-12-01 · Alertas na cor do tom e em peso regular (D-086)
+
+- **Status:** feito e testado localmente; branch `claude/alerta-cor-do-tom` (a partir do `main` `6f23fb0`, com o primeiro passo do D-086 trazido de `claude/obrigatorio-vermelho`); não publicado. DS: `ea73366` (Dani Moscatelli) e `b4102dd` (FindLook), branch `claude/alerta-cor-do-tom`, não publicados.
+- **Arquivos:** `components/ui/alert.tsx` e `alerta-com-acao.tsx` de `apps/site` e `apps/area-restrita` (cópia do DS); `projeto-piloto/index.html` (erro geral em peso regular), `src/pesquisa-moda.css` (`.pq-erro-geral` em peso regular), `rede-parceiros/cadastro/index.html` (`.draft-note` em --info-text).
+- **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes e conformidade; `npm run build` da raiz. No navegador (1280 e 390 px), gaveta de contato (prévia em React) e login da área restrita: alerta de erro com o texto em --error-text, peso 400 e o X no círculo; sem erros no console.
+
+## 2026-12-01 · Erro no formulário: a mensagem do alerta de erro em vermelho (primeiro passo do D-086)
+
+- **Status:** feito e testado localmente; branch `claude/borda-campos` (junto com a borda dos campos, D-077); não publicado. DS: commit `8ded665` da branch `claude/borda-campos` do DS Dani Moscatelli (`e5b85a1` no FindLook), não publicada.
+- **Arquivos:** `components/ui/alert.tsx` e `alerta-com-acao.tsx` de `apps/site` e `apps/area-restrita` (cópia do DS `8ded665`); ícone de erro (CircleX) nos alertas de erro de `GavetaDeContato`, `GavetaDeCadastro`, `PesquisaModa`, `GaleriaAutorizar`, `Descadastro` e das telas da área restrita (`comum.tsx` usa o `tom` do Alert); `projeto-piloto/index.html` (erro geral e erros dos campos em `--error-text`).
+- **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes (49 e 70) e conformidade; `npm run build` da raiz. No navegador, a 390 e 1280 px: gaveta de contato (prévia em React) e login da área restrita com o formulário vazio, cor do texto medida (rgb(184, 40, 40)) e sem erros no console.
+
 ## 2026-12-01 · Abas e cabeçalho da página publicados juntos (D-087)
 
 - **Status:** pronto para publicar; branch `claude/regra-abas` atualizada com o `main` de 01/12/2026. Os dois cards tiveram o sim da dona do produto; o DS Dani Moscatelli já está no `main` `bbdd801`.

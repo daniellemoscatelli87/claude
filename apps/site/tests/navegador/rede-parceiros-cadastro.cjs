@@ -121,7 +121,7 @@ const COMPLETO = {
     // Etapa 2: "Outro" e fim PJ.
     {
       const { ctx, p } = await abrir(b, 390, { rascunho: { etapa: 2, r: { ...COMPLETO, atuacao_pj: "" }, em: 1 } });
-      ok(await p.getByText("Recuperamos o seu preenchimento. Continue de onde parou.").first().isVisible(), "rascunho recuperado com o aviso");
+      ok(await p.getByText("Recuperamos o seu preenchimento", { exact: true }).first().isVisible(), "rascunho recuperado com o aviso");
       await p.getByText("Outro.", { exact: true }).first().click();
       ok(await p.getByPlaceholder("Qual? Escreva aqui").first().isVisible(), "Outro: abre o campo para escrever");
       await p.getByText("Não tenho interesse em atuar como PJ.").click();

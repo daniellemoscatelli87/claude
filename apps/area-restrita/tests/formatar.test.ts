@@ -39,7 +39,7 @@ describe("textos da Início (iguais aos da página de HTML)", () => {
 
 describe("acesso", () => {
   it("mensagens de erro do login", () => {
-    expect(mensagemDeErro("Invalid login credentials")).toBe("E-mail ou senha incorretos.");
+    expect(mensagemDeErro("Invalid login credentials")).toBe("E-mail ou senha incorretos. Confira os dados e tente novamente.");
     expect(mensagemDeErro("Email rate limit exceeded")).toMatch(/Aguarde alguns minutos/);
   });
   it("perfil e papel de administradora", () => {
@@ -47,5 +47,15 @@ describe("acesso", () => {
     expect(perfilDe({ email: "A@B.com", user_metadata: { nome: " Ana ", avatar_url: "/f.webp" } } as never)).toEqual({ nome: "Ana", foto: "/f.webp", email: "a@b.com" });
     expect(ehAdmin({ user: { app_metadata: { role: "admin" } } } as never)).toBe(true);
     expect(ehAdmin({ user: { app_metadata: {} } } as never)).toBe(false);
+  });
+});
+
+// Mensagem do alerta: título (o que aconteceu) + descrição (o que fazer), padrão do Alert do DS (D-086, SITE-26).
+import { partesDaMensagem } from "../src/lib/mensagem-do-alerta";
+describe("mensagem do alerta", () => {
+  it("a primeira frase vira o título, sem o ponto; o resto, a descrição", () => {
+    expect(partesDaMensagem("E-mail ou senha incorretos. Confira os dados e tente novamente.")).toEqual({ titulo: "E-mail ou senha incorretos", descricao: "Confira os dados e tente novamente." });
+    expect(partesDaMensagem("Senha alterada.")).toEqual({ titulo: "Senha alterada" });
+    expect(partesDaMensagem("Não foi possível concluir: erro x.")).toEqual({ titulo: "Não foi possível concluir: erro x" });
   });
 });

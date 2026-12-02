@@ -9,7 +9,7 @@
 // - Leitura (contato/Leitura.tsx): dados, situação, conversa, responder, reunião e excluir; NovoEmail
 //   (contato/NovoEmail.tsx).
 import * as React from "react";
-import { AtSign, CalendarCheck, CircleAlert, Globe, Mail, MailCheck, MailOpen, PenLine, Send, type LucideIcon } from "lucide-react";
+import { AtSign, CalendarCheck, CircleX, Globe, Mail, MailCheck, MailOpen, PenLine, Send, type LucideIcon } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { ChipDeEstado, type TomDoChip } from "@/components/ui/chip-de-estado";
@@ -169,7 +169,7 @@ export function Contatos() {
 
       {erro && (
         <Alert variant="error">
-          <CircleAlert aria-hidden />
+          <CircleX aria-hidden />
           <AlertTitle>Não foi possível carregar</AlertTitle>
           <AlertDescription>{erro} Recarregue a página para tentar de novo.</AlertDescription>
         </Alert>

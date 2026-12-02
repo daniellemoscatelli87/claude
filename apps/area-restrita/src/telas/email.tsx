@@ -49,7 +49,7 @@ export function JanelaDeEmail({ aberto, mudar, titulo, descricao, valores, aoMud
     const v = { assunto: valores.assunto.trim(), titulo: valores.titulo.trim(), mensagem: valores.mensagem.trim() };
     const falta = !v.assunto ? "assunto" : !v.titulo ? "titulo" : !v.mensagem ? "mensagem" : null;
     if (falta) {
-      setAviso({ tom: "erro", texto: "Preencha o assunto, o título e a mensagem." });
+      setAviso({ tom: "erro", titulo: "Faltam informações", texto: "Preencha o assunto, o título e a mensagem." });
       // o Input e o Textarea do DS não repassam ref (React 18): o foco vai pelo id
       document.getElementById("email-" + falta)?.focus();
       return null;

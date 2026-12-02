@@ -8,7 +8,7 @@
 // Logo, AvisoCookies e as peças de cada pergunta (Perguntas.tsx).
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, RotateCcw, X } from "lucide-react";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { BarraDaEtapa, EtapaDoCadastro, MolduraDoCadastro } from "@/components/ui/cadastro-em-etapas";
@@ -308,8 +308,9 @@ export function CadastroDeParceiro() {
                 {recuperado && (
                   <Alert variant="info" className="mb-8">
                     <RotateCcw aria-hidden />
+                    <AlertTitle>Recuperamos o seu preenchimento</AlertTitle>
                     <AlertDescription>
-                      <p>Recuperamos o seu preenchimento. Continue de onde parou.</p>
+                      <p>Continue de onde parou.</p>
                       <Button
                         type="button"
                         variant="link"

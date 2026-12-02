@@ -8,7 +8,7 @@
 // - Toaster (sonner) com o resultado; Alert no erro; Skeleton no carregamento.
 import * as React from "react";
 import { toast } from "sonner";
-import { BellRing, CircleAlert, Rocket } from "lucide-react";
+import { BellRing, CircleX, Rocket } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -127,7 +127,7 @@ export function Lancamento() {
 
       {erro && (
         <Alert variant="error">
-          <CircleAlert aria-hidden />
+          <CircleX aria-hidden />
           <AlertTitle>Não foi possível carregar</AlertTitle>
           <AlertDescription>{erro} Recarregue a página para tentar de novo.</AlertDescription>
         </Alert>

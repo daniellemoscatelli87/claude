@@ -9,10 +9,8 @@
 // - Alert (Mensagem) abaixo de cada ação; Toaster no fim da exclusão; Skeleton no carregamento.
 import * as React from "react";
 import { toast } from "sonner";
-import {
-  CalendarCheck, CircleAlert, Database, ImageUp, KeyRound, LoaderCircle, LogOut, Mail, Rocket, ScrollText, Settings, Trash2, UserRound, Users, X, type LucideIcon,
-} from "lucide-react";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { CalendarCheck, CircleX, Database, ImageUp, KeyRound, LoaderCircle, LogOut, Mail, Rocket, ScrollText, Settings, Trash2, UserRound, Users, X, type LucideIcon } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -35,8 +33,8 @@ const BUCKET = "/storage/v1/object/public/perfil/";
 
 /** Erros do login traduzidos (os mesmos da página de HTML). */
 export function erroAuth(m: string) {
-  if (/rate limit/i.test(m)) return "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente de novo.";
-  if (/different from the old/i.test(m)) return "A nova senha precisa ser diferente da atual.";
+  if (/rate limit/i.test(m)) return "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.";
+  if (/different from the old/i.test(m)) return "A nova senha é igual à atual. Escolha uma senha diferente.";
   if (/already.*registered|already been registered/i.test(m)) return "Esse e-mail já está em uso.";
   return "Não foi possível concluir: " + m;
 }
@@ -114,7 +112,7 @@ function DadosPessoais() {
 
   const trocarFoto = async (file: File | undefined) => {
     if (!file) return;
-    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return setAviso({ tom: "erro", texto: "Use uma imagem PNG, JPG ou WebP." });
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return setAviso({ tom: "erro", titulo: "Formato de imagem não aceito", texto: "Use uma imagem PNG, JPG ou WebP." });
     setEnviandoFoto(true);
     setAviso(null);
     let blob: Blob;
@@ -127,7 +125,7 @@ function DadosPessoais() {
     const antiga = caminhoFoto(perfil.foto);
     const caminho = "avatar-" + Date.now() + ".webp";
     const { error: erroEnvio } = await sb.storage.from("perfil").upload(caminho, blob, { contentType: "image/webp", upsert: false });
-    if (erroEnvio) { setEnviandoFoto(false); return setAviso({ tom: "erro", texto: "Não foi possível enviar a foto: " + erroEnvio.message }); }
+    if (erroEnvio) { setEnviandoFoto(false); return setAviso({ tom: "erro", titulo: "Não foi possível enviar a foto", texto: erroEnvio.message }); }
     const url = sb.storage.from("perfil").getPublicUrl(caminho).data.publicUrl;
     const { error } = await sb.auth.updateUser({ data: { avatar_url: url } });
     setEnviandoFoto(false);
@@ -147,7 +145,7 @@ function DadosPessoais() {
   const salvarNome = async (e: React.FormEvent) => {
     e.preventDefault();
     const novo = nome.trim().replace(/\s+/g, " ");
-    if (novo.length < 2) return setAvisoNome({ tom: "erro", texto: "Informe o nome." });
+    if (novo.length < 2) return setAvisoNome({ tom: "erro", titulo: "Nome muito curto", texto: "Informe o nome com pelo menos 2 caracteres." });
     const antes = perfil.nome;
     if (novo === antes) return setAvisoNome({ tom: "sucesso", texto: "Nenhuma alteração para salvar." });
     setSalvando(true);
@@ -205,12 +203,12 @@ function EmailDeAcesso() {
   const enviar = async (e: React.FormEvent) => {
     e.preventDefault();
     const email = novo.trim().toLowerCase();
-    if (!EMAIL.test(email)) return setAviso({ tom: "erro", texto: "Informe um e-mail válido." });
+    if (!EMAIL.test(email)) return setAviso({ tom: "erro", titulo: "E-mail inválido", texto: "Informe um e-mail válido." });
     if (email === perfil.email) return setAviso({ tom: "erro", texto: "Esse já é o seu e-mail de acesso." });
-    if (!senha) return setAviso({ tom: "erro", texto: "Informe a sua senha atual." });
+    if (!senha) return setAviso({ tom: "erro", titulo: "Falta a senha atual", texto: "Informe a sua senha atual." });
     setOcupado(true);
     setAviso(null);
-    if (!(await senhaConfere(perfil.email, senha))) { setOcupado(false); return setAviso({ tom: "erro", texto: "Senha atual incorreta." }); }
+    if (!(await senhaConfere(perfil.email, senha))) { setOcupado(false); return setAviso({ tom: "erro", titulo: "Senha atual incorreta", texto: "Confira e tente novamente." }); }
     const { error } = await sb.auth.updateUser({ email }, { emailRedirectTo: location.origin + "/admin/configuracoes/" });
     setOcupado(false);
     if (error) return setAviso({ tom: "erro", texto: erroAuth(error.message) });
@@ -252,12 +250,12 @@ function Senha() {
   const [ocupado, setOcupado] = React.useState(false);
   const enviar = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!atual) return setAviso({ tom: "erro", texto: "Informe a sua senha atual." });
-    if (nova.length < 8) return setAviso({ tom: "erro", texto: "A nova senha precisa ter pelo menos 8 caracteres." });
-    if (nova !== conf) return setAviso({ tom: "erro", texto: "As senhas novas não são iguais." });
+    if (!atual) return setAviso({ tom: "erro", titulo: "Falta a senha atual", texto: "Informe a sua senha atual." });
+    if (nova.length < 8) return setAviso({ tom: "erro", titulo: "Nova senha curta", texto: "Use pelo menos 8 caracteres." });
+    if (nova !== conf) return setAviso({ tom: "erro", titulo: "As senhas novas não são iguais", texto: "Digite a mesma senha nos dois campos." });
     setOcupado(true);
     setAviso(null);
-    if (!(await senhaConfere(perfil.email, atual))) { setOcupado(false); return setAviso({ tom: "erro", texto: "Senha atual incorreta." }); }
+    if (!(await senhaConfere(perfil.email, atual))) { setOcupado(false); return setAviso({ tom: "erro", titulo: "Senha atual incorreta", texto: "Confira e tente novamente." }); }
     const { error } = await sb.auth.updateUser({ password: nova });
     setOcupado(false);
     if (error) return setAviso({ tom: "erro", texto: erroAuth(error.message) });
@@ -374,7 +372,7 @@ function LogDaPlataforma({ versao }: { versao: number }) {
     setCarregando(true);
     const { data, error } = await sb.from("admin_log").select("id, created_at, acao, detalhe").order("created_at", { ascending: false }).range(de, de + PAGINA_DO_LOG - 1);
     setCarregando(false);
-    if (error) return setErro("Não foi possível carregar o log: " + error.message);
+    if (error) return setErro(error.message);
     setErro(null);
     setLog([...antes, ...((data || []) as Registro[])]);
     setMais((data || []).length >= PAGINA_DO_LOG);
@@ -385,7 +383,7 @@ function LogDaPlataforma({ versao }: { versao: number }) {
     <CardComCabecalho idDoTitulo="h-log" icone={<ScrollText />} titulo="Log da plataforma" descricao="Ações feitas na área restrita, da mais recente para a mais antiga." tom="neutro" sangria>
       {erro && (
         <div className="px-5 sm:px-6">
-          <Alert variant="error"><CircleAlert aria-hidden /><AlertDescription>{erro}</AlertDescription></Alert>
+          <Alert variant="error"><CircleX aria-hidden /><AlertTitle>Não foi possível carregar o log</AlertTitle><AlertDescription>{erro}</AlertDescription></Alert>
         </div>
       )}
       {!log && !erro && <Skeleton aria-busy="true" aria-label="Carregando o log" className="mx-5 h-60 rounded-lg sm:mx-6" />}

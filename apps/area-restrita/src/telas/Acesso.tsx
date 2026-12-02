@@ -22,8 +22,8 @@ const TEXTOS_SENHA = { mostrar: "Mostrar senha", ocultar: "Ocultar senha" };
 export const REGRAS_DA_SENHA: PasswordRule[] = [{ id: "tamanho", label: "8 caracteres ou mais", test: (v) => v.length >= 8 }];
 
 export function mensagemDeErro(m: string) {
-  if (/rate limit/i.test(m)) return "Muitos e-mails pedidos em pouco tempo. Aguarde alguns minutos e tente de novo.";
-  if (/invalid login credentials/i.test(m)) return "E-mail ou senha incorretos.";
+  if (/rate limit/i.test(m)) return "Muitos e-mails pedidos em pouco tempo. Aguarde alguns minutos e tente novamente.";
+  if (/invalid login credentials/i.test(m)) return "E-mail ou senha incorretos. Confira os dados e tente novamente.";
   return "Não foi possível concluir: " + m;
 }
 
@@ -73,7 +73,7 @@ export function Entrar({ emailInicial, aoEsquecer }: { emailInicial: string; aoE
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
     const em = email.trim().toLowerCase();
-    if (!EMAIL.test(em) || !senha) return setAviso({ tom: "erro", texto: "Informe o e-mail e a senha." });
+    if (!EMAIL.test(em) || !senha) return setAviso({ tom: "erro", titulo: "Não foi possível entrar", texto: "Informe o e-mail e a senha." });
     setAviso(null);
     armazenamento.definirLembrar(lembrar);
     setOcupado(true);
@@ -110,12 +110,12 @@ export function DefinirSenha({ emailInicial, aoVoltar }: { emailInicial: string;
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
     const em = email.trim().toLowerCase();
-    if (!EMAIL.test(em)) return setAviso({ tom: "erro", texto: "Informe um e-mail válido." });
+    if (!EMAIL.test(em)) return setAviso({ tom: "erro", titulo: "E-mail inválido", texto: "Informe um e-mail válido." });
     setOcupado(true);
     const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + "/admin/" });
     setOcupado(false);
     if (error) return setAviso({ tom: "erro", texto: mensagemDeErro(error.message) });
-    setAviso({ tom: "sucesso", texto: "Pronto! Se este e-mail tiver acesso, enviamos um link para redefinir a senha. Abra o link neste mesmo navegador." });
+    setAviso({ tom: "sucesso", titulo: "Pedido recebido", texto: "Se este e-mail tiver acesso, enviamos um link para redefinir a senha. Abra o link neste mesmo navegador." });
   }
 
   return (
@@ -145,8 +145,8 @@ export function NovaSenha() {
 
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
-    if (senha.length < 8) return setAviso({ tom: "erro", texto: "A senha precisa ter pelo menos 8 caracteres." });
-    if (senha !== confirmacao) return setAviso({ tom: "erro", texto: "As senhas não são iguais." });
+    if (senha.length < 8) return setAviso({ tom: "erro", titulo: "Senha curta", texto: "Use pelo menos 8 caracteres." });
+    if (senha !== confirmacao) return setAviso({ tom: "erro", titulo: "As senhas não são iguais", texto: "Digite a mesma senha nos dois campos." });
     setOcupado(true);
     const { error } = await sb.auth.updateUser({ password: senha });
     setOcupado(false);

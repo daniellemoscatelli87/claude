@@ -5,6 +5,7 @@
 
 import 'virtual:cores-ds.css'; // cores do DS Dani Moscatelli em todas as páginas que usam estas partes (D-064)
 import 'virtual:pecas-ds.css'; // peças do DS em CSS puro (redes sociais, pílulas, depoimento, botão do WhatsApp), 28/11/2026
+import './alerta.css'; // o Alert do DS (tom de erro) da gaveta e dos formulários: título + descrição
 
 const SUPABASE_URL = 'https://lipfvnerohkaajegqvwr.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_vOvysMZ0LE2qpKIzLlcM6A_tckkDIej';
@@ -181,8 +182,9 @@ const contactError = $('contact-error');
 let lastFocus: HTMLElement | null = null;
 let enviando = false;
 
-const MENSAGEM_DE_ERRO = 'Preencha os campos obrigatórios (*) e confira o e-mail e o telefone.';
-const MENSAGEM_DE_FALHA = 'Não foi possível enviar sua mensagem. Verifique sua conexão e tente novamente.';
+// Mensagens do alerta: título (o que aconteceu) e descrição (o que fazer), o padrão de mensagem do Alert do DS.
+const MENSAGEM_DE_ERRO = { titulo: 'Não foi possível enviar', descricao: 'Preencha os campos obrigatórios (*) e confira o e-mail e o telefone.' };
+const MENSAGEM_DE_FALHA = { titulo: 'Não foi possível enviar sua mensagem', descricao: 'Verifique sua conexão e tente novamente.' };
 
 /** Volta do estado final ao formulário (ao fechar a gaveta depois de enviar, como na prévia). */
 function mostrarFormulario() {
@@ -316,8 +318,9 @@ let tentou = false;
 contactForm.addEventListener('input', () => { if (tentou) validate(); });
 contactForm.addEventListener('change', () => { if (tentou) validate(); });
 
-function mostrarAlerta(texto: string) {
-  $('contact-error-texto').textContent = texto;
+function mostrarAlerta({ titulo, descricao }: { titulo: string; descricao: string }) {
+  $('contact-error-titulo').textContent = titulo;
+  $('contact-error-descricao').textContent = descricao;
   contactError.hidden = false;
 }
 

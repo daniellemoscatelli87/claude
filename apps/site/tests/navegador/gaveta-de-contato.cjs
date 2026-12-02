@@ -109,11 +109,11 @@ async function enviar(b, base, pagina, largura, e, antiga, captura) {
     await s.p.waitForTimeout(500);
     const vazio = await s.p.evaluate(() => ({
       mensagens: [...document.querySelectorAll("#contact-drawer .contato-erro:not([hidden])")].map((x) => x.textContent.replace("!", "").trim()),
-      alerta: document.querySelector("#contact-error:not([hidden])")?.textContent.trim(),
+      alerta: [...(document.querySelector("#contact-error:not([hidden])")?.querySelectorAll("p") ?? [])].map((x) => x.textContent.trim()).join(" | "),
       foco: document.activeElement?.id,
     }));
     ok(vazio.mensagens.length === 10, "envio vazio: 10 mensagens de erro (" + vazio.mensagens.join(" | ") + ")");
-    ok(vazio.alerta === "Preencha os campos obrigatórios (*) e confira o e-mail e o telefone.", "envio vazio: o alerta do fim");
+    ok(vazio.alerta === "Não foi possível enviar | Preencha os campos obrigatórios (*) e confira o e-mail e o telefone.", "envio vazio: o alerta do fim, com título e descrição");
     ok(vazio.foco === "contato-nome", "envio vazio: o foco no primeiro campo com erro");
     ok(s.linhas.length === 0, "envio vazio: nada é gravado");
     await s.p.locator("#contact-drawer .contato-corpo").evaluate((c) => { c.scrollTop = 0; });

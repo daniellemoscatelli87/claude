@@ -9,7 +9,7 @@
 // - JanelaDeEmail (Dialog) para escrever; PerguntaDeConfirmacao (AlertDialog) antes de enviar; Toaster no fim.
 import * as React from "react";
 import { toast } from "sonner";
-import { BellOff, CircleAlert, Eye, MailX, Megaphone, Send, Users } from "lucide-react";
+import { BellOff, CircleX, Eye, MailX, Megaphone, Send, Users } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -183,7 +183,7 @@ export function Comunicados() {
 
       {erro && (
         <Alert variant="error">
-          <CircleAlert aria-hidden />
+          <CircleX aria-hidden />
           <AlertTitle>Não foi possível carregar</AlertTitle>
           <AlertDescription>{erro} Recarregue a página para tentar de novo.</AlertDescription>
         </Alert>

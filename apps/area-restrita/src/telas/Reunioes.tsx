@@ -8,7 +8,7 @@
 //   mapa) em Button e as outras (Editar reunião, Ver histórico, Enviar e-mail, Adicionar ao Google Agenda) num
 //   DropdownMenu; "Mostrar reuniões anteriores (N)" abre as que já passaram; EstadoVazio sem reuniões.
 import * as React from "react";
-import { CalendarCheck, CalendarPlus, CircleAlert, History, Mail, MapPin, MoreHorizontal, Pencil, Video } from "lucide-react";
+import { CalendarCheck, CalendarPlus, CircleX, History, Mail, MapPin, MoreHorizontal, Pencil, Video } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AgendaDoMes, type EventoDaAgenda } from "@/components/ui/agenda-do-mes";
 import { AlertaComAcao, BotaoDoAlerta } from "@/components/ui/alerta-com-acao";
@@ -161,7 +161,7 @@ export function Reunioes() {
       <CartaoDoGoogle />
       {erro && (
         <Alert variant="error">
-          <CircleAlert aria-hidden />
+          <CircleX aria-hidden />
           <AlertTitle>Não foi possível carregar</AlertTitle>
           <AlertDescription>{erro} Recarregue a página para tentar de novo.</AlertDescription>
         </Alert>

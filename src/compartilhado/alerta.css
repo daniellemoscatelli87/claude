@@ -1,0 +1,32 @@
+/* Alert do DS (tom de erro) nas páginas originais: o mesmo desenho do ui/alert.tsx do DS Dani Moscatelli (D-086).
+   A mensagem tem duas partes (padrão do DS, Feedback › Alertas › Mensagem do alerta): o TÍTULO curto, em negrito,
+   diz o que aconteceu; a DESCRIÇÃO, em peso regular, diz o que a pessoa pode fazer. Os dois na cor de texto do erro.
+   Sem descrição (exceção do DS: nada a fazer), o título fica centralizado na altura do ícone.
+   Marcação: <div class="ds-alerta" role="alert">
+               <svg class="ds-alerta__icone">…</svg>
+               <p class="ds-alerta__titulo">…</p>
+               <p class="ds-alerta__descricao">…</p>
+             </div>
+   Cores dos tokens do DS (virtual:cores-ds.css); espaços com o valor do DS como reserva. */
+.ds-alerta {
+  display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: var(--space-4, 1rem); align-items: start;
+  padding: var(--space-5, 1.25rem) var(--space-6, 1.5rem);
+  border: 1px solid color-mix(in oklab, var(--error) 22%, transparent); border-radius: calc(var(--radius, 0.75rem) + 4px);
+  background: linear-gradient(color-mix(in oklab, var(--error) 7%, transparent), color-mix(in oklab, var(--error) 7%, transparent)), var(--card);
+  color: var(--error-text); font-size: var(--text-body-sm, 0.875rem); line-height: 20px; text-align: left;
+}
+.ds-alerta[hidden], .ds-alerta.hidden { display: none; }
+.ds-alerta__icone {
+  grid-row: span 2; box-sizing: border-box; width: 44px; height: 44px; padding: var(--space-3, 0.75rem); border-radius: var(--radius, 0.75rem);
+  background: color-mix(in srgb, var(--error) 18%, var(--card)); color: var(--error-text);
+}
+.ds-alerta__titulo {
+  grid-column: 2; margin: 0; padding-top: 4px; color: var(--error-text);
+  font-size: var(--text-body, 1rem); font-weight: var(--font-weight-bold, 700); line-height: 1.35; text-wrap: pretty;
+}
+.ds-alerta__descricao {
+  grid-column: 2; margin: 4px 0 0; color: var(--error-text);
+  font-size: var(--text-body-sm, 0.875rem); font-weight: var(--font-weight-normal, 400); line-height: 1.6; text-wrap: pretty;
+}
+.ds-alerta__descricao:empty { display: none; }
+.ds-alerta:has(> .ds-alerta__descricao:empty) > .ds-alerta__titulo { grid-row: span 2; align-self: center; padding-top: 0; }

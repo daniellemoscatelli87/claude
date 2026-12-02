@@ -22,8 +22,10 @@ export const CONTATO_VAZIO: DadosDoContato = {
   nome: "", email: "", telefone: "", empresa: "", cargo: "", tipo_negocio: "", tipo_negocio_outro: "", assunto: "", mensagem: "", dias: [], periodo: "",
 };
 
-export const MENSAGEM_DE_ERRO = "Preencha os campos obrigatórios (*) e confira o e-mail e o telefone.";
-export const MENSAGEM_DE_FALHA = "Não foi possível enviar sua mensagem. Verifique sua conexão e tente novamente.";
+// Mensagens do alerta: título (o que aconteceu) e descrição (o que fazer), o padrão de mensagem do Alert do DS.
+export type MensagemDoAlerta = { titulo: string; descricao: string };
+export const MENSAGEM_DE_ERRO: MensagemDoAlerta = { titulo: "Não foi possível enviar", descricao: "Preencha os campos obrigatórios (*) e confira o e-mail e o telefone." };
+export const MENSAGEM_DE_FALHA: MensagemDoAlerta = { titulo: "Não foi possível enviar sua mensagem", descricao: "Verifique sua conexão e tente novamente." };
 
 /** Campos com problema (a mesma regra da página de HTML: obrigatórios, e-mail e telefone com DDD). */
 export function errosDoContato(d: DadosDoContato): (keyof DadosDoContato)[] {

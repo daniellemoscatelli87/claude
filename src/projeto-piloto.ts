@@ -82,9 +82,11 @@ function estadoEnviando(sim: boolean) {
   iconeParado.classList.toggle('hidden', sim);
 }
 
-function mostrarErroGeral(msg: string) {
-  erroGeral.textContent = msg;
-  erroGeral.classList.toggle('hidden', !msg);
+// Alerta de erro do formulário (Alert do DS, src/compartilhado/alerta.css): título (o que aconteceu) e descrição (o que fazer).
+function mostrarErroGeral(titulo: string, descricao = '') {
+  $('form-erro-geral-titulo').textContent = titulo;
+  $('form-erro-geral-descricao').textContent = descricao;
+  erroGeral.hidden = !titulo;
 }
 
 async function enviar(linha: Record<string, unknown>) {
@@ -112,7 +114,7 @@ form.addEventListener('submit', async (e) => {
 
   const erros = validar();
   if (erros.length) {
-    mostrarErroGeral(erros.length === 1 ? 'Corrija o campo destacado para continuar.' : `Corrija os ${erros.length} campos destacados para continuar.`);
+    mostrarErroGeral('Não foi possível enviar o cadastro', erros.length === 1 ? 'Corrija o campo destacado para continuar.' : `Corrija os ${erros.length} campos destacados para continuar.`);
     campo(erros[0]).focus();
     return;
   }
@@ -142,7 +144,7 @@ form.addEventListener('submit', async (e) => {
     sucesso.classList.remove('hidden');
     sucesso.focus();
   } catch {
-    mostrarErroGeral('Não foi possível enviar o cadastro agora. Verifique sua conexão e tente novamente. Seus dados continuam preenchidos.');
+    mostrarErroGeral('Não foi possível enviar o cadastro agora', 'Verifique sua conexão e tente novamente. Seus dados continuam preenchidos.');
     botao.focus();
   } finally {
     estadoEnviando(false);
