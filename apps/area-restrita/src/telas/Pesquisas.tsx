@@ -3,23 +3,21 @@
 // - lista: LinhaDeLista + IconeComBase (tom marca: a linha é clicável) e, na coluna do fim, ChipDeEstado da situação
 //   ("Online" com a bolinha verde piscando, ponto="aceso"; "Offline" neutro com a bolinha cinza apagada) e "N novas"; o card corta o hover nos
 //   cantos arredondados (overflow-hidden);
-// - painel (?p=): CabecalhoDaPagina com "Exportar relatório" (DropdownMenu: PDF e Excel) e "Apagar pesquisa"; card do
+// - painel (?p=): CabecalhoDaPagina com Mais ações: exportar o relatório (Excel ou PDF) e "Apagar pesquisa"; card do
 //   link com ChipDeEstado (Online, com a bolinha piscando / Offline, com a bolinha apagada), CampoCopiavel, Abrir, QR Code (Dialog), Compartilhar e Deixar offline;
 // - abas Resultado, Inteligência e Dados (Tabs; pesquisas/Resultados.tsx, Inteligencia.tsx e Dados.tsx).
 // As respostas novas deixam de aparecer no sino só quando a aba Dados é aberta.
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router-dom";
-import { ArrowLeft, Check, CircleX, ClipboardList, Clock, ExternalLink, FileDown, LoaderCircle, Pause, Play, QrCode, Share2, Sparkles, Trash2 } from "lucide-react";
+import { ArrowLeft, CircleX, ClipboardList, Clock, ExternalLink, FileDown, LoaderCircle, Pause, Play, QrCode, Share2, Sparkles, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { BotaoComMotivo } from "@/components/ui/tooltip";
 import { CampoCopiavel } from "@/components/ui/campo-copiavel";
 import { Card, CardContent } from "@/components/ui/card";
 import { ChipDeEstado } from "@/components/ui/chip-de-estado";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { EstadoVazio } from "@/components/ui/estado-vazio";
 import { LinhaDeLista } from "@/components/ui/linha-de-lista";
 import { CabecalhoDaPagina } from "@/components/ui/painel-cabecalho";
@@ -91,7 +89,6 @@ function Painel({ slug }: { slug: string }) {
   const [versao, setVersao] = React.useState(0);
   const [qr, setQr] = React.useState(false);
   const [ocupado, setOcupado] = React.useState<"" | "alternar" | "apagar" | "excel">("");
-  const [excelOk, setExcelOk] = React.useState(false);
   const [imprimindo, setImprimindo] = React.useState(false);
 
   React.useEffect(() => {
@@ -183,7 +180,7 @@ function Painel({ slug }: { slug: string }) {
         { nome: "Inteligência", linhas: linhasDoRelatorio(d, "inteligencia"), larguras: [60, ...Array(8).fill(14)] },
       ]);
       void registrar("Exportou o relatório da pesquisa em Excel", P.titulo);
-      setExcelOk(true); setTimeout(() => setExcelOk(false), 2200);
+      toast.success("Planilha baixada");
     } catch (e) {
       console.error("exportar Excel", e);
       toast.error("Não foi possível gerar a planilha. Confira a conexão e tente de novo.");
@@ -219,26 +216,12 @@ function Painel({ slug }: { slug: string }) {
         {...naTrilhaDaArea({ rotulo: "Pesquisas", href: "/admin/pesquisas/" })}
         titulo={P.titulo}
         descricao="Projeto do Dani Moscatelli Studio. Resultados analisados em conjunto; os nomes aparecem só na aba Dados."
-        acoes={
-          <>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button type="button" variant="outline" disabled={ocupado === "excel"}>
-                  {ocupado === "excel" ? <LoaderCircle aria-hidden className="motion-safe:animate-spin" /> : excelOk ? <Check aria-hidden /> : <FileDown aria-hidden />}
-                  {ocupado === "excel" ? "Gerando planilha…" : excelOk ? "Planilha baixada" : "Exportar relatório"}
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onSelect={() => setImprimindo(true)}><FileDown aria-hidden />PDF</DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => void exportarExcel()}><FileDown aria-hidden />Excel</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            {/* Pesquisa online: botão cinza com o motivo numa dica (BotaoComMotivo do DS, padrão de tooltips de 30/11/2026). */}
-            <BotaoComMotivo type="button" variant="exclusao-contorno" motivo={P.ativa ? "Para apagar, primeiro deixe a pesquisa offline." : null} disabled={ocupado === "apagar"} onClick={() => void apagarPesquisa()}>
-              <Trash2 aria-hidden />Apagar pesquisa
-            </BotaoComMotivo>
-          </>
-        }
+        maisAcoes={[
+          { rotulo: ocupado === "excel" ? "Gerando planilha…" : "Exportar relatório em Excel", icone: <FileDown aria-hidden />, onSelect: () => void exportarExcel(), desabilitada: ocupado === "excel" },
+          { rotulo: "Exportar relatório em PDF", icone: <FileDown aria-hidden />, onSelect: () => setImprimindo(true) },
+          // Pesquisa online: a ação explica o motivo (deixar offline antes) em vez de apagar.
+          { rotulo: "Apagar pesquisa", icone: <Trash2 aria-hidden />, destrutiva: true, onSelect: () => void apagarPesquisa(), desabilitada: ocupado === "apagar" },
+        ]}
       />
       <Card className="gap-4" data-cartao-do-link="">
         <CardContent className="grid gap-4 pt-6">

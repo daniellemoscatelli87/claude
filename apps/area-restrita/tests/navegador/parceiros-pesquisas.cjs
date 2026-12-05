@@ -372,35 +372,35 @@ async function pesquisas(page, L, reg, celular) {
   await page.keyboard.press("Escape");
   await page.getByRole("dialog", { name: "QR Code da pesquisa" }).waitFor({ state: "hidden", timeout: 3000 }).catch(async () => { console.log("AVISO QR: Esc não fechou; diálogos abertos: " + await page.getByRole("dialog").count()); });
   // Deixar offline e apagar
-  // Pesquisa online: BotaoComMotivo do DS (aria-disabled, cinza). O toque ou o mouse mostram o motivo numa dica e o
-  // clique não faz nada (o Playwright não clica em aria-disabled sem force).
-  const apagar = page.getByRole("button", { name: "Apagar pesquisa" });
-  ok(await apagar.getAttribute("aria-disabled") === "true" && await apagar.evaluate((e) => !e.disabled && e.tabIndex >= 0), `${L} Painel: Apagar pesquisa fica cinza (aria-disabled) e continua no Tab`);
-  await apagar.click({ force: true });
-  await page.getByRole("tooltip").filter({ hasText: "Para apagar, primeiro deixe a pesquisa offline." }).waitFor();
-  ok(!(await page.getByRole("alertdialog").count()), `${L} Painel: não apaga pesquisa online; o motivo aparece na dica`);
-  await page.keyboard.press("Escape");
+  // Ações da página no Mais ações do cabeçalho (modelo do Cabeçalho interno do DS): no computador, ao lado da trilha;
+  // no celular e no tablet, o botão redondo da barra do pé da tela.
+  const maisAcoes = async (nome) => {
+    await page.getByRole("button", { name: "Mais ações", exact: true }).locator("visible=true").first().click();
+    await page.getByRole("option", { name: nome }).click();
+  };
+  // Pesquisa online: Apagar pesquisa explica o motivo e não abre a confirmação.
+  await maisAcoes("Apagar pesquisa");
+  await page.getByText("Não é possível apagar uma pesquisa online", { exact: false }).waitFor();
+  ok(!(await page.getByRole("alertdialog").count()), `${L} Painel: não apaga pesquisa online; o aviso diz o motivo`);
   await page.getByRole("button", { name: "Deixar offline" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Deixar offline" }).click();
   await page.getByText("Pesquisa offline").waitFor();
   ok(await page.getByRole("button", { name: "Colocar online" }).waitFor({ timeout: 3000 }).then(() => true, () => false) && reg.escritas.some((e) => /^PATCH pesquisas\?slug=eq\.moda-curitiba/.test(e)), `${L} Painel: deixar offline e o botão vira Colocar online`);
   ok(reg.log.some((x) => x.acao === "Deixou a pesquisa offline"), `${L} Painel: o log registra "Deixou a pesquisa offline"`);
   ok(await page.locator("[data-cartao-do-link] [data-ponto=apagado]").getByText("Offline", { exact: true }).isVisible() && await page.locator("[data-cartao-do-link] [data-ponto=apagado] [data-slot=chip-de-estado-ponto] > *").count() === 1, `${L} Painel: depois de deixar offline, etiqueta Offline com a bolinha cinza apagada (sem halo)`);
-  await page.getByRole("button", { name: "Apagar pesquisa" }).click();
+  await maisAcoes("Apagar pesquisa");
   const ap = page.getByRole("alertdialog");
   ok((await ap.innerText()).includes("Para confirmar, digite APAGAR"), `${L} Painel: apagar pede a palavra APAGAR`);
   await ap.getByRole("button", { name: "Cancelar" }).click();
   await ap.waitFor({ state: "hidden" });
   // Exportar relatório Excel
-  await page.getByRole("button", { name: "Exportar relatório" }).click();
-  await page.getByRole("menuitem", { name: "Excel" }).click();
-  await page.getByRole("button", { name: "Planilha baixada" }).waitFor();
+  await maisAcoes("Exportar relatório em Excel");
+  await page.getByText("Planilha baixada").waitFor();
   const pl = await page.evaluate(() => window.__planilhas);
   ok(pl && pl[0][0].startsWith("moda-curitiba-relatorio-") && pl[0][1].map((x) => x[0]).join(",") === "Resumo,Resultados,Inteligência" && pl[0][1].every((x) => x[1] > 3), `${L} Exportar: relatório em Excel com Resumo, Resultados e Inteligência (${JSON.stringify(pl && pl[0][1])})`);
   // PDF
   const impressoes = await page.evaluate(() => { window.__impressoes = 0; window.print = () => { window.__impressoes++; dispatchEvent(new Event("afterprint")); }; return 0; });
-  await page.getByRole("button", { name: "Exportar relatório" }).click();
-  await page.getByRole("menuitem", { name: "PDF" }).click();
+  await maisAcoes("Exportar relatório em PDF");
   await page.waitForFunction(() => window.__impressoes > 0, null, { timeout: 15000 });
   await espera(500);
   ok(impressoes === 0 && reg.log.some((x) => /PDF/.test(x.acao)), `${L} Exportar: PDF abre a impressão com o relatório e registra no log`);
