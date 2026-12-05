@@ -5,7 +5,7 @@
 //   cantos arredondados (overflow-hidden);
 // - painel (?p=): CabecalhoDaPagina com Mais ações: exportar o relatório (Excel ou PDF) e "Apagar pesquisa"; card do
 //   link com ChipDeEstado (Online, com a bolinha piscando / Offline, com a bolinha apagada), CampoCopiavel, Abrir, QR Code (Dialog), Compartilhar e Deixar offline;
-// - abas Resultado, Inteligência e Dados (Tabs; pesquisas/Resultados.tsx, Inteligencia.tsx e Dados.tsx).
+// - abas Resultado, Inteligência e Dados (AbasDaPagina no cabeçalho; pesquisas/Resultados.tsx, Inteligencia.tsx e Dados.tsx).
 // As respostas novas deixam de aparecer no sino só quando a aba Dados é aberta.
 import * as React from "react";
 import { createPortal } from "react-dom";
@@ -20,11 +20,10 @@ import { ChipDeEstado } from "@/components/ui/chip-de-estado";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { EstadoVazio } from "@/components/ui/estado-vazio";
 import { LinhaDeLista } from "@/components/ui/linha-de-lista";
-import { CabecalhoDaPagina } from "@/components/ui/painel-cabecalho";
+import { AbasDaPagina, CabecalhoDaPagina } from "@/components/ui/painel-cabecalho";
 import { IconeComBase } from "@/components/ui/painel-dados";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { naTrilhaDaArea, LinkDaArea } from "@/casca/base";
 import { useNotificacoes } from "@/casca/notificacoes";
 import { registrar, sb } from "@/lib/supabase";
@@ -229,6 +228,19 @@ function Painel({ slug }: { slug: string }) {
           // Pesquisa online: a ação abre uma janela que explica por que não dá para apagar (deixar offline antes).
           { rotulo: "Apagar pesquisa", icone: <Trash2 aria-hidden />, destrutiva: true, onSelect: () => void apagarPesquisa(), desabilitada: ocupado === "apagar" },
         ]}
+        abas={
+          <AbasDaPagina
+            idBase="pesquisa"
+            rotulo="Seções da pesquisa"
+            abas={[
+              { valor: "resultados", rotulo: "Resultado" },
+              { valor: "inteligencia", rotulo: "Inteligência" },
+              { valor: "respostas", rotulo: "Dados" },
+            ]}
+            valor={aba}
+            onChange={(v) => mudarAba(v as Aba)}
+          />
+        }
       />
       <Card className="gap-4" data-cartao-do-link="">
         <CardContent className="grid gap-4 pt-6">
@@ -249,16 +261,12 @@ function Painel({ slug }: { slug: string }) {
         </CardContent>
       </Card>
 
-      <Tabs value={aba} onValueChange={(v) => mudarAba(v as Aba)} className="grid gap-6">
-        <TabsList estilo="sublinhado" aria-label="Seções da pesquisa">
-          <TabsTrigger value="resultados">Resultado</TabsTrigger>
-          <TabsTrigger value="inteligencia">Inteligência</TabsTrigger>
-          <TabsTrigger value="respostas">Dados</TabsTrigger>
-        </TabsList>
-        <TabsContent value="resultados"><Resultados d={d} /></TabsContent>
-        <TabsContent value="inteligencia"><Inteligencia d={d} /></TabsContent>
-        <TabsContent value="respostas"><Dados key={versao} d={d} abaInicial={abaDosDados} excluir={excluir} pedir={pedir} exportarRespostas={exportarRespostas} /></TabsContent>
-      </Tabs>
+      {/* Painel das abas da página (as abas ficam no cabeçalho: AbasDaPagina do DS, que deslizam para o lado no celular). */}
+      <div id="pesquisa-painel" role="tabpanel" aria-labelledby={`pesquisa-aba-${aba}`}>
+        {aba === "resultados" && <Resultados d={d} />}
+        {aba === "inteligencia" && <Inteligencia d={d} />}
+        {aba === "respostas" && <Dados key={versao} d={d} abaInicial={abaDosDados} excluir={excluir} pedir={pedir} exportarRespostas={exportarRespostas} />}
+      </div>
       <JanelaDoQr aberta={qr} mudar={setQr} url={url} />
       {imprimindo && <Impressao d={d} fim={() => setImprimindo(false)} />}
       {elemento}

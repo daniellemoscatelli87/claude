@@ -1,6 +1,6 @@
 // Parceiros (A7): a mesma informação, as mesmas consultas, funções e textos de public/admin/parceiros/index.html, só com
 // componentes do Design System Dani Moscatelli:
-// - CabecalhoDaPagina (Opção A) com as abas Dashboard e Parceiros (Tabs; ?aba=candidaturas no endereço);
+// - CabecalhoDaPagina (Opção A) com as abas Dashboard e Parceiros (AbasDaPagina do DS; ?aba=candidaturas no endereço);
 // - Dashboard: GradeDeCards + CardIndicador (cinco números), CardComCabecalho "Análise da rede" (Tabs com Pontos
 //   fortes, Lacunas e Recomendações; AlertaComAcao quando desatualizada), perfis em Card (Avatar, ChipDeEstado da
 //   aderência ao desafio, EtiquetaDeTema nas áreas e segmentos), Select (área de atuação), Dialog + Textarea (desafio do projeto com IA);
@@ -25,12 +25,11 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { EstadoVazio } from "@/components/ui/estado-vazio";
 import { GradeDeCards } from "@/components/ui/grade-de-cards";
 import { Label } from "@/components/ui/label";
-import { CabecalhoDaPagina } from "@/components/ui/painel-cabecalho";
+import { AbasDaPagina, CabecalhoDaPagina } from "@/components/ui/painel-cabecalho";
 import { CardComCabecalho, CardIndicador } from "@/components/ui/painel-dados";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { TabelaAdaptavel, type ColunaDaTabela } from "@/components/ui/tabela-adaptavel";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AbasOuAcordeao } from "@/components/ui/abas-ou-acordeao";
 import { Textarea } from "@/components/ui/textarea";
 import { Linkedin } from "@/components/ui/icones-preservados";
@@ -114,15 +113,21 @@ function ListaDeParceiros() {
   const linhas = React.useMemo(() => filtrar(lista, busca, filtros), [lista, busca, filtros]);
 
   return (
-    <Tabs value={aba} onValueChange={(v) => mudarAba(v as Aba)} className="grid gap-6">
+    <div className="grid gap-6">
       <CabecalhoDaPagina {...naTrilhaDaArea()}
         titulo="Parceiros"
         descricao="Métricas, habilidades disponíveis e candidaturas à Rede de Parceiros."
         abas={
-          <TabsList estilo="sublinhado" aria-label="Seções de parceiros">
-            <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
-            <TabsTrigger value="candidaturas">Parceiros <Badge variant="outline" data-contagem="">{linhas.length}</Badge></TabsTrigger>
-          </TabsList>
+          <AbasDaPagina
+            idBase="parceiros"
+            rotulo="Seções de parceiros"
+            abas={[
+              { valor: "dashboard", rotulo: "Dashboard" },
+              { valor: "candidaturas", rotulo: "Parceiros", quantidade: linhas.length },
+            ]}
+            valor={aba}
+            onChange={(v) => mudarAba(v as Aba)}
+          />
         }
       />
       {erro && (
@@ -132,12 +137,13 @@ function ListaDeParceiros() {
           <AlertDescription>{erro} Recarregue a página para tentar de novo.</AlertDescription>
         </Alert>
       )}
-      <TabsContent value="dashboard" className="grid gap-6">
+      <div id="parceiros-painel" role="tabpanel" aria-labelledby={`parceiros-aba-${aba}`} className="grid gap-6">
+      {aba === "dashboard" && (<>
         {!todos && !erro ? <Skeleton aria-busy="true" aria-label="Carregando os parceiros" className="h-96 rounded-xl" /> : todos && (
           <Dashboard todos={lista} ia={ia} gerando={gerando} aoGerar={() => void analisar(true)} />
         )}
-      </TabsContent>
-      <TabsContent value="candidaturas" className="grid gap-6">
+      </>)}
+      {aba === "candidaturas" && (<>
         {!todos && !erro ? <Skeleton aria-busy="true" aria-label="Carregando os parceiros" className="h-96 rounded-xl" /> : todos && (
           <>
             <PainelDeFiltros todos={lista} busca={busca} setBusca={setBusca} filtros={filtros} setFiltros={setFiltros} mostrando={linhas.length} />
@@ -145,8 +151,9 @@ function ListaDeParceiros() {
             <TabelaDeParceiros linhas={linhas} total={lista.length} />
           </>
         )}
-      </TabsContent>
-    </Tabs>
+      </>)}
+      </div>
+    </div>
   );
 }
 
