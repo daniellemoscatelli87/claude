@@ -8,14 +8,14 @@ import { Dica } from "./tooltip";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "./dropdown-menu";
 
 /**
- * BotaoDeAcoes (menu "Ações") — pedido da dona do produto, 28/11/2026
+ * BotaoDeAcoes (menu "Ações")
  *
- * "Se houver mais ações no card, vamos criar um botão de ações padronizado, inspirado no que já existe no painel
- * administrativo. É um botão escrito 'Ações', com uma seta apontando para baixo. Quando a pessoa toca, abre o menu de
- * opções. No mobile a palavra 'Ações' não aparece, e esse botão vira um botão com 3 pontinhos verticais dentro."
+ * Quando o card tem mais ações, elas ficam num botão de ações padronizado: um botão escrito "Ações", com uma seta
+ * para baixo, que abre o menu de opções ao toque. No celular, a palavra "Ações" some e o botão vira um botão com
+ * 3 pontinhos verticais.
  *
- * Veio do menu "Ações" da área restrita (Pesquisas › Dados: botão de contorno com os 3 pontinhos, menu alinhado à
- * direita, com ícone em cada opção e as de excluir em vermelho, depois de um separador).
+ * O menu "Ações" de uma área administrativa: botão de contorno com os 3 pontinhos, menu alinhado à
+ * direita, com ícone em cada opção e as de excluir em vermelho, depois de um separador.
  *
  * - Tablet e computador: botão secundário (contorno, pílula) "Ações" com a seta para baixo (ChevronDown), que gira
  *   quando o menu abre.

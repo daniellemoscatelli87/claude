@@ -7,8 +7,8 @@ import { CheckIcon, MinusIcon } from "lucide-react";
 import { cn } from "./utils";
 
 /**
- * Caixa de seleção. O desenho tem 20 px, QUADRADO, com cantos de 6 px (--radius-xs, 28/11/2026: com 8 px parecia
- * redonda e se confundia com o rádio); no toque (celular ou tela de dedo, 27/11/2026) a área clicável cresce para
+ * Caixa de seleção. O desenho tem 20 px, QUADRADO, com cantos de 6 px (--radius-xs: com 8 px parecia
+ * redonda e se confundia com o rádio); no toque (celular ou tela de dedo) a área clicável cresce para
  * 44 × 44 px em volta dele, com margem negativa, sem mudar o tamanho do desenho nem o espaço que ele ocupa.
  */
 function Checkbox({

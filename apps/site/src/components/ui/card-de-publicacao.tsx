@@ -3,12 +3,12 @@ import { cn } from "./utils";
 import { EtiquetaComMarcador, htmlDaEtiquetaComMarcador } from "./etiqueta";
 
 /**
- * CardDePublicacao (artigo, novidade, notícia, promoção) — o card de publicação do DS (28/11/2026)
+ * CardDePublicacao (artigo, novidade, notícia, promoção) — o card de publicação do DS
  *
- * O card de "Insights & artigos" da página inicial do site do estúdio, agora padrão dos dois design systems: foto com
+ * O card de uma seção "Insights & artigos" de sites e landing pages, padrão dos dois design systems: foto com
  * etiqueta opcional ("Mais recente", a EtiquetaComMarcador pequena), categoria na cor da marca e data, título (o link), resumo com limite de linhas,
  * divisor e a linha da ação: a informação (tempo de leitura) à esquerda e "Ler artigo →" à DIREITA (regra da ação nos
- * cards, dona do produto, 28/11/2026). O CardDeArtigo (ui/card-de-artigo.tsx) é este mesmo card.
+ * cards). O CardDeArtigo (ui/card-de-artigo.tsx) é este mesmo card.
  *
  * formato:
  *   destaque   — foto e texto lado a lado (metade cada) a partir de 48rem do próprio card; título maior. Um por seção.
@@ -65,7 +65,7 @@ function CardDePublicacao({ titulo, href, resumo, imagem, alt = "", categoria, d
         {imagem && (
           <div className="ds-card-publicacao__midia">
             <img className="ds-card-publicacao__foto" src={imagem} alt={alt} loading="lazy" />
-            {/* Etiqueta sobre a foto: a EtiquetaComMarcador pequena (tipos de etiqueta, 29/11/2026). */}
+            {/* Etiqueta sobre a foto: a EtiquetaComMarcador pequena (tipos de etiqueta). */}
             {selo && <EtiquetaComMarcador tamanho="pequena" className="ds-card-publicacao__selo">{selo}</EtiquetaComMarcador>}
           </div>
         )}

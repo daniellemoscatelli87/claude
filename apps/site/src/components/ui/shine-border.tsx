@@ -70,7 +70,7 @@ export function ShineBorder({
 }
 
 /**
- * Borda do card selecionado (trazido do FindLook Design System, 27/11/2026, mesmo nome e mesma API): o brilho que corre
+ * Borda do card selecionado (trazido do FindLook Design System, mesmo nome e mesma API): o brilho que corre
  * por cima da borda de 2 px na primária dos cards que se escolhem (CartaoDeEscolha). Fica exatamente sobre a borda
  * (-inset de 2 px), então o card não pode ter overflow-hidden. Com "menos movimento", some e fica só a borda parada.
  * É decorativo (aria-hidden, sem eventos de ponteiro): o estado continua no rádio, no ícone e no fundo.
@@ -80,7 +80,7 @@ export function BrilhoDeSelecionado({ className, ...props }: Omit<ShineBorderPro
 }
 
 /**
- * Moldura do card selecionável (regra dos rosas claros, 27/11/2026): selecionado = borda de 2 px na primária e fundo no
+ * Moldura do card selecionável (regra dos rosas claros): selecionado = borda de 2 px na primária e fundo no
  * rosa de selecionado (--primary-suave), que continua com o mouse em cima; não selecionado = borda neutra de 2 px (a
  * mesma espessura, para nada pular) e hover cinza (--accent), nunca rosa.
  */

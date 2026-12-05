@@ -10,8 +10,8 @@ import { MensagemDeErro } from "./campo";
 /**
  * CampoDeHorario (hora de uma reunião ou de um envio)
  *
- * Escolhe a hora em passos de 15 minutos, com o fuso escrito ("Horário de Brasília"), para marcar reunião no Contato e
- * agendar envio em Parceiros (especificação da área restrita, ADMIN_REACT.md §7.1). Combina com o Calendar (data) ao
+ * Escolhe a hora em passos de 15 minutos, com o fuso escrito ("Horário de Brasília"), para marcar uma reunião ou
+ * agendar um envio numa área administrativa. Combina com o Calendar (data) ao
  * lado: o par fica lado a lado quando cabe e um embaixo do outro no celular.
  *
  * - Uma lista (Select do DS) com os horários de `inicio` a `fim`, de `passo` em `passo` minutos (padrão 07:00 a 21:00,

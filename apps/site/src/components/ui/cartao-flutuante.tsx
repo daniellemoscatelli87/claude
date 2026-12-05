@@ -8,8 +8,8 @@ import { IconeComBase } from "./painel-dados";
 /**
  * CartaoFlutuante (selo de contexto sobre uma foto do hero)
  *
- * Os cartõezinhos que flutuam sobre a foto do hero da Rede de Parceiros ("Design & UX · Protótipo em validação",
- * "Pesquisa · Entrevistas com usuários", `rp-flu`), o mesmo recurso da página do lojista da FindLook. Ícone na base,
+ * Os cartõezinhos que flutuam sobre a foto de um hero ("Design & UX · Protótipo em validação",
+ * "Pesquisa · Entrevistas com usuários"), em sites e landing pages. Ícone na base,
  * título e uma linha de estado com o ponto colorido.
  *
  * - Fundo do card a 90% com desfoque, borda e sombra média (está sobre uma foto, não sobre o cinza da página).

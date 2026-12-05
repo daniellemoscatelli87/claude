@@ -25,7 +25,7 @@ const badgeVariants = cva(
   },
 );
 
-// forwardRef (28/11/2026): funciona como filho de um Radix com asChild (TooltipTrigger, PopoverTrigger).
+// forwardRef: funciona como filho de um Radix com asChild (TooltipTrigger, PopoverTrigger).
 const Badge = React.forwardRef<HTMLSpanElement, React.ComponentProps<"span"> &
   VariantProps<typeof badgeVariants> & { asChild?: boolean }>(function Badge({ className, variant, asChild = false, ...props }, ref) {
   const Comp = asChild ? Slot : "span";

@@ -5,8 +5,8 @@ import { cn } from "./utils";
 /**
  * LinkSaibaMais (alça "Saiba mais" do hero)
  *
- * O link que convida a rolar até a próxima seção, centralizado na base do hero (`ih-alca` da página inicial e
- * `rp-alca` da Rede de Parceiros): texto e a seta num círculo que desce e sobe devagar. Com `direcao="direita"`,
+ * O link que convida a rolar até a próxima seção, centralizado na base do hero de sites e
+ * landing pages: texto e a seta num círculo que desce e sobe devagar. Com `direcao="direita"`,
  * vira um link de continuação no fim de um bloco ("Saiba mais →").
  *
  * - Sem borda e sem fundo; a seta fica num círculo de 32 px com borda; tudo com 44 px de altura de toque.

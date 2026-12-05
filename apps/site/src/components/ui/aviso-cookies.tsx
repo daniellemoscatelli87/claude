@@ -7,7 +7,7 @@ import { cn } from "./utils";
 /**
  * AvisoCookies (aviso de cookies, LGPD)
  *
- * Faixa do site (public/analytics.js) que pede consentimento antes de ligar a medição de acessos. Fica no rodapé
+ * Faixa do site que pede consentimento antes de ligar a medição de acessos. Fica no rodapé
  * da tela, centralizada, com até 720 px; abaixo de 480 px os dois botões dividem a largura. Recusar e Aceitar têm o
  * mesmo peso de leitura (contorno e primária) e 44 px de altura.
  *
@@ -107,7 +107,7 @@ function AvisoCookies({
           </a>
         )}
       </p>
-      {/* Ações (regra da ação nos cards, 28/11/2026): à direita; no celular, as duas na largura toda, uma embaixo da outra, Aceitar em cima. */}
+      {/* Ações (regra da ação nos cards): à direita; no celular, as duas na largura toda, uma embaixo da outra, Aceitar em cima. */}
       <div className="ml-auto flex flex-none gap-2 max-sm:w-full max-sm:flex-col-reverse">
         <Button type="button" variant="outline" size="lg" onClick={() => escolher("recusado")} className="h-11 rounded-full bg-card px-5 text-sm max-sm:w-full">
           {rotuloRecusar}

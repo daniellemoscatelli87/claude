@@ -10,7 +10,7 @@ import { UploadDropzone } from "./upload";
 /**
  * RecorteDeFoto (enviar uma foto e enquadrar: quadrado ou redondo)
  *
- * Veio da página de autorização da galeria da Rede de Parceiros (rede-parceiros/galeria/autorizar, em HTML): a pessoa
+ * Para uma foto de perfil ou de galeria: a pessoa
  * escolhe a foto, arrasta para enquadrar o rosto, ajusta o zoom, vê a prévia e usa a foto. O recorte é feito no próprio
  * aparelho, num canvas (sem biblioteca), e sai como um arquivo (Blob) do tamanho pedido, o que também tira os dados
  * escondidos da foto, como a localização.
@@ -28,13 +28,13 @@ import { UploadDropzone } from "./upload";
  *   troca de etapa não animam.
  */
 
-/** Dados do arquivo que a pessoa escolheu (28/11/2026). */
+/** Dados do arquivo que a pessoa escolheu. */
 export type ArquivoDoRecorte = { nome: string; tipo: string; nomeDoRecorte: string };
 
 export type RecorteDeFotoProps = {
   /** Recebe a foto recortada (Blob) e um endereço local (URL.createObjectURL) para a prévia; revogue-o quando não precisar. */
   /**
-   * Recebe o recorte (Blob), um endereço local para a prévia e, desde 28/11/2026, os dados do arquivo escolhido: `nome` e
+   * Recebe o recorte (Blob), um endereço local para a prévia e os dados do arquivo escolhido: `nome` e
    * `tipo` originais (para listas mostrarem o nome do arquivo) e `nomeDoRecorte` (o mesmo nome com a extensão do recorte).
    */
   onRecortar: (foto: Blob, url: string, arquivo: ArquivoDoRecorte) => void;

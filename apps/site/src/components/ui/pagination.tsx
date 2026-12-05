@@ -22,7 +22,7 @@ function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
 
 /**
  * Lista de páginas: fica sempre numa linha só (nunca deixa a seta sozinha na linha de baixo). No celular, mostre menos
- * páginas: a primeira, a atual com as vizinhas e a última, com reticências no meio (regra do DS, 27/11/2026).
+ * páginas: a primeira, a atual com as vizinhas e a última, com reticências no meio (regra do DS).
  */
 function PaginationContent({
   className,

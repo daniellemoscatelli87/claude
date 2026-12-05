@@ -5,10 +5,10 @@ import * as React from "react";
 import { cn } from "./utils";
 
 
-// No servidor (renderização no servidor) não existe layout: useEffect lá, useLayoutEffect no navegador (27/11/2026).
+// No servidor (renderização no servidor) não existe layout: useEffect lá, useLayoutEffect no navegador.
 const useLayoutSeguro = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
 /**
- * GradeDeCards (regra da dona do produto, 27/11/2026)
+ * GradeDeCards
  *
  * "Cards lado a lado nunca têm tamanhos diferentes. Se a diferença for muito grande, a ponto de um card ficar com uma
  * área branca vertical muito grande, o sistema passa a usar cards horizontais, um por linha."

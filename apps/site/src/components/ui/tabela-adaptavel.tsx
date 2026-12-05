@@ -6,10 +6,9 @@ import { ArrowDown, ArrowUp, ArrowUpDown, CheckIcon, EyeOff, MinusIcon } from "l
 import { cn } from "./utils";
 
 /**
- * Tabela adaptável: o mesmo componente nos dois DS (FindLook e Dani Moscatelli, 27/11/2026): seleção, ordem
+ * Tabela adaptável: o mesmo componente nos dois DS (FindLook e Dani Moscatelli): seleção, ordem
  * controlada (ordem + onOrdenar) ou da própria tabela, e as colunas que cabem pela medida da largura (`largura`).
- * A tabela das listas do painel (parceiros, pesquisas, contatos) que nunca rola para o lado (regra da
- * dona do produto, 18/11/2026). Ela mede a própria largura e:
+ * A tabela das listas do painel (parceiros, pesquisas, contatos) que nunca rola para o lado. Ela mede a própria largura e:
  * - mostra as colunas que cabem, da mais importante para a menos importante (`prioridade`, menor = mais importante);
  *   a coluna `principal` (o nome) aparece sempre; as que não couberem são avisadas embaixo da tabela
  *   ("Nesta largura ficam de fora: Público, Estilos.");
@@ -18,7 +17,7 @@ import { cn } from "./utils";
  *   à borda esquerda do texto (regra das linhas no celular).
  * Seleção (opcional): caixa de 44 px no celular (a caixa desenhada tem 20 px, como o Checkbox), "selecionar todas" no
  * cabeçalho; linha selecionada no rosa do selecionado (--primary-suave); hover da linha cinza (--row-hover), de ponta
- * a ponta e sem cantos. Linha atual (`linhaAtual`, 28/11/2026): o mesmo rosa, com aria-current, sem caixa. Ordenação (opcional): botão no título da coluna com a seta da direção e aria-sort.
+ * a ponta e sem cantos. Linha atual (`linhaAtual`): o mesmo rosa, com aria-current, sem caixa. Ordenação (opcional): botão no título da coluna com a seta da direção e aria-sort.
  * Ordenação pela própria tabela: `ordemInicial` e `valorParaOrdenar` nas colunas. Textos: `textos`. Vazio: `vazio`.
  * BarraDeFerramentasDaTabela: a faixa de cima (busca à esquerda; até três botões de ferramenta à direita) e, embaixo,
  * os filtros aplicados. Quando a tabela é estreita, os botões descem para baixo da busca, numa linha só, com a mesma
@@ -60,7 +59,7 @@ export type TabelaAdaptavelProps<T> = {
   selecionadas?: Set<string>;
   onSelecionadasChange?: (s: Set<string>) => void;
   /**
-   * Linha atual (28/11/2026), pela chave: a linha em destaque sem seleção (o bairro do plano, o item aberto ao lado).
+   * Linha atual, pela chave: a linha em destaque sem seleção (o bairro do plano, o item aberto ao lado).
    * Fica no rosa de selecionado (--primary-suave), com aria-current="true"; não precisa de caixa de seleção. Como o
    * estado não pode ser só a cor, escreva também na célula o que ela é (por exemplo, um Badge "no plano").
    */
@@ -74,7 +73,7 @@ export type TabelaAdaptavelProps<T> = {
   vazio?: React.ReactNode;
   /**
    * "card": a tabela no próprio card (borda, cantos de 12 px e fundo branco); "nenhuma": sem moldura, para ficar dentro
-   * de um card que já existe. Padrão: "card" (como cada DS usava antes de 27/11/2026).
+   * de um card que já existe. Padrão: "card".
    */
   moldura?: "card" | "nenhuma";
   className?: string;

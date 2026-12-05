@@ -11,7 +11,7 @@ import { cn } from "./utils";
  */
 type TextareaProps = React.ComponentProps<"textarea"> & { contador?: boolean };
 
-// forwardRef (28/11/2026): a ref chega ao <textarea> (Radix asChild, react-hook-form), como no Button e no Input.
+// forwardRef: a ref chega ao <textarea> (Radix asChild, react-hook-form), como no Button e no Input.
 const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea({ className, contador = false, maxLength, onChange, "aria-describedby": descritos, ...props }, ref) {
   const inicial = String(props.value ?? props.defaultValue ?? "").length;
   const [quantos, setQuantos] = React.useState(inicial);
