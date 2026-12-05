@@ -1,6 +1,6 @@
 // Lançamento: a mesma informação e o mesmo comportamento de public/admin/lancamento/index.html, só com componentes do
 // Design System Dani Moscatelli:
-// - CabecalhoDaPagina (Opção A) com as abas Novas e Notificadas (Tabs do DS, com o número em Badge);
+// - CabecalhoDaPagina (Opção A) com as abas Novas e Notificadas (AbasDaPagina do DS, com o número);
 // - Input de busca com Label só para leitores de tela;
 // - CardComCabecalho: a lista da aba, com o botão "Disparar lançamento" na ação do cabeçalho (só na aba Novas);
 // - LinhaDeLista + IconeComBase + ChipDeEstado ("Avisado em …", tom sucesso) em cada cadastro;
@@ -10,16 +10,14 @@ import * as React from "react";
 import { toast } from "sonner";
 import { BellRing, CircleX, Rocket } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ChipDeEstado } from "@/components/ui/chip-de-estado";
 import { CampoDeBusca } from "@/components/ui/campo-de-busca";
 import { LinhaDeLista } from "@/components/ui/linha-de-lista";
 import { naTrilhaDaArea } from "@/casca/base";
-import { CabecalhoDaPagina } from "@/components/ui/painel-cabecalho";
+import { AbasDaPagina, CabecalhoDaPagina } from "@/components/ui/painel-cabecalho";
 import { CardComCabecalho, IconeComBase } from "@/components/ui/painel-dados";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { registrar, sb } from "@/lib/supabase";
 import { plural } from "@/lib/formatar";
 import { chamarFuncao, dataHora, usePerguntaDeConfirmacao, Vazio } from "./comum";
@@ -115,14 +113,20 @@ export function Lancamento() {
   };
 
   const abas = (
-    <TabsList estilo="sublinhado" aria-label="Cadastros do lançamento">
-      <TabsTrigger value="novas">Novas <Badge variant="outline" data-n="novas">{pendentes}</Badge></TabsTrigger>
-      <TabsTrigger value="avisadas">Notificadas <Badge variant="outline" data-n="avisadas">{avisadas}</Badge></TabsTrigger>
-    </TabsList>
+    <AbasDaPagina
+      idBase="lancamento"
+      rotulo="Cadastros do lançamento"
+      abas={[
+        { valor: "novas", rotulo: "Novas", quantidade: pendentes },
+        { valor: "avisadas", rotulo: "Notificadas", quantidade: avisadas },
+      ]}
+      valor={aba}
+      onChange={(v) => setAba(v as Aba)}
+    />
   );
 
   return (
-    <Tabs value={aba} onValueChange={(v) => setAba(v as Aba)} className="grid gap-6">
+    <div className="grid gap-6">
       <CabecalhoDaPagina {...naTrilhaDaArea()} titulo="Lançamento" descricao={todas ? resumoDoLancamento(lista) : undefined} abas={abas} />
 
       {erro && (
@@ -139,8 +143,8 @@ export function Lancamento() {
 
       {!todas && !erro ? (
         <Skeleton aria-busy="true" aria-label="Carregando a lista" className="h-80 rounded-xl" />
-      ) : todas && (["novas", "avisadas"] as Aba[]).map((valor) => valor !== aba ? <TabsContent key={valor} value={valor} forceMount /> : (
-        <TabsContent key={valor} value={valor} forceMount>
+      ) : todas && (
+        <div id="lancamento-painel" role="tabpanel" aria-labelledby={`lancamento-aba-${aba}`}>
         <CardComCabecalho
           idDoTitulo="h-lista" sangria icone={<Rocket />}
           titulo={aba === "novas" ? "Aguardando o aviso" : "Já notificadas"}
@@ -155,8 +159,8 @@ export function Lancamento() {
         >
           {linhas.length ? <ul aria-live="polite">{linhas.map((r) => <Linha key={r.id} r={r} />)}</ul> : <Vazio className="px-5 sm:px-6" icone={<Rocket />}>{vazio}</Vazio>}
         </CardComCabecalho>
-        </TabsContent>
-      ))}
+        </div>
+      )}
 
       <JanelaDeEmail
         aberto={aberto} mudar={setAberto} titulo="Disparar lançamento"
@@ -168,6 +172,6 @@ export function Lancamento() {
         enviar={enviar}
       />
       {confirmacao}
-    </Tabs>
+    </div>
   );
 }
