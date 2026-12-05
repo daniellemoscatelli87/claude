@@ -378,10 +378,15 @@ async function pesquisas(page, L, reg, celular) {
     await page.getByRole("button", { name: "Mais ações", exact: true }).locator("visible=true").first().click();
     await page.getByRole("option", { name: nome }).click();
   };
-  // Pesquisa online: Apagar pesquisa explica o motivo e não abre a confirmação.
+  // Pesquisa online: Apagar pesquisa fica habilitado e abre uma janela que explica por que não dá para apagar.
   await maisAcoes("Apagar pesquisa");
-  await page.getByText("Não é possível apagar uma pesquisa online", { exact: false }).waitFor();
-  ok(!(await page.getByRole("alertdialog").count()), `${L} Painel: não apaga pesquisa online; o aviso diz o motivo`);
+  const avisoOnline = page.getByRole("alertdialog", { name: "Não é possível apagar uma pesquisa online" });
+  await avisoOnline.waitFor();
+  ok((await avisoOnline.innerText()).includes("Deixar offline") && !(await avisoOnline.getByRole("button", { name: "Cancelar" }).count()) && !(await avisoOnline.getByLabel(/digite APAGAR/).count()), `${L} Painel: pesquisa online, a janela explica o motivo (deixar offline antes), só com Entendi`);
+  await foto(page, "pesquisas-apagar-online", L);
+  await avisoOnline.getByRole("button", { name: "Entendi" }).click();
+  await avisoOnline.waitFor({ state: "hidden" });
+  ok(!reg.escritas.some((e) => /^DELETE pesquisas/.test(e)), `${L} Painel: pesquisa online não é apagada`);
   await page.getByRole("button", { name: "Deixar offline" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Deixar offline" }).click();
   await page.getByText("Pesquisa offline").waitFor();

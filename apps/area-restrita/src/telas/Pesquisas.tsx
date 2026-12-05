@@ -135,7 +135,14 @@ function Painel({ slug }: { slug: string }) {
     toast.success(ligar ? "Pesquisa online" : "Pesquisa offline");
   };
   const apagarPesquisa = async () => {
-    if (P.ativa) return toast.info("Não é possível apagar uma pesquisa online. Primeiro toque em “Deixar offline”.");
+    if (P.ativa) {
+      await pedir({
+        aviso: true, ok: "Entendi",
+        titulo: "Não é possível apagar uma pesquisa online",
+        mensagem: "Enquanto a pesquisa está online, o link continua recebendo respostas. Para apagar, primeiro toque em “Deixar offline”, no card do link.",
+      });
+      return;
+    }
     const total = d.R.length + d.RP.length;
     const ok = await pedir({
       titulo: "Apagar a pesquisa inteira?", ok: "Apagar pesquisa", destrutiva: true, palavra: "APAGAR",
@@ -219,7 +226,7 @@ function Painel({ slug }: { slug: string }) {
         maisAcoes={[
           { rotulo: ocupado === "excel" ? "Gerando planilha…" : "Exportar relatório em Excel", icone: <FileDown aria-hidden />, onSelect: () => void exportarExcel(), desabilitada: ocupado === "excel" },
           { rotulo: "Exportar relatório em PDF", icone: <FileDown aria-hidden />, onSelect: () => setImprimindo(true) },
-          // Pesquisa online: a ação explica o motivo (deixar offline antes) em vez de apagar.
+          // Pesquisa online: a ação abre uma janela que explica por que não dá para apagar (deixar offline antes).
           { rotulo: "Apagar pesquisa", icone: <Trash2 aria-hidden />, destrutiva: true, onSelect: () => void apagarPesquisa(), desabilitada: ocupado === "apagar" },
         ]}
       />
