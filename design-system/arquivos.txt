@@ -44,6 +44,7 @@ src/app/components/ui/dropdown-menu.tsx  apps/experience-intelligence/src/compon
 src/app/components/ui/side-panel.tsx     apps/experience-intelligence/src/components/ui/side-panel.tsx
 src/app/components/ui/heading.tsx        apps/experience-intelligence/src/components/ui/heading.tsx
 src/app/components/ui/selo.tsx           apps/experience-intelligence/src/components/ui/selo.tsx
+src/app/components/ui/etiqueta.tsx       apps/experience-intelligence/src/components/ui/etiqueta.tsx
 
 # Área restrita em React (apps/area-restrita, decisão de 27/11/2026, D-051): tokens, fontes e Tailwind v4,
 # como o app Experience Intelligence, e a pasta ui inteira (src/components/ui/ do app é só do design system:
