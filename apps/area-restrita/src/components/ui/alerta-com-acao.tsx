@@ -24,7 +24,7 @@ import { cn } from "./utils";
  * (--info-text, --success-text, --warning-text, --error-text), --card, --foreground, --muted-foreground, --ring,
  * --disabled e os tokens de movimento. O arquivo é o mesmo nos dois design systems; só os tokens mudam.
  * Todo o texto (título e descrição) fica na cor de texto do tom. A base do ícone e o fundo do botão misturam a cor do
- * estado com o card em sRGB, para o tom não mudar de matiz (em oklab, o rosa do FindLook puxava para o vermelho).
+ * estado com o card em sRGB, para o tom não mudar de matiz (em oklab, o rosa do DS FindLook puxava para o vermelho).
  *
  * Celular (abaixo de 640 px): uma borda esquerda só. A base do ícone fica menor
  * (36 px) e na mesma linha do título, centralizada com ele; a descrição, o botão e o link começam todos na borda do

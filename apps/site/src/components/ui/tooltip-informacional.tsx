@@ -9,10 +9,10 @@ import { classeDoBalao, SetaDoBalao } from "./tooltip";
 import { cn } from "./utils";
 
 /**
- * TooltipInformacional (tipo 3 do padrão de balões, decisão da dona do produto, 29 e 30/11/2026): um cartão pequeno com
- * título, números e uma ação, preso ao que foi escolhido por uma seta. O modelo é o bairro escolhido no mapa do
- * Mapeamento da FindLook ("Bairro selecionado / Hauer / Regional Boqueirão / 410 lojas no bairro / +11 para conferir /
- * Ver lojas do Hauer"). Mesmo desenho dos outros balões (branco, borda fina, cantos de 12 px, sombra média, seta com
+ * TooltipInformacional (tipo 3 do padrão de balões): um cartão pequeno com
+ * título, números e uma ação, preso ao que foi escolhido por uma seta. O modelo é um bairro escolhido num mapa
+ * ("Bairro selecionado / nome do bairro / região / quantas lojas há no bairro / quantas há para conferir /
+ * Ver lojas do bairro"). Mesmo desenho dos outros balões (branco, borda fina, cantos de 12 px, sombra média, seta com
  * borda); diferente da Dica, abre no clique ou no toque e só fecha no X, no Esc ou num toque fora, porque tem ações.
  *
  * Gatilho: `gatilho` (um botão; abre e fecha ao clicar) ou `ancora` (o elemento escolhido, por exemplo o bairro do
@@ -32,7 +32,7 @@ type TooltipInformacionalProps = {
   /** Linha pequena acima do título ("Bairro selecionado"). */
   rotulo?: React.ReactNode;
   titulo: React.ReactNode;
-  /** Linha abaixo do título ("Regional Boqueirão"). */
+  /** Linha abaixo do título ("Regional Sul"). */
   descricao?: React.ReactNode;
   /** Até dois números lado a lado. */
   numeros?: NumeroDoTooltip[];

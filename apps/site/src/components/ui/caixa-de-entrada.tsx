@@ -9,8 +9,8 @@ import { EstadoVazio } from "./estado-vazio";
 /**
  * CaixaDeEntrada (lista de mensagens + painel de leitura)
  *
- * Mensagens, contatos ou notificações numa lista à esquerda e a mensagem aberta à direita, como o Contato da área
- * restrita (Recebidos/Enviados) e o template Caixa de entrada, que era só demonstração e quebrava no celular.
+ * Mensagens, contatos ou notificações numa lista à esquerda e a mensagem aberta à direita, como o contato de uma área
+ * administrativa (Recebidos/Enviados).
  *
  * Responsiva pela própria largura (container query), não pela tela:
  * - a partir de 42rem (672 px): lista (20rem) e leitura lado a lado; sem mensagem aberta, a leitura mostra um

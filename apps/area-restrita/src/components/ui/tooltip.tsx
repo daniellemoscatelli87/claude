@@ -7,8 +7,8 @@ import { Button } from "./button";
 import { cn } from "./utils";
 
 /**
- * Tooltip e Dica: o padrão único dos balões (decisão da dona do produto, 29 e 30/11/2026, nos dois DS: "todos devem ser
- * brancos, com borda fina e uma setinha que conecta com a informação que está sendo exibida"). Fundo --popover (branco
+ * Tooltip e Dica: o padrão único dos balões, igual nos dois DS: todos são brancos, com borda fina e uma seta que liga
+ * o balão à informação que ele explica. Fundo --popover (branco
  * no tema claro), borda de 1 px --border-strong (a --border some sobre o fundo cinza), cantos --radius-md (12 px: o token mais perto dos 10 px do modelo aprovado),
  * sombra --shadow-md e uma seta com a mesma borda fina, que aponta para o que o balão explica.
  *
@@ -292,8 +292,8 @@ type BotaoComMotivoProps = React.ComponentProps<typeof Button> & {
 };
 
 /**
- * Motivo do botão desabilitado (decisão da dona do produto, 30/11/2026: "no cenário específico ali do botão cinza use
- * um tooltip padrão no hover para mostrar a mensagem"). Um botão desabilitado de verdade (disabled) não recebe o mouse
+ * Motivo do botão desabilitado: no botão cinza (desabilitado), a mensagem aparece num tooltip padrão ao passar o
+ * mouse. Um botão desabilitado de verdade (disabled) não recebe o mouse
  * nem o foco; este usa aria-disabled: continua na ordem do Tab, abre a dica no foco, no mouse e no toque, ignora o
  * clique (inclusive o envio de formulário) e liga o motivo ao botão por aria-describedby, para o leitor de tela.
  * Use quando a pessoa não pode fazer a ação agora por um motivo que ela mesma resolve em outro lugar. Para campos

@@ -11,11 +11,11 @@ import { MensagemDeErro } from "./campo";
 /**
  * CampoComBotao (um campo e um botão numa cápsula branca flutuante)
  *
- * Veio da inscrição por e-mail do bloco "Em breve" da página inicial do site Dani Moscatelli ("Seu e-mail
- * corporativo" + "Notificar lançamento"), que era feita à mão e não seguia o campo nem o botão do DS. Decisão da dona
- * do produto (29/11/2026, "Opção B"): a cápsula branca continua; por dentro, o Input e o Button do DS; o botão fica no
- * rosa clarinho, a variante "suave" do Button, com o texto mais escuro (--primary-text: 5,1:1 no Dani Moscatelli,
- * 5,2:1 no FindLook). Mesmo arquivo e mesma API nos dois design systems. Use quando há um campo e uma ação só; com a
+ * Para uma inscrição por e-mail ("Seu e-mail corporativo" + "Notificar lançamento"), sem montar à mão o campo
+ * e o botão. Desenho:
+ * a cápsula branca continua; por dentro, o Input e o Button do DS; o botão fica no
+ * rosa clarinho, a variante "suave" do Button, com o texto mais escuro (--primary-text: 5,1:1 no DS Dani Moscatelli,
+ * 5,2:1 no DS FindLook). Mesmo arquivo e mesma API nos dois design systems. Use quando há um campo e uma ação só; com a
  * variante suave, nunca para a ação principal da página.
  *
  * Desenho
@@ -44,7 +44,7 @@ import { MensagemDeErro } from "./campo";
 
 export type EstadoDoCampoComBotao = "ocioso" | "enviando" | "sucesso" | "erro";
 
-/** Formato mínimo de e-mail: algo@algo.algo (o mesmo da página inicial do site). */
+/** Formato mínimo de e-mail: algo@algo.algo. */
 const FORMATO_DE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const MENSAGENS_PADRAO = {
@@ -100,7 +100,7 @@ export type CampoComBotaoProps = Omit<React.ComponentProps<"form">, "onSubmit" |
   onEnviar?: (valor: string) => void;
   /** Chamado depois de `voltarApos` ms no sucesso, para o produto voltar o estado a "ocioso". */
   onVoltar?: () => void;
-  /** Tempo do sucesso na tela, em ms (padrão 4000, como na página inicial do site). */
+  /** Tempo do sucesso na tela, em ms (padrão 4000). */
   voltarApos?: number;
   /** Classe do bloco de fora (largura, margem). O form recebe as outras props (id, aria-label). */
   className?: string;
@@ -207,7 +207,7 @@ const SVG_GIRO = '<svg data-icone="enviando" aria-hidden="true" focusable="false
 const SVG_CHECK = '<svg data-icone="sucesso" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 
 /**
- * O mesmo CampoComBotao em HTML puro (páginas sem React, como a página inicial original do site). `svgDoIcone` é o
+ * O mesmo CampoComBotao em HTML puro (páginas sem React). `svgDoIcone` é o
  * <svg> do ícone Lucide do estado ocioso, copiado da biblioteca de ícones do DS, sem width/height. O script da página
  * troca `data-estado` do botão ("ocioso" | "enviando" | "sucesso" | "erro"), o texto de `.ds-campo-com-botao__rotulo`,
  * `aria-invalid` do campo e o conteúdo de `.ds-campo-com-botao__mensagens` (que já é aria-live).

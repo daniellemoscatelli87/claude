@@ -9,8 +9,8 @@ import { LuzDoCursor, useLuzDoCursor } from "./luz-do-cursor";
  *
  * O cartão padrão de depoimento nos dois design systems: o ícone de aspas, o
  * depoimento em cima e, depois de um divisor, a pessoa (foto ou iniciais, nome, cargo e, opcional, a origem, como
- * "Recomendação no LinkedIn"). No Dani Moscatelli, os depoimentos da página inicial (`testimonial-card`) e das páginas
- * de apresentação; no FindLook, o feedback de quem usou a plataforma, com o perfil ("Cliente" ou "Loja parceira"), a
+ * "Recomendação no LinkedIn"). Serve aos depoimentos de sites e páginas
+ * de apresentação e ao feedback de quem usou uma plataforma, com o perfil ("Cliente" ou "Loja parceira"), a
  * loja e a nota. Use dentro do Carousel (um por vez no celular, dois no tablet, três no computador) ou numa GradeDeCards.
  *
  * Uma fonte só do desenho: as classes .ds-card-depoimento e suas partes (theme.css, bloco "@ds-css-puro"). Este

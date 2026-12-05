@@ -3,7 +3,7 @@
  * É o único arquivo de gráficos que muda entre os design systems: graficos-inteligencia.tsx e graficos-catalogo.tsx são
  * iguais nos dois e leem daqui. As cores ficam no theme.css (--chart-1 a --chart-7, --chart-neutral, --chart-seq-*).
  *
- * Paleta do DS Dani Moscatelli (decisão da dona do produto, 21/11/2026): 7 tons, em ordem de importância, os mesmos no
+ * Paleta do DS Dani Moscatelli: 7 tons, em ordem de importância, os mesmos no
  * tema claro e no escuro. Faixas: 1–2 destaque · 3–5 apoio e transição · 6–7 contexto. As séries usam os tons em sequência.
  */
 

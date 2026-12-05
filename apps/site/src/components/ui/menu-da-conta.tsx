@@ -17,7 +17,7 @@ import { cn } from "./utils";
  *
  * O menu que abre do avatar no cabeçalho do painel: no topo, o nome (semibold, --foreground) e o e-mail (menor, em
  * --muted-foreground), um divisor e as ações da conta com ícone (Configurações, Sair…). Padronizado a partir da área
- * restrita, com o mesmo desenho, a pedido da dona do produto (28/11/2026). Mesmo arquivo e mesma API nos dois DS.
+ * restrita, com o mesmo desenho. Mesmo arquivo e mesma API nos dois DS.
  *
  * Nome e e-mail são texto, nunca link: não sublinham, não mudam de cor e não respondem ao toque. No iPhone, o Safari
  * transforma e-mails e outros dados em links sozinho ("data detectors"); o cabeçalho anula esses links (cor herdada,

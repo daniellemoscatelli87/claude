@@ -9,15 +9,15 @@ import { Alert, AlertDescription, AlertTitle } from "./alert";
 
 /**
  * Campo (o campo padrão do formulário): rótulo, controle, ajuda e erro sempre na mesma ordem e com os mesmos
- * vínculos de acessibilidade. Mesma API do Campo do DS FindLook (decisão de 27/11/2026: um campo só) e serve a todos os
- * formulários: contato, cadastro de parceiro, área restrita, telas de conta.
+ * vínculos de acessibilidade. Mesma API do Campo do DS FindLook (um campo só nos dois DS) e serve a todos os
+ * formulários: contato, cadastro de parceiro, área administrativa, telas de conta.
  *
  * - Sem children: desenha um Input do DS com o resto das props (type, value, onChange, placeholder…).
  * - Com children em função: entrega { id, "aria-invalid", "aria-describedby", required } para outro controle do DS
  *   (Select, Textarea, PasswordInput…):  <Campo rotulo="Mensagem" erro={erro}>{p => <Textarea {...p} />}</Campo>
  * - obrigatorio: acrescenta " *" ao rótulo (o aviso "* Campos obrigatórios" fica no topo do formulário) e required.
  * - Ajuda embaixo; com erro, o erro ocupa o lugar da ajuda (ícone + texto na cor de erro, nunca só a cor). Com
- *   `manterAjudaNoErro`, a ajuda continua, embaixo do erro (decisão de 27/11/2026: o erro primeiro, colado ao campo,
+ *   `manterAjudaNoErro`, a ajuda continua, embaixo do erro (o erro primeiro, colado ao campo,
  *   porque é o que a pessoa precisa resolver; a ajuda depois, porque continua valendo).
  * - aria-describedby: o que você passar é somado ao do Campo (erro, ajuda e o seu, nessa ordem), nunca trocado; use
  *   para ligar o conteúdo de `depois` (por exemplo, os requisitos da senha) ao campo.
@@ -116,8 +116,8 @@ function Campo({
 }
 
 /**
- * Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório da pesquisa do site Dani
- * Moscatelli (decisão da dona do produto, 30/11/2026, nos dois DS): caixa clara no tom do erro (--error-muted), cantos
+ * Mensagem abaixo (texto de erro de um campo ou grupo), no modelo do campo obrigatório de uma pesquisa
+ * (nos dois DS): caixa clara no tom do erro (--error-muted), cantos
  * de 12 px, texto de 14 px seminegrito em --error-text e um círculo cheio na cor do erro com "!" (nunca só a cor).
  * Fica logo abaixo do campo, aparece depois que a pessoa toca no botão (que continua ativo) e some quando ela corrige.
  */

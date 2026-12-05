@@ -5,8 +5,8 @@ import { cn } from "./utils";
 /**
  * BeneficiosDosDoisLados (o que cada lado ganha, num card só)
  *
- * Mostra os benefícios de uma parceria para os dois lados (por exemplo, "Para sua empresa" e "Para o Studio"), num
- * card só. Prévia aprovada pela dona do produto em 28/11/2026. Mesmo arquivo nos dois DS (Dani Moscatelli e FindLook).
+ * Mostra os benefícios de uma parceria para os dois lados (por exemplo, "Para sua empresa" e "Para a consultoria"), num
+ * card só. Mesmo arquivo nos dois DS (Dani Moscatelli e FindLook).
  *
  * Uma fonte só do desenho: as classes .ds-beneficios-lados e suas partes (theme.css, bloco
  * "@ds-css-puro:beneficios-dos-dois-lados"). Este componente só monta o HTML com elas; as páginas em HTML puro usam as

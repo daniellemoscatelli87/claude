@@ -7,9 +7,9 @@ import { Campo, type CampoProps } from "./campo";
 /**
  * CampoDeEmail (e-mail com sugestão de domínio)
  *
- * O Campo de e-mail com as sugestões do site: enquanto a pessoa digita "ana@gm", aparecem botões "ana@gmail.com",
- * "ana@…" com os domínios mais comuns no Brasil; um toque completa o e-mail. Veio da gaveta de contato do site
- * (src/compartilhado/menu.ts, sugerirEmail) e do app EI (campos.tsx, CampoEmail), que tinham duas cópias.
+ * O Campo de e-mail com sugestões de domínio: enquanto a pessoa digita "ana@gm", aparecem botões "ana@gmail.com",
+ * "ana@…" com os domínios mais comuns no Brasil; um toque completa o e-mail. Serve, por exemplo, a uma gaveta de
+ * contato e a um cadastro, sem cópias da sugestão em cada produto.
  *
  * - Sugestões só com o campo em foco, no máximo 4, numa linha que quebra (nunca rola para o lado), alinhadas à borda
  *   do campo. Cada uma é um botão de 44 px de altura no celular (36 px no computador), contorno neutro e hover cinza.
@@ -17,7 +17,7 @@ import { Campo, type CampoProps } from "./campo";
  *   campo. Escolher uma devolve o foco ao campo.
  * - type="email", inputMode="email" e autoComplete="email" por padrão (teclado certo no celular).
  * Controlado: `valor` e `onValorChange`; o resto das props é do Campo (rotulo, ajuda, erro, obrigatorio…).
- * - Classes (28/11/2026): `className`, `classeDoBloco` e `inteiro` vão para o bloco de fora (o que ocupa o lugar na grade
+ * - Classes: `className`, `classeDoBloco` e `inteiro` vão para o bloco de fora (o que ocupa o lugar na grade
  *   ou na linha, como "w-full" ou "sm:col-span-2"); `classeDoCampo` vai para o campo de digitar.
  */
 

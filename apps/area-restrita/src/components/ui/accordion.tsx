@@ -52,7 +52,7 @@ function AccordionTrigger({
  * AccordionContent (a resposta que abre e fecha)
  * - `className` vai para o bloco de dentro (o texto, com o respiro de baixo pb-4): é onde você muda respiro, cor e
  *   tamanho do texto. `classeDaRegiao` vai para a região que abre e fecha (a que anima a altura). Sempre assim, nos
- *   dois DS (27/11/2026).
+ *   dois DS.
  * - `manterNoHtml`: as respostas fechadas continuam no HTML (para os buscadores lerem), escondidas com display: none,
  *   fora da tela e dos leitores de tela até abrir; ao fechar, a resposta some sem a animação de recolher. Use nas
  *   perguntas frequentes de páginas públicas. Sem ele, a resposta fechada sai do HTML (padrão do Radix).

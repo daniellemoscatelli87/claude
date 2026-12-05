@@ -2,11 +2,11 @@ import * as React from "react";
 import { cn } from "./utils";
 
 /**
- * AcoesDoCard (a linha da ação do card) — regra da dona do produto, 28/11/2026
+ * AcoesDoCard (a linha da ação do card)
  *
- * "Em todo tipo de card, a ação (botão) fica do lado direito e/ou ocupando 100% da largura do card. Com 2 botões num
- * card pequeno, os dois ocupam a largura toda, um embaixo do outro (apenas no mobile). No desktop, se houver espaço,
- * um ao lado do outro."
+ * Em todo tipo de card, a ação (botão) fica do lado direito ou ocupa a largura toda do card. Com 2 botões num card
+ * pequeno, os dois ocupam a largura toda, um embaixo do outro (só no celular). No computador, se houver espaço, um ao
+ * lado do outro.
  *
  * - Divisor em cima e a ação no lado DIREITO; a informação (tempo de leitura, data, preço) fica à esquerda (prop info).
  * - Celular (tela abaixo de 640 px): os botões ocupam a largura toda; com 2 botões, um embaixo do outro, o principal

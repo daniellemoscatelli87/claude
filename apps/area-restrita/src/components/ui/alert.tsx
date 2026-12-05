@@ -11,7 +11,7 @@ import { cn } from "./utils";
  * estado a 22%, fundo do card com a cor do estado a 7% (9% no aviso), o svg filho vira o ícone com base
  * (caixa de 44 px, cantos --radius-md, base na cor do estado a 18% ou 30% no aviso, ícone de 20 px na cor de ícone
  * do estado), título de 15 px em negrito e o resto em 14 px. A base do ícone mistura a cor do estado com o card em sRGB
- * (como a tinta do fundo): misturada em oklab, o rosa do FindLook puxava para o vermelho e parecia de outra paleta. A API não muda: <Alert> com um svg, <AlertTitle> e
+ * (como a tinta do fundo): misturada em oklab, o rosa do DS FindLook puxava para o vermelho e parecia de outra paleta. A API não muda: <Alert> com um svg, <AlertTitle> e
  * <AlertDescription>. Para pedir uma ação de quem lê, use o AlertaComAcao.
  * role: "alert" para aviso, erro e destructive; "status" para os demais (dá para trocar pela prop role).
  *
