@@ -16,7 +16,7 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 - **Status:** feito e testado localmente; branch `claude/sem-trilha-menu`; não publicado. Os botões alinhados ao pré-título chegam com a sincronização do DS (pedido de publicação no DS aberto).
 - **Arquivos:** `apps/area-restrita/src/telas/{Inicio,Contatos,Reunioes,Parceiros,Comunicados,Pesquisas,Lancamento,Configuracoes}.tsx`; `apps/area-restrita/src/dados/pesquisas.ts` (`nome_curto`); testes `tests/navegador/paginas.cjs` (Reuniões lê a contagem em `[data-resumo]`) e `parceiros-pesquisas.cjs` (nome completo na lista, nome curto no título).
-- **Banco:** `supabase/migrations/20261206120000_pesquisas_nome_curto.sql` (**não aplicada**): coluna `pesquisas.nome_curto` (até 40 caracteres) e "Moda em Curitiba" para `moda-curitiba`. Aplicar antes de publicar a área restrita.
+- **Banco:** `supabase/migrations/20261206120000_pesquisas_nome_curto.sql` (aplicada no Supabase em 06/12/2026, antes da publicação): coluna `pesquisas.nome_curto` (até 40 caracteres) e "Moda em Curitiba" para `moda-curitiba`.
 - **Testes executados:** tipos sem erro, `vitest` 50/50, conformidade sem desvio novo, build do site sem erro; navegador a 1280 e 390 px: `inicio` e `paginas` passaram; `parceiros-pesquisas` com as 2 falhas de axe de Pesquisas (Inteligência e Dados), as mesmas do `main`.
 
 ## 2026-12-06 · Trilha só quando há caminho (D-088)
