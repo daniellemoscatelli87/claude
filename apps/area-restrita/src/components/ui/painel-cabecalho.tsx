@@ -11,25 +11,24 @@ import { BotaoMaisAcoes, type AcaoDaLista } from "./mais-acoes";
 
 /**
  * Cabeçalho da página (CabecalhoDaPagina): o cabeçalho único das telas administrativas, o mesmo componente e a mesma
- * API nos dois design systems; só os tokens mudam. Um componente modular: só o título é obrigatório, e cada parte que
- * falta sai sem deixar espaço vazio. Fica fora de qualquer card, direto no fundo da página; o conteúdo vem embaixo.
+ * API nos dois design systems; só os tokens mudam. Todo cabeçalho tem pré-título, título e descrição; a trilha, as
+ * ações e as abas, quando não existem, saem sem deixar espaço vazio. Fica fora de qualquer card, direto no fundo da página; o conteúdo vem embaixo.
  *
  * Partes, nesta ordem, no computador (a partir de 1280 px de tela):
- *  1. linha de navegação e ações: trilha (Trilha do DS) à esquerda e ações da página à direita, centralizadas na
- *     altura. A trilha só aparece quando a página fica dentro de outra e a pessoa chega a ela a partir dessa outra;
- *     página aberta direto pelo menu não tem trilha. Ela mostra só as páginas acima da atual (o título já diz qual é a
- *     página). Sem trilha e sem ações, a linha não aparece. A trilha mostra no máximo 3 níveis (os anteriores ficam no "…", um menu) e fica a
- *     pelo menos 60 px dos botões. Trilha e ações dividem sempre a mesma linha: as ações nunca descem. Quando falta
- *     espaço, primeiro "Mais ações" vira só os três pontinhos (mesmo nome e a dica "Mais ações"); depois a trilha
- *     encolhe, de 3 para 2 e para 1 nível (os anteriores vão para o "…"); se nem 1 nível couber com as ações, o
- *     cabeçalho passa ao desenho compacto do celular e do tablet ("voltar" e a barra de ações no pé da tela), pela
- *     largura que sobra, e não só pela largura da tela;
- *  2. pré-título (preTitulo): saudação, nome do módulo ou categoria, menor que o título, na cor da marca;
+ *  1. trilha (Trilha do DS), sozinha na linha de cima. A trilha só aparece quando a página fica dentro de outra e a
+ *     pessoa chega a ela a partir dessa outra; página aberta direto pelo menu não tem trilha, e a linha não aparece.
+ *     Ela mostra só as páginas acima da atual (o título já diz qual é a página), no máximo 3 níveis (os anteriores
+ *     ficam no "…", um menu); quando falta espaço, encolhe de 3 para 2 e para 1 nível. No temático, a trilha e as
+ *     ações dividem esta linha (as ações nunca descem: quando falta espaço, primeiro "Mais ações" vira só os três
+ *     pontinhos; depois a trilha encolhe; se nem 1 nível couber com as ações, o cabeçalho passa ao desenho compacto do
+ *     celular e do tablet, pela largura que sobra, e não só pela largura da tela);
+ *  2. pré-título (preTitulo): saudação, nome do módulo ou categoria, menor que o título, na cor da marca. Todo
+ *     cabeçalho tem pré-título, título e descrição. No padrão, as ações ficam à direita, alinhadas ao pré-título, com
+ *     ou sem trilha (com o cabeçalho abaixo de 768 px de largura, logo abaixo do texto); no temático sem trilha, logo
+ *     abaixo do texto, porque a direita é da ilustração;
  *  3. título (Heading tamanho "page", h1): o nome da página, curto (até cerca de 40 caracteres, de 1 a 4 palavras, o
  *     mesmo nome do menu); frases maiores vão para a descrição. Quebra de linha natural, nunca reticências; o trecho
- *     entre ** ** fica na cor da marca. Com trilha, usa a largura toda (as ações ficam na linha de cima); sem trilha, a
- *     linha de cima não aparece e as ações sobem para a linha do pré-título, à direita (no temático, ficam logo abaixo do
- *     texto, porque a direita é da ilustração);
+ *     entre ** ** fica na cor da marca;
  *  4. descrição: texto secundário, várias linhas, no máximo cerca de 65 caracteres por linha;
  *  5. abas da página (AbasDaPagina): só as sublinhadas, alinhadas à esquerda, na largura toda, com a linha divisória.
  *
@@ -48,7 +47,7 @@ import { BotaoMaisAcoes, type AcaoDaLista } from "./mais-acoes";
  * dois botões. Ações destrutivas ficam por último e pedem confirmação (confirmacao). Sem ações complementares, o botão
  * não aparece. A trilha é a Trilha do DS (ui/breadcrumb.tsx).
  *
- * Celular e tablet (abaixo de 1280 px de tela, ou, em qualquer tela, quando nem 1 nível da trilha cabe com as ações):
+ * Celular e tablet (abaixo de 1280 px de tela, ou, no temático, quando nem 1 nível da trilha cabe com as ações):
  * a trilha vira "voltar" (seta e nome da página de cima; sem página de cima, nada); as abas rolam para o lado quando não cabem, com a aba ativa sempre à vista; as ações vão para
  * uma barra flutuante no pé da tela: o botão redondo de mais ações e a ação principal em pílula. No celular (tela
  * abaixo de 768 px) e numa tela de computador (a partir de 1280 px, quando o cabeçalho fica estreito demais), a barra
@@ -62,7 +61,7 @@ import { BotaoMaisAcoes, type AcaoDaLista } from "./mais-acoes";
  * data-destino-da-barra="celular" ou "tablet" fixa o desenho da barra numa moldura que imita um aparelho; sem valor, o
  * desenho segue a largura da tela, como na página de verdade.
  * modo "compacto" fixa o desenho do celular e do tablet; modo "computador" mostra o desenho do computador em qualquer
- * tela, mas, como no modo "auto", passa ao desenho compacto quando nem 1 nível da trilha cabe com as ações: nenhum
+ * tela, mas, como no modo "auto", passa ao desenho compacto (no temático) quando nem 1 nível da trilha cabe com as ações: nenhum
  * modo deixa as ações descerem ou saírem da área do cabeçalho.
  */
 
@@ -125,7 +124,7 @@ type CabecalhoDaPaginaProps = {
    * Trilha: da página mais alta até a atual (a última é a página atual, que não aparece: o título já está logo abaixo).
    * Passe só quando a página fica dentro de outra e a pessoa chega a ela a partir dessa outra; página aberta direto pelo
    * menu não leva trilha. A trilha mostra as páginas acima da atual; no celular e no tablet, vira "voltar" (seta e nome
-   * da página de cima). Sem trilha e sem ações, a linha de cima não aparece.
+   * da página de cima). Sem trilha, a linha de cima não aparece.
    */
   trilha?: ItemDaTrilha[];
   acaoPrincipal?: AcaoDaPagina;
@@ -212,14 +211,14 @@ const DISTANCIA_DA_TRILHA = 60;
 /**
  * Como a linha de cima do computador se ajusta à largura, nesta ordem (as ações nunca descem):
  * 0: tudo inteiro; 1: "Mais ações" só com os três pontinhos; 2: trilha com 2 níveis; 3: trilha com 1 nível;
- * 4: nem assim cabe: desenho compacto ("voltar" e a barra no pé da tela).
+ * 4: nem assim cabe: desenho compacto ("voltar" e a barra no pé da tela). No padrão, a linha é só da trilha (as ações
+ * ficam na linha do pré-título): ela encolhe de 3 para 2 e 1 nível e, no 4, o nome corta com reticências.
  */
 type Estagio = 0 | 1 | 2 | 3 | 4;
 
 /**
- * CabecalhoDaPagina: a abertura das telas do painel. Trilha e ações na primeira linha (as ações nunca descem; quem
- * encolhe é a trilha), pré-título, título, descrição e abas sublinhadas; no celular e no tablet, "voltar" e a barra de
- * ações no pé da tela.
+ * CabecalhoDaPagina: a abertura das telas do painel. Trilha na primeira linha, pré-título com as ações à direita,
+ * título, descrição e abas sublinhadas; no celular e no tablet, "voltar" e a barra de ações no pé da tela.
  */
 function CabecalhoDaPagina({
   titulo, nomeDaPagina: nomeInformado, subtitulo, ilustracao, fundo, preTitulo, saudacao, descricao, trilha, acaoPrincipal, acaoSecundaria, maisAcoes, acoes, abas, componenteDeLink,
@@ -231,6 +230,7 @@ function CabecalhoDaPagina({
   const [destino, setDestino] = React.useState<HTMLElement | null>(null);
   const [estagio, setEstagio] = React.useState<Estagio>(0);
   const pre = preTitulo ?? saudacao;
+  const tematico = !!ilustracao;
 
   /* Regra dos dois botões: com principal, secundária e mais ações, a secundária entra no topo do menu. */
   const menu = maisAcoes?.filter(Boolean) ?? [];
@@ -248,12 +248,16 @@ function CabecalhoDaPagina({
   const temEstruturadas = !!(acaoPrincipal || acaoSecundaria || itensDoMenu.length);
   const temAcoes = temEstruturadas || !!acoes;
   const naBarra = barraNoCelular && temEstruturadas;
+  // Padrão: as ações ficam sempre à direita, na linha do pré-título (com ou sem trilha); a trilha tem a linha de cima só
+  // para ela.
+  const acoesNoPre = !tematico && temAcoes;
   // Sem espaço nem para 1 nível da trilha com as ações: o desenho compacto, pela largura que sobra no cabeçalho (nos
   // modos "auto" e "computador"), para as ações nunca descerem nem passarem da borda.
-  const compactoPelaLargura = modo !== "compacto" && naBarra && estagio === 4;
+  // No padrão, a trilha não divide a linha com as ações: ela só encolhe, sem passar ao desenho compacto.
+  const compactoPelaLargura = modo !== "compacto" && naBarra && estagio === 4 && !acoesNoPre;
   const compacto = compactoPelaTela || compactoPelaLargura;
   const modoEfetivo = compactoPelaLargura ? "compacto" : modo;
-  const maisSoIcone = estagio >= 1;
+  const maisSoIcone = !acoesNoPre && estagio >= 1;
   const niveis = estagio >= 3 ? 1 : estagio === 2 ? 2 : 3;
 
   // A barra vai para o fim do <body>, ou para a moldura de demonstração marcada com data-destino-da-barra.
@@ -305,7 +309,8 @@ function CabecalhoDaPagina({
       const w = (nome: string) => m.querySelector<HTMLElement>(`[data-medida="${nome}"]`)?.offsetWidth ?? 0;
       const [t3, t2, t1, cheias, icone] = [w("trilha-3"), w("trilha-2"), w("trilha-1"), w("acoes-cheias"), w("acoes-icone")];
       // offsetWidth arredonda: 1 px de folga garante os 60 px mesmo com larguras fracionadas.
-      const cabe = (trilhaW: number, acoesW: number) => trilhaW + DISTANCIA_DA_TRILHA + acoesW + 1 <= largura;
+      // No padrão, as ações ficam na linha do pré-título: a linha de cima é só da trilha.
+      const cabe = (trilhaW: number, acoesW: number) => trilhaW + DISTANCIA_DA_TRILHA + (acoesNoPre ? 0 : acoesW) + 1 <= largura;
       const novo: Estagio = cabe(t3, cheias) ? 0 : cabe(t3, icone) ? 1 : cabe(t2, icone) ? 2 : cabe(t1, icone) ? 3 : 4;
       setEstagio((antes) => (antes === novo ? antes : novo));
     };
@@ -316,7 +321,7 @@ function CabecalhoDaPagina({
     // A cópia tem 0 × 0 (para não criar rolagem); quem muda de tamanho (fonte carregada, rótulo novo) são as peças.
     m.querySelectorAll<HTMLElement>("[data-medida]").forEach((el) => ro.observe(el));
     return () => ro.disconnect();
-  }, [medirLinha, titulo, trilha, itensDoMenu.length, acaoPrincipal?.rotulo, secundariaVisivel?.rotulo, tx.maisAcoes]);
+  }, [medirLinha, acoesNoPre, titulo, trilha, itensDoMenu.length, acaoPrincipal?.rotulo, secundariaVisivel?.rotulo, tx.maisAcoes]);
 
   /** Botão de uma ação: no cabeçalho, o tamanho padrão; na barra flutuante, 48 px (classe). */
   const botao = (a: AcaoDaPagina, variante: "default" | "secondary", flutuante = false) => {
@@ -339,7 +344,6 @@ function CabecalhoDaPagina({
     : nomeDaPagina ? [{ rotulo: nomeDaPagina }] : [];
   // A trilha mostra só as páginas acima da atual: sem nenhuma, não há trilha.
   const temTrilha = itensDaTrilha.length > 1;
-  const tematico = !!ilustracao;
   const fundoEfetivo = fundo ?? (tematico ? "suave" : "nenhum");
   // "Mais ações": o BotaoMaisAcoes do DS (ui/mais-acoes.tsx), com a janela no estilo da busca.
   const propsDoMais = {
@@ -361,9 +365,13 @@ function CabecalhoDaPagina({
   // Com a barra no pé da tela, as ações nunca descem (a linha não quebra): sem espaço nem para 1 nível, o desenho
   // compacto. Sem a barra (forma antiga ou barraNoCelular={false}), as ações descem como último recurso.
   const linhaQuebra = !naBarra;
-  // Sem trilha, a linha de cima não aparece no computador: as ações sobem para a linha do pré-título (padrão) ou ficam
-  // logo abaixo do texto (temático, porque a direita é da ilustração). No desenho compacto, nada muda.
-  const acoesAoLado = !temTrilha && temAcoes;
+  // Padrão: as ações ficam sempre na linha do pré-título, à direita (com trilha, a linha de cima é só dela). Temático
+  // sem trilha: as ações ficam logo abaixo do texto, porque a direita é da ilustração; com trilha, na linha da trilha.
+  // No desenho compacto, nada muda.
+  const acoesAoLado = tematico && !temTrilha && temAcoes;
+  const acoesForaDaLinha = acoesNoPre || acoesAoLado;
+  const linhaNoComputador = temTrilha || (temAcoes && !acoesForaDaLinha);
+  const linhaNoCompacto = temAcoes && !naBarra;
   const acoesJuntoDoTexto = (lugar: "titulo" | "texto") => (
     <div
       data-slot="acoes-da-pagina"
@@ -386,7 +394,7 @@ function CabecalhoDaPagina({
       data-slot="acoes-da-pagina"
       className={cn(
         "ml-auto flex max-w-full items-center justify-end gap-2",
-        acoesAoLado && so("compacto"),
+        acoesForaDaLinha && so("compacto"),
         linhaQuebra
           // Sem a barra, no celular (abaixo de 640 px): uma ação por linha, na largura toda; o botão só com os três
           // pontinhos fica no tamanho dele, à direita (nunca uma pílula larga e vazia).
@@ -412,7 +420,7 @@ function CabecalhoDaPagina({
   );
   const linhaComputador = (
     // No celular e no tablet, esta linha só aparece quando as ações ficam nela (forma antiga ou barraNoCelular={false}).
-    <div data-slot="cabecalho-da-pagina-topo" data-mais-so-icone={(maisSoIcone && itensDoMenu.length > 0) || undefined} data-niveis={niveis} className={cn("mb-6 flex min-h-10 items-center gap-x-15 gap-y-3", linhaQuebra ? "flex-wrap" : "flex-nowrap", acoesAoLado ? (naBarra ? "hidden" : so("compacto")) : !(temAcoes && !naBarra) && so("computador"), !temTrilha && !temAcoes && "hidden")}>
+    <div data-slot="cabecalho-da-pagina-topo" data-mais-so-icone={(maisSoIcone && itensDoMenu.length > 0) || undefined} data-niveis={niveis} className={cn("mb-6 flex min-h-10 items-center gap-x-15 gap-y-3", linhaQuebra ? "flex-wrap" : "flex-nowrap", linhaNoComputador ? !linhaNoCompacto && so("computador") : linhaNoCompacto ? so("compacto") : "hidden")}>
       {temTrilha && <Trilha modo="trilha" maximo={niveis} itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ niveisAnteriores: tx.niveisAnteriores }} className={cn("min-w-0", so("computador"), estagio === 4 && !compacto && "[&_[data-slot=breadcrumb-list]]:flex-nowrap [&_[data-slot=breadcrumb-item]:last-child]:min-w-0 [&_[data-slot=trilha-nome]]:block [&_[data-slot=trilha-nome]]:truncate")} />}
       {acoesComputador}
     </div>
@@ -435,7 +443,7 @@ function CabecalhoDaPagina({
       {corpoDoCabecalho}
     </>
   );
-  // Padrão sem trilha: as ações à direita, centralizadas na linha do pré-título (os 6 px acima compensam o botão, mais
+  // Padrão: as ações à direita, centralizadas na linha do pré-título (os 6 px acima compensam o botão, mais
   // alto que a linha; sem pré-título, alinhadas ao título). Com o
   // cabeçalho abaixo de 768 px de largura, logo abaixo do texto.
   const textoComAcoes = (
@@ -454,7 +462,7 @@ function CabecalhoDaPagina({
       {/* Celular e tablet: seta e nome da página de cima (sem página de cima, nada). */}
       {temTrilha && <Trilha modo="voltar" itens={itensDaTrilha} componenteDeLink={componenteDeLink} rotulo={tx.trilha} textos={{ voltarPara: tx.voltarPara, niveisAnteriores: tx.niveisAnteriores }} className={cn("mb-6", so("compacto"))} />}
 
-      {/* Computador: trilha e ações na mesma linha. Sem barra flutuante, as ações ficam aqui também no compacto. */}
+      {/* Computador: a trilha (no temático, com as ações). Sem barra flutuante, as ações ficam aqui no compacto. */}
       {linhaComputador}
       {copiaDaMedida}
 
@@ -472,7 +480,7 @@ function CabecalhoDaPagina({
             </div>
           </div>
         </div>
-      ) : acoesAoLado ? textoComAcoes : textoDoCabecalho}
+      ) : acoesNoPre ? textoComAcoes : textoDoCabecalho}
     </>
   );
 

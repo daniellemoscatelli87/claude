@@ -80,7 +80,7 @@
   /* ── LIGHT MODE SEMANTIC TOKENS ── */
   /* Semantic tokens reference primitives. Tokens without an exact primitive
      match (pure white, rgba alphas, fine-tuned grays) keep their raw value. */
-  --background:        var(--graphite-50);
+  --background:        #F6F7F9;   /* cinza bem claro, mais claro que o grafite 50: os cards brancos se destacam pela borda */
   --foreground:        var(--graphite-900);
   --foreground-muted:  var(--graphite-400);
   --foreground-subtle: var(--graphite-300);
@@ -116,7 +116,7 @@
   /* Hover de linha ou item dentro do card: cinza bem claro e sutil, metade do grafite-50 sobre o card (≈ #F6F8FA no branco) */
   --row-hover:           color-mix(in srgb, var(--graphite-50) 50%, var(--card));
   --muted:            #E8EDF3;
-  --muted-foreground: #5A6A80;   /* 4,83:1 no fundo #EDF0F5 e 5,6:1 no branco */
+  --muted-foreground: #5A6A80;   /* 5,1:1 no fundo da página (#F6F7F9) e 5,6:1 no branco */
   --accent:           #E8EDF3;
   --accent-foreground: var(--graphite-900);
 
@@ -131,8 +131,8 @@
   --warning-foreground: var(--graphite-900);
   --warning-muted:      rgba(240, 160, 32, 0.14);
   --warning-text:       #935E0A;   /* âmbar escuro só para texto e ícone sobre fundo claro: 5,1:1 no fundo do Alerta com ação, 5,5:1 no branco */
-  /* Erro no vermelho da marca, mais escuro: carmim 500. Texto branco sobre ele 6,2:1; como texto e ícone, 6,2:1 no branco, 5,5:1 no fundo da página
-     (#EDF0F5), 5,6:1 no fundo do alerta e 4,6:1 na base do ícone do alerta. --error-muted (≈ #F8EAEA no branco): 5,3:1
+  /* Erro no vermelho da marca, mais escuro: carmim 500. Texto branco sobre ele 6,2:1; como texto e ícone, 6,2:1 no branco, 5,8:1 no fundo da página
+     (#F6F7F9), 5,6:1 no fundo do alerta e 4,6:1 na base do ícone do alerta. --error-muted (≈ #F8EAEA no branco): 5,3:1
      com o --error-text. A borda do campo com erro usa o --error (6,2:1). */
   --error:              var(--crimson-500);
   --error-foreground:   #FFFFFF;
@@ -155,7 +155,7 @@
   --popover-foreground: var(--graphite-900);
   /* Contorno das peças de contorno que não são campos: botão de contorno, chip, alternador e o interruptor
      desligado (os campos usam o --input-borda, abaixo). Contorno leve: #B0B8C4 (metade do grafite 400 #627288 misturado ao branco): 2,0:1 no
-     branco e 1,75:1 no fundo da página (#EDF0F5), abaixo dos 3:1 do WCAG 1.4.11, por escolha
+     branco e 1,9:1 no fundo da página (#F6F7F9), abaixo dos 3:1 do WCAG 1.4.11, por escolha
      consciente de desenho. O campo desativado continua mais claro: --border-strong (1,4:1) com 50% de opacidade. O --border-strong
      continua nos cards e divisores. O tema escuro não mudou. */
   --input:            #B0B8C4;
@@ -495,7 +495,7 @@
 
 /* ── Scrollbar — light mode ── */
 :root {
-  scrollbar-color: #B3BDD0 #ECF0F5;
+  scrollbar-color: #B3BDD0 #F6F7F9;
   scrollbar-width: thin;
 }
 
@@ -505,7 +505,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #ECF0F5;
+  background: #F6F7F9;
 }
 
 ::-webkit-scrollbar-thumb {
