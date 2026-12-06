@@ -7,7 +7,7 @@ import { MensagemDeErro } from "./campo";
 /**
  * EscalaDeNotas e GrupoDeEscalas (uma nota numa escala numerada)
  *
- * Veio da pesquisa Moda em Curitiba (pergunta 4: Qualidade, Estética e Variedade, de 1 a 10). Serve a qualquer nota
+ * Por exemplo, numa pesquisa: Qualidade, Estética e Variedade, de 1 a 10. Serve a qualquer nota
  * curta: 1 a 10, 0 a 10 (NPS), 1 a 5. GrupoDeEscalas junta várias escalas num só card, separadas por divisor.
  *
  * - Aparência: botões numerados do mesmo tamanho (40 px no computador, 44 px no toque; cantos --radius-md, contorno

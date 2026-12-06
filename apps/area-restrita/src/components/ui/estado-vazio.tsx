@@ -10,23 +10,23 @@ import { EtiquetaDeSecao } from "./etiqueta";
 
 /**
  * EstadoVazio, EstadoFinal e PaginaDeErro: as três telas "sem conteúdo" do DS. Mesma API nos dois DS (FindLook e
- * Dani Moscatelli, 27/11/2026).
+ * Dani Moscatelli).
  *
  * EstadoVazio — uma lista, tabela ou área que ainda não tem nada (ou que o filtro esvaziou). Ícone na base, título,
  *   uma frase que explica o porquê e, quando houver, a próxima ação. O estado vazio não se toca, então o ícone fica
- *   informativo (colorido na base cinza, regra de 28/11/2026); tom "desabilitado" quando a área está indisponível. Os
+ *   informativo (colorido na base cinza); tom "desabilitado" quando a área está indisponível. Os
  *   nomes antigos ("neutro", "marca") continuam aceitos e ficam informativos. variante "pagina" (padrão,
  *   centralizado no lugar da lista) ou "lista" (dentro de um card, alinhado à esquerda como uma linha da lista).
- *   `ilustracao`: imagem decorativa no lugar do ícone (no FindLook, o mascote de Mascote & Ilustrações › Estados
- *   vazios). `moldura`: "nenhuma" (padrão), "tracejado" (no lugar de uma lista) ou "card" (sozinho na página).
+ *   `ilustracao`: imagem decorativa no lugar do ícone (por exemplo, o mascote de
+ *   uma marca). `moldura`: "nenhuma" (padrão), "tracejado" (no lugar de uma lista) ou "card" (sozinho na página).
  * EstadoFinal — o fim de um fluxo (cadastro enviado, pesquisa concluída, peça publicada): ícone de estado que entra com um pequeno
  *   movimento, título, texto, um resumo opcional (children) e as ações. tom "sucesso" (padrão), "info", "aviso" ou
  *   "erro"; o ícone e o texto dizem o estado, nunca só a cor.
  * PaginaDeErro — página inteira de erro (404, sem acesso, fora do ar): código grande ou ilustração, título, texto e
  *   as ações ("Voltar ao início" em botão cheio). Centralizada na altura da tela; com abaixoDoCabecalho, começa a
- *   --espaco-abaixo-do-cabecalho do cabeçalho do site. moldura="card" (28/11/2026): card branco só de borda com o selo
- *   "Erro 404" (o padrão do site Dani Moscatelli; o logo fica só no cabeçalho).
- *   Regra (dona do produto, 28/11/2026): link quebrado ou incompleto (um link de e-mail sem o código, por exemplo) =
+ *   --espaco-abaixo-do-cabecalho do cabeçalho do site. moldura="card": card branco só de borda com o selo
+ *   "Erro 404" (o padrão de sites e landing pages; o logo fica só no cabeçalho).
+ *   Regra: link quebrado ou incompleto (um link de e-mail sem o código, por exemplo) =
  *   esta página 404 padrão. Nunca mostrar formulário com botão desativado e aviso, nem uma página "link incompleto".
  *
  * Alinhamento (regra do celular): tudo centralizado numa coluna estreita; as ações ficam juntas numa linha
@@ -131,7 +131,7 @@ export type EstadoFinalProps = Omit<React.ComponentProps<"div">, "title"> & {
   nivel?: Nivel;
   /** Recebe o foco ao aparecer (troca de tela num fluxo). */
   focarAoAparecer?: boolean;
-  /** Confete ao aparecer (28/11/2026): só para uma conquista de verdade, como um cadastro concluído. Nada com "menos movimento". */
+  /** Confete ao aparecer: só para uma conquista de verdade, como um cadastro concluído. Nada com "menos movimento". */
   comemorar?: boolean;
 };
 
@@ -159,7 +159,7 @@ function EstadoFinal({ tom = "sucesso", icone, titulo: t, descricao, acoes, nive
 export type PaginaDeErroProps = Omit<React.ComponentProps<"main">, "title"> & {
   /** "404", "403"… Sem moldura, é o número grande (decorativo; o título diz o que aconteceu); no card, vai no selo. */
   codigo?: string;
-  /** Ilustração no lugar do código (imagem decorativa; no FindLook, a ilustração 404 do mascote). */
+  /** Ilustração no lugar do código (imagem decorativa; por exemplo, a ilustração 404 de um mascote). */
   ilustracao?: React.ReactNode;
   titulo: React.ReactNode;
   descricao?: React.ReactNode;
@@ -167,7 +167,7 @@ export type PaginaDeErroProps = Omit<React.ComponentProps<"main">, "title"> & {
   /** Ocupa a altura da tela (padrão) ou só o conteúdo (demonstrações). Sem efeito com abaixoDoCabecalho. */
   telaCheia?: boolean;
   /**
-   * "nenhuma" (padrão): o conteúdo solto na página. "card" (28/11/2026, o padrão do site Dani Moscatelli): um card
+   * "nenhuma" (padrão): o conteúdo solto na página. "card" (o padrão de sites e landing pages): um card
    * branco só de borda, centralizado, com o selo "Erro 404", o título, o texto e o botão. O logo fica só no cabeçalho.
    */
   moldura?: "nenhuma" | "card";
@@ -207,7 +207,7 @@ function PaginaDeErro({ codigo, ilustracao, titulo: t, descricao, acoes, telaChe
           ) : textoDoSelo ? (
             <EtiquetaDeSecao className="mb-4">{textoDoSelo}</EtiquetaDeSecao>
           ) : null}
-          {/* Título numa linha só no celular, como na prévia aprovada (28/11/2026): 24 px até 480 px de largura, 32 px até 640 px e 36 px depois. */}
+          {/* Título numa linha só no celular: 24 px até 480 px de largura, 32 px até 640 px e 36 px depois. */}
           <h1 className="m-0 text-h3 font-bold leading-tight tracking-[-0.03em] text-foreground text-balance @min-[30rem]/erro:text-h2 @min-[40rem]/erro:text-display-md">{t}</h1>
           {descricao && <p className="m-0 mt-3 max-w-xs text-balance text-body leading-relaxed text-muted-foreground">{descricao}</p>}
           {/* Uma ação só fica centralizada na largura do texto; duas ou mais seguem a regra das Acoes. */}

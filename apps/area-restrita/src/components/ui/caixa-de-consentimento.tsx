@@ -6,7 +6,7 @@ import { cn } from "./utils";
 import { MensagemDeErro } from "./campo";
 
 /**
- * CaixaDeConsentimento (28/11/2026, aprovada pela dona do produto; mesma API nos dois DS)
+ * CaixaDeConsentimento (mesma API nos dois DS)
  *
  * Um "sim" de consentimento (receber avisos, aceitar os termos) num card que a pessoa marca inteiro: caixa de marcar
  * QUADRADA (22 px, cantos de 6 px), título e a frase legal, com os links do texto. Uma caixa de marcar nativa dentro

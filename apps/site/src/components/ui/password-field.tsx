@@ -12,9 +12,9 @@ import { cn } from "./utils";
  * - Dica de preenchimento: requisito ainda não atendido tem um ponto neutro (como o de uma lista) e texto cinza; atendido
  *   ganha o check de sucesso do design system (CheckCircle2 em --success-text) e texto no tom principal. A forma muda
  *   (ponto → check) e o leitor de tela ouve "atendido" ou "não atendido", então a cor nunca é o único sinal. Nada ali
- *   parece um controle: o círculo vazado de antes lembrava um botão de rádio (27/11/2026).
+ *   parece um controle: o círculo vazado de antes lembrava um botão de rádio.
  * - Confirmação: avisa "As senhas não coincidem" (erro) ou "As senhas coincidem" (sucesso) depois que a pessoa digita.
- * - Erros do formulário (opcionais, 27/11/2026): erroSenha e erroConfirmacao marcam o campo (aria-invalid) e mostram o
+ * - Erros do formulário (opcionais): erroSenha e erroConfirmacao marcam o campo (aria-invalid) e mostram o
  *   texto com ícone logo abaixo dele, ligado por aria-describedby; idSenha e idConfirmacao permitem levar o foco ao campo
  *   (por exemplo, pelo resumo de erros do cadastro). Sem essas props, nada muda.
  */
@@ -176,7 +176,7 @@ export function PasswordConfirm({ senha, confirmacao, onSenhaChange, onConfirmac
           <ul className="flex flex-col gap-1">
             {regras.map((r, i) => (
               <li key={r.id} data-atendido={atendidas[i] ? "sim" : "nao"} className={cn("flex items-center gap-2 text-body-sm transition-colors duration-200 motion-reduce:transition-none", atendidas[i] ? "text-foreground" : "text-[color:color-mix(in_oklab,var(--muted-foreground)_85%,var(--foreground))]")}>
-                {/* Sinais que não parecem controles (27/11/2026): "ainda não" é um ponto neutro, como o de uma lista; "atendido" é o
+                {/* Sinais que não parecem controles: "ainda não" é um ponto neutro, como o de uma lista; "atendido" é o
                     check de sucesso do design system (CheckCircle2 em --success-text). O círculo vazado parecia um botão de rádio. */}
                 {atendidas[i] ? (
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--success-text)] motion-safe:animate-in motion-safe:zoom-in-50 motion-safe:duration-200" aria-hidden />

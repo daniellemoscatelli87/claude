@@ -3,10 +3,10 @@ import * as React from "react";
 import { cn } from "./utils";
 
 /**
- * Input (campo de digitar). Repassa a ref (forwardRef, 28/11/2026), como o Button: funciona dentro de um Radix com
+ * Input (campo de digitar). Repassa a ref (forwardRef), como o Button: funciona dentro de um Radix com
  * asChild (PopoverTrigger, FormControl) e com react-hook-form.
  *
- * prefixo / sufixo (28/11/2026): um texto fixo antes ou depois do que a pessoa digita ("https://", "R$", "@", "kg").
+ * prefixo / sufixo: um texto fixo antes ou depois do que a pessoa digita ("https://", "R$", "@", "kg").
  * Ele fica dentro da mesma caixa, em --muted-foreground, e não entra no valor do campo (o valor salvo é só o digitado).
  * Leitores de tela leem o prefixo e o sufixo como descrição do campo (aria-describedby). Com prefixo ou sufixo, o
  * className vai para a caixa (a borda, a altura e o fundo); sem eles, para o próprio campo, como sempre. O foco, o erro

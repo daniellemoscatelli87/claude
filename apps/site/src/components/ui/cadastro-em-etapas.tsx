@@ -12,7 +12,7 @@ import { Campo, ResumoDeErros, type ErroDoResumo } from "./campo";
 
 /**
  * Cadastro em etapas (trazido do FindLook Design System: mesmos nomes e mesma API; só as peças gerais,
- * sem o formulário do lojista). Serve ao cadastro de parceiro da Rede de Parceiros e a qualquer formulário longo:
+ * sem formulários de um produto). Serve a um cadastro de parceiro e a qualquer formulário longo:
  * - MolduraDoCadastro: card com o Stepper do DS no topo.
  * - EtapaDoCadastro: título (recebe o foco a cada etapa), explicação, aviso de campos obrigatórios, erro geral,
  *   resumo dos erros (2 ou mais), formulário, coluna lateral e a barra de ações presa ao pé.
@@ -20,7 +20,7 @@ import { Campo, ResumoDeErros, type ErroDoResumo } from "./campo";
  * - LateralDaEtapa: ícone na base (IconeComBase, tom marca), título, explicação e um destaque num Alerta do DS.
  * - ListaDeRevisao, BlocoDeRevisao e LinhaDeDado: o resumo da etapa Revisão, em blocos que abrem e fecham, com Editar
  *   para voltar à etapa. LinhaDeDado também serve sozinha, dentro de um <dl>, para qualquer par rótulo e valor.
- * - CampoDoCadastro: o mesmo Campo do DS (ui/campo.tsx), com o nome do FindLook.
+ * - CampoDoCadastro: o mesmo Campo do DS (ui/campo.tsx), com o nome usado no DS FindLook.
  *
  * Responsivo pela largura do próprio cadastro (container queries), não pela tela: a lateral só fica ao lado do
  * formulário quando a etapa tem 56rem (896 px) ou mais; antes disso, desce para baixo do formulário.
@@ -29,7 +29,7 @@ import { Campo, ResumoDeErros, type ErroDoResumo } from "./campo";
 
 const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
-/** O Campo do DS com o nome usado no FindLook. */
+/** O Campo do DS com o nome usado no DS FindLook. */
 const CampoDoCadastro = Campo;
 
 /* ── Cadastro em etapas ──────────────────────────────────────────── */

@@ -8,14 +8,13 @@ import { Dica } from "./tooltip";
 import { useEscolhaSegmentada, type SegmentedOption } from "./segmented-control";
 
 /**
- * AlternadorCompacto (28/11/2026, pedido da dona do produto: "esse componente de claro/escuro – português/inglês é um
- * switch que deve estar disponível no DS para outros usos")
+ * AlternadorCompacto (o seletor de claro/escuro e de idioma do cabeçalho, disponível para outros usos)
  *
  * Duas a quatro opções curtas e exclusivas em um trilho cinza em pílula, com a opção escolhida em branco, borda e
  * sombra leve (o "polegar", que desliza até a opção escolhida). É o seletor de preferência que fica no cabeçalho:
  * tema claro/escuro, idioma, unidade. Para filtros e escolhas dentro do conteúdo, use o SegmentedControl.
  *
- * Medidas (iguais às do cabeçalho do site do DS desde 28/11/2026): trilho de 36 px (h-9, p-1, gap-1), opções de 28 px
+ * Medidas (iguais às do cabeçalho do site do DS): trilho de 36 px (h-9, p-1, gap-1), opções de 28 px
  * (h-7, px-3) e área de toque de 44 px de altura, com uma extensão invisível acima e abaixo de cada opção (::after),
  * sem mudar o desenho.
  *

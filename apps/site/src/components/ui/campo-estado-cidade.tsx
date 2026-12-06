@@ -9,8 +9,8 @@ import { MensagemDeErro } from "./campo";
 /**
  * CampoEstadoCidade (estado e cidade, em par)
  *
- * Dois Selects do DS lado a lado: primeiro o estado (as 27 UFs), depois a cidade daquele estado. Veio da Rede de
- * Parceiros (cadastro) e do app EI (campos.tsx), que usavam <select> nativo.
+ * Dois Selects do DS lado a lado: primeiro o estado (as 27 UFs), depois a cidade daquele estado. Use no lugar de dois
+ * <select> nativos.
  *
  * - A cidade só abre depois do estado; enquanto carrega, mostra "Carregando cidades…"; se falhar, diz o que fazer.
  * - As cidades vêm de `carregarCidades(uf)` (padrão: o arquivo /data/municipios/<UF>.json do site, uma lista de nomes

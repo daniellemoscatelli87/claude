@@ -5,7 +5,7 @@ import * as React from "react";
 /**
  * Confete (comemoração de um envio que deu certo)
  *
- * Veio da tela final do cadastro da Rede de Parceiros em HTML (rede-parceiros/cadastro, função confetti): papeizinhos
+ * Para a tela final de um cadastro: papeizinhos
  * que caem do topo da tela balançando, por cerca de 3 s, e somem aos poucos no 4º segundo. Desenhado num canvas por cima
  * da página, que não recebe clique nem toque e é retirado no fim.
  *

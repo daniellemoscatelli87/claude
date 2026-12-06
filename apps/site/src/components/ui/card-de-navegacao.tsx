@@ -7,7 +7,7 @@ import { IconeComBase } from "./painel-dados";
  * CardDeNavegacao (card que leva a outra página)
  *
  * Um card inteiro clicável que leva a outra página ou seção: ícone na base, título, uma frase e a seta. Era o NavCard
- * da página Começar do DS (só demonstração) e serve às grades "Explore" e aos atalhos da área restrita. Para um item
+ * da página Começar do DS (só demonstração) e serve às grades "Explore" e aos atalhos de uma área administrativa. Para um item
  * de ação dentro de uma lista, use a LinhaDeLista.
  *
  * - É um único link (<a>) ou botão: o card todo recebe o clique e o foco; dentro dele não vão outros botões.

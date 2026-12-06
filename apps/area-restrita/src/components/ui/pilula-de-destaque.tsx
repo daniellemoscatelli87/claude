@@ -5,10 +5,9 @@ import { cn } from "./utils";
 /**
  * PilulaDeDestaque e GrupoDePilulasDeDestaque (destaques que não são clicáveis)
  *
- * Os destaques curtos da seção de depoimentos da página inicial do site (`ih-tags`: "35 recomendações",
+ * Os destaques curtos de uma seção de depoimentos ("35 recomendações",
  * "Excelência e compromisso", "Líderes, clientes & pares"): pílula de fundo cinza bem claro, borda fina, texto em
  * --foreground e um ícone Lucide de 18 px no vermelho do texto da marca (--primary-text), o mesmo tamanho em todas.
- * Aprovados pela dona do produto em 28/11/2026.
  *
  * Não é link nem botão: não tem hover, foco nem cursor de clique. Cada pílula é um item de lista (<li>) dentro do
  * grupo (<ul>), centralizado e quebrando em linhas, 12 px entre elas. Para uma ação, use o Button; para um estado
@@ -36,7 +35,7 @@ function PilulaDeDestaque({ icone: Icone, className, children, ...props }: Pilul
 }
 
 export type GrupoDePilulasDeDestaqueProps = React.ComponentProps<"ul"> & {
-  /** "centro" (padrão, como na página inicial) ou "inicio" (alinhado à esquerda, junto de um texto à esquerda). */
+  /** "centro" (padrão) ou "inicio" (alinhado à esquerda, junto de um texto à esquerda). */
   alinhamento?: "centro" | "inicio";
 };
 

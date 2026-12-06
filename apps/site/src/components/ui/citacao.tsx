@@ -4,8 +4,8 @@ import { cn } from "./utils";
 /**
  * Citacao (frase em destaque com autoria)
  *
- * Uma fala de cliente, participante ou especialista em destaque, como os depoimentos curtos de "Uma nova perspectiva"
- * do Projeto Piloto e o texto original citado no app EI (`TextoOriginal`). Para uma grade de depoimentos com foto,
+ * Uma fala de cliente, participante ou especialista em destaque, como os depoimentos curtos de uma página
+ * de apresentação e o texto original citado num relatório. Para uma grade de depoimentos com foto,
  * use o CardDeDepoimento.
  *
  * tamanho:

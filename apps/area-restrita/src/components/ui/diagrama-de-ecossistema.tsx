@@ -7,9 +7,9 @@ import { useSurgirAoRolar } from "./surgir-ao-rolar";
 /**
  * DiagramaDeEcossistema (centro com as partes em volta: a "roda do ecossistema")
  *
- * Veio da seção "Quem buscamos" da Rede de Parceiros em HTML (`rx-eco`, antes do site em React): um centro ("12 setores ·
- * Expertises conectadas"), as especialidades em pétalas em volta dele e, num anel de fora, os setores, cada um ligado ao
- * anel por uma linha. Na migração para React, por falta deste componente, a roda virou etiquetas e cards.
+ * Um centro ("12 setores · Expertises conectadas"), as especialidades em pétalas em volta dele e, num anel de fora,
+ * os setores, cada um ligado ao anel por uma linha. Use no lugar de etiquetas e cards soltos quando as partes giram
+ * em volta de um centro.
  *
  * - É uma lista de verdade: o centro é um parágrafo e cada anel é uma <ul> com nome (`rotuloDosItens`,
  *   `rotuloDoAnelExterno`). O desenho (pétalas, anel, linhas e pontos) é só enfeite (aria-hidden).
@@ -34,7 +34,7 @@ export type DiagramaDeEcossistemaProps = {
   itens: ItemDoEcossistema[];
   /** O anel de fora (etiquetas ligadas por linhas), opcional. */
   anelExterno?: ItemDoEcossistema[];
-  /** Nome do diagrama para leitores de tela ("Ecossistema da Rede de Parceiros"). */
+  /** Nome do diagrama para leitores de tela ("Ecossistema de parceiros"). */
   rotulo: string;
   rotuloDosItens?: string;
   rotuloDoAnelExterno?: string;

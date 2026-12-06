@@ -5,11 +5,11 @@ import { LoaderCircle } from "lucide-react";
 
 import { cn } from "./utils";
 
-// Padrão único (decisão de 16/11/2026): botão de 40 px, mesma altura do campo de texto. Forma: pílula (28/11/2026).
-// Texto no token do botão (14 px, seminegrito; escala tipográfica de 27/11/2026). No toque (celular ou tela de dedo),
-// todo botão tem 44 px de altura (decisão de 27/11/2026); no computador com mouse, 40 px (sm: 32 px).
+// Padrão único: botão de 40 px, mesma altura do campo de texto. Forma: pílula.
+// Texto no token do botão (14 px, seminegrito; escala tipográfica). No toque (celular ou tela de dedo),
+// todo botão tem 44 px de altura; no computador com mouse, 40 px (sm: 32 px).
 
-// Secundário (contorno), o mesmo desenho para variant="secondary" e o apelido variant="outline" (28/11/2026).
+// Secundário (contorno), o mesmo desenho para variant="secondary" e o apelido variant="outline".
 const varianteSecundaria =
   "border border-input bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground dark:bg-input-fundo/30 dark:border-input dark:hover:bg-input-fundo/50";
 
@@ -21,12 +21,11 @@ const buttonVariants = cva(
         default: "bg-primary text-primary-foreground hover:bg-[var(--primary-hover)]",
         destructive:
           "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
-        // Secundário (contorno): o botão secundário do DS é um só (decisão da dona do produto, 28/11/2026: "o botão
-        // contorno e o secundário podem virar um único botão"; o secundário já era o de contorno desde 20/11/2026).
+        // Secundário (contorno): o botão secundário do DS é um só (o de contorno).
         // Use variant="secondary". variant="outline" é apelido do mesmo botão, mantido para nada quebrar nos produtos.
         secondary: varianteSecundaria,
         outline: varianteSecundaria,
-        // Suave (29/11/2026, decisão da dona do produto, "Opção B"): rosa clarinho com o texto num vermelho mais escuro.
+        // Suave: rosa clarinho com o texto num vermelho mais escuro.
         // Para uma ação de importância secundária que ainda pede cor, como a inscrição "Notificar lançamento" do
         // CampoComBotao; nunca para a ação principal da página (essa é o default, cheio). Fundo --primary-muted, texto
         // --primary-text, sem borda. Hover um passo mais forte (8% da primária no fundo). Medido: claro 5,1:1 (#B82828
@@ -34,7 +33,7 @@ const buttonVariants = cva(
         // carregando seguem as regras de todos os botões (cinza; a própria cor a 80%).
         suave:
           "bg-primary-muted text-primary-text hover:bg-[color-mix(in_srgb,var(--primary)_8%,var(--primary-muted))]",
-        // Exclusão em contorno (27/11/2026, especificação da área restrita, ADMIN_REACT.md §7.1): ação destrutiva que não
+        // Exclusão em contorno: ação destrutiva que não
         // é a principal da área ("Excluir", "Apagar tudo"); o vermelho cheio (destructive) fica só na confirmação.
         // Contorno e texto --error-text (5,5:1 no branco), hover --error-muted, foco com anel de erro.
         "exclusao-contorno":
@@ -45,7 +44,7 @@ const buttonVariants = cva(
       },
       // 44 px no toque com as variantes do próprio Tailwind (max-sm e pointer-coarse), além da variante toque do DS:
       // assim o botão tem 44 px no celular mesmo num produto que copiou ui/ e theme.css mas não carrega o theme.css no
-      // mesmo CSS do @import "tailwindcss" (27/11/2026). Medido: 44 px a 390 px de tela (com e sem dedo) e 40 px no
+      // mesmo CSS do @import "tailwindcss". Medido: 44 px a 390 px de tela (com e sem dedo) e 40 px no
       // computador com mouse.
       size: {
         default: "h-10 px-4 has-[>svg]:px-3 toque:h-11 max-sm:h-11 pointer-coarse:h-11",
@@ -55,41 +54,33 @@ const buttonVariants = cva(
         icon: "size-10 rounded-md toque:size-11 max-sm:size-11 pointer-coarse:size-11",
         "icon-lg": "size-11 rounded-md",
       },
-      // Forma. Decisão da dona do produto (28/11/2026), nos dois DS: "Pílula como padrão em ambos os projetos". Todo
+      // Forma, igual nos dois DS: a pílula é o padrão. Todo
       // botão é pílula (rounded-full) em qualquer variante e tamanho; o botão só de ícone vira círculo. "quadrado" (cantos
       // de 12 px; 8 px no sm) é exceção rara: botão colado a um campo ou dentro de uma barra de ferramentas de cantos
-      // retos, onde a pílula destoa do que está em volta. "padrao" é o nome antigo de "quadrado" (até 27/11/2026, quando
-      // o padrão eram os cantos de 12 px) e continua aceito.
+      // retos, onde a pílula destoa do que está em volta. "padrao" é o nome antigo de "quadrado" (de quando o
+      // padrão eram os cantos de 12 px) e continua aceito.
       forma: {
         pilula: "rounded-full",
         quadrado: "",
         padrao: "",
       },
-      // Quebra do texto (28/11/2026): no celular (abaixo de 640 px), um texto que não cabe na largura quebra em mais de
-      // uma linha, centralizado, e o botão cresce para baixo (mínimo de 44 px, 8 px de respiro em cima e embaixo), em vez
-      // de passar da borda da tela. Com um texto curto nada muda: continua uma linha só, com 44 px. Do tablet em diante,
-      // uma linha só, como sempre. "nunca": uma linha em qualquer tela (para botões numa barra que rola para o lado).
-      // Botão com altura própria no className (h-12, size-9) fica em "nunca", a menos que quebra venha explícita.
-      // "sempre": pode quebrar em qualquer tela.
+      // Texto do botão: sempre uma linha só, em qualquer tela. O rótulo é curto (um verbo e, se preciso, o objeto)
+      // para caber, inclusive no celular; o que precisar de explicação vai no texto em volta, não no botão.
+      // A prop quebra continua aceita por compatibilidade: "celular", "sempre" e "nunca" dão o mesmo resultado.
       quebra: {
-        celular: "whitespace-nowrap max-sm:whitespace-normal max-sm:text-center max-sm:max-w-full",
+        celular: "whitespace-nowrap",
         nunca: "whitespace-nowrap",
-        sempre: "whitespace-normal text-center max-w-full",
+        sempre: "whitespace-nowrap",
       },
-      // Camadas (28/11/2026): quando o botão pode carregar (prop carregando passada, true ou false), o rótulo e o
+      // Camadas: quando o botão pode carregar (prop carregando passada, true ou false), o rótulo e o
       // "carregando" ficam empilhados na mesma célula; a largura é a da maior das duas e nada pula ao trocar.
       camadas: {
         sim: "inline-grid place-items-center [grid-template-areas:'x'] *:[grid-area:x]",
         nao: "",
       },
     },
-    // Quando o texto pode quebrar, a altura passa a ser mínima (a mesma de sempre) e o botão cresce com as linhas.
     compoundVariants: [
-      { quebra: "celular", size: ["default", "sm", "lg"], class: "max-sm:h-auto max-sm:min-h-11 max-sm:py-2 toque:h-auto toque:min-h-11 pointer-coarse:h-auto pointer-coarse:min-h-11" },
-      { quebra: "sempre", size: "default", class: "h-auto min-h-10 py-2 toque:h-auto toque:min-h-11 max-sm:h-auto max-sm:min-h-11 pointer-coarse:h-auto pointer-coarse:min-h-11" },
-      { quebra: "sempre", size: "sm", class: "h-auto min-h-8 py-1.5 toque:h-auto toque:min-h-11 max-sm:h-auto max-sm:min-h-11 pointer-coarse:h-auto pointer-coarse:min-h-11" },
-      { quebra: "sempre", size: "lg", class: "h-auto min-h-11 py-2" },
-      // Na pílula, 4 px a mais de cada lado: o texto não encosta na curva (28/11/2026).
+      // Na pílula, 4 px a mais de cada lado: o texto não encosta na curva.
       { forma: "pilula", size: "default", class: "px-5 has-[>svg]:px-4" },
       { forma: "pilula", size: "sm", class: "px-4 has-[>svg]:px-3" },
       { forma: "pilula", size: "lg", class: "px-6 has-[>svg]:px-5" },
@@ -105,18 +96,16 @@ const buttonVariants = cva(
       variant: "default",
       size: "default",
       forma: "pilula",
-      // Padrão "nunca" para quem usa buttonVariants() direto (dia do calendário, paginação, ações do AlertDialog): o
-      // desenho deles não muda. O componente Button liga a quebra do celular sozinho (veja quebraEfetiva).
       quebra: "nunca",
       camadas: "nao",
     },
   },
 );
 
-// Carregando (decisão da dona do produto, 28/11/2026: "o botão loading é colorido, porém levemente esmaecido"). O botão
+// Carregando: o botão que carrega continua colorido, levemente esmaecido. O botão
 // que está trabalhando fica na cor da própria variante (o vermelho do principal, o contorno do secundário), a 80% de
 // opacidade, sem receber clique nem passar o mouse. Desabilitado (cinza, --disabled) é outra coisa: a ação não está
-// disponível. Medido a 80%: texto branco sobre o principal 3,4:1 (Dani Moscatelli) e 4,0:1 (FindLook); texto escuro do
+// disponível. Medido a 80%: texto branco sobre o principal 3,4:1 (DS Dani Moscatelli) e 4,0:1 (DS FindLook); texto escuro do
 // contorno, 9:1 ou mais. Exportado para o BotaoDeEnvio e quem desenha o próprio conteúdo usarem o mesmo estado.
 const classeDoCarregando = "pointer-events-none opacity-80";
 
@@ -124,7 +113,7 @@ type ButtonProps = React.ComponentProps<"button"> &
   Omit<VariantProps<typeof buttonVariants>, "camadas"> & {
     asChild?: boolean;
     /**
-     * Ocupado, trabalhando (28/11/2026): mostra o giro antes do rótulo (ou do textoCarregando), mantém a cor da
+     * Ocupado, trabalhando: mostra o giro antes do rótulo (ou do textoCarregando), mantém a cor da
      * variante um pouco esmaecida (80%), bloqueia o clique (aria-disabled, sem o cinza do desabilitado) e marca
      * aria-busy. Passe sempre (true ou false) num botão que pode carregar: a largura já reserva o giro e não pula.
      */
@@ -133,7 +122,7 @@ type ButtonProps = React.ComponentProps<"button"> &
     textoCarregando?: React.ReactNode;
   };
 
-// forwardRef (27/11/2026): com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger,
+// forwardRef: com React 18, sem ele a ref do Radix (asChild em PopoverTrigger, TooltipTrigger,
 // DropdownMenuTrigger…) se perdia no Button e o Popover ficava fora da tela (translate(0, -200%)), por exemplo o
 // seletor de data dentro de uma janela.
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
@@ -141,10 +130,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   ref,
 ) {
   const Comp = asChild ? Slot : "button";
-  // Quem dá uma altura própria ao botão (h-12, size-9…) fica com uma linha só, como antes (28/11/2026): a quebra
-  // automática do celular trocaria essa altura pela mínima. Com quebra explícita, vale o que foi pedido.
-  const alturaPropria = /(^|\s)(h|size|min-h)-/.test(className ?? "");
-  const quebraEfetiva = quebra ?? (alturaPropria ? "nunca" : "celular");
+  // Uma linha só sempre; quebra fica aceita só por compatibilidade.
+  const quebraEfetiva = quebra ?? "nunca";
   // Carregando: camadas só quando o botão pode carregar (prop passada) e desenha o próprio conteúdo (asChild não).
   const ocupado = !!carregando;
   const comCamadas = carregando !== undefined && !asChild;

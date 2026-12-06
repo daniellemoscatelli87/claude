@@ -6,7 +6,7 @@ import * as LabelPrimitive from "@radix-ui/react-label";
 import { cn } from "./utils";
 
 /**
- * Label. `obrigatorio` (28/11/2026) põe o asterisco logo depois do texto, na mesma linha e quebrando junto com ele: o
+ * Label. `obrigatorio` põe o asterisco logo depois do texto, na mesma linha e quebrando junto com ele: o
  * Label é flex (para a caixa de marcar ao lado do texto), e um asterisco solto virava outro item e ia para a ponta
  * direita num rótulo longo. O asterisco é só visual (aria-hidden); o campo leva required ou aria-required.
  */

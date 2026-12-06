@@ -213,7 +213,7 @@ export function UploadDropzone({
 
   return (
     <div className={cn("w-full", className)}>
-      {/* Acessibilidade (27/11/2026): a área não é mais um "botão" com outro botão dentro (nested-interactive). O campo de
+      {/* Acessibilidade: a área não é mais um "botão" com outro botão dentro (nested-interactive). O campo de
           arquivo de verdade recebe o foco (Tab) e abre a escolha com Enter ou espaço; o <label> dele cobre a área toda,
           então clicar em qualquer lugar também abre; arrastar e soltar continua na área. O botão de foto fica por cima. */}
       <div
@@ -336,7 +336,7 @@ export function ImageUpload({
   className?: string;
   capture?: "environment" | "user";
   /**
-   * Enviando (28/11/2026): a imagem fica esmaecida com o carregando por cima, o texto `textoOcupado` aparece embaixo
+   * Enviando: a imagem fica esmaecida com o carregando por cima, o texto `textoOcupado` aparece embaixo
    * (lido por leitores de tela) e um novo arquivo, solto ou escolhido, é ignorado até o envio acabar.
    */
   ocupado?: boolean;
