@@ -115,6 +115,7 @@ function ListaDeParceiros() {
   return (
     <div className="grid gap-6">
       <CabecalhoDaPagina {...naTrilhaDaArea()}
+        preTitulo="Rede de Parceiros"
         titulo="Parceiros"
         descricao="Métricas, habilidades disponíveis e candidaturas à Rede de Parceiros."
         abas={

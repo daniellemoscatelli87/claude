@@ -424,7 +424,7 @@ export function Configuracoes() {
   React.useEffect(() => { document.title = "Configurações | Área restrita"; }, []);
   return (
     <div className="grid gap-6">
-      <CabecalhoDaPagina {...naTrilhaDaArea()} titulo="Configurações" descricao="Seus dados, a gestão dos dados da plataforma e o log de ações." />
+      <CabecalhoDaPagina {...naTrilhaDaArea()} preTitulo="Área restrita" titulo="Configurações" descricao="Seus dados, a gestão dos dados da plataforma e o log de ações." />
       <div className="grid gap-6 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300">
         <DadosPessoais />
         <EmailDeAcesso />

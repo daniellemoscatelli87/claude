@@ -502,7 +502,7 @@ async function reunioes(page, L) {
   await page.locator("[data-slot=agenda-do-mes]").waitFor();
   await espera(600);
   const prox = DADOS.contatos.filter((r) => r.reuniao_em && new Date(r.reuniao_em) >= new Date()).length;
-  ok((await page.locator("[data-slot=cabecalho-da-pagina] p").first().innerText()) === (prox === 1 ? "1 reunião agendada" : `${prox} reuniões agendadas`), `${L} Reuniões: número de reuniões agendadas`);
+  ok((await page.locator("[data-slot=cabecalho-da-pagina] [data-resumo]").innerText()) === (prox === 1 ? "1 reunião agendada" : `${prox} reuniões agendadas`), `${L} Reuniões: número de reuniões agendadas`);
   ok(await page.locator("[data-google=conectado]").isVisible(), `${L} Reuniões: Google Agenda conectado, com "Reconectar"`);
   ok(await page.locator("section[aria-labelledby=h-proximas] li[data-reuniao]").count() === prox, `${L} Reuniões: próximas reuniões listadas`);
   const carla = page.locator("section[aria-labelledby=h-proximas] [data-reuniao=c3]");

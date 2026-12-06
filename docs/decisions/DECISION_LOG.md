@@ -919,3 +919,8 @@ Outras pendências de produto (preço, nicho, provedor de IA etc.) estão na se�
 - **Decisão:** na área restrita, `naTrilhaDaArea()` sem argumentos não manda trilha (telas do menu: Comunicados, Configurações, Contato, Lançamento, Parceiros, Pesquisas, Reuniões); com argumentos, a trilha mostra as telas de cima (ex.: "Área restrita › Pesquisas" no detalhe de uma pesquisa).
 - **Trade-offs:** no celular, as telas do menu deixam de ter o "voltar" no topo (o menu faz esse papel).
 
+## D-089 · 06/12/2026 · Todo cabeçalho com pré-título, título e descrição; nome curto da pesquisa
+
+- **Origem:** pedido da dona do produto (06/12/2026): "quero que todo cabeçalho tenha eyebrown + titulo + descrição", com os botões alinhados ao pré-título; ela validou a lista de textos das telas e aprovou o nome curto "Moda em Curitiba" para a pesquisa (título até cerca de 40 caracteres, de 1 a 4 palavras).
+- **Decisão:** pré-título = grupo do menu: "Área restrita" (Início, Contato, Reuniões, Lançamento, Configurações), "Rede de Parceiros" (Parceiros, Comunicados), "Projetos" (Pesquisas) e "Pesquisas" (página de uma pesquisa). Descrições fixas em Contato ("Mensagens recebidas pelo site e e-mails enviados.") e Reuniões ("Suas reuniões agendadas e a conexão com o Google Agenda."), com a contagem depois; Lançamento mostra "Pessoas cadastradas para o aviso de lançamento." enquanto carrega e, depois, o resumo (que já diz isso, sem repetir). A pesquisa ganha `nome_curto` (título da página); o nome completo abre a descrição.
+- **Trade-offs:** "Área restrita" se repete como pré-título em cinco telas (são as telas soltas do menu). A coluna nova precisa ser aplicada no Supabase antes da publicação.

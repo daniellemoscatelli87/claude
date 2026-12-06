@@ -153,8 +153,9 @@ export function Contatos() {
   return (
     <div className="grid gap-6">
       <CabecalhoDaPagina {...naTrilhaDaArea()}
+        preTitulo="Área restrita"
         titulo="Contato"
-        descricao={todas ? <span data-resumo="">{resumo}</span> : undefined}
+        descricao={<>Mensagens recebidas pelo site e e-mails enviados.{todas && <> <span data-resumo="">{resumo}</span>.</>}</>}
         // A ação principal do DS: no computador, ao lado do título; no celular e no tablet, na barra do pé da tela.
         acaoPrincipal={{ rotulo: "Novo e-mail", icone: <PenLine aria-hidden />, onClick: () => setNovo(true) }}
         abas={
