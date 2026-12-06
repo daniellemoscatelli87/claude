@@ -19,10 +19,11 @@ export const LinkDaArea = React.forwardRef<HTMLAnchorElement, Props>(function Li
 });
 
 /**
- * Trilha do CabecalhoDaPagina nas telas da área restrita (regra do DS: a trilha aparece sempre; numa tela de primeiro
- * nível, a área e a tela). O último nível mostra o título da tela (o componente faz isso sozinho); os níveis do meio são
- * as telas de onde a pessoa veio. No celular e no tablet, vira "voltar". O Início mostra só ele mesmo.
+ * Trilha do CabecalhoDaPagina nas telas da área restrita (regra do DS: a trilha só aparece numa tela aberta a partir de
+ * outra e mostra só as telas acima dela, sem repetir o título). Sem argumentos (telas do menu), não há trilha. Os
+ * argumentos são as telas de onde a pessoa veio. No celular e no tablet, vira "voltar".
  */
 export function naTrilhaDaArea(...meio: ItemDaTrilha[]) {
+  if (!meio.length) return { componenteDeLink: LinkDaArea };
   return { trilha: [{ rotulo: "Área restrita", href: "/admin/" }, ...meio, { rotulo: "" }], componenteDeLink: LinkDaArea };
 }

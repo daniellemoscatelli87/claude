@@ -155,7 +155,7 @@ export function Contatos() {
       <CabecalhoDaPagina {...naTrilhaDaArea()}
         titulo="Contato"
         descricao={todas ? <span data-resumo="">{resumo}</span> : undefined}
-        // A ação principal do DS: no computador, na linha da trilha; no celular e no tablet, na barra do pé da tela.
+        // A ação principal do DS: no computador, ao lado do título; no celular e no tablet, na barra do pé da tela.
         acaoPrincipal={{ rotulo: "Novo e-mail", icone: <PenLine aria-hidden />, onClick: () => setNovo(true) }}
         abas={
           <AbasDaPagina

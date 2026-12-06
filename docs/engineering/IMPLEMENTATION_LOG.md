@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-06 · Trilha só quando há caminho (D-088)
+
+- **Status:** feito e testado localmente; branch `claude/sem-trilha-menu` (com a sincronização do DS `19d66d6`); não publicado.
+- **Arquivos:** `apps/area-restrita/src/casca/base.tsx` (`naTrilhaDaArea` sem argumentos não manda trilha); `apps/area-restrita/src/telas/Contatos.tsx` (comentário); cópias do DS pela sincronização (`breadcrumb.tsx`, `painel-cabecalho.tsx` e o catálogo).
+- **Testes executados:** `apps/area-restrita`: tipos sem erro, `vitest` 50/50, conformidade sem desvio novo, build sem erro; navegador `inicio`, `paginas` e `parceiros-pesquisas` a 1280 e 390 px (ver o relatório desta entrega).
+
 ## 2026-12-01 · Alertas: mensagem em título + descrição (correção do D-086)
 
 - **Status:** feito e testado localmente; branch `claude/alerta-cor-do-tom` (com o `main` `747f9e3` junto); não publicado. DS: `0108522` (Dani Moscatelli) e `77ead6c` (FindLook), branch `claude/alerta-cor-do-tom`.
