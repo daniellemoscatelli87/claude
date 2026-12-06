@@ -241,7 +241,7 @@ async function rodar(browser, largura) {
   ok(await page.locator("section[aria-labelledby=h-lancamento] [data-slot=linha-de-lista]").count() === 2, `${L}: lista Lançamento com 2 cadastros`);
   ok((await page.locator("section[aria-labelledby=h-parceiros]").innerText()).includes("Saúde, Varejo +1"), `${L}: segmentos resumidos como hoje`);
   ok(await page.locator("section[aria-labelledby=h-contato] a[data-slot=linha-de-lista]").first().getAttribute("href") === "/admin/contatos/?id=c1", `${L}: mensagem abre a página de HTML de Contato`);
-  ok(await page.evaluate(() => getComputedStyle(document.body).backgroundColor) === "rgb(237, 240, 245)", `${L}: fundo cinza do DS (--background)`);
+  ok(await page.evaluate(() => getComputedStyle(document.body).backgroundColor) === "rgb(246, 247, 249)", `${L}: fundo cinza do DS (--background)`);
   ok(await page.evaluate(() => [...document.querySelectorAll('[data-slot="card"]')].every((c) => getComputedStyle(c).boxShadow === "none")), `${L}: cards só com borda, sem sombra parada`);
   ok(await semRolagem(page), `${L}: Início sem rolagem horizontal`);
   ok(await page.evaluate(() => [...document.querySelectorAll('[data-slot="card"]')].every((c) => c.scrollWidth <= c.clientWidth + 1)), `${L}: nenhum card com rolagem horizontal`);

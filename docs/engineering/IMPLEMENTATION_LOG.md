@@ -6,6 +6,25 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-06 · Abas sem "0" enquanto a página carrega
+
+- **Status:** feito e testado localmente; branch `claude/sem-trilha-menu`; não publicado. Pedido da dona do produto ("Sim", 06/12/2026) ao ver o print de Lançamento carregando.
+- **Arquivos:** `apps/area-restrita/src/telas/{Lancamento,Contatos,Parceiros}.tsx`: o número das abas só aparece depois que os dados chegam; `tests/navegador/paginas.cjs` confere Lançamento carregando.
+- **Testes executados:** tipos sem erro, `vitest` 50/50, build sem erro; navegador `paginas` passou (1280 e 390 px); `parceiros-pesquisas` só com as 2 falhas de axe de Pesquisas que já existem no `main`.
+
+## 2026-12-06 · Pré-título, título e descrição em todo cabeçalho (D-089)
+
+- **Status:** feito e testado localmente; branch `claude/sem-trilha-menu`; não publicado. Os botões alinhados ao pré-título chegam com a sincronização do DS (pedido de publicação no DS aberto).
+- **Arquivos:** `apps/area-restrita/src/telas/{Inicio,Contatos,Reunioes,Parceiros,Comunicados,Pesquisas,Lancamento,Configuracoes}.tsx`; `apps/area-restrita/src/dados/pesquisas.ts` (`nome_curto`); testes `tests/navegador/paginas.cjs` (Reuniões lê a contagem em `[data-resumo]`) e `parceiros-pesquisas.cjs` (nome completo na lista, nome curto no título).
+- **Banco:** `supabase/migrations/20261206120000_pesquisas_nome_curto.sql` (aplicada no Supabase em 06/12/2026, antes da publicação): coluna `pesquisas.nome_curto` (até 40 caracteres) e "Moda em Curitiba" para `moda-curitiba`.
+- **Testes executados:** tipos sem erro, `vitest` 50/50, conformidade sem desvio novo, build do site sem erro; navegador a 1280 e 390 px: `inicio` e `paginas` passaram; `parceiros-pesquisas` com as 2 falhas de axe de Pesquisas (Inteligência e Dados), as mesmas do `main`.
+
+## 2026-12-06 · Trilha só quando há caminho (D-088)
+
+- **Status:** feito e testado localmente; branch `claude/sem-trilha-menu` (com a sincronização do DS `19d66d6`); não publicado.
+- **Arquivos:** `apps/area-restrita/src/casca/base.tsx` (`naTrilhaDaArea` sem argumentos não manda trilha); `apps/area-restrita/src/telas/Contatos.tsx` (comentário); cópias do DS pela sincronização (`breadcrumb.tsx`, `painel-cabecalho.tsx` e o catálogo).
+- **Testes executados:** `apps/area-restrita`: tipos sem erro, `vitest` 50/50, conformidade sem desvio novo, build sem erro; navegador `inicio`, `paginas` e `parceiros-pesquisas` a 1280 e 390 px (ver o relatório desta entrega).
+
 ## 2026-12-01 · Alertas: mensagem em título + descrição (correção do D-086)
 
 - **Status:** feito e testado localmente; branch `claude/alerta-cor-do-tom` (com o `main` `747f9e3` junto); não publicado. DS: `0108522` (Dani Moscatelli) e `77ead6c` (FindLook), branch `claude/alerta-cor-do-tom`.

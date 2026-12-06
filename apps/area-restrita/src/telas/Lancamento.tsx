@@ -117,8 +117,9 @@ export function Lancamento() {
       idBase="lancamento"
       rotulo="Cadastros do lançamento"
       abas={[
-        { valor: "novas", rotulo: "Novas", quantidade: pendentes },
-        { valor: "avisadas", rotulo: "Notificadas", quantidade: avisadas },
+        // Sem número enquanto carrega (não mostrar "0" antes de saber).
+        { valor: "novas", rotulo: "Novas", quantidade: todas ? pendentes : undefined },
+        { valor: "avisadas", rotulo: "Notificadas", quantidade: todas ? avisadas : undefined },
       ]}
       valor={aba}
       onChange={(v) => setAba(v as Aba)}
@@ -127,7 +128,7 @@ export function Lancamento() {
 
   return (
     <div className="grid gap-6">
-      <CabecalhoDaPagina {...naTrilhaDaArea()} titulo="Lançamento" descricao={todas ? resumoDoLancamento(lista) : undefined} abas={abas} />
+      <CabecalhoDaPagina {...naTrilhaDaArea()} preTitulo="Área restrita" titulo="Lançamento" descricao={todas ? resumoDoLancamento(lista) : "Pessoas cadastradas para o aviso de lançamento."} abas={abas} />
 
       {erro && (
         <Alert variant="error">

@@ -8,7 +8,7 @@ import { DicaDeGrafico, DicasDoGrafico } from "./dica-de-grafico";
 import { TOTAL_DE_TONS, TOM_NEUTRO, tonsPorImportancia, tomDosOutros, tonsDeContexto } from "./graficos-paleta";
 
 
-// No servidor (renderização no servidor) não existe layout: useEffect lá, useLayoutEffect no navegador (27/11/2026).
+// No servidor (renderização no servidor) não existe layout: useEffect lá, useLayoutEffect no navegador.
 const useLayoutSeguro = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
 export { TOTAL_DE_TONS, TOM_NEUTRO, TONS_DA_ESCALA } from "./graficos-paleta";
 
@@ -17,7 +17,7 @@ export { TOTAL_DE_TONS, TOM_NEUTRO, TONS_DA_ESCALA } from "./graficos-paleta";
  *
  * Paleta dos gráficos: tons do vermelho/rosa da marca ao cinza (--chart-1 a --chart-N), os mesmos no tema claro e no
  * escuro. Quantos tons existem e como são escolhidos fica em graficos-paleta.ts, o único arquivo de gráficos que muda
- * entre os design systems (hoje os dois têm 7 tons, faixas 1–2, 3–5 e 6–7, com as séries em sequência; decisões de 21/11/2026).
+ * entre os design systems (hoje os dois têm 7 tons, faixas 1–2, 3–5 e 6–7, com as séries em sequência).
  * Quanto mais à esquerda, mais ênfase visual; quanto mais à direita, mais neutro e contextual.
  * Regras de uso:
  *   1. 1 gráfico = 1 foco: o tom 1 vai no dado principal ou no ponto de atenção.
@@ -29,7 +29,7 @@ export { TOTAL_DE_TONS, TOM_NEUTRO, TONS_DA_ESCALA } from "./graficos-paleta";
  * Os componentes só usam var(--chart-N): cada DS define os próprios valores no theme.css.
  * A cor nunca carrega o significado sozinha: todo gráfico escreve rótulos e valores junto das marcas.
  *
- * Nenhum texto sobre a cor do gráfico (decisão da dona do produto, 19/11/2026, opção B): barras, fatias, células,
+ * Nenhum texto sobre a cor do gráfico: barras, fatias, células,
  * blocos e bolhas não levam número nem nome. Valores e rótulos ficam fora da marca, sempre na mesma cor de texto
  * (--foreground; --muted-foreground só no texto secundário, como eixos), com um ponto na cor da marca quando
  * precisam ser ligados a ela. Os tokens --chart-N-texto e --chart-seq-N-texto continuam no theme.css, sem uso aqui.
@@ -59,7 +59,7 @@ export function coresPorImportancia(n: number): number[] {
 /**
  * Cores de séries já ordenadas por importância. Quando há partes `neutro` ("Outros"), as outras usam os tons de
  * n + 1 séries sem o último, e "Outros" fica no cinza seguinte, sem saltos (tomDosOutros em graficos-paleta.ts): no
- * tom 6 quando as partes param antes dele e em --chart-neutral nos demais casos (decisão da dona do produto, 21/11/2026).
+ * tom 6 quando as partes param antes dele e em --chart-neutral nos demais casos.
  */
 export function coresDasSeries(itens: readonly { neutro?: boolean }[]): string[] {
   const n = itens.filter(i => !i.neutro).length;
@@ -94,7 +94,7 @@ export const COR_GRADE = "var(--chart-grid)";
 export const TRACO_DA_GRADE = "3 3";
 
 /**
- * Estilo das áreas (aprovado pela dona do produto, 20/11/2026, o mesmo de "Visão geral das buscas"): linha fina (1,5 px)
+ * Estilo das áreas (o mesmo de "Visão geral das buscas"): linha fina (1,5 px)
  * na cor da série no topo de cada área ou camada e preenchimento em degradê vertical transparente da mesma cor.
  * Camadas empilhadas: de 0,34 no topo a 0,06 na base de cada camada, para as faixas continuarem distintas.
  * Área única ou áreas sobrepostas: de 0,2 a 0. `espelhado` (violino): forte nas duas bordas e leve no meio.
@@ -354,7 +354,7 @@ export function DescobertaVisual({ tema, conclusao, contexto, children, porQueIm
 /* ── Card de insight (camada 1) e blocos do insight aberto (camada 2) ─────────────────────────────────── */
 
 /**
- * Inteligência em duas camadas (decisão da dona do produto, 23/11/2026):
+ * Inteligência em duas camadas:
  *   Camada 1, CardDeInsight: entendido em uns 5 segundos. Etiqueta do tema, destaque opcional à direita, título
  *     conclusivo, um indicador principal, uma visualização simples (até 3 barras), a interpretação curta e o próximo
  *     passo; o rodapé leva ao insight aberto ("Explorar insight").
@@ -529,8 +529,8 @@ export function EtiquetaDeNatureza({ natureza, rotulo, className }: { natureza: 
 /**
  * Bloco do insight aberto (camada 2): etiqueta da natureza, título e conteúdo. Fato = números calculados pelo sistema;
  * hipótese = leitura que precisa ser conferida (a IA nunca afirma causa); recomendação = o que fazer com isso.
- * Dentro de um card (o insight aberto num acordeão, por exemplo), use contorno={false} e a diagramação de duas colunas
- * (pedido da dona do produto, 23/11/2026): à esquerda, as evidências (gráfico) e o fato; à direita, a hipótese e a
+ * Dentro de um card (o insight aberto num acordeão, por exemplo), use contorno={false} e a diagramação de duas colunas:
+ * à esquerda, as evidências (gráfico) e o fato; à direita, a hipótese e a
  * recomendação, separadas por uma linha fina. A metodologia fica num ícone de explicação ao lado de "Evidências".
  */
 export function BlocoDoInsight({ natureza, titulo, rotulo, aviso, contorno = true, children, className }: { natureza: NaturezaDoInsight; titulo: string; rotulo?: string; aviso?: string; /** false: sem borda nem fundo, para ficar dentro de um card (nunca card dentro de card). */ contorno?: boolean; children: React.ReactNode; className?: string }) {
@@ -678,7 +678,7 @@ export function GraficoDeRosca({ partes, centro, rotulo, formatarQuantidade, loc
 export type ItemDasBarrasOrdenadas = {
   rotulo: string;
   valor: number;
-  /** Leva a outra tela (a lista filtrada, por exemplo): a linha inteira vira link (28/11/2026). */
+  /** Leva a outra tela (a lista filtrada, por exemplo): a linha inteira vira link. */
   href?: string;
   /** Ou faz uma ação nesta tela: a linha inteira vira botão. */
   onClick?: () => void;
@@ -698,7 +698,7 @@ export type BarrasOrdenadasProps = BaseDoGrafico & {
   /** Mostra a posição (1º, 2º…) antes do nome. */
   posicao?: boolean;
   /**
-   * Destaca estes itens (pelo rótulo) em vez dos primeiros (28/11/2026): para escalas em ordem natural (de "Nada" a
+   * Destaca estes itens (pelo rótulo) em vez dos primeiros: para escalas em ordem natural (de "Nada" a
    * "Muito", faixas de idade), use ordenar={false} e destaque="Muito" (ou uma lista). Com ele, `destaques` não vale.
    */
   destaque?: string | string[];
@@ -708,7 +708,7 @@ export type BarrasOrdenadasProps = BaseDoGrafico & {
 
 /**
  * Barras horizontais ordenadas, com o nome em cima e o valor escrito no fim de cada barra.
- * Com `href` ou `onClick` nos itens (28/11/2026), o gráfico vira uma lista ordenada (<ol>) em que cada linha inteira é
+ * Com `href` ou `onClick` nos itens, o gráfico vira uma lista ordenada (<ol>) em que cada linha inteira é
  * um link ou um botão: o nome do link é o próprio texto, "1º Batel 5 lojas" (posição, nome e valor), a barra é decorativa, o hover é
  * cinza de ponta a ponta (--row-hover, sem cantos), o foco é um contorno por dentro e, no toque, cada linha tem pelo
  * menos 44 px. Sem links, continua uma imagem (role="img") com o resumo dos valores.
@@ -965,7 +965,7 @@ export type GraficoDeLinhasProps = BaseDoGrafico & {
  * Linhas finas com o nome e o último valor escritos no fim de cada linha; passe o cursor para ler cada ponto.
  * Cores: com uma série em `destaque`, ela fica no tom 1 e as outras no contexto (do tom 6 em diante); sem destaque, por importância
  * (a ordem das séries). Séries `neutro` (referência, meta, benchmark) ficam em cinza e tracejadas.
- * Com `area`, segue o estilo das áreas (20/11/2026): curvas suaves monotônicas, linha de 1,5 px, degradê transparente
+ * Com `area`, segue o estilo das áreas: curvas suaves monotônicas, linha de 1,5 px, degradê transparente
  * sob a série em destaque e grade tracejada.
  */
 export function GraficoDeLinhas({ series, rotulosX, area, altura = 240, zero = true, rotulo, formatar = fmtPadrao, className }: GraficoDeLinhasProps) {
@@ -1005,7 +1005,7 @@ export function GraficoDeLinhas({ series, rotulosX, area, altura = 240, zero = t
     const px = e.clientX - caixa.left;
     setIndice(Math.max(0, Math.min(n - 1, Math.round(((px - m.l) / (w || 1)) * (n - 1)))));
   };
-  // No toque, o balão abre ao tocar no período e fecha ao tocar fora do gráfico (30/11/2026); Esc também fecha.
+  // No toque, o balão abre ao tocar no período e fecha ao tocar fora do gráfico; Esc também fecha.
   React.useEffect(() => {
     if (indice == null) return;
     const fora = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) setIndice(null); };
@@ -1513,7 +1513,7 @@ export function Funil({ etapas, destacarMaiorPerda = true, rotulo, formatar = fm
   const corDaEtapa = (i: number) => (piorPassagem < 0 || i === piorPassagem + 1 ? "var(--chart-1)" : "var(--chart-6)");
   const resumo = `${rotulo}: ${etapas.map(e => `${e.rotulo} ${formatar(e.valor)}`).join(", ")}.`;
   return (
-    // Lista de verdade (28/11/2026): sem role="img" (que escondia os itens e o axe acusava listitem fora de lista); cada
+    // Lista de verdade: sem role="img" (que escondia os itens e o axe acusava listitem fora de lista); cada
     // etapa lê o nome, o valor e quanto seguiu. O resumo fica no nome da lista.
     <ol aria-label={resumo} data-slot="funil" className={cn("m-0 list-none p-0", className)}>
       {etapas.map((e, i) => (

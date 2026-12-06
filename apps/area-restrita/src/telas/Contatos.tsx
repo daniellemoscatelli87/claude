@@ -153,17 +153,19 @@ export function Contatos() {
   return (
     <div className="grid gap-6">
       <CabecalhoDaPagina {...naTrilhaDaArea()}
+        preTitulo="Área restrita"
         titulo="Contato"
-        descricao={todas ? <span data-resumo="">{resumo}</span> : undefined}
-        // A ação principal do DS: no computador, na linha da trilha; no celular e no tablet, na barra do pé da tela.
+        descricao={<>Mensagens recebidas pelo site e e-mails enviados.{todas && <> <span data-resumo="">{resumo}</span>.</>}</>}
+        // A ação principal do DS: no computador, ao lado do título; no celular e no tablet, na barra do pé da tela.
         acaoPrincipal={{ rotulo: "Novo e-mail", icone: <PenLine aria-hidden />, onClick: () => setNovo(true) }}
         abas={
           <AbasDaPagina
             idBase="contato"
             rotulo="Mensagens"
             abas={[
-              { valor: "recebidos", rotulo: "Recebidos", quantidade: nRecebidos },
-              { valor: "enviados", rotulo: "Enviados", quantidade: lista.length - nRecebidos },
+              // Sem número enquanto carrega (não mostrar "0" antes de saber).
+              { valor: "recebidos", rotulo: "Recebidos", quantidade: todas ? nRecebidos : undefined },
+              { valor: "enviados", rotulo: "Enviados", quantidade: todas ? lista.length - nRecebidos : undefined },
             ]}
             valor={aba}
             onChange={(v) => mudarAba(v as AbaDoContato)}

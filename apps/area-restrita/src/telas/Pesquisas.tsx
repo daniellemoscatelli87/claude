@@ -47,7 +47,7 @@ function Lista() {
   React.useEffect(() => { document.title = "Pesquisas | Área restrita"; void carregarLista().then(setR); }, []);
   return (
     <div className="grid gap-6">
-      <CabecalhoDaPagina {...naTrilhaDaArea()} titulo="Pesquisas" descricao="Pesquisas do Studio: acompanhe as respostas, compartilhe o link e deixe offline quando quiser." />
+      <CabecalhoDaPagina {...naTrilhaDaArea()} preTitulo="Projetos" titulo="Pesquisas" descricao="Pesquisas do Studio: acompanhe as respostas, compartilhe o link e deixe offline quando quiser." />
       {!r ? <Skeleton aria-busy="true" aria-label="Carregando as pesquisas" className="h-40 rounded-xl" />
         : "erro" in r ? <Alert variant="error" role="alert"><CircleX aria-hidden /><AlertTitle>Não foi possível carregar</AlertTitle><AlertDescription>{r.erro}</AlertDescription></Alert>
         : !r.pesquisas.length ? <Card><CardContent className="pt-6"><EstadoVazio icone={<ClipboardList />} titulo="Nenhuma pesquisa ainda" descricao="Quando houver uma pesquisa, ela aparece aqui." /></CardContent></Card>
@@ -220,8 +220,9 @@ function Painel({ slug }: { slug: string }) {
     <div className="grid gap-6">
       <CabecalhoDaPagina
         {...naTrilhaDaArea({ rotulo: "Pesquisas", href: "/admin/pesquisas/" })}
-        titulo={P.titulo}
-        descricao="Projeto do Dani Moscatelli Studio. Resultados analisados em conjunto; os nomes aparecem só na aba Dados."
+        preTitulo="Pesquisas"
+        titulo={P.nome_curto || P.titulo}
+        descricao={(P.nome_curto ? P.titulo + ". " : "") + "Projeto do Dani Moscatelli Studio. Resultados analisados em conjunto; os nomes aparecem só na aba Dados."}
         maisAcoes={[
           { rotulo: ocupado === "excel" ? "Gerando planilha…" : "Exportar relatório em Excel", icone: <FileDown aria-hidden />, onSelect: () => void exportarExcel(), desabilitada: ocupado === "excel" },
           { rotulo: "Exportar relatório em PDF", icone: <FileDown aria-hidden />, onSelect: () => setImprimindo(true) },

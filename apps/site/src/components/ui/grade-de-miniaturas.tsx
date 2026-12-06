@@ -5,15 +5,15 @@ import { ImageOff } from "lucide-react";
 import { cn } from "./utils";
 
 /**
- * Grade de miniaturas (28/11/2026, igual nos dois DS): poucas fotos pequenas, quadradas, com o nome e uma linha de
- * detalhe embaixo, para dar uma ideia do que existe (as peças de uma ideia de post no Plano de divulgação do FindLook,
+ * Grade de miniaturas (igual nos dois DS): poucas fotos pequenas, quadradas, com o nome e uma linha de
+ * detalhe embaixo, para dar uma ideia do que existe (as peças de uma ideia de post num plano de divulgação,
  * os trabalhos de um projeto). Não é a galeria de envio (ImageGrid, com capa e remover) nem uma vitrine (ProductCard).
  * - `colunas` (2, 3 ou 4) é o máximo: a grade usa o espaço do próprio bloco e nunca rola para o lado; em bloco estreito
  *   (menos de 20 rem), fica em 2 colunas.
  * - `maximo` corta a lista (padrão: todas); `vazio` aparece quando não há itens.
  * - Sem foto: o ícone de imagem em cinza, no mesmo quadrado (a grade não pula).
  * - Com `href` (ou `onClick`), cada miniatura vira link (ou botão) com hover cinza e foco visível; sem, só mostra.
- * Texto: nome em text-label (12 px, médio), inteiro, quebrando a linha (30/11/2026, padrão único de balões: sem
+ * Texto: nome em text-label (12 px, médio), inteiro, quebrando a linha (padrão único de balões: sem
  * reticências nem o title do navegador), e detalhe em text-caption
  * (11 px) cinza, até 2 linhas. A foto é decorativa (alt vazio): o nome escrito diz o que ela é.
  * Movimento: as fotos aparecem com um esmaecer curto; com "menos movimento", aparecem prontas.

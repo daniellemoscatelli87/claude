@@ -8,15 +8,14 @@ import { EtiquetaComMarcador } from "./etiqueta";
  *
  * A moldura das telas de conta: entrar, criar ou definir senha, esqueci a senha, link expirado, sem acesso. Página
  * inteira no fundo da página, com um card estreito centralizado: logo (link para o início), selo opcional
- * ("Área restrita"), título, uma frase de apoio, o formulário (children) e um rodapé opcional (links como
- * "Voltar para entrar"). Veio da área restrita em React (telas/Acesso.tsx, a Moldura feita com Card, Heading e Selo)
- * e do template Auth, que era só demonstração.
+ * ("Área administrativa"), título, uma frase de apoio, o formulário (children) e um rodapé opcional (links como
+ * "Voltar para entrar"). Substitui o template Auth, que era só demonstração.
  *
  * Alinhamento: logo, selo, título e texto alinhados à esquerda na mesma borda do formulário (a mesma coluna); no
  * celular o card ocupa a largura toda com 16 px de margem e 24 px de respiro. O rodapé fica embaixo do formulário,
  * separado por um divisor, alinhado à mesma borda.
  * `lateral`: a coluna da marca à esquerda do formulário, do 768 px em diante (no celular ela some); `comoLink`: o
- * link do produto no logo. Mesma API da MolduraDeConta do DS FindLook (27/11/2026).
+ * link do produto no logo. Mesma API da MolduraDeConta do DS FindLook.
  * Acessibilidade: <main> com o título em <h1>; o link do logo tem nome ("Página inicial"); mensagens de erro e
  * sucesso vão num Alert dentro do formulário (aria-live no produto).
  */
@@ -24,7 +23,7 @@ import { EtiquetaComMarcador } from "./etiqueta";
 export type MolduraDeContaProps = Omit<React.ComponentProps<"main">, "title"> & {
   titulo: React.ReactNode;
   descricao?: React.ReactNode;
-  /** Selo acima do título, por exemplo "Área restrita". */
+  /** Selo acima do título, por exemplo "Área administrativa". */
   selo?: React.ReactNode;
   /** Logo próprio (padrão: o Logo horizontal do DS). */
   logo?: React.ReactNode;

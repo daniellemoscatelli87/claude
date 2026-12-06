@@ -913,3 +913,14 @@ Outras pendências de produto (preço, nicho, provedor de IA etc.) estão na se�
   - Projeto Piloto: conteúdo exatamente como antes (etiqueta, título com o destaque "próximo projeto piloto" na cor da marca e o resto na cor do texto, texto, "Cadastrar minha empresa →" e "Tirar dúvidas no Guia"); o ícone do prédio do card antigo no lugar da foto; sem foto e sem assinatura; continuam do tipo do "Seja Parceiro" a cor, a diagramação, o anel, a etiqueta, o divisor e o rodapé;
   - cor do título: o tipo segue a linguagem do modelo (título na cor da marca quando não há destaque, como no "Seja Parceiro", que não muda); com um destaque, vale o padrão de título com destaque do site e do card antigo (título na cor do texto e só o destaque na cor da marca), para o destaque continuar sendo destaque.
 
+## D-088 · 06/12/2026 · Cabeçalho da página: trilha só quando há caminho, sem repetir o título (DS Dani Moscatelli `19d66d6`)
+
+- **Origem:** pedidos da dona do produto no DS (06/12/2026): a trilha só aparece nas páginas abertas a partir de outra; mostra só as páginas de cima, sem repetir o título; no celular, "← página de cima" em texto pequeno; nas páginas do menu, sem trilha, os botões ficam ao lado do título, alinhados ao pré-título. Publicado no DS com o "sim" dela (06/12/2026).
+- **Decisão:** na área restrita, `naTrilhaDaArea()` sem argumentos não manda trilha (telas do menu: Comunicados, Configurações, Contato, Lançamento, Parceiros, Pesquisas, Reuniões); com argumentos, a trilha mostra as telas de cima (ex.: "Área restrita › Pesquisas" no detalhe de uma pesquisa).
+- **Trade-offs:** no celular, as telas do menu deixam de ter o "voltar" no topo (o menu faz esse papel).
+
+## D-089 · 06/12/2026 · Todo cabeçalho com pré-título, título e descrição; nome curto da pesquisa
+
+- **Origem:** pedido da dona do produto (06/12/2026): "quero que todo cabeçalho tenha eyebrown + titulo + descrição", com os botões alinhados ao pré-título; ela validou a lista de textos das telas e aprovou o nome curto "Moda em Curitiba" para a pesquisa (título até cerca de 40 caracteres, de 1 a 4 palavras).
+- **Decisão:** pré-título = grupo do menu: "Área restrita" (Início, Contato, Reuniões, Lançamento, Configurações), "Rede de Parceiros" (Parceiros, Comunicados), "Projetos" (Pesquisas) e "Pesquisas" (página de uma pesquisa). Descrições fixas em Contato ("Mensagens recebidas pelo site e e-mails enviados.") e Reuniões ("Suas reuniões agendadas e a conexão com o Google Agenda."), com a contagem depois; Lançamento mostra "Pessoas cadastradas para o aviso de lançamento." enquanto carrega e, depois, o resumo (que já diz isso, sem repetir). A pesquisa ganha `nome_curto` (título da página); o nome completo abre a descrição.
+- **Trade-offs:** "Área restrita" se repete como pré-título em cinco telas (são as telas soltas do menu). A coluna nova precisa ser aplicada no Supabase antes da publicação.

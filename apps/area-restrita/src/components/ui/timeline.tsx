@@ -5,7 +5,7 @@ import { Check } from "lucide-react";
 import { cn } from "./utils";
 
 /**
- * Timeline (linha do tempo) — portada da seção "Como funciona" do site do estúdio.
+ * Timeline (linha do tempo) — como numa seção "Como funciona" de sites e landing pages.
  *
  * Etapas em uma linha vertical com marcadores redondos (ícone de cada etapa) e cards. No celular, linha à esquerda
  * e cards à direita; a partir de 768 px, linha no centro e cards alternando direita/esquerda, encaixados, com a

@@ -152,6 +152,13 @@ async function fecharPainel(page, nome) {
 }
 
 async function lancamento(page, L, registro) {
+  // Enquanto carrega, as abas ficam sem número (nada de "0" antes de saber).
+  const atraso = async (r) => { await espera(2500); await r.fallback(); };
+  await page.route(/rest\/v1\/notificacoes_lancamento/, atraso);
+  await page.goto(BASE + RAIZ + "lancamento/");
+  await page.getByRole("tab", { name: /Novas/ }).waitFor();
+  ok((await page.getByRole("tab", { name: /Novas/ }).innerText()).trim() === "Novas" && (await page.getByRole("tab", { name: /Notificadas/ }).innerText()).trim() === "Notificadas", `${L} Lançamento: abas sem número enquanto carrega`);
+  await page.unroute(/rest\/v1\/notificacoes_lancamento/, atraso);
   await page.goto(BASE + RAIZ + "lancamento/");
   await page.getByRole("heading", { level: 1, name: "Lançamento" }).waitFor();
   await page.locator("#h-lista").waitFor();
@@ -502,7 +509,7 @@ async function reunioes(page, L) {
   await page.locator("[data-slot=agenda-do-mes]").waitFor();
   await espera(600);
   const prox = DADOS.contatos.filter((r) => r.reuniao_em && new Date(r.reuniao_em) >= new Date()).length;
-  ok((await page.locator("[data-slot=cabecalho-da-pagina] p").first().innerText()) === (prox === 1 ? "1 reunião agendada" : `${prox} reuniões agendadas`), `${L} Reuniões: número de reuniões agendadas`);
+  ok((await page.locator("[data-slot=cabecalho-da-pagina] [data-resumo]").innerText()) === (prox === 1 ? "1 reunião agendada" : `${prox} reuniões agendadas`), `${L} Reuniões: número de reuniões agendadas`);
   ok(await page.locator("[data-google=conectado]").isVisible(), `${L} Reuniões: Google Agenda conectado, com "Reconectar"`);
   ok(await page.locator("section[aria-labelledby=h-proximas] li[data-reuniao]").count() === prox, `${L} Reuniões: próximas reuniões listadas`);
   const carla = page.locator("section[aria-labelledby=h-proximas] [data-reuniao=c3]");

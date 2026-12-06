@@ -8,18 +8,18 @@ import { cn } from "./utils";
 /**
  * Simulacao (demonstração em etapas: tópicos + tela simulada)
  *
- * Conta um processo em etapas com uma tela de exemplo que muda a cada etapa, como "Da conexão à colaboração" da
- * Rede de Parceiros (`rx-mt-*`: tópicos clicáveis à esquerda e a tela do sistema à direita). Cada tópico tem título,
+ * Conta um processo em etapas com uma tela de exemplo que muda a cada etapa, como "Da conexão à colaboração" numa
+ * página de apresentação (tópicos clicáveis à esquerda e a tela do sistema à direita). Cada tópico tem título,
  * uma frase e a cena (qualquer conteúdo do DS: um formulário de exemplo com MockDeCampo, um cartão de pessoa, uma conversa).
  *
  * - Abas de verdade (role="tablist"): o tópico escolhido fica no rosa de selecionado (--primary-suave) com a barra na
  *   primária à esquerda; hover cinza. Setas ↑/↓ (ou ←/→) trocam o tópico; cada cena é o painel da sua aba.
- * - Todas as cenas ficam no HTML desde o servidor (28/11/2026), uma por cima da outra; só a ativa aparece (as outras
+ * - Todas as cenas ficam no HTML desde o servidor, uma por cima da outra; só a ativa aparece (as outras
  *   ficam invisíveis, fora dos leitores de tela e sem foco). A tela tem a altura da maior cena, então não pula ao trocar.
  * - Avança sozinha a cada `intervalo` (padrão 6 s) quando está na tela, com a barra de progresso no tópico ativo;
  *   para ao passar o mouse, ao focar e pelo botão Pausar (44 px; WCAG 2.2.2). Com "menos movimento", não avança
  *   sozinha, não mostra o Pausar e as cenas trocam sem animação.
- * - Primeira pintura estável (28/11/2026): o servidor e a primeira pintura do navegador são iguais (o Pausar aparece e
+ * - Primeira pintura estável: o servidor e a primeira pintura do navegador são iguais (o Pausar aparece e
  *   nada avança); a preferência de "menos movimento" só é lida depois de montar. Antes, o Pausar dependia dela já na
  *   primeira pintura e quebrava a hidratação.
  * - Responsiva pela própria largura: tópicos à esquerda e tela à direita a partir de 48rem; abaixo, a tela vem
@@ -213,7 +213,7 @@ function Simulacao({ topicos, intro, topoDaTela, intervalo = 6000, autoAvancar =
 /**
  * MockDeCampo (campo de formulário de exemplo, dentro de uma tela simulada)
  *
- * Veio da simulação da Rede de Parceiros em HTML (`rx-mf-campo`): na tela de exemplo, o cadastro aparece sendo
+ * Na tela de exemplo de uma simulação, o cadastro aparece sendo
  * preenchido, com o valor sendo digitado, a lista de uma seleção aberta e as opções marcadas. É só ilustração: não é
  * campo de verdade (não recebe foco nem toque) e o leitor de tela lê "rótulo: valor" de uma vez, sem a digitação.
  *

@@ -115,6 +115,7 @@ function ListaDeParceiros() {
   return (
     <div className="grid gap-6">
       <CabecalhoDaPagina {...naTrilhaDaArea()}
+        preTitulo="Rede de Parceiros"
         titulo="Parceiros"
         descricao="Métricas, habilidades disponíveis e candidaturas à Rede de Parceiros."
         abas={
@@ -123,7 +124,7 @@ function ListaDeParceiros() {
             rotulo="Seções de parceiros"
             abas={[
               { valor: "dashboard", rotulo: "Dashboard" },
-              { valor: "candidaturas", rotulo: "Parceiros", quantidade: linhas.length },
+              { valor: "candidaturas", rotulo: "Parceiros", quantidade: todos ? linhas.length : undefined }, // sem número enquanto carrega
             ]}
             valor={aba}
             onChange={(v) => mudarAba(v as Aba)}

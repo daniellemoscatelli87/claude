@@ -14,8 +14,7 @@ import { cn } from "./utils";
  * uma ação principal cheia no tom (BotaoDoAlerta) e, se precisar, uma secundária em forma de link (LinkDoAlerta).
  * Regras:
  *  - as ações ficam sempre embaixo do texto, nunca ao lado;
- *  - uma só ação principal, cheia no tom: o fundo é o mesmo da base do ícone e o texto, a cor de texto do tom
- *    (decisão da dona do produto, 01/12/2026: "Faça o botão preenchido no mesmo tom do fundo do ícone de alerta");
+ *  - uma só ação principal, cheia no tom: o fundo é o mesmo da base do ícone e o texto, a cor de texto do tom;
  *  - dentro do card só o título muda de tamanho (15 px); todo o resto tem 14 px; título e descrição na cor de texto do
  *    tom (--info-text, --success-text, --warning-text, --error-text); o título e as palavras em <strong> em negrito, a
  *    descrição em peso regular, como no Alert;
@@ -24,7 +23,7 @@ import { cn } from "./utils";
  * (--info-text, --success-text, --warning-text, --error-text), --card, --foreground, --muted-foreground, --ring,
  * --disabled e os tokens de movimento. O arquivo é o mesmo nos dois design systems; só os tokens mudam.
  * Todo o texto (título e descrição) fica na cor de texto do tom. A base do ícone e o fundo do botão misturam a cor do
- * estado com o card em sRGB, para o tom não mudar de matiz (em oklab, o rosa do FindLook puxava para o vermelho).
+ * estado com o card em sRGB, para o tom não mudar de matiz (em oklab, o rosa do DS FindLook puxava para o vermelho).
  *
  * Celular (abaixo de 640 px): uma borda esquerda só. A base do ícone fica menor
  * (36 px) e na mesma linha do título, centralizada com ele; a descrição, o botão e o link começam todos na borda do

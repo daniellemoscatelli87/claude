@@ -13,8 +13,7 @@ import { Skeleton } from "./skeleton";
 import { useIsMobile } from "./use-mobile";
 
 /**
- * Card de resultado e resumo de resultado (30/11/2026, decisão da dona do produto: "Modelo A, inclusive essa arquitetura
- * de informação desse card como um todo"). Mostra o resultado de uma pergunta, de um comparativo ou de qualquer
+ * Card de resultado e resumo de resultado. Mostra o resultado de uma pergunta, de um comparativo ou de qualquer
  * distribuição com uma resposta que se destaca, sempre na mesma ordem:
  *   1. cabeçalho: rótulo pequeno ("Pergunta 6"), o título (a pergunta) e a linha de contexto ("48 responderam");
  *   2. o resumo (ResumoDeResultado): o número em destaque num CardIndicador, com o que ele mede em cima ("Resposta mais
@@ -43,8 +42,8 @@ export type ResumoDeResultadoProps = {
   /** A resposta que o número descreve ("Preços mais atrativos"), em destaque embaixo do número. */
   apoio?: React.ReactNode;
   /**
-   * Ícone Lucide que identifica o tipo de informação (padrão: Trophy). Regra dos três estados da dona do produto
-   * (28/11/2026): o resumo informa e não se toca, então o ícone é colorido (--primary-text) na base cinza clara (--muted).
+   * Ícone Lucide que identifica o tipo de informação (padrão: Trophy). Regra dos três estados:
+   * o resumo informa e não se toca, então o ícone é colorido (--primary-text) na base cinza clara (--muted).
    */
   icone?: React.ReactNode;
   className?: string;

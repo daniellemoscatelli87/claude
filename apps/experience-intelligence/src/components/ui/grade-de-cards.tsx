@@ -1,9 +1,14 @@
+"use client";
+
 import * as React from "react";
 
 import { cn } from "./utils";
 
+
+// No servidor (renderização no servidor) não existe layout: useEffect lá, useLayoutEffect no navegador.
+const useLayoutSeguro = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
 /**
- * GradeDeCards (regra da dona do produto, 27/11/2026)
+ * GradeDeCards
  *
  * "Cards lado a lado nunca têm tamanhos diferentes. Se a diferença for muito grande, a ponto de um card ficar com uma
  * área branca vertical muito grande, o sistema passa a usar cards horizontais, um por linha."
@@ -166,7 +171,7 @@ export const GradeDeCards = React.forwardRef<HTMLDivElement, GradeDeCardsProps>(
   }, [decidir, aplicar]);
 
   // Medição com renderização (primeira vez e em lista): data-medindo e cards na vertical; decide antes da pintura.
-  React.useLayoutEffect(() => {
+  useLayoutSeguro(() => {
     if (!medindo) {
       // as mudanças de DOM causadas pela própria medição não pedem outra medição
       observador.current?.takeRecords();

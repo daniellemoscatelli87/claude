@@ -35,7 +35,7 @@ function dadosIniciais() {
     { id: "a2", agendado_para: h(100), modo: "selecionados", destinatarios: ["p3"], situacao: "enviado", enviados: 1, falhas: 0, ignorados: 0 },
   ];
   DADOS.galeria_autorizacoes = [{ cadastro_id: "p2", created_at: h(44), decisao: "autorizado", texto_versao: "v1", texto: "Autorizo a exibição do meu perfil.", dados_exibidos: { nome: "Elisa Prado", cargo: "Redatora de UX" }, user_agent: "Teste" }];
-  DADOS.pesquisas = [{ slug: "moda-curitiba", titulo: "Moda em Curitiba", ativa: true, criada_em: h(500), atualizado_em: h(100) }];
+  DADOS.pesquisas = [{ slug: "moda-curitiba", titulo: "Hábitos e experiências de compra de moda em Curitiba", nome_curto: "Moda em Curitiba", ativa: true, criada_em: h(500), atualizado_em: h(100) }];
   const base = (i, situacao, extra = {}) => ({ id: "r" + i, envio_id: "env" + i, nome: i === 3 ? null : "Pessoa " + i, email: "p" + i + "@exemplo.com", whatsapp: "4199999000" + (i % 10), created_at: h(i * 3), situacao, relato: null, quer_novidades: false, visualizado_em: i > 6 ? h(1) : null, parou_em: null, atualizado_em: h(i * 3), ...extra });
   const completa = (i, o) => base(i, "completa", {
     respostas: {
@@ -326,14 +326,14 @@ async function parceiros(page, L, reg, celular) {
 async function pesquisas(page, L, reg, celular) {
   await page.goto(BASE + RAIZ + "pesquisas/");
   await page.getByRole("heading", { level: 1, name: "Pesquisas" }).waitFor();
-  await page.getByRole("link", { name: "Moda em Curitiba" }).waitFor();
+  await page.getByRole("link", { name: "Hábitos e experiências de compra de moda em Curitiba" }).waitFor();
   const linhaPq = page.locator("ul[aria-label=Pesquisas] > li").first();
   ok(await linhaPq.getByText(/^criada em \d{2}\/\d{2}\/\d{4}$/).isVisible() && await linhaPq.locator("[data-slot=linha-de-lista-fim] [data-ponto=aceso]").getByText("Online", { exact: true }).isVisible() && await linhaPq.locator("[data-slot=linha-de-lista-fim]").getByText("6 novas").isVisible(), `${L} Pesquisas: lista com data, a etiqueta Online (bolinha acesa) e as respostas novas no fim da linha`);
   ok(await linhaPq.locator("[data-slot=linha-de-lista-fim] [data-slot=chip-de-estado]").evaluateAll((l) => l.map((c) => c.textContent.trim()).join(",")) === "Online,6 novas", `${L} Pesquisas: situação antes da contagem`);
   ok(await linhaPq.locator("[data-slot=linha-de-lista-inicio] > *").evaluate((e) => e.className.includes("--primary-muted")), `${L} Pesquisas: ícone colorido na base rosa (linha clicável)`);
   await foto(page, "pesquisas-lista", L);
   await geral(page, L, "Pesquisas lista", celular);
-  await page.getByRole("link", { name: "Moda em Curitiba" }).click();
+  await page.getByRole("link", { name: "Hábitos e experiências de compra de moda em Curitiba" }).click();
   await page.getByRole("heading", { level: 1, name: "Moda em Curitiba" }).waitFor();
   await page.getByText("Quem chegou até onde").waitFor();
   await espera(800);

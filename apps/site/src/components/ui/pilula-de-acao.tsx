@@ -6,9 +6,8 @@ import { cn } from "./utils";
 /**
  * PilulaDeAcao (pílula de ação flutuante)
  *
- * Botão em pílula, na primária, fixo ao lado do botão do WhatsApp, com a ação principal da página: "Quero ser
- * parceiro" (Seja Parceiro) e "Cadastrar empresa" (Projeto Piloto). Do site: #cta-flutuante e .faixa-flutuante
- * (src/rede-parceiros-inicio.ts e .css, src/projeto-piloto.ts e .css).
+ * Botão em pílula, na primária, fixo ao lado do botão do WhatsApp, com a ação principal da página: por exemplo,
+ * "Quero ser parceiro" ou "Cadastrar empresa" numa landing page.
  *
  * Posição (layout "auto", como no site):
  *  - até 639 px: ocupa a largura à esquerda do WhatsApp (20 px da borda esquerda, 88 px da direita), 24 px da base,
@@ -21,8 +20,8 @@ import { cn } from "./utils";
  * Quando aparece (sem `visivel`):
  *  - mostrarApos: aparece quando esse elemento sai da tela (o botão do hero da página), para não repetir a ação;
  *  - esconderCom: some enquanto qualquer um desses elementos está na tela (o botão do convite no fim da página);
- *  - sempreAte: abaixo dessa largura de tela ela fica sempre visível, sem esperar o hero (Seja Parceiro: 1023;
- *    Projeto Piloto: 767). Os elementos de esconderCom continuam valendo.
+ *  - sempreAte: abaixo dessa largura de tela ela fica sempre visível, sem esperar o hero (por exemplo,
+ *    1023 ou 767). Os elementos de esconderCom continuam valendo.
  * Escondida, sai da ordem do Tab e dos leitores de tela. Entra subindo 16 px e aparecendo (0,3 s / 0,4 s); com
  * movimento reduzido, aparece sem transição.
  *

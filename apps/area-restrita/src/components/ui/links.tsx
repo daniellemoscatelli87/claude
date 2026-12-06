@@ -12,7 +12,7 @@ import { cn } from "./utils";
  * (A alça "Saiba mais" do hero é o LinkSaibaMais, em ui/link-saiba-mais.)
  * - LinkPularConteudo: o primeiro item da página, para quem usa teclado: só aparece com o foco e leva ao <main>.
  * Todos aceitam `comoLink` para usar o link do produto (por exemplo, o Link do Next.js) no lugar do <a>.
- * Mesma API e mesmo arquivo do DS FindLook (27/11/2026). O <main> da página precisa do id do `href` (padrão
+ * Mesma API e mesmo arquivo do DS FindLook. O <main> da página precisa do id do `href` (padrão
  * "#conteudo") e de tabIndex={-1}, para o foco ir para ele.
  */
 

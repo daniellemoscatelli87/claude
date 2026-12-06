@@ -10,7 +10,7 @@ import { EtiquetaComMarcador } from "./etiqueta";
 /**
  * SidePanel (painel lateral / gaveta)
  *
- * Padrão do formulário de contato do site do estúdio, generalizado:
+ * Padrão de um formulário de contato em sites e landing pages, generalizado:
  * - abre pela direita; largura total no celular, 500 px no tablet e 540 px no desktop;
  * - fundo escurecido com desfoque; cantos arredondados à esquerda a partir do tablet;
  * - três zonas: cabeçalho fixo, corpo rolável e barra de ação fixa (mais uma nota de segurança opcional, centralizada);

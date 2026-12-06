@@ -6,7 +6,7 @@ import { cn } from "./utils";
  * CardDeConvite (convite que fecha uma página)
  *
  * O convite principal de uma página de apresentação: mídia redonda (foto de quem convida ou um ícone), título, texto,
- * assinatura opcional e a ação. O modelo é o card "Vamos construir juntos?" da Rede de Parceiros.
+ * assinatura opcional e a ação. Por exemplo, um card "Vamos construir juntos?" no fim da página.
  *
  * Card branco grande e bem arredondado; à esquerda, a mídia num círculo com um anel rosa suave; à direita, a etiqueta
  * de seção, o título, o texto (com um trecho em negrito, se quiser), um divisor fino e, embaixo, a assinatura (nome e
@@ -53,7 +53,7 @@ export type CardDeConviteProps = Omit<React.ComponentProps<"article">, "children
   titulo: string;
   /** O texto do convite. Aceita <strong> para o trecho principal. */
   texto: React.ReactNode;
-  /** Quem assina: o nome e uma linha (cargo, estúdio). Opcional: sem ela, o rodapé tem só as ações. */
+  /** Quem assina: o nome e uma linha (cargo, empresa). Opcional: sem ela, o rodapé tem só as ações. */
   assinatura?: { nome: string; descricao?: string };
   /** A ação principal (pílula cheia, com a seta). */
   acao: AcaoDoConvite;

@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "./utils";
 
 /**
- * Etiquetas: os tipos (decisões da dona do produto, 28 e 29/11/2026)
+ * Etiquetas: os tipos
  *
  * "A gente não vai levar por exemplo tag do Hero, a gente vai levar tipos ... e explicar em que situações eles são
  * usados, ou seja criando um modelo a ser replicado." Cada tipo tem um papel só, o mesmo desenho em qualquer página e

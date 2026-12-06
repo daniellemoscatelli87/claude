@@ -80,7 +80,7 @@
   /* ── LIGHT MODE SEMANTIC TOKENS ── */
   /* Semantic tokens reference primitives. Tokens without an exact primitive
      match (pure white, rgba alphas, fine-tuned grays) keep their raw value. */
-  --background:        var(--graphite-50);
+  --background:        #F6F7F9;   /* cinza bem claro, mais claro que o grafite 50: os cards brancos se destacam pela borda */
   --foreground:        var(--graphite-900);
   --foreground-muted:  var(--graphite-400);
   --foreground-subtle: var(--graphite-300);
@@ -101,7 +101,7 @@
   --surface-tint:              var(--primary-muted);   /* faixas e cards de apoio */   /* vermelho só para texto: 6,2:1 no branco */
   /* Etiqueta de seção (modelo: "PROVA SOCIAL & RECONHECIMENTO" da página
      inicial): fundo crimson-50 e borda crimson-100, texto --primary-text (5,7:1). Tokens de componente porque a escala
-     da marca tem outro nome em cada DS (crimson aqui, pink no FindLook) e o bloco @ds-css-puro é igual nos dois. */
+     da marca tem outro nome em cada DS (crimson aqui, pink no DS FindLook) e o bloco @ds-css-puro é igual nos dois. */
   --etiqueta-secao-fundo:      var(--crimson-50);
   --etiqueta-secao-borda:      var(--crimson-100);
 
@@ -116,7 +116,7 @@
   /* Hover de linha ou item dentro do card: cinza bem claro e sutil, metade do grafite-50 sobre o card (≈ #F6F8FA no branco) */
   --row-hover:           color-mix(in srgb, var(--graphite-50) 50%, var(--card));
   --muted:            #E8EDF3;
-  --muted-foreground: #5A6A80;   /* 4,83:1 no fundo #EDF0F5 e 5,6:1 no branco */
+  --muted-foreground: #5A6A80;   /* 5,1:1 no fundo da página (#F6F7F9) e 5,6:1 no branco */
   --accent:           #E8EDF3;
   --accent-foreground: var(--graphite-900);
 
@@ -131,8 +131,8 @@
   --warning-foreground: var(--graphite-900);
   --warning-muted:      rgba(240, 160, 32, 0.14);
   --warning-text:       #935E0A;   /* âmbar escuro só para texto e ícone sobre fundo claro: 5,1:1 no fundo do Alerta com ação, 5,5:1 no branco */
-  /* Erro no vermelho da marca, mais escuro: carmim 500. Texto branco sobre ele 6,2:1; como texto e ícone, 6,2:1 no branco, 5,5:1 no fundo da página
-     (#EDF0F5), 5,6:1 no fundo do alerta e 4,6:1 na base do ícone do alerta. --error-muted (≈ #F8EAEA no branco): 5,3:1
+  /* Erro no vermelho da marca, mais escuro: carmim 500. Texto branco sobre ele 6,2:1; como texto e ícone, 6,2:1 no branco, 5,8:1 no fundo da página
+     (#F6F7F9), 5,6:1 no fundo do alerta e 4,6:1 na base do ícone do alerta. --error-muted (≈ #F8EAEA no branco): 5,3:1
      com o --error-text. A borda do campo com erro usa o --error (6,2:1). */
   --error:              var(--crimson-500);
   --error-foreground:   #FFFFFF;
@@ -155,7 +155,7 @@
   --popover-foreground: var(--graphite-900);
   /* Contorno das peças de contorno que não são campos: botão de contorno, chip, alternador e o interruptor
      desligado (os campos usam o --input-borda, abaixo). Contorno leve: #B0B8C4 (metade do grafite 400 #627288 misturado ao branco): 2,0:1 no
-     branco e 1,75:1 no fundo da página (#EDF0F5), abaixo dos 3:1 do WCAG 1.4.11, por escolha
+     branco e 1,9:1 no fundo da página (#F6F7F9), abaixo dos 3:1 do WCAG 1.4.11, por escolha
      consciente de desenho. O campo desativado continua mais claro: --border-strong (1,4:1) com 50% de opacidade. O --border-strong
      continua nos cards e divisores. O tema escuro não mudou. */
   --input:            #B0B8C4;
@@ -226,9 +226,9 @@
   --sidebar-ring:              rgba(212, 77, 77, 0.35);
 
   /* Sobreposição: o véu atrás de janelas, gavetas e do menu do celular. Antes cada peça tinha o seu
-     (preto a 50%, grafite a 40%); a área restrita definia o próprio --sobreposicao. Grafite 950 a 50%, igual no escuro. */
+     (preto a 50%, grafite a 40%) e algumas páginas definiam o próprio --sobreposicao. Grafite 950 a 50%, igual no escuro. */
   --sobreposicao: color-mix(in srgb, var(--graphite-950) 50%, transparent);
-  /* Raio de pílula: para CSS puro (a área restrita em HTML definia o próprio). No Tailwind, rounded-full. */
+  /* Raio de pílula: para CSS puro. No Tailwind, rounded-full. */
   --radius-full: 9999px;
 }
 
@@ -271,7 +271,7 @@
   --border-strong: rgba(255, 255, 255, 0.12);
 
   --success:            #22C55E;
-  --success-foreground: var(--graphite-900);   /* texto grafite sobre o verde do escuro: 7,6:1 (o branco dava 2,3:1; como no FindLook) */
+  --success-foreground: var(--graphite-900);   /* texto grafite sobre o verde do escuro: 7,6:1 (o branco dava 2,3:1; como no DS FindLook) */
   --success-muted:      rgba(34, 197, 94, 0.12);
   --success-text:       var(--success);
   --warning:            #F5B040;   /* laranja amarelado do tema escuro: 9,5:1 no card escuro; texto sobre ele em grafite */
@@ -495,7 +495,7 @@
 
 /* ── Scrollbar — light mode ── */
 :root {
-  scrollbar-color: #B3BDD0 #ECF0F5;
+  scrollbar-color: #B3BDD0 #F6F7F9;
   scrollbar-width: thin;
 }
 
@@ -505,7 +505,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #ECF0F5;
+  background: #F6F7F9;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -643,7 +643,7 @@
    desenhos (demonstrações); sem ele, vale a largura da tela. */
 @layer components {
   /* HeroComAba: o hero num painel arredondado, com a aba "Saiba mais" recortada no centro da base, na cor da seção
-     seguinte. Medidas do site do estúdio (página inicial, Projeto Piloto e Rede de Parceiros), copiadas como estão:
+     seguinte. Medidas para sites e landing pages:
      computador — painel com 16 px de respiro e cantos de 32 px; aba de 320 × 56, topo com cantos de 40 px, texto de
      16 px, 16 px entre o texto e a cápsula da seta (20 × 32, seta de 14 px).
      celular e tablet — o hero vai de ponta a ponta; a seção seguinte começa com cantos de 28 px (a "tampa") e a aba
@@ -670,6 +670,26 @@
     background: var(--hero-aba-cor);
   }
   .dark .ds-hero-com-aba { --aba-seta-borda: var(--border-strong); }
+  /* Tela cheia (data-tela-cheia, o padrão): o hero termina exatamente na dobra, a borda de baixo da primeira tela,
+     onde ficam só a aba "Saiba mais" e a borda arredondada do cartão da seção seguinte, sem nada do conteúdo dela; a
+     aba nunca fica no meio da tela. No celular e no tablet, o painel tem a altura da tela visível (--hero-tela: 100svh,
+     que não pula quando a barra do navegador some; 100vh nos navegadores sem svh) menos o que fica acima do hero
+     (--hero-topo: o cabeçalho do site, --altura-cabecalho; o componente React mede sozinho). Numa caixa com rolagem
+     própria, --hero-tela é a altura da caixa. Se o conteúdo for maior, o hero cresce e a aba vai junto.
+     Espiada (data-espiada): exceção que deixa 96 px da seção seguinte à mostra na dobra
+     (--hero-espiada). Use só quando a página pede essa espiada. */
+  .ds-hero-com-aba {
+    --hero-tela: 100vh;
+    --hero-topo: var(--altura-cabecalho, 0px);
+    --hero-parada: var(--altura-cabecalho, 0px);
+    --hero-folga: var(--space-2);
+    --hero-espiada: 0px;
+  }
+  .ds-hero-com-aba[data-espiada] { --hero-espiada: var(--space-24); }
+  @supports (height: 100svh) {
+    .ds-hero-com-aba { --hero-tela: 100svh; }
+  }
+  .ds-hero-com-aba[data-tela-cheia] > .ds-hero-com-aba-painel { min-height: max(0px, calc(var(--hero-tela) - var(--hero-topo) - var(--hero-espiada))); }
   .ds-hero-com-aba-painel {
     position: relative;
     isolation: isolate;
@@ -709,6 +729,8 @@
     border-radius: var(--aba-raio) var(--aba-raio) 0 0;
     background: var(--hero-aba-cor);
     color: var(--foreground);
+    margin: 0;
+    appearance: none;
     font-family: var(--font-sans);
     font-size: var(--aba-fonte);
     font-weight: var(--font-weight-semibold);
@@ -751,7 +773,7 @@
     --aba-seta-icone: 14px;
   }
   .ds-hero-com-aba[data-tela="computador"] > .ds-hero-com-aba-painel { padding-bottom: calc(var(--aba-altura) + var(--space-5)); }
-  .ds-hero-com-aba[data-tela="computador"][data-tela-cheia] > .ds-hero-com-aba-painel { min-height: calc(100svh - 2 * var(--hero-respiro)); }
+  .ds-hero-com-aba[data-tela="computador"][data-tela-cheia] > .ds-hero-com-aba-painel { min-height: calc(var(--hero-tela) - 2 * var(--hero-respiro)); }
   .ds-hero-com-aba[data-tela="computador"] > .ds-hero-com-aba-painel::after { display: none; }
   .ds-hero-com-aba[data-tela="computador"] .ds-aba-saiba-mais { padding: var(--space-3); }
   .ds-hero-com-aba[data-tela="computador"] .ds-aba-saiba-mais::before { inset: 0; }
@@ -770,10 +792,85 @@
       --aba-seta-icone: 14px;
     }
     .ds-hero-com-aba:not([data-tela="celular"]) > .ds-hero-com-aba-painel { padding-bottom: calc(var(--aba-altura) + var(--space-5)); }
-    .ds-hero-com-aba:not([data-tela="celular"])[data-tela-cheia] > .ds-hero-com-aba-painel { min-height: calc(100svh - 2 * var(--hero-respiro)); }
+    .ds-hero-com-aba:not([data-tela="celular"])[data-tela-cheia] > .ds-hero-com-aba-painel { min-height: calc(var(--hero-tela) - 2 * var(--hero-respiro)); }
     .ds-hero-com-aba:not([data-tela="celular"]) > .ds-hero-com-aba-painel::after { display: none; }
     .ds-hero-com-aba:not([data-tela="celular"]) .ds-aba-saiba-mais { padding: var(--space-3); }
     .ds-hero-com-aba:not([data-tela="celular"]) .ds-aba-saiba-mais::before { inset: 0; }
+  }
+  /* Dois estados no celular e no tablet (data-sobe, o padrão). O hero fica parado atrás (sticky, logo abaixo do que
+     fica acima dele, --hero-topo) e a seção seguinte é um cartão que sobe por cima dele. O cartão começa pela tampa
+     (.ds-hero-com-aba-tampa, logo depois do hero): a borda arredondada na cor da aba, com a aba no centro, encaixada
+     na dobra. O que vem depois do hero ganha uma camada acima dele e, sem fundo próprio, o do card; por isso o hero e
+     as seções seguintes ficam no mesmo contêiner, e botões flutuantes ficam fora dele. Depois do hero, o contêiner
+     precisa de pelo menos uma tela de conteúdo. No computador, nada muda: o hero rola com a página.
+     Grudado: a tampa gruda com o topo da aba (que se sobrepõe 1 px à tampa) 8 px abaixo do cabeçalho (--hero-parada, a altura do cabeçalho; em CSS
+     puro, --altura-cabecalho; mais --hero-folga, 8 px), e o resto da página rola por baixo dela, sem passar por baixo
+     nem por cima do cabeçalho. O script do componente leva o cartão de um estado ao outro num movimento só, sem
+     arraste, marca data-aberto na tampa (a seta da aba vira para cima) e, quando ela gruda, data-colada no hero: ele
+     passa para a frente das seções, recortado na faixa do cabeçalho, da folga e dos cantos da tampa (o fundo do hero
+     continua atrás da aba e dos cantos). Um menu de âncoras fixo logo depois gruda abaixo da borda do cartão
+     (--hero-cartao-topo, medido pelo script), sem cobrir a aba. */
+  .ds-hero-com-aba-tampa {
+    --hero-aba-cor: var(--card);
+    --hero-tampa: 28px;
+    --aba-largura: 132px;
+    --aba-altura: 28px;
+    --aba-raio: 20px;
+    --aba-fonte: var(--text-label);
+    --aba-espaco: var(--space-2);
+    --aba-seta-largura: 14px;
+    --aba-seta-altura: 20px;
+    --aba-seta-icone: 10px;
+    --aba-seta-borda: var(--graphite-100);
+    --hero-parada: var(--altura-cabecalho, 0px);
+    --hero-folga: var(--space-2);
+    display: none;
+  }
+  .dark .ds-hero-com-aba-tampa { --aba-seta-borda: var(--border-strong); }
+  .ds-hero-com-aba-tampa .ds-aba-saiba-mais { bottom: calc(100% - 1px); }
+  /* estado grudado: a seta vira para cima (Saiba mais ↑) */
+  .ds-hero-com-aba-tampa .ds-aba-saiba-mais-seta svg { transition: rotate var(--duration-normal) var(--ease-out); }
+  .ds-hero-com-aba-tampa[data-aberto] .ds-aba-saiba-mais-seta svg { rotate: 180deg; }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-hero-com-aba-tampa .ds-aba-saiba-mais-seta svg { transition: none; }
+  }
+  @media (max-width: 1023.98px) {
+    .ds-hero-com-aba[data-sobe]:not([data-tela="computador"]) { position: sticky; top: var(--hero-topo, 0px); z-index: 0; }
+    .ds-hero-com-aba[data-sobe]:not([data-tela="computador"]) > .ds-hero-com-aba-painel::after { display: none; }
+    .ds-hero-com-aba[data-sobe]:not([data-tela="computador"]) > .ds-hero-com-aba-painel > .ds-aba-saiba-mais { display: none; }
+    .ds-hero-com-aba-tampa:not([data-tela="computador"]) {
+      display: block;
+      position: relative;
+      z-index: 1;
+      height: var(--hero-tampa);
+      margin-top: calc(-1 * var(--hero-tampa));
+      border-radius: var(--hero-tampa) var(--hero-tampa) 0 0;
+      background: var(--hero-aba-cor);
+    }
+    :where(.ds-hero-com-aba-tampa:not([data-tela="computador"]) ~ *) { position: relative; z-index: 1; background-color: var(--card); }
+    .ds-hero-com-aba-tampa:not([data-tela="computador"]) ~ .ds-menu-de-ancoras[data-fixo] { top: var(--hero-cartao-topo, var(--menu-ancoras-topo, var(--altura-cabecalho, 0px))); }
+    .ds-hero-com-aba-tampa:not([data-tela="computador"]) { position: sticky; top: calc(var(--hero-parada) + var(--hero-folga) + var(--aba-altura) - 1px); z-index: 3; }
+    .ds-hero-com-aba[data-sobe]:not([data-tela="computador"])[data-colada] { z-index: 2; clip-path: inset(calc(-1 * var(--hero-topo, 0px)) 0 calc(100% - var(--hero-parada) - var(--hero-folga) - var(--aba-altura) + 1px + var(--hero-topo, 0px) - var(--hero-tampa)) 0); }
+    .ds-hero-com-aba[data-sobe]:not([data-tela="computador"])[data-colada]::before { content: ""; position: absolute; inset-inline: 0; bottom: 100%; height: var(--hero-topo, 0px); background: var(--hero-fundo); }
+  }
+  @media all {
+    .ds-hero-com-aba[data-sobe][data-tela="celular"] { position: sticky; top: var(--hero-topo, 0px); z-index: 0; }
+    .ds-hero-com-aba[data-sobe][data-tela="celular"] > .ds-hero-com-aba-painel::after { display: none; }
+    .ds-hero-com-aba[data-sobe][data-tela="celular"] > .ds-hero-com-aba-painel > .ds-aba-saiba-mais { display: none; }
+    .ds-hero-com-aba-tampa[data-tela="celular"] {
+      display: block;
+      position: relative;
+      z-index: 1;
+      height: var(--hero-tampa);
+      margin-top: calc(-1 * var(--hero-tampa));
+      border-radius: var(--hero-tampa) var(--hero-tampa) 0 0;
+      background: var(--hero-aba-cor);
+    }
+    :where(.ds-hero-com-aba-tampa[data-tela="celular"] ~ *) { position: relative; z-index: 1; background-color: var(--card); }
+    .ds-hero-com-aba-tampa[data-tela="celular"] ~ .ds-menu-de-ancoras[data-fixo] { top: var(--hero-cartao-topo, var(--menu-ancoras-topo, var(--altura-cabecalho, 0px))); }
+    .ds-hero-com-aba-tampa[data-tela="celular"] { position: sticky; top: calc(var(--hero-parada) + var(--hero-folga) + var(--aba-altura) - 1px); z-index: 3; }
+    .ds-hero-com-aba[data-sobe][data-tela="celular"][data-colada] { z-index: 2; clip-path: inset(calc(-1 * var(--hero-topo, 0px)) 0 calc(100% - var(--hero-parada) - var(--hero-folga) - var(--aba-altura) + 1px + var(--hero-topo, 0px) - var(--hero-tampa)) 0); }
+    .ds-hero-com-aba[data-sobe][data-tela="celular"][data-colada]::before { content: ""; position: absolute; inset-inline: 0; bottom: 100%; height: var(--hero-topo, 0px); background: var(--hero-fundo); }
   }
   /* a aba grande sobe da base do painel (0,7 s, curva snappy, depois de 0,6 s), como no site; parada com menos movimento */
   @media (prefers-reduced-motion: no-preference) {
@@ -1271,7 +1368,7 @@
     .ds-card-publicacao--destaque .ds-card-publicacao__titulo { font-size: var(--text-h3, 1.5rem); }
     .ds-card-publicacao--destaque .ds-card-publicacao__resumo { font-size: var(--text-body, 1rem); }
   }
-  /* horizontal: foto à esquerda (2/5) a partir de 26rem do próprio card (cabe em 2 colunas, como na página inicial) */
+  /* horizontal: foto à esquerda (2/5) a partir de 26rem do próprio card (cabe em 2 colunas) */
   @container card-publicacao (min-width: 26rem) {
     .ds-card-publicacao--horizontal .ds-card-publicacao__cartao { grid-template-columns: 2fr 3fr; grid-template-rows: none; }
     .ds-card-publicacao--horizontal .ds-card-publicacao__midia { aspect-ratio: auto; min-height: 12rem; }
@@ -1475,7 +1572,7 @@
 
   /* Etiqueta com marcador: a etiqueta de abertura do topo de uma página (hero, uma por página) e o destaque sobre a
      foto de um card ("Mais recente", uma por card, sempre no tamanho do celular: --pequena).
-     <span class="ds-etiqueta-marcador"><span class="ds-etiqueta-marcador__ponto" aria-hidden="true"></span><span class="ds-etiqueta__texto">Experience Intelligence</span></span>
+     <span class="ds-etiqueta-marcador"><span class="ds-etiqueta-marcador__ponto" aria-hidden="true"></span><span class="ds-etiqueta__texto">Nova plataforma</span></span>
      Com ícone no lugar do ponto: <svg class="ds-etiqueta-marcador__icone" aria-hidden="true" …>…</svg>.
      Fundo branco a 95%, borda graphite-200, sombra pequena, texto graphite-700 em negrito e caixa alta, ponto de 8 px
      na cor da marca (parado, nunca pisca). Celular: 28 px, texto de 11 px, 0,18em, 12 px de respiro. Computador:
@@ -1539,8 +1636,8 @@
     .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena) .ds-etiqueta__texto { margin-inline-end: -0.2em; }
   }
 
-  /* Etiqueta de seção: acima do título de uma seção, uma por seção, sem ponto e sem clique (modelo: "PROVA SOCIAL &
-     RECONHECIMENTO" da página inicial do site Dani Moscatelli).
+  /* Etiqueta de seção: acima do título de uma seção, uma por seção, sem ponto e sem clique (por exemplo, "PROVA SOCIAL &
+     RECONHECIMENTO").
      <span class="ds-etiqueta-secao"><span class="ds-etiqueta__texto">Prova social &amp; reconhecimento</span></span>
      Fundo --etiqueta-secao-fundo (tom 50 da marca), borda --etiqueta-secao-borda (tom 100), texto --primary-text em
      negrito e caixa alta, sombra mínima. No escuro, os tokens trocam sozinhos (marca a 15%, tom 300 a 35%). Celular:
@@ -1629,7 +1726,7 @@
      </figure>
      Card só de borda (sem sombra parada), cantos de 24 px, 24 px de respiro. Texto de 14 px em --muted-foreground (o
      <strong> em --foreground); aspas de 20 px em cinza (--muted-foreground: ícone decorativo); foto de 48 px com anel
-     --primary-muted. O selo do perfil e a nota (FindLook) são a etiqueta de tema e a Avaliacao do DS, no componente em
+     --primary-muted. O selo do perfil e a nota (opcionais) são a etiqueta de tema e a Avaliacao do DS, no componente em
      React.
      Mesma altura: os cards lado a lado (grade, trilha ou carrossel) têm sempre a altura do maior depoimento. O card
      estica na célula (min-height: 100% dentro de um item; como item direto de uma grade ou trilha flex, o esticar
@@ -1637,8 +1734,7 @@
      cada, então os divisores ficam na mesma linha.
      Cargo: no máximo duas linhas, com reticências no fim da segunda. Sem dica com o cargo inteiro; o texto completo
      continua no HTML, então os leitores de tela leem o cargo inteiro.
-     Hover: a mesma animação do card com luz (bloco "@ds-css-puro:card-com-luz", o card do "Escopo de atuação" do
-     Projeto Piloto). O card leva também .ds-com-luz e, como primeiro filho, <span class="ds-luz-cursor"
+     Hover: a mesma animação do card com luz (bloco "@ds-css-puro:card-com-luz", o card de frente). O card leva também .ds-com-luz e, como primeiro filho, <span class="ds-luz-cursor"
      aria-hidden="true"></span>; a luz suave na cor da marca segue o cursor por dentro do card (no claro, --primary a
      8%) e o card sobe 6 px com a sombra --shadow-xl; o contorno não acende (o card leva também
      .ds-com-luz--sem-contorno). Só com mouse; no toque, nada. Foco pelo teclado num link dentro do card: a luz aparece
@@ -2467,7 +2563,7 @@
       card branco. Tema escuro: --primary a 22% (a "Luz vermelha suave" da opção A). Contorno no hover: --primary-text
       a 35% nos dois temas. Sem contorno aceso: .ds-com-luz--sem-contorno no card (a luz continua; a borda não muda),
       como no card de depoimento.
-   2. O card de frente (.ds-card-frente), o card do "Escopo de atuação" do Projeto Piloto: ícone na base, título,
+   2. O card de frente (.ds-card-frente), para frentes de atuação, serviços ou eixos de um programa: ícone na base, título,
       subtítulo na cor da marca, texto, divisor e as etiquetas de tema (.ds-etiqueta-tema), com a luz. Opcionais: o
       número grande no canto e a barra que cresce no topo.
    Estas classes são a única fonte do desenho: os componentes em React (ui/card-frente.tsx e ui/luz-do-cursor.tsx) só
@@ -2650,7 +2746,7 @@
   }
   :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__temas { border-top-color: color-mix(in srgb, var(--primary-foreground) 7%, transparent); }
   /* Escuro: subtítulo e texto corrido um pouco mais claros que o padrão do tema, para continuarem com 4,5:1 ou mais
-     quando a luz passa por cima deles numa seção de fundo colorido (medido no Projeto Piloto, sobre as manchas
+     quando a luz passa por cima deles numa seção de fundo colorido (medido sobre manchas
      vermelhas: com --muted-foreground o texto caía para 3,8:1 debaixo da luz). */
   :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__subtitulo { color: color-mix(in srgb, var(--primary-text) 75%, var(--primary-foreground)); }
   :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__texto { color: color-mix(in srgb, var(--muted-foreground) 65%, var(--foreground)); }
@@ -2738,8 +2834,8 @@
 
 /* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
    @ds-css-puro:lista-de-pilares:inicio
-   Só no DS Dani Moscatelli (o FindLook não tem a ListaDePilares). ListaDePilares: passos em sequência com a luz entre
-   eles (o modelo dos passos "Como funciona a parceria" do Projeto Piloto). Estas classes são
+   Só no DS Dani Moscatelli (o DS FindLook não tem a ListaDePilares). ListaDePilares: passos em sequência com a luz entre
+   eles (por exemplo, os passos de "Como funciona a parceria"). Estas classes são
    a única fonte do desenho: o componente em React (ui/lista-de-pilares.tsx) só monta o HTML e aplica estas mesmas
    classes; as páginas em HTML puro (as páginas originais do site) usam as classes direto.
 
@@ -2909,8 +3005,8 @@
 
 /* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
    @ds-css-puro:card-convite:inicio
-   Só no DS Dani Moscatelli. CardDeConvite: o convite que fecha uma página (o modelo é o card "Vamos construir juntos?"
-   da Rede de Parceiros). Card branco grande e bem arredondado; à esquerda, a mídia num círculo com um anel rosa suave
+   Só no DS Dani Moscatelli. CardDeConvite: o convite que fecha uma página (por exemplo, um card "Vamos construir juntos?"
+   no fim da página). Card branco grande e bem arredondado; à esquerda, a mídia num círculo com um anel rosa suave
    (a foto de quem convida ou um ícone); à direita, a etiqueta de seção, o título, o texto (com um trecho em negrito, se
    quiser), um divisor fino e, embaixo, a assinatura opcional (nome e uma linha) à esquerda e a ação à direita: a pílula
    cheia na cor da marca e, se houver, um link secundário antes dela.
@@ -2928,7 +3024,7 @@
        <h2 class="ds-card-convite__titulo" id="convite-titulo">Vamos construir juntos?</h2>
        <p class="ds-card-convite__texto">Texto do convite, com <strong>o trecho principal</strong> em negrito.</p>
        <div class="ds-card-convite__rodape">
-         <p class="ds-card-convite__assinatura"><strong>Dani Moscatelli</strong><span>Experience Design Studio</span></p>   (opcional)
+         <p class="ds-card-convite__assinatura"><strong>Marina Alves</strong><span>Consultoria de experiência</span></p>   (opcional)
          <div class="ds-card-convite__acoes">
            <a class="ds-card-convite__link" href="#guia">Tirar dúvidas no Guia</a>          (opcional, antes no HTML)
            <a class="ds-card-convite__botao" href="…">Quero ser parceiro<svg aria-hidden="true">…</svg></a>

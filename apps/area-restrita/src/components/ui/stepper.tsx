@@ -6,8 +6,8 @@ import { cn } from "./utils";
 /**
  * Stepper (indicador de etapas) — progresso de um formulário em várias telas.
  *
- * Trazido do FindLook Design System (mesmo nome e mesma API, 27/11/2026), com a escala deste DS: etapas em abas
- * numeradas ("01", "02"…), lado a lado sobre uma linha. Serve ao cadastro de parceiro da Rede de Parceiros e a
+ * Trazido do FindLook Design System (mesmo nome e mesma API), com a escala deste DS: etapas em abas
+ * numeradas ("01", "02"…), lado a lado sobre uma linha. Serve a um cadastro de parceiro e a
  * qualquer formulário em várias telas.
  * - Atual: número em círculo preenchido na primária, nome em negrito escuro e sublinhado de 3 px na primária
  *   (aria-current="step").
@@ -15,7 +15,7 @@ import { cn } from "./utils";
  *   é informado (voltar sem perder dados).
  * - Futura: número em círculo cinza claro (--secondary); não pode ser aberta antes da hora.
  *
- * Nomes completos sempre que cabem (decisão da dona do produto, 27/11/2026): o Stepper mede a largura que ele mesmo
+ * Nomes completos sempre que cabem: o Stepper mede a largura que ele mesmo
  * tem (não a da tela) e, quando os nomes de todas as etapas não cabem inteiros, mostra "Etapa X de N · nome da etapa
  * atual" e só os números (os nomes continuam para leitores de tela). Nunca corta o nome com reticências. Funciona igual
  * na página inteira, num card estreito, numa gaveta ou ao lado de outra coluna. Antes da primeira medida (por exemplo,
@@ -28,7 +28,7 @@ export type StepperEtapa = {
   /** Texto curto opcional; não aparece no visual de abas (fica para leitores de tela). */
   descricao?: string;
   /**
-   * Segunda linha, embaixo do nome (uma data, "12/12, 14:00"), em cinza e menor (27/11/2026). Ponha a data aqui, e
+   * Segunda linha, embaixo do nome (uma data, "12/12, 14:00"), em cinza e menor. Ponha a data aqui, e
    * não no título: o nome continua curto e o Stepper só fica compacto quando os nomes não cabem de verdade.
    */
   detalhe?: string;
@@ -91,7 +91,7 @@ export function Stepper({ etapas, atual, concluidas, onIrPara, rotulo = "Etapas"
   const [modo, setModo] = React.useState<Modo>("auto");
   const chaveDosNomes = etapas.map((e) => `${e.titulo}~${e.detalhe ?? ""}`).join("|");
 
-  // Mede se todos os nomes cabem inteiros (27/11/2026): cada etapa ocupa a largura do próprio conteúdo (nome ou
+  // Mede se todos os nomes cabem inteiros: cada etapa ocupa a largura do próprio conteúdo (nome ou
   // detalhe, o que for maior) e o espaço que sobra é dividido entre elas; vale a soma real das larguras, não a
   // etapa mais larga vezes o número de etapas (que deixava o Stepper compacto cedo demais, com datas nos nomes).
   useLayoutSeguro(() => {

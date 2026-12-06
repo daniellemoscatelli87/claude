@@ -5,12 +5,12 @@ import { cn } from "./utils";
 /*
  * Linha de lista: início (caixa de seleção, avatar, ícone), conteúdo (título e descrição) e fim (tags, status, ações).
  *
- * Regras da dona do produto (24/11/2026):
+ * Regras de layout das linhas:
  * 1. Nos grids, o texto nunca ultrapassa a coluna de tags ou ações. O conteúdo fica na coluna dele
  *    (minmax(0,1fr)) e quebra ou é encurtado ali dentro; a coluna do fim mantém a largura (auto). Sem espaço,
  *    as tags e ações descem para uma linha própria abaixo de todo o texto (quebraAcoes), nunca ao lado de um
  *    texto que continua por baixo delas.
- *    Decisão da dona do produto (27/11/2026): no celular, tags e ações descem para uma linha própria embaixo do
+ *    No celular, tags e ações descem para uma linha própria embaixo do
  *    texto, que usa a largura toda. É o padrão (quebraAcoes="estreito"); quebraAcoes={false} as mantém ao lado
  *    do texto em qualquer largura, e quebraAcoes={true} as põe embaixo sempre.
  * 2. O hover da linha cobre a linha inteira, de ponta a ponta, sem cantos arredondados (--row-hover). A linha
@@ -36,19 +36,19 @@ export type LinhaDeListaProps = Omit<React.HTMLAttributes<HTMLElement>, "title">
   titulo?: React.ReactNode;
   descricao?: React.ReactNode;
   /**
-   * Quantas linhas a descrição mostra antes das reticências. Padrão 2 (decisão da dona do produto, 28/11/2026).
+   * Quantas linhas a descrição mostra antes das reticências. Padrão 2.
    * "todas" mostra o texto inteiro.
    */
   linhasDaDescricao?: 1 | 2 | 3 | "todas";
   /** Coluna do fim: tags, status e ações. Mantém a largura; o texto nunca passa por baixo dela. */
   fim?: React.ReactNode;
   /**
-   * "estreito" (padrão, decisão de 27/11/2026): no celular (abaixo de 640 px), as tags e ações descem para uma linha
+   * "estreito" (padrão): no celular (abaixo de 640 px), as tags e ações descem para uma linha
    * própria embaixo do texto, que usa a largura toda. true: embaixo sempre. false: ao lado do texto em qualquer largura.
    */
   quebraAcoes?: boolean | "estreito";
   /**
-   * Lado das tags e ações quando descem para baixo do texto. "inicio" (padrão, dona do produto, 27/11/2026): a linha de
+   * Lado das tags e ações quando descem para baixo do texto. "inicio" (padrão): a linha de
    * baixo começa na borda esquerda da coluna do texto (mesmo x do título), perto do texto a que pertence (proximidade
    * e alinhamento). "fim": encostada na borda direita.
    */

@@ -1,8 +1,8 @@
 /**
  * Ícones preservados no design system
  *
- * A Lucide 1.x removeu os ícones de marcas. A pedido da dona do produto ("se tiver ícones a mais,
- * que não estão na lucide, mantenha. Não remova."), o DS mantém aqui os desenhos da versão 0.487.0,
+ * A Lucide 1.x removeu os ícones de marcas. Ícones que o DS usa e que não estão na Lucide atual não são removidos:
+ * o DS mantém aqui os desenhos da versão 0.487.0,
  * com a mesma API dos ícones da Lucide (size, strokeWidth, className…).
  *
  * Desenhos: lucide-react v0.487.0, licença ISC (https://lucide.dev/license).

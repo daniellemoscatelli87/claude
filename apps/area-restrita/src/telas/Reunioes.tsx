@@ -157,7 +157,7 @@ export function Reunioes() {
 
   return (
     <div className="grid gap-6">
-      <CabecalhoDaPagina {...naTrilhaDaArea()} titulo="Reuniões" descricao={lista ? plural(proximas.length, "reunião agendada", "reuniões agendadas") : undefined} />
+      <CabecalhoDaPagina {...naTrilhaDaArea()} preTitulo="Área restrita" titulo="Reuniões" descricao={<>Suas reuniões agendadas e a conexão com o Google Agenda.{lista && <> <span data-resumo="">{plural(proximas.length, "reunião agendada", "reuniões agendadas")}</span>.</>}</>} />
       <CartaoDoGoogle />
       {erro && (
         <Alert variant="error">
