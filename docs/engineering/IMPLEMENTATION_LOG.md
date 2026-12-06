@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-06 · Abas sem "0" enquanto a página carrega
+
+- **Status:** feito e testado localmente; branch `claude/sem-trilha-menu`; não publicado. Pedido da dona do produto ("Sim", 06/12/2026) ao ver o print de Lançamento carregando.
+- **Arquivos:** `apps/area-restrita/src/telas/{Lancamento,Contatos,Parceiros}.tsx`: o número das abas só aparece depois que os dados chegam; `tests/navegador/paginas.cjs` confere Lançamento carregando.
+- **Testes executados:** tipos sem erro, `vitest` 50/50, build sem erro; navegador `paginas` passou (1280 e 390 px); `parceiros-pesquisas` só com as 2 falhas de axe de Pesquisas que já existem no `main`.
+
 ## 2026-12-06 · Pré-título, título e descrição em todo cabeçalho (D-089)
 
 - **Status:** feito e testado localmente; branch `claude/sem-trilha-menu`; não publicado. Os botões alinhados ao pré-título chegam com a sincronização do DS (pedido de publicação no DS aberto).

@@ -117,8 +117,9 @@ export function Lancamento() {
       idBase="lancamento"
       rotulo="Cadastros do lançamento"
       abas={[
-        { valor: "novas", rotulo: "Novas", quantidade: pendentes },
-        { valor: "avisadas", rotulo: "Notificadas", quantidade: avisadas },
+        // Sem número enquanto carrega (não mostrar "0" antes de saber).
+        { valor: "novas", rotulo: "Novas", quantidade: todas ? pendentes : undefined },
+        { valor: "avisadas", rotulo: "Notificadas", quantidade: todas ? avisadas : undefined },
       ]}
       valor={aba}
       onChange={(v) => setAba(v as Aba)}

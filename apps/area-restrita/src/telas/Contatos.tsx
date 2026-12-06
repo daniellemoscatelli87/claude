@@ -163,8 +163,9 @@ export function Contatos() {
             idBase="contato"
             rotulo="Mensagens"
             abas={[
-              { valor: "recebidos", rotulo: "Recebidos", quantidade: nRecebidos },
-              { valor: "enviados", rotulo: "Enviados", quantidade: lista.length - nRecebidos },
+              // Sem número enquanto carrega (não mostrar "0" antes de saber).
+              { valor: "recebidos", rotulo: "Recebidos", quantidade: todas ? nRecebidos : undefined },
+              { valor: "enviados", rotulo: "Enviados", quantidade: todas ? lista.length - nRecebidos : undefined },
             ]}
             valor={aba}
             onChange={(v) => mudarAba(v as AbaDoContato)}

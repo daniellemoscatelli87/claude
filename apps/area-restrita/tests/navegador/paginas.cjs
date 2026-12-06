@@ -152,6 +152,13 @@ async function fecharPainel(page, nome) {
 }
 
 async function lancamento(page, L, registro) {
+  // Enquanto carrega, as abas ficam sem número (nada de "0" antes de saber).
+  const atraso = async (r) => { await espera(2500); await r.fallback(); };
+  await page.route(/rest\/v1\/notificacoes_lancamento/, atraso);
+  await page.goto(BASE + RAIZ + "lancamento/");
+  await page.getByRole("tab", { name: /Novas/ }).waitFor();
+  ok((await page.getByRole("tab", { name: /Novas/ }).innerText()).trim() === "Novas" && (await page.getByRole("tab", { name: /Notificadas/ }).innerText()).trim() === "Notificadas", `${L} Lançamento: abas sem número enquanto carrega`);
+  await page.unroute(/rest\/v1\/notificacoes_lancamento/, atraso);
   await page.goto(BASE + RAIZ + "lancamento/");
   await page.getByRole("heading", { level: 1, name: "Lançamento" }).waitFor();
   await page.locator("#h-lista").waitFor();
