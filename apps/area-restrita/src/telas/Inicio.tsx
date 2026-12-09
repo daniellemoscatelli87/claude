@@ -169,7 +169,7 @@ export function Inicio() {
 
   return (
     <div className="grid gap-6">
-      <CabecalhoDaPagina titulo={tituloDaSaudacao(perfil.nome)} descricao="O que chegou pelo site." />
+      <CabecalhoDaPagina preTitulo="Área restrita" titulo={tituloDaSaudacao(perfil.nome)} descricao="O que chegou pelo site." />
 
       {erro && (
         <Alert variant="error">

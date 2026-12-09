@@ -4,16 +4,16 @@ import { cn } from "./utils";
 /**
  * RodapeSite (rodapé do site)
  *
- * Rodapé compartilhado do site do estúdio (src/compartilhado/partes.ts): logo + links de navegação em cima,
- * copyright, cidade e crédito do design system embaixo. Três variantes, como no código do site:
+ * Rodapé compartilhado de um site: logo + links de navegação em cima,
+ * copyright, cidade e crédito do design system embaixo. Três variantes:
  *
- * claro    — superfície Graphite 100, logo de texto escuro, links Graphite 700 (Home, Seja Parceiro e Cadastro).
- * escuro   — superfície Graphite 950, logo de texto claro, links Graphite 50 (Projeto Piloto).
+ * claro    — superfície Graphite 100, logo de texto escuro, links Graphite 700 (páginas claras).
+ * escuro   — superfície Graphite 950, logo de texto claro, links Graphite 50 (páginas escuras).
  * compacto — sem logo e sem os links de navegação (que já estão no cabeçalho): só a linha de base, com os links
- *            de privacidade, cookies, área restrita e design system à direita (página "Em breve").
+ *            de privacidade, cookies, área administrativa e design system à direita (página "Em breve").
  *
  * O botão "Preferências de cookies" chama `onPreferenciasCookies` (por exemplo, abrirAvisoCookies() do AvisoCookies).
- * Com `espacoFlutuante`, o rodapé reserva 96 px embaixo para o botão do WhatsApp não cobrir os links (como o site faz).
+ * Com `espacoFlutuante`, o rodapé reserva 96 px embaixo para o botão do WhatsApp não cobrir os links.
  *
  * Largura (regra do DS, pela largura do próprio rodapé): abaixo de 64rem, tudo alinhado à esquerda, com os
  * links numa grade de colunas alinhadas (2, 3 ou 4, conforme couber), para nenhum link ficar sozinho no meio de uma

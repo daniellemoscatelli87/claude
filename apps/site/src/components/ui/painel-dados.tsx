@@ -8,7 +8,7 @@ import { AcoesDoCard } from "./acoes-do-card";
 /**
  * Dados do painel: ícone com base, card de indicador (KPI), card com cabeçalho de ícone, divisor suave e link "ver tudo";
  * também os cards de resumo, de nível e de informação, o anel de progresso e a lista de condições
- * (vindos da publicação conjunta do FindLook, com os tons da regra de três estados).
+ * (com os tons da regra de três estados).
  * Trazidos do FindLook Design System (ui/painel-dados.tsx) com as cores deste DS. Os cards são o Card do DS (só borda,
  * sem sombra parada, cantos do Card).
  */
@@ -28,18 +28,22 @@ const foco = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring
  *           bloco de benefícios, card parado, cabeçalho de card que não é clicável.
  * desabilitado: ícone cinza na base cinza (--disabled e --disabled-foreground). Para card ou item desabilitado ou
  *           indisponível.
+ * vidro: o informativo dentro de um card de vidro (GlassCard), sobre o fundo escuro com luzes: ícone colorido
+ *           (--primary-text) numa base de vidro (branco translúcido com desfoque e borda clara), no lugar do cinza,
+ *           que apagaria o vidro. No tema claro, vidro branco; no escuro, vidro claro sobre o grafite.
  * Nomes antigos, que continuam valendo: marca = clicavel; neutro = informativo.
  * Tons de estado (sucesso, aviso, erro, info): o ícone de um estado (pagamento confirmado, cadastro pendente, falha
  * na importação, novidade), na tinta clara do tom com o ícone na cor de texto do tom (3:1 ou mais). Use só quando o
  * ícone diz o estado.
  * Ícone sem base (inline, ao lado do texto) não usa este componente.
  */
-type TomDoIcone = "clicavel" | "informativo" | "desabilitado" | "marca" | "neutro";
+type TomDoIcone = "clicavel" | "informativo" | "vidro" | "desabilitado" | "marca" | "neutro";
 type TomDaBase = TomDoIcone | "sucesso" | "aviso" | "erro" | "info";
 type TomResolvido = Exclude<TomDaBase, "marca" | "neutro">;
 const CORES_DA_BASE: Record<TomResolvido, string> = {
   clicavel: "bg-[var(--primary-muted)] text-[var(--primary-text,var(--primary))]",
   informativo: "bg-muted text-[var(--primary-text,var(--primary))]",
+  vidro: "border border-white/70 bg-white/50 text-[var(--primary-text,var(--primary))] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-md dark:border-white/15 dark:bg-white/10 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none",
   desabilitado: "bg-disabled text-disabled-foreground",
   sucesso: "bg-success-muted text-success-text",
   aviso: "bg-warning-muted text-warning-text",

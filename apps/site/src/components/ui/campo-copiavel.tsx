@@ -8,7 +8,7 @@ import { cn } from "./utils";
  * CampoCopiavel (link ou código para copiar)
  *
  * Um valor só de leitura com o botão Copiar ao lado: o link de uma pesquisa para enviar, um código de convite, uma
- * chave pública. Veio das Pesquisas da área restrita (`pa-link-copiar`).
+ * chave pública.
  *
  * - O valor fica num campo só de leitura (seleciona tudo ao receber o foco), na fonte do texto; links longos são
  *   encurtados com reticências no meio da largura, nunca rolam para o lado.

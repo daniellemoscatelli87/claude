@@ -179,7 +179,7 @@ export function Comunicados() {
 
   return (
     <div className="grid gap-6">
-      <CabecalhoDaPagina {...naTrilhaDaArea()} titulo="Comunicados" descricao="Envie um e-mail para toda a Rede de Parceiros ou só para quem você escolher. Cada parceiro recebe o seu, sem ver os outros endereços." />
+      <CabecalhoDaPagina {...naTrilhaDaArea()} preTitulo="Rede de Parceiros" titulo="Comunicados" descricao="Envie um e-mail para toda a Rede de Parceiros ou só para quem você escolher. Cada parceiro recebe o seu, sem ver os outros endereços." />
 
       {erro && (
         <Alert variant="error">

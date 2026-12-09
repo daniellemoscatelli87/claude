@@ -7,8 +7,8 @@ import { cn } from "./utils";
 /**
  * FaixaDeLogos (empresas atendidas, parceiros, imprensa)
  *
- * Uma faixa de logos que corre devagar, como "Empresas atendidas" da página inicial (carrossel `client-marquee`
- * com CSS próprio). O FindLook DS tem a FaixaDeParceiros, com a mesma ideia.
+ * Uma faixa de logos que corre devagar, como uma seção "Empresas atendidas" numa página de
+ * apresentação. O FindLook DS tem a FaixaDeParceiros, com a mesma ideia.
  *
  * - Os logos ficam em cinza e ganham a cor ao passar o mouse ou focar (`colorirAoPassar`); as bordas da faixa se
  *   dissolvem no fundo.

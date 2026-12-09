@@ -12,13 +12,15 @@ import { cn } from "./utils";
  * no tema claro), borda de 1 px --border-strong (a --border some sobre o fundo cinza), cantos --radius-md (12 px: o token mais perto dos 10 px do modelo aprovado),
  * sombra --shadow-md e uma seta com a mesma borda fina, que aponta para o que o balão explica.
  *
- * Cinco tipos, com o mesmo desenho:
+ * Seis tipos, com o mesmo desenho:
  * 1. Dica curta (`Dica`, variante "curta", o padrão): uma linha, o nome de um botão só de ícone ou um dado rápido.
  * 2. Dica longa (`Dica variante="longa"`): até 3 linhas de explicação, sem botões nem links dentro.
  * 3. Tooltip informacional (`TooltipInformacional`, em tooltip-informacional.tsx): cartão com título, números e ação,
  *    abre no clique ou toque e fecha no X.
  * 4. Tooltip de gráfico (`DicaDeGrafico`, em dica-de-grafico.tsx): o valor do ponto ou da barra, com a cor da série.
  * 5. Tooltip do avatar (`DicaDeAvatar`): nome e papel da pessoa.
+ * 6. Tooltip do menu da conta (`MenuDaConta`, em menu-da-conta.tsx): cabeçalho cinza claro com nome e e-mail e, embaixo,
+ *    a lista de links da conta, sem divisórias; abre no clique ou toque no avatar.
  * E o motivo do botão desabilitado (`BotaoComMotivo`): o botão cinza mostra por que está bloqueado numa dica.
  *
  * Regras de todos: abrem ao passar o mouse e no foco do teclado; no toque, abrem ao tocar e fecham ao tocar fora (o

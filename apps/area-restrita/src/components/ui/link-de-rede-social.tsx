@@ -4,7 +4,7 @@ import { cn } from "./utils";
 /**
  * LinkDeRedeSocial e GrupoDeRedesSociais (links de redes sociais)
  *
- * A pílula branca de "Me siga nas redes sociais" da página inicial do site (`ih-redes`): o ícone da rede na cor
+ * A pílula branca de "Me siga nas redes sociais" de sites e landing pages: o ícone da rede na cor
  * oficial da marca, o texto em --foreground e a sombra suave (--shadow-suave). É um link: abre o perfil da rede.
  *
  * Uma fonte só do desenho: as classes .ds-link-rede-social (+ --md e --<rede>) e .ds-grupo-redes-sociais do
@@ -133,7 +133,7 @@ function LinkDeRedeSocial({ rede, href, children, tamanho = "sm", novaAba, class
 }
 
 export type GrupoDeRedesSociaisProps = React.ComponentProps<"ul"> & {
-  /** "centro" (padrão, como na página inicial) ou "inicio" (alinhado à esquerda, junto de um texto à esquerda). */
+  /** "centro" (padrão) ou "inicio" (alinhado à esquerda, junto de um texto à esquerda). */
   alinhamento?: "centro" | "inicio";
 };
 

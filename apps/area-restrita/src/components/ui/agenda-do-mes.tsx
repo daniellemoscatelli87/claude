@@ -9,8 +9,7 @@ import { EstadoVazio } from "./estado-vazio";
  * AgendaDoMes (calendário do mês com compromissos)
  *
  * O mês inteiro com os compromissos de cada dia e, ao lado (ou embaixo, quando não cabe), a lista do dia escolhido,
- * num card só, separados por um divisor. Veio das Reuniões da área restrita (calendário `cal-*` feito à mão) e segue a
- * especificação de ADMIN_REACT.md §7.1. O Calendar do DS continua sendo o seletor de data de um campo; esta agenda
+ * num card só, separados por um divisor. Serve, por exemplo, às reuniões de uma área administrativa. O Calendar do DS continua sendo o seletor de data de um campo; esta agenda
  * serve para ver o mês e o que acontece em cada dia.
  *
  * Responsiva pela própria largura (container query):

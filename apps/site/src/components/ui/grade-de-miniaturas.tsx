@@ -6,7 +6,7 @@ import { cn } from "./utils";
 
 /**
  * Grade de miniaturas (igual nos dois DS): poucas fotos pequenas, quadradas, com o nome e uma linha de
- * detalhe embaixo, para dar uma ideia do que existe (as peças de uma ideia de post no Plano de divulgação do FindLook,
+ * detalhe embaixo, para dar uma ideia do que existe (as peças de uma ideia de post num plano de divulgação,
  * os trabalhos de um projeto). Não é a galeria de envio (ImageGrid, com capa e remover) nem uma vitrine (ProductCard).
  * - `colunas` (2, 3 ou 4) é o máximo: a grade usa o espaço do próprio bloco e nunca rola para o lado; em bloco estreito
  *   (menos de 20 rem), fica em 2 colunas.

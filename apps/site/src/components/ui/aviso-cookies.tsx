@@ -7,7 +7,7 @@ import { cn } from "./utils";
 /**
  * AvisoCookies (aviso de cookies, LGPD)
  *
- * Faixa do site (public/analytics.js) que pede consentimento antes de ligar a medição de acessos. Fica no rodapé
+ * Faixa do site que pede consentimento antes de ligar a medição de acessos. Fica no rodapé
  * da tela, centralizada, com até 720 px; abaixo de 480 px os dois botões dividem a largura. Recusar e Aceitar têm o
  * mesmo peso de leitura (contorno e primária) e 44 px de altura.
  *

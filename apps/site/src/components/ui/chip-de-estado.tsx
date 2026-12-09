@@ -14,7 +14,7 @@ import { cn } from "./utils";
  *   (aviso) = atenção, em andamento, aguardando; vermelho suave (erro) = erro, recusado; cinza (neutro) = registro,
  *   resolvido; azul (info) = informação (mais usado nos alertas).
  * - "Novo / pede ação" (Não lida, Nova, 3 novas, Não vista): tom="novo", o único chip PREENCHIDO, na cor da marca
- *   (--primary) com texto branco (4,7:1 no Dani Moscatelli, 4,6:1 no FindLook), a forma mais forte, como o contador do
+ *   (--primary) com texto branco (4,7:1 no DS Dani Moscatelli, 4,6:1 no DS FindLook), a forma mais forte, como o contador do
  *   sino. Assim ele se separa do erro (vermelho suave) pela forma, não só pela cor. tom="marca" é o mesmo chip
  *   (continua funcionando, agora preenchido).
  * Tons suaves: texto escuro do tom sobre a tinta do tom, todos com 4,5:1 ou mais sobre o card. Use poucos tons por

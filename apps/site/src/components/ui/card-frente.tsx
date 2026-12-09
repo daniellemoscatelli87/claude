@@ -8,15 +8,15 @@ import { cn } from "./utils";
 /**
  * CardDeFrente e GradeDeFrentes (card com luz: frentes de atuação, serviços, eixos de um programa)
  *
- * Card padrão dos dois DS, no claro e no escuro (modelo: seção "Escopo de atuação" do Projeto Piloto do site Dani
- * Moscatelli). Ícone na base, título, subtítulo na cor da marca, texto e, depois de um divisor, as etiquetas de tema
+ * Card padrão dos dois DS, no claro e no escuro (por exemplo, para as frentes de atuação de uma página de
+ * apresentação). Ícone na base, título, subtítulo na cor da marca, texto e, depois de um divisor, as etiquetas de tema
  * (EtiquetaDeTema). Opcionais: o número grande no canto e a barra que cresce no topo.
  *
  * Hover (só com mouse): a luz suave na cor da marca segue o cursor por dentro do card e o contorno acende de leve
  * (LuzDoCursor: --primary a 8% no claro e a 22% no escuro; contorno --primary-text a 35%); o card sobe 6 px com a
  * sombra --shadow-xl; o ícone dá um pequeno balanço; o número ganha a cor de destaque e a barra cresce. No claro, a
- * base do ícone fica cheia na cor da marca; no escuro, o ícone continua no vidro (o card não é clicável: decisão de
- * 19/11/2026). No toque, nada disso. Com "menos movimento": sem subir, sem balanço, e a luz fica parada.
+ * base do ícone fica cheia na cor da marca; no escuro, o ícone continua no vidro (o card não é clicável).
+ * No toque, nada disso. Com "menos movimento": sem subir, sem balanço, e a luz fica parada.
  *
  * Uma fonte só do desenho: as classes .ds-card-frente, .ds-com-luz, .ds-luz-cursor e .ds-grade-frentes do theme.css
  * (bloco "@ds-css-puro:card-com-luz"). Este componente só monta o HTML com elas; as páginas em HTML puro usam as mesmas

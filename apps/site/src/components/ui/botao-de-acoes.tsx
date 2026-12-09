@@ -14,13 +14,16 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
  * para baixo, que abre o menu de opções ao toque. No celular, a palavra "Ações" some e o botão vira um botão com
  * 3 pontinhos verticais.
  *
- * Veio do menu "Ações" da área restrita (Pesquisas › Dados: botão de contorno com os 3 pontinhos, menu alinhado à
- * direita, com ícone em cada opção e as de excluir em vermelho, depois de um separador).
+ * O menu "Ações" de uma área administrativa: botão de contorno com os 3 pontinhos, menu alinhado à
+ * direita, com ícone em cada opção e as de excluir em vermelho, depois de um separador.
  *
  * - Tablet e computador: botão secundário (contorno, pílula) "Ações" com a seta para baixo (ChevronDown), que gira
  *   quando o menu abre.
  * - Celular (abaixo de 640 px) ou soIcone: botão redondo só de ícone, com os 3 pontinhos verticais (EllipsisVertical),
  *   44 px de área de toque. O nome "Ações" continua para leitores de tela.
+ * - soIcone: o nome é "Mais ações" (o padrão dos 3 pontinhos) e aparece na Dica do DS (mouse e foco do teclado). Numa
+ *   linha de lista, passe `contexto` com o que a linha mostra (o nome da loja): o leitor de tela ouve
+ *   "Mais ações: Loja Aurora", e a dica continua só "Mais ações".
  * - Abre o DropdownMenu do DS, alinhado à borda direita do botão. Teclado: Enter, Espaço ou seta para baixo abrem; as
  *   setas percorrem; Esc fecha e devolve o foco ao botão.
  * - opcoes: rótulo, ícone (Lucide), onSelect ou href (novaAba), destrutiva (cor de erro, depois de um separador) e
@@ -41,8 +44,12 @@ export type OpcaoDeAcao = {
 
 export type BotaoDeAcoesProps = {
   opcoes?: OpcaoDeAcao[];
-  /** Nome do botão (visível no tablet e no computador; só para leitores de tela no celular). Padrão: "Ações". */
+  /** Nome do botão (visível no tablet e no computador; só para leitores de tela no celular). Padrão: "Ações"; com soIcone,
+   *  "Mais ações" (o texto da dica). */
   rotulo?: string;
+  /** A que o menu se refere (o nome da loja, da linha). Entra só no nome lido pelo leitor de tela, depois do rótulo
+   *  ("Mais ações: Loja Aurora"); a dica e o texto visível mostram só o rótulo. */
+  contexto?: string;
   /** Só o ícone dos 3 pontinhos em qualquer largura (por exemplo, numa linha de lista). */
   soIcone?: boolean;
   desabilitado?: boolean;
@@ -54,15 +61,18 @@ export type BotaoDeAcoesProps = {
   className?: string;
 };
 
-function BotaoDeAcoes({ opcoes = [], rotulo = "Ações", soIcone = false, desabilitado, alinhar = "end", children, textos, className }: BotaoDeAcoesProps) {
+function BotaoDeAcoes({ opcoes = [], rotulo: rotuloDado, contexto, soIcone = false, desabilitado, alinhar = "end", children, textos, className }: BotaoDeAcoesProps) {
   const tx = { novaAba: " (abre em nova aba)", ...textos };
+  const rotulo = rotuloDado ?? (soIcone ? "Mais ações" : "Ações");
+  // O nome lido começa pelo texto visível (ou da dica) e acrescenta o contexto (WCAG 2.5.3).
+  const nome = contexto ? `${rotulo}: ${contexto}` : rotulo;
   const primeiraDestrutiva = opcoes.findIndex((o) => o.destrutiva);
   const gatilho = (
     <DropdownMenuTrigger asChild disabled={desabilitado}>
       <Button
         type="button"
         variant="outline"
-        aria-label={rotulo}
+        aria-label={nome}
         className={cn(
           "group/acoes",
           soIcone ? "size-10 px-0 toque:size-11 max-sm:size-11 pointer-coarse:size-11" : "max-sm:size-11 max-sm:px-0",
@@ -79,8 +89,8 @@ function BotaoDeAcoes({ opcoes = [], rotulo = "Ações", soIcone = false, desabi
   return (
     <span data-slot="botao-de-acoes" className={cn("inline-flex shrink-0", className)}>
       <DropdownMenu>
-        {/* Só com ícone: o nome aparece na Dica do DS (mouse e foco do teclado), nunca no balão do navegador (title).
-            No toque, o toque abre o menu, sem dica. */}
+        {/* Só com ícone: o nome ("Mais ações") aparece na Dica do DS (mouse e foco do teclado), nunca no balão do
+            navegador (title); o contexto fica só para o leitor de tela. No toque, o toque abre o menu, sem dica. */}
         {soIcone ? <Dica texto={rotulo} abrirNoToque={false}>{gatilho}</Dica> : gatilho}
         <DropdownMenuContent align={alinhar} className="min-w-56">
           {children ??

@@ -11,7 +11,7 @@ const useLayoutSeguro = typeof window !== "undefined" ? React.useLayoutEffect : 
 /**
  * HeroComAba e AbaSaibaMais (hero com a aba "Saiba mais")
  *
- * O hero das páginas do site do estúdio (página inicial, Projeto Piloto e Rede de Parceiros), como está no ar: um painel
+ * O hero de sites e landing pages: um painel
  * grande e arredondado com uma aba branca recortada no centro da base, com "Saiba mais" e a seta numa cápsula. A aba
  * tem a cor da seção seguinte, então ela e a seção viram uma peça só.
  *
@@ -34,8 +34,8 @@ const useLayoutSeguro = typeof window !== "undefined" ? React.useLayoutEffect : 
  * - telaCheia (padrão): o painel ocupa a primeira tela e a aba fica na dobra, nunca no meio. No celular e no tablet, a
  *   altura é a da tela visível (100svh, com 100vh de reserva) menos o que fica acima do hero (o cabeçalho do site); numa
  *   caixa com rolagem própria (raiz), a altura da caixa nessa conta. No computador, a primeira tela menos o respiro.
- * - espiada: exceção do site Dani Moscatelli. Deixa 96 px da seção seguinte à mostra na dobra (--hero-espiada). Fora
- *   desse site, não use: na dobra só aparece a aba.
+ * - espiada: exceção. Deixa 96 px da seção seguinte à mostra na dobra (--hero-espiada). Use só quando a página pede
+ *   essa espiada; no padrão, na dobra só aparece a aba.
  * - topo: altura do que fica acima do hero na primeira tela. "auto" (padrão) mede a distância do hero ao começo da
  *   página (0 quando o cabeçalho flutua por cima do hero); em CSS puro, a variável --altura-cabecalho.
  * - deslocamento: altura do cabeçalho fixo, abaixo do qual o cartão gruda ("auto": a maior entre o topo e a altura do
@@ -156,7 +156,7 @@ export type HeroComAbaProps = React.ComponentProps<"section"> & {
   corDaAba?: string;
   fundo?: string;
   telaCheia?: boolean;
-  /** Exceção do site Dani Moscatelli: deixa 96 px da seção seguinte à mostra na dobra (padrão: não). */
+  /** Exceção: deixa 96 px da seção seguinte à mostra na dobra (padrão: não). */
   espiada?: boolean;
   tela?: "auto" | "celular" | "computador";
   raiz?: Raiz;

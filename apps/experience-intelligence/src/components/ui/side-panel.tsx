@@ -5,14 +5,17 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { XIcon } from "lucide-react";
 
 import { cn } from "./utils";
+import { EtiquetaComMarcador } from "./etiqueta";
 
 /**
  * SidePanel (painel lateral / gaveta)
  *
- * Padrão do formulário de contato do site do estúdio, generalizado:
+ * Padrão de um formulário de contato em sites e landing pages, generalizado:
  * - abre pela direita; largura total no celular, 500 px no tablet e 540 px no desktop;
  * - fundo escurecido com desfoque; cantos arredondados à esquerda a partir do tablet;
- * - três zonas: cabeçalho fixo, corpo rolável e barra de ação fixa (mais um rodapé opcional);
+ * - três zonas: cabeçalho fixo, corpo rolável e barra de ação fixa (mais uma nota de segurança opcional, centralizada);
+ * - cabeçalho e barra de ação numa faixa clara que se dissolve em degradê no conteúdo, sem linha divisória; o
+ *   conteúdo rola por baixo do degradê da barra de ação (classes .ds-painel-lateral__… do theme.css);
  * - fecha por Esc, clique fora ou botão; prende o foco, trava a rolagem da página e devolve
  *   o foco ao elemento que abriu (tudo pelo Radix Dialog).
  */
@@ -58,7 +61,7 @@ function SidePanelContent({
     <DialogPrimitive.Portal data-slot="side-panel-portal">
       <DialogPrimitive.Overlay
         data-slot="side-panel-overlay"
-        className="fixed inset-0 z-50 bg-foreground/40 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 duration-300"
+        className="fixed inset-0 z-50 bg-sobreposicao data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 duration-300"
       />
       <DialogPrimitive.Content
         data-slot="side-panel-content"
@@ -66,8 +69,8 @@ function SidePanelContent({
           "fixed inset-y-0 z-50 flex max-w-full flex-col overflow-hidden bg-card text-card-foreground shadow-[var(--shadow-xl)] outline-none",
           "data-[state=open]:animate-in data-[state=closed]:animate-out duration-300 ease-in-out",
           side === "right"
-            ? "right-0 sm:rounded-l-3xl data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right"
-            : "left-0 sm:rounded-r-3xl data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left",
+            ? "right-0 sm:rounded-l-xl data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right"
+            : "left-0 sm:rounded-r-xl data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left",
           widths[width],
           className,
         )}
@@ -85,7 +88,7 @@ function SidePanelContent({
   );
 }
 
-/** Cabeçalho fixo: rótulo pequeno (eyebrow), título e texto de apoio. */
+/** Cabeçalho fixo: rótulo pequeno (eyebrow), título e texto de apoio, numa faixa que se dissolve em degradê no corpo. */
 function SidePanelHeader({
   eyebrow,
   title,
@@ -98,18 +101,18 @@ function SidePanelHeader({
   className?: string;
 }) {
   return (
-    <div data-slot="side-panel-header" className={cn("relative z-10 shrink-0 border-b border-border bg-card px-6 pb-3.5 pt-5 pr-14 sm:px-8 sm:pr-16", className)}>
+    <div data-slot="side-panel-header" className={cn("ds-painel-lateral__topo relative z-10 shrink-0 px-6 pt-5 pr-14 sm:px-8 sm:pr-16", className)}>
       {eyebrow && (
-        <div className="mb-1 inline-flex items-center gap-2 rounded-full bg-[var(--primary-muted)] px-3 py-0.5 text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-primary-text">
-          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" />
-          {eyebrow}
+        <div className="mb-2">
+          {/* Etiqueta de abertura do painel: EtiquetaComMarcador no tamanho pequeno. */}
+          <EtiquetaComMarcador tamanho="pequena">{eyebrow}</EtiquetaComMarcador>
         </div>
       )}
-      <DialogPrimitive.Title className="text-[1.5rem] font-extrabold leading-tight tracking-[-0.025em] text-foreground sm:text-[1.875rem]">
+      <DialogPrimitive.Title className="text-h3 font-extrabold leading-tight tracking-[-0.025em] text-foreground sm:text-h2">
         {title}
       </DialogPrimitive.Title>
       {description ? (
-        <DialogPrimitive.Description className="mt-1 text-[0.75rem] leading-snug text-muted-foreground sm:text-[0.875rem]">
+        <DialogPrimitive.Description className="mt-1 text-label leading-snug text-muted-foreground sm:text-body-sm">
           {description}
         </DialogPrimitive.Description>
       ) : (
@@ -119,25 +122,25 @@ function SidePanelHeader({
   );
 }
 
-/** Corpo rolável. */
+/** Corpo rolável. Com a barra de ação depois dele, ganha respiro embaixo para o último campo sair de baixo do degradê. */
 function SidePanelBody({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="side-panel-body" className={cn("flex-1 overflow-y-auto px-6 py-4 sm:px-8", className)} {...props} />;
+  return <div data-slot="side-panel-body" className={cn("ds-painel-lateral__corpo flex-1 overflow-y-auto px-6 pt-4 sm:px-8", className)} {...props} />;
 }
 
-/** Barra de ação fixa na base (botão principal). */
+/**
+ * Barra de ação fixa na base (botão principal), sem linha em cima: a faixa espelha o cabeçalho, do transparente à cor
+ * cheia, e o conteúdo rola por baixo do degradê. Só o botão recebe o clique; o degradê deixa passar rolagem e toque.
+ */
 function SidePanelActions({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="side-panel-actions" className={cn("relative z-10 shrink-0 border-t border-border bg-card px-6 py-3 sm:px-8", className)} {...props} />;
+  return <div data-slot="side-panel-actions" className={cn("ds-painel-lateral__acoes shrink-0 px-6 sm:px-8", className)} {...props} />;
 }
 
-/** Rodapé discreto abaixo da barra de ação (nota de segurança, assinatura). */
+/**
+ * Nota discreta abaixo da barra de ação: cadeado + "Ambiente seguro.", centralizada, na mesma faixa da barra (sem
+ * linha entre as duas) e sem nome de marca ao lado (classe .ds-painel-lateral__rodape do theme.css).
+ */
 function SidePanelFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="side-panel-footer"
-      className={cn("flex shrink-0 items-center justify-between gap-3 border-t border-border bg-muted/60 px-6 py-2.5 text-[0.6875rem] text-muted-foreground sm:px-8", className)}
-      {...props}
-    />
-  );
+  return <div data-slot="side-panel-footer" className={cn("ds-painel-lateral__rodape shrink-0 px-6 sm:px-8", className)} {...props} />;
 }
 
 export {

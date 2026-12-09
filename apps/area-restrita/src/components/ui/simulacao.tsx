@@ -8,8 +8,8 @@ import { cn } from "./utils";
 /**
  * Simulacao (demonstração em etapas: tópicos + tela simulada)
  *
- * Conta um processo em etapas com uma tela de exemplo que muda a cada etapa, como "Da conexão à colaboração" da
- * Rede de Parceiros (`rx-mt-*`: tópicos clicáveis à esquerda e a tela do sistema à direita). Cada tópico tem título,
+ * Conta um processo em etapas com uma tela de exemplo que muda a cada etapa, como "Da conexão à colaboração" numa
+ * página de apresentação (tópicos clicáveis à esquerda e a tela do sistema à direita). Cada tópico tem título,
  * uma frase e a cena (qualquer conteúdo do DS: um formulário de exemplo com MockDeCampo, um cartão de pessoa, uma conversa).
  *
  * - Abas de verdade (role="tablist"): o tópico escolhido fica no rosa de selecionado (--primary-suave) com a barra na
@@ -213,7 +213,7 @@ function Simulacao({ topicos, intro, topoDaTela, intervalo = 6000, autoAvancar =
 /**
  * MockDeCampo (campo de formulário de exemplo, dentro de uma tela simulada)
  *
- * Veio da simulação da Rede de Parceiros em HTML (`rx-mf-campo`): na tela de exemplo, o cadastro aparece sendo
+ * Na tela de exemplo de uma simulação, o cadastro aparece sendo
  * preenchido, com o valor sendo digitado, a lista de uma seleção aberta e as opções marcadas. É só ilustração: não é
  * campo de verdade (não recebe foco nem toque) e o leitor de tela lê "rótulo: valor" de uma vez, sem a digitação.
  *

@@ -3,30 +3,27 @@
 // - lista: LinhaDeLista + IconeComBase (tom marca: a linha é clicável) e, na coluna do fim, ChipDeEstado da situação
 //   ("Online" com a bolinha verde piscando, ponto="aceso"; "Offline" neutro com a bolinha cinza apagada) e "N novas"; o card corta o hover nos
 //   cantos arredondados (overflow-hidden);
-// - painel (?p=): CabecalhoDaPagina com "Exportar relatório" (DropdownMenu: PDF e Excel) e "Apagar pesquisa"; card do
+// - painel (?p=): CabecalhoDaPagina com Mais ações: exportar o relatório (Excel ou PDF) e "Apagar pesquisa"; card do
 //   link com ChipDeEstado (Online, com a bolinha piscando / Offline, com a bolinha apagada), CampoCopiavel, Abrir, QR Code (Dialog), Compartilhar e Deixar offline;
-// - abas Resultado, Inteligência e Dados (Tabs; pesquisas/Resultados.tsx, Inteligencia.tsx e Dados.tsx).
+// - abas Resultado, Inteligência e Dados (AbasDaPagina no cabeçalho; pesquisas/Resultados.tsx, Inteligencia.tsx e Dados.tsx).
 // As respostas novas deixam de aparecer no sino só quando a aba Dados é aberta.
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router-dom";
-import { ArrowLeft, Check, CircleX, ClipboardList, Clock, ExternalLink, FileDown, LoaderCircle, Pause, Play, QrCode, Share2, Sparkles, Trash2 } from "lucide-react";
+import { ArrowLeft, CircleX, ClipboardList, Clock, ExternalLink, FileDown, LoaderCircle, Pause, Play, QrCode, Share2, Sparkles, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { BotaoComMotivo } from "@/components/ui/tooltip";
 import { CampoCopiavel } from "@/components/ui/campo-copiavel";
 import { Card, CardContent } from "@/components/ui/card";
 import { ChipDeEstado } from "@/components/ui/chip-de-estado";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { EstadoVazio } from "@/components/ui/estado-vazio";
 import { LinhaDeLista } from "@/components/ui/linha-de-lista";
-import { CabecalhoDaPagina } from "@/components/ui/painel-cabecalho";
+import { AbasDaPagina, CabecalhoDaPagina } from "@/components/ui/painel-cabecalho";
 import { IconeComBase } from "@/components/ui/painel-dados";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { naTrilhaDaArea, LinkDaArea } from "@/casca/base";
 import { useNotificacoes } from "@/casca/notificacoes";
 import { registrar, sb } from "@/lib/supabase";
@@ -50,7 +47,7 @@ function Lista() {
   React.useEffect(() => { document.title = "Pesquisas | Área restrita"; void carregarLista().then(setR); }, []);
   return (
     <div className="grid gap-6">
-      <CabecalhoDaPagina {...naTrilhaDaArea()} titulo="Pesquisas" descricao="Pesquisas do Studio: acompanhe as respostas, compartilhe o link e deixe offline quando quiser." />
+      <CabecalhoDaPagina {...naTrilhaDaArea()} preTitulo="Projetos" titulo="Pesquisas" descricao="Pesquisas do Studio: acompanhe as respostas, compartilhe o link e deixe offline quando quiser." />
       {!r ? <Skeleton aria-busy="true" aria-label="Carregando as pesquisas" className="h-40 rounded-xl" />
         : "erro" in r ? <Alert variant="error" role="alert"><CircleX aria-hidden /><AlertTitle>Não foi possível carregar</AlertTitle><AlertDescription>{r.erro}</AlertDescription></Alert>
         : !r.pesquisas.length ? <Card><CardContent className="pt-6"><EstadoVazio icone={<ClipboardList />} titulo="Nenhuma pesquisa ainda" descricao="Quando houver uma pesquisa, ela aparece aqui." /></CardContent></Card>
@@ -91,7 +88,6 @@ function Painel({ slug }: { slug: string }) {
   const [versao, setVersao] = React.useState(0);
   const [qr, setQr] = React.useState(false);
   const [ocupado, setOcupado] = React.useState<"" | "alternar" | "apagar" | "excel">("");
-  const [excelOk, setExcelOk] = React.useState(false);
   const [imprimindo, setImprimindo] = React.useState(false);
 
   React.useEffect(() => {
@@ -138,7 +134,14 @@ function Painel({ slug }: { slug: string }) {
     toast.success(ligar ? "Pesquisa online" : "Pesquisa offline");
   };
   const apagarPesquisa = async () => {
-    if (P.ativa) return toast.info("Não é possível apagar uma pesquisa online. Primeiro toque em “Deixar offline”.");
+    if (P.ativa) {
+      await pedir({
+        aviso: true, ok: "Entendi",
+        titulo: "Não é possível apagar uma pesquisa online",
+        mensagem: "Enquanto a pesquisa está online, o link continua recebendo respostas. Para apagar, primeiro toque em “Deixar offline”, no card do link.",
+      });
+      return;
+    }
     const total = d.R.length + d.RP.length;
     const ok = await pedir({
       titulo: "Apagar a pesquisa inteira?", ok: "Apagar pesquisa", destrutiva: true, palavra: "APAGAR",
@@ -183,7 +186,7 @@ function Painel({ slug }: { slug: string }) {
         { nome: "Inteligência", linhas: linhasDoRelatorio(d, "inteligencia"), larguras: [60, ...Array(8).fill(14)] },
       ]);
       void registrar("Exportou o relatório da pesquisa em Excel", P.titulo);
-      setExcelOk(true); setTimeout(() => setExcelOk(false), 2200);
+      toast.success("Planilha baixada");
     } catch (e) {
       console.error("exportar Excel", e);
       toast.error("Não foi possível gerar a planilha. Confira a conexão e tente de novo.");
@@ -217,27 +220,27 @@ function Painel({ slug }: { slug: string }) {
     <div className="grid gap-6">
       <CabecalhoDaPagina
         {...naTrilhaDaArea({ rotulo: "Pesquisas", href: "/admin/pesquisas/" })}
-        titulo={P.titulo}
-        descricao="Projeto do Dani Moscatelli Studio. Resultados analisados em conjunto; os nomes aparecem só na aba Dados."
-        acoes={
-          <>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button type="button" variant="outline" disabled={ocupado === "excel"}>
-                  {ocupado === "excel" ? <LoaderCircle aria-hidden className="motion-safe:animate-spin" /> : excelOk ? <Check aria-hidden /> : <FileDown aria-hidden />}
-                  {ocupado === "excel" ? "Gerando planilha…" : excelOk ? "Planilha baixada" : "Exportar relatório"}
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onSelect={() => setImprimindo(true)}><FileDown aria-hidden />PDF</DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => void exportarExcel()}><FileDown aria-hidden />Excel</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            {/* Pesquisa online: botão cinza com o motivo numa dica (BotaoComMotivo do DS, padrão de tooltips de 30/11/2026). */}
-            <BotaoComMotivo type="button" variant="exclusao-contorno" motivo={P.ativa ? "Para apagar, primeiro deixe a pesquisa offline." : null} disabled={ocupado === "apagar"} onClick={() => void apagarPesquisa()}>
-              <Trash2 aria-hidden />Apagar pesquisa
-            </BotaoComMotivo>
-          </>
+        preTitulo="Pesquisas"
+        titulo={P.nome_curto || P.titulo}
+        descricao={(P.nome_curto ? P.titulo + ". " : "") + "Projeto do Dani Moscatelli Studio. Resultados analisados em conjunto; os nomes aparecem só na aba Dados."}
+        maisAcoes={[
+          { rotulo: ocupado === "excel" ? "Gerando planilha…" : "Exportar relatório em Excel", icone: <FileDown aria-hidden />, onSelect: () => void exportarExcel(), desabilitada: ocupado === "excel" },
+          { rotulo: "Exportar relatório em PDF", icone: <FileDown aria-hidden />, onSelect: () => setImprimindo(true) },
+          // Pesquisa online: a ação abre uma janela que explica por que não dá para apagar (deixar offline antes).
+          { rotulo: "Apagar pesquisa", icone: <Trash2 aria-hidden />, destrutiva: true, onSelect: () => void apagarPesquisa(), desabilitada: ocupado === "apagar" },
+        ]}
+        abas={
+          <AbasDaPagina
+            idBase="pesquisa"
+            rotulo="Seções da pesquisa"
+            abas={[
+              { valor: "resultados", rotulo: "Resultado" },
+              { valor: "inteligencia", rotulo: "Inteligência" },
+              { valor: "respostas", rotulo: "Dados" },
+            ]}
+            valor={aba}
+            onChange={(v) => mudarAba(v as Aba)}
+          />
         }
       />
       <Card className="gap-4" data-cartao-do-link="">
@@ -259,16 +262,12 @@ function Painel({ slug }: { slug: string }) {
         </CardContent>
       </Card>
 
-      <Tabs value={aba} onValueChange={(v) => mudarAba(v as Aba)} className="grid gap-6">
-        <TabsList estilo="sublinhado" aria-label="Seções da pesquisa">
-          <TabsTrigger value="resultados">Resultado</TabsTrigger>
-          <TabsTrigger value="inteligencia">Inteligência</TabsTrigger>
-          <TabsTrigger value="respostas">Dados</TabsTrigger>
-        </TabsList>
-        <TabsContent value="resultados"><Resultados d={d} /></TabsContent>
-        <TabsContent value="inteligencia"><Inteligencia d={d} /></TabsContent>
-        <TabsContent value="respostas"><Dados key={versao} d={d} abaInicial={abaDosDados} excluir={excluir} pedir={pedir} exportarRespostas={exportarRespostas} /></TabsContent>
-      </Tabs>
+      {/* Painel das abas da página (as abas ficam no cabeçalho: AbasDaPagina do DS, que deslizam para o lado no celular). */}
+      <div id="pesquisa-painel" role="tabpanel" aria-labelledby={`pesquisa-aba-${aba}`}>
+        {aba === "resultados" && <Resultados d={d} />}
+        {aba === "inteligencia" && <Inteligencia d={d} />}
+        {aba === "respostas" && <Dados key={versao} d={d} abaInicial={abaDosDados} excluir={excluir} pedir={pedir} exportarRespostas={exportarRespostas} />}
+      </div>
       <JanelaDoQr aberta={qr} mudar={setQr} url={url} />
       {imprimindo && <Impressao d={d} fim={() => setImprimindo(false)} />}
       {elemento}

@@ -7,8 +7,8 @@ import { cn } from "./utils";
 import { Checkbox } from "./checkbox";
 
 /**
- * Item marcável (igual nos dois DS): uma etapa de checklist que a própria pessoa marca como feita. Veio do
- * Plano de divulgação do FindLook. O ItemDeChecklist do painel (FindLook) é outra coisa: um link que leva a uma tela,
+ * Item marcável (igual nos dois DS): uma etapa de checklist que a própria pessoa marca como feita. Por
+ * exemplo, as etapas de um plano de divulgação. O ItemDeChecklist do painel é outra coisa: um link que leva a uma tela,
  * com o estado calculado pelo sistema (em dia ou precisa de atenção).
  * - ListaMarcavel: a lista (<ol>), com 8 px entre os itens.
  * - ItemMarcavel: a linha inteira é o rótulo da caixa de marcar do DS (clicar em qualquer ponto marca); título,

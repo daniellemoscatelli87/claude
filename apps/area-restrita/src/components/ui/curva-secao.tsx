@@ -4,7 +4,7 @@ import { cn } from "./utils";
 /**
  * CurvaSecao (divisor curvo entre seções)
  *
- * Borda curva e suave entre uma seção clara e uma escura (Projeto Piloto, seção "Onde podemos atuar"). É um SVG
+ * Borda curva e suave entre uma seção clara e uma escura (por exemplo, antes de uma seção "Onde podemos atuar"). É um SVG
  * decorativo, de ponta a ponta, que se estica na largura (preserveAspectRatio="none") e fica dentro da seção, por
  * cima do fundo dela:
  *

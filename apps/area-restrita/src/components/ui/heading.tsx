@@ -4,7 +4,7 @@ import { cn } from "./utils";
 /**
  * Heading com destaque
  *
- * Padrão do hero do site do estúdio: Plus Jakarta Sans 700, tracking apertado, entrelinha 1,1 e a expressão-chave
+ * Padrão do hero de sites e landing pages: Plus Jakarta Sans 700, tracking apertado, entrelinha 1,1 e a expressão-chave
  * na cor primária (`.destaque`). Escreva o destaque entre dois asteriscos:
  *   <Heading level={1}>Transforme a experiência das pessoas em **ativo estratégico** para o seu negócio.</Heading>
  * Regras: um destaque por título, de uma a três palavras, nunca o título inteiro. As linhas quebram com

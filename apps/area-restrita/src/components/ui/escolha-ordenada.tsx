@@ -8,7 +8,7 @@ import { MensagemDeErro } from "./campo";
 /**
  * EscolhaOrdenada (escolher até N opções, na ordem dos toques)
  *
- * Veio da pesquisa Moda em Curitiba (perguntas 2 e 5: "Escolha até 3, na ordem"). Classifica sem arrastar: o primeiro
+ * Para perguntas de pesquisa como "Escolha até 3, na ordem". Classifica sem arrastar: o primeiro
  * toque é o 1º lugar, o próximo toque fica com o próximo lugar livre; tocar de novo numa escolhida tira-a, e as que
  * vinham depois sobem uma posição. Com o máximo atingido, as outras ficam travadas (a exclusiva continua livre). A
  * opção `exclusiva` ("Não comprei nenhuma peça este ano") fica sozinha: escolhê-la tira as outras, e escolher outra
@@ -50,7 +50,7 @@ export type EscolhaOrdenadaProps = {
   "aria-labelledby"?: string;
   erro?: React.ReactNode;
   desabilitado?: boolean;
-  /** Mostra a resposta sem deixar mudar (área restrita). */
+  /** Mostra a resposta sem deixar mudar (só leitura). */
   somenteLeitura?: boolean;
   /** Nome das caixas de marcar no formulário. */
   name?: string;

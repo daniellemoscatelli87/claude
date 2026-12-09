@@ -17,15 +17,15 @@ import { EtiquetaDeSecao } from "./etiqueta";
  *   informativo (colorido na base cinza); tom "desabilitado" quando a área está indisponível. Os
  *   nomes antigos ("neutro", "marca") continuam aceitos e ficam informativos. variante "pagina" (padrão,
  *   centralizado no lugar da lista) ou "lista" (dentro de um card, alinhado à esquerda como uma linha da lista).
- *   `ilustracao`: imagem decorativa no lugar do ícone (no FindLook, o mascote de Mascote & Ilustrações › Estados
- *   vazios). `moldura`: "nenhuma" (padrão), "tracejado" (no lugar de uma lista) ou "card" (sozinho na página).
+ *   `ilustracao`: imagem decorativa no lugar do ícone (por exemplo, o mascote de
+ *   uma marca). `moldura`: "nenhuma" (padrão), "tracejado" (no lugar de uma lista) ou "card" (sozinho na página).
  * EstadoFinal — o fim de um fluxo (cadastro enviado, pesquisa concluída, peça publicada): ícone de estado que entra com um pequeno
  *   movimento, título, texto, um resumo opcional (children) e as ações. tom "sucesso" (padrão), "info", "aviso" ou
  *   "erro"; o ícone e o texto dizem o estado, nunca só a cor.
  * PaginaDeErro — página inteira de erro (404, sem acesso, fora do ar): código grande ou ilustração, título, texto e
  *   as ações ("Voltar ao início" em botão cheio). Centralizada na altura da tela; com abaixoDoCabecalho, começa a
  *   --espaco-abaixo-do-cabecalho do cabeçalho do site. moldura="card": card branco só de borda com o selo
- *   "Erro 404" (o padrão do site Dani Moscatelli; o logo fica só no cabeçalho).
+ *   "Erro 404" (o padrão de sites e landing pages; o logo fica só no cabeçalho).
  *   Regra: link quebrado ou incompleto (um link de e-mail sem o código, por exemplo) =
  *   esta página 404 padrão. Nunca mostrar formulário com botão desativado e aviso, nem uma página "link incompleto".
  *
@@ -159,7 +159,7 @@ function EstadoFinal({ tom = "sucesso", icone, titulo: t, descricao, acoes, nive
 export type PaginaDeErroProps = Omit<React.ComponentProps<"main">, "title"> & {
   /** "404", "403"… Sem moldura, é o número grande (decorativo; o título diz o que aconteceu); no card, vai no selo. */
   codigo?: string;
-  /** Ilustração no lugar do código (imagem decorativa; no FindLook, a ilustração 404 do mascote). */
+  /** Ilustração no lugar do código (imagem decorativa; por exemplo, a ilustração 404 de um mascote). */
   ilustracao?: React.ReactNode;
   titulo: React.ReactNode;
   descricao?: React.ReactNode;
@@ -167,7 +167,7 @@ export type PaginaDeErroProps = Omit<React.ComponentProps<"main">, "title"> & {
   /** Ocupa a altura da tela (padrão) ou só o conteúdo (demonstrações). Sem efeito com abaixoDoCabecalho. */
   telaCheia?: boolean;
   /**
-   * "nenhuma" (padrão): o conteúdo solto na página. "card" (o padrão do site Dani Moscatelli): um card
+   * "nenhuma" (padrão): o conteúdo solto na página. "card" (o padrão de sites e landing pages): um card
    * branco só de borda, centralizado, com o selo "Erro 404", o título, o texto e o botão. O logo fica só no cabeçalho.
    */
   moldura?: "nenhuma" | "card";

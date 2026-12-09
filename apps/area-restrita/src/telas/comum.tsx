@@ -77,6 +77,8 @@ export type Confirmacao = {
   palavra?: string;
   /** Campo de texto obrigatório (por exemplo, o motivo do cancelamento): `pedir` devolve o que foi escrito. */
   campo?: { rotulo: string; placeholder?: string };
+  /** Só um aviso (por exemplo, por que a ação não é permitida): um botão, sem Cancelar. */
+  aviso?: boolean;
 };
 
 /**
@@ -111,7 +113,7 @@ export function usePerguntaDeConfirmacao() {
           </Campo>
         )}
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+          {!pergunta?.aviso && <AlertDialogCancel>Cancelar</AlertDialogCancel>}
           <AlertDialogAction
             className={pergunta?.destrutiva ? buttonVariants({ variant: "destructive" }) : undefined}
             onClick={(e) => {

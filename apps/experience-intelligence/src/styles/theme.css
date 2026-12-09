@@ -1,5 +1,39 @@
 @custom-variant dark (&:is(.dark *));
 
+/* Telas de toque: celular (abaixo de 640 px) ou qualquer tela com dedo como ponteiro principal.
+   Uso: toque:h-11 deixa o alvo com 44 px no toque; no computador com mouse vale a altura de sempre (40 px). */
+@custom-variant toque {
+  @media (max-width: 639.98px) {
+    @slot;
+  }
+  @media (pointer: coarse) {
+    @slot;
+  }
+}
+
+/* ── Escala tipográfica (tokens de tamanho de texto) ──
+   A mesma escala da página Fundamentos › Tipografia. Viram as classes text-display-xl, text-h1, text-body-sm,
+   text-caption etc. Só o tamanho: a altura de linha continua vindo do elemento (leading-*). Valores fora desta lista
+   não são usados: vão para o passo mais perto (13 px vira 14, 15 vira 16, 10 vira 11, 28 vira 32). Os nomes são os
+   mesmos no FindLook Design System. */
+@theme {
+  --text-display-xl: 4rem;     /* 64 px — Display XL */
+  --text-display-lg: 3rem;     /* 48 px — Display G */
+  --text-display-md: 2.25rem;  /* 36 px — Display M */
+  --text-h1: 2.5rem;           /* 40 px — Título 1 */
+  --text-h2: 2rem;             /* 32 px — Título 2 */
+  --text-h3: 1.5rem;           /* 24 px — Título 3 e Declaração */
+  --text-h4: 1.25rem;          /* 20 px — Título 4 */
+  --text-subtitle-lg: 1.25rem; /* 20 px — Subtítulo grande */
+  --text-subtitle: 1.125rem;   /* 18 px — Subtítulo */
+  --text-body-lg: 1.125rem;    /* 18 px — Corpo grande */
+  --text-body: 1rem;           /* 16 px — Corpo */
+  --text-body-sm: 0.875rem;    /* 14 px — Corpo pequeno */
+  --text-button: 0.875rem;     /* 14 px — Botão */
+  --text-label: 0.75rem;       /* 12 px — Rótulo */
+  --text-caption: 0.6875rem;   /* 11 px — Legenda */
+}
+
 /* =========================================================
    DESIGN SYSTEM — GRAPHITE + CRIMSON
    Premium SaaS · Cold graphite palette · Burnt crimson accent
@@ -46,53 +80,68 @@
   /* ── LIGHT MODE SEMANTIC TOKENS ── */
   /* Semantic tokens reference primitives. Tokens without an exact primitive
      match (pure white, rgba alphas, fine-tuned grays) keep their raw value. */
-  --background:        var(--graphite-50);
+  --background:        #F6F7F9;   /* cinza bem claro, mais claro que o grafite 50: os cards brancos se destacam pela borda */
   --foreground:        var(--graphite-900);
   --foreground-muted:  var(--graphite-400);
   --foreground-subtle: var(--graphite-300);
 
-  --primary:                  var(--crimson-400);
-  --primary-hover:             var(--crimson-400);
+  /* Cores da marca: primária #CC4545 (texto branco 4,66:1), hover crimson-500. */
+  --primary:                  #CC4545;
+  --primary-hover:             var(--crimson-500);
   --primary-foreground:        #FFFFFF;
-  --primary-muted:             rgba(212, 77, 77, 0.1);
+  /* Três rosas claros, cada um com um papel (cores sólidas):
+     --primary-suave  #FCEEEE  SELECIONADO: item ativo do menu, chip, segmento e linha selecionados (o "rosa do meio").
+                               Selecionado com o mouse em cima continua neste rosa. Texto --primary-text: 5,5:1.
+     --primary-muted  #FAE4E4  DESTAQUE: base de ícones clicáveis (IconeComBase clicavel), chips de estado e faixas de apoio.
+     HOVER é cinza claro (--accent/--muted #E8EDF3), nunca rosa. */
+  --primary-suave:             #FCEEEE;
+  --primary-muted:             #FAE4E4;
   --primary-muted-foreground:  var(--crimson-400);
   --primary-text:              var(--crimson-500);
-  --surface-tint:              var(--primary-muted);   /* faixas e cards de apoio */   /* vermelho só para texto: 6,2:1 no branco (decisão de 16/11/2026) */
+  --surface-tint:              var(--primary-muted);   /* faixas e cards de apoio */   /* vermelho só para texto: 6,2:1 no branco */
+  /* Etiqueta de seção (modelo: "PROVA SOCIAL & RECONHECIMENTO" da página
+     inicial): fundo crimson-50 e borda crimson-100, texto --primary-text (5,7:1). Tokens de componente porque a escala
+     da marca tem outro nome em cada DS (crimson aqui, pink no DS FindLook) e o bloco @ds-css-puro é igual nos dois. */
+  --etiqueta-secao-fundo:      var(--crimson-50);
+  --etiqueta-secao-borda:      var(--crimson-100);
 
   --secondary:            #E4E9F0;
   --secondary-hover:      var(--graphite-100);
   --secondary-foreground: var(--graphite-900);
 
-  /* Desabilitado: fundo grafite-100 (#D6DCE6, decisão da dona do produto, 23/11/2026), com forma de botão e texto
-     meio apagado mas legível: grafite-400 sobre ele dá 3,6:1 (antes: cinza médio e 3,7:1, decisão de 20/11/2026) */
-  --disabled:            var(--graphite-100);
+  /* Desabilitado: fundo cinza claro, a meio caminho entre o grafite-100 e o fundo da página (grafite-50): ≈ #E2E6EE. Ainda tem forma de
+     botão no branco (1,25:1) e no fundo da página (1,1:1); texto grafite-400 sobre ele: 3,9:1. Carregando não usa este cinza: veja ui/button.tsx. */
+  --disabled:            color-mix(in srgb, var(--graphite-100) 50%, var(--graphite-50));
   --disabled-foreground: var(--graphite-400);
-  /* Hover de linha ou item dentro do card: cinza bem claro e sutil, metade do grafite-50 sobre o card (≈ #F6F8FA no branco); decisão de 23/11/2026 */
+  /* Hover de linha ou item dentro do card: cinza bem claro e sutil, metade do grafite-50 sobre o card (≈ #F6F8FA no branco) */
   --row-hover:           color-mix(in srgb, var(--graphite-50) 50%, var(--card));
   --muted:            #E8EDF3;
-  --muted-foreground: var(--graphite-400);
+  --muted-foreground: #5A6A80;   /* 5,1:1 no fundo da página (#F6F7F9) e 5,6:1 no branco */
   --accent:           #E8EDF3;
   --accent-foreground: var(--graphite-900);
 
   --border:       rgba(19, 26, 39, 0.09);
   --border-strong: rgba(19, 26, 39, 0.16);
 
-  --success:            #388459;   /* texto branco atinge 4,5:1 (decisão de 16/11/2026) */
+  --success:            #388459;   /* texto branco atinge 4,5:1 */
   --success-foreground: #FFFFFF;
   --success-muted:      rgba(56, 132, 89, 0.1);
-  --success-text:       #327650;   /* verde escuro só para texto e ícone sobre fundo claro: 5,0:1 no fundo do Alerta com ação, 5,5:1 no branco (decisão de 23/11/2026) */
-  --warning:            #F0A020;   /* laranja amarelado (decisão de 23/11/2026): só como cor de sinalização; texto sobre ele em grafite (8,1:1), nunca branco (2,2:1) */
+  --success-text:       #327650;   /* verde escuro só para texto e ícone sobre fundo claro: 5,0:1 no fundo do Alerta com ação, 5,5:1 no branco */
+  --warning:            #F0A020;   /* laranja amarelado: só como cor de sinalização; texto sobre ele em grafite (8,1:1), nunca branco (2,2:1) */
   --warning-foreground: var(--graphite-900);
   --warning-muted:      rgba(240, 160, 32, 0.14);
-  --warning-text:       #935E0A;   /* âmbar escuro só para texto e ícone sobre fundo claro: 5,1:1 no fundo do Alerta com ação, 5,5:1 no branco (decisão de 23/11/2026) */
-  --error:              #D9416E;   /* erro mais rosa, separado do vermelho da marca (decisão de 23/11/2026) */
+  --warning-text:       #935E0A;   /* âmbar escuro só para texto e ícone sobre fundo claro: 5,1:1 no fundo do Alerta com ação, 5,5:1 no branco */
+  /* Erro no vermelho da marca, mais escuro: carmim 500. Texto branco sobre ele 6,2:1; como texto e ícone, 6,2:1 no branco, 5,8:1 no fundo da página
+     (#F6F7F9), 5,6:1 no fundo do alerta e 4,6:1 na base do ícone do alerta. --error-muted (≈ #F8EAEA no branco): 5,3:1
+     com o --error-text. A borda do campo com erro usa o --error (6,2:1). */
+  --error:              var(--crimson-500);
   --error-foreground:   #FFFFFF;
-  --error-muted:        rgba(217, 65, 110, 0.1);
-  --error-text:         #C52756;   /* rosa escuro só para texto e ícone sobre fundo claro: 5,0:1 no fundo do Alerta com ação, 5,5:1 no branco (decisão de 23/11/2026) */
-  --info:               #3D7CAA;   /* texto branco atinge 4,5:1 (decisão de 16/11/2026) */
+  --error-muted:        rgba(184, 40, 40, 0.1);
+  --error-text:         var(--crimson-500);
+  --info:               #3D7CAA;   /* texto branco atinge 4,5:1 */
   --info-foreground:    #FFFFFF;
   --info-muted:         rgba(61, 124, 170, 0.1);
-  --info-text:          #366E97;   /* azul escuro só para texto e ícone sobre fundo claro: 5,0:1 no fundo do Alerta com ação, 5,5:1 no branco (decisão de 23/11/2026) */
+  --info-text:          #366E97;   /* azul escuro só para texto e ícone sobre fundo claro: 5,0:1 no fundo do Alerta com ação, 5,5:1 no branco */
   --violet:             #ba69dc;
   --violet-foreground:  #FFFFFF;
   --violet-muted:       rgba(186, 105, 220, 0.1);
@@ -104,9 +153,26 @@
   --card-foreground:  var(--graphite-900);
   --popover:          #FFFFFF;
   --popover-foreground: var(--graphite-900);
-  --input:            var(--border-strong);   /* borda clara dos campos (decisão de 16/11/2026) */
+  /* Contorno das peças de contorno que não são campos: botão de contorno, chip, alternador e o interruptor
+     desligado (os campos usam o --input-borda, abaixo). Contorno leve: #B0B8C4 (metade do grafite 400 #627288 misturado ao branco): 2,0:1 no
+     branco e 1,9:1 no fundo da página (#F6F7F9), abaixo dos 3:1 do WCAG 1.4.11, por escolha
+     consciente de desenho. O campo desativado continua mais claro: --border-strong (1,4:1) com 50% de opacidade. O --border-strong
+     continua nos cards e divisores. O tema escuro não mudou. */
+  --input:            #B0B8C4;
   --input-background: #FFFFFF;
-  --switch-background: var(--graphite-200);
+  /* Preenchimento dos campos no tema escuro: o --input passou a ser só o contorno. No claro, igual ao
+     --input-background. Campo, seleção, caixa de marcar e botão de contorno usam dark:bg-input-fundo/30. */
+  --input-fundo:       #FFFFFF;
+  /* Borda dos campos de formulário (campo de texto, área de texto, seleção, combobox, data, telefone, e-mail, busca,
+     senha, código, caixa de marcar, opção e o campo do campo com botão; só campos: cards, menus, botões, a cápsula do
+     campo com botão, a escolha ordenada, as caixas de opções de formulário e os chips continuam com o próprio
+     contorno; levam a borda, como campos, as caixas da escala de notas e o botão de busca do painel): cinza suave #E9E9EC com 2 px. Contraste de 1,21:1 no branco, abaixo dos 3:1 do
+     WCAG 1.4.11, por escolha de desenho: o campo sempre tem rótulo visível em cima e o foco (anel) e o erro (borda e
+     fundo na cor de erro, com mensagem) são fortes. O --input continua no botão de contorno, chip, alternador e
+     interruptor, que não são campos. */
+  --input-borda:         #E9E9EC;
+  --input-borda-largura: 2px;
+  --switch-background: var(--graphite-400);   /* interruptor desligado: trilho 4,9:1 no branco; bolinha branca 4,9:1 no trilho */
   --ring:             rgba(212, 77, 77, 0.35);
 
   --radius: 0.75rem;
@@ -118,7 +184,7 @@
   --shadow-lg:  0 8px 24px rgba(13, 17, 25, 0.09), 0 24px 64px rgba(13, 17, 25, 0.07);
   --shadow-xl:  0 16px 48px rgba(13, 17, 25, 0.10), 0 40px 96px rgba(13, 17, 25, 0.08);
 
-  /* Paleta dos gráficos (decisão da dona do produto, 21/11/2026): 7 tons em ordem de importância, do vermelho da marca
+  /* Paleta dos gráficos: 7 tons em ordem de importância, do vermelho da marca
      ao cinza, os mesmos no tema claro e no escuro. Faixas: 1–2 destaque · 3–5 apoio e transição · 6–7 contexto.
      As séries usam os tons em sequência (graficos-paleta.ts). Os dois cinzas são claros e próximos entre si: os gráficos
      sempre escrevem rótulos e valores, e a cor nunca é a única pista.
@@ -158,6 +224,12 @@
   --sidebar-accent-foreground: var(--graphite-900);
   --sidebar-border:            rgba(19, 26, 39, 0.09);
   --sidebar-ring:              rgba(212, 77, 77, 0.35);
+
+  /* Sobreposição: o véu atrás de janelas, gavetas e do menu do celular. Antes cada peça tinha o seu
+     (preto a 50%, grafite a 40%) e algumas páginas definiam o próprio --sobreposicao. Grafite 950 a 50%, igual no escuro. */
+  --sobreposicao: color-mix(in srgb, var(--graphite-950) 50%, transparent);
+  /* Raio de pílula: para CSS puro. No Tailwind, rounded-full. */
+  --radius-full: 9999px;
 }
 
 /* ── DARK MODE ── */
@@ -167,19 +239,26 @@
   --foreground-muted:  var(--graphite-300);
   --foreground-subtle: var(--graphite-400);
 
-  --primary:                  var(--crimson-400);
-  --primary-hover:             #DC5E5E;
+  /* Escuro: a mesma primária do claro, porque o texto branco do botão sobre #D44D4D ficava em 4,2:1 e
+     sobre o hover #DC5E5E em 3,7:1; agora 4,66:1 e, no hover crimson-500, 6,2:1. */
+  --primary:                  #CC4545;
+  --primary-hover:             var(--crimson-500);
   --primary-foreground:        #FFFFFF;
   --primary-muted:             rgba(212, 77, 77, 0.15);
+  --primary-suave:             rgba(212, 77, 77, 0.22);   /* selecionado no escuro: --primary-text (#E88080) com 5,3:1 sobre o card */
   --primary-muted-foreground:  var(--crimson-300);
   --primary-text:              var(--crimson-300);
   --surface-tint:              var(--primary-muted);
+  /* Etiqueta de seção no escuro: a cor da marca a 15% no fundo e o tom 300 da marca (--primary-text) a 35%
+     na borda; o texto continua --primary-text. */
+  --etiqueta-secao-fundo:      color-mix(in srgb, var(--primary) 15%, transparent);
+  --etiqueta-secao-borda:      color-mix(in srgb, var(--primary-text) 35%, transparent);
 
   --secondary:            rgba(40, 48, 67, 0.8);
   --secondary-hover:      rgba(40, 48, 67, 1);
   --secondary-foreground: #E4E9F0;
 
-  /* Desabilitado: cinza médio, com forma de botão e texto apagado mas legível (4,0:1); decisão da dona do produto, 20/11/2026 */
+  /* Desabilitado: cinza médio, com forma de botão e texto apagado mas legível (4,0:1) */
   --disabled:            color-mix(in srgb, var(--graphite-700) 60%, var(--graphite-800));
   --disabled-foreground: color-mix(in srgb, var(--graphite-300) 60%, var(--graphite-400));
   --row-hover:           rgba(255, 255, 255, 0.04);
@@ -192,16 +271,16 @@
   --border-strong: rgba(255, 255, 255, 0.12);
 
   --success:            #22C55E;
-  --success-foreground: #FFFFFF;
+  --success-foreground: var(--graphite-900);   /* texto grafite sobre o verde do escuro: 7,6:1 (o branco dava 2,3:1; como no DS FindLook) */
   --success-muted:      rgba(34, 197, 94, 0.12);
   --success-text:       var(--success);
   --warning:            #F5B040;   /* laranja amarelado do tema escuro: 9,5:1 no card escuro; texto sobre ele em grafite */
   --warning-foreground: var(--graphite-900);
   --warning-muted:      rgba(245, 176, 64, 0.14);
   --warning-text:       var(--warning);
-  --error:              #E5688F;   /* rosa do tema escuro: 5,7:1 no card escuro, 5,2:1 no fundo do alerta; texto sobre ele em grafite (5,6:1) */
+  --error:              var(--crimson-300);   /* carmim 300 no tema escuro: 6,6:1 no card escuro, 6,0:1 no fundo do alerta, 5,0:1 na base do ícone; texto sobre ele em grafite (6,5:1) */
   --error-foreground:   var(--graphite-900);
-  --error-muted:        rgba(229, 104, 143, 0.15);
+  --error-muted:        rgba(232, 128, 128, 0.15);
   --error-text:         var(--error);
   --info:               #3B82F6;
   --info-foreground:    #FFFFFF;
@@ -218,9 +297,13 @@
   --card-foreground:  #E4E9F0;
   --popover:          rgba(19, 26, 39, 0.95);
   --popover-foreground: #E4E9F0;
-  --input:            rgba(19, 26, 39, 0.6);
+  /* Contorno dos campos no escuro: grafite 400, 3,63:1 no card, 3,62:1 no campo e 3,85:1 no fundo
+     (antes rgba(19, 26, 39, 0.6), que também era o preenchimento: 1,01:1). O preenchimento é o --input-fundo. */
+  --input:            var(--graphite-400);
   --input-background: rgba(19, 26, 39, 0.6);
-  --switch-background: var(--graphite-600);
+  --input-fundo:       rgba(19, 26, 39, 0.6);
+  --input-borda:       var(--graphite-700);   /* borda dos campos no escuro: o mesmo tom suave do claro, 1,35:1 no card */
+  --switch-background: var(--graphite-400);   /* interruptor desligado no escuro: o mesmo grafite do contorno */
   --ring:             rgba(212, 77, 77, 0.4);
 
   --shadow-xs:  0 1px 2px rgba(0, 0, 0, 0.4);
@@ -230,7 +313,7 @@
   --shadow-lg:  0 8px 32px rgba(0, 0, 0, 0.50), 0 32px 80px rgba(0, 0, 0, 0.35);
   --shadow-xl:  0 16px 64px rgba(0, 0, 0, 0.55), 0 48px 100px rgba(0, 0, 0, 0.40);
 
-  /* Gráficos no escuro: a mesma paleta do tema claro (decisão de 21/11/2026). */
+  /* Gráficos no escuro: a mesma paleta do tema claro. */
   --chart-1: #D44D4D;
   --chart-2: #F0828B;
   --chart-3: #F2BDC2;
@@ -286,6 +369,13 @@
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
   --animate-shine: shine var(--duration) infinite linear;
+  /* FaixaDeLogos: a faixa anda metade da largura (a cópia fecha o laço). A duração vem de --duracao no próprio elemento. */
+  --animate-faixa-de-logos: faixa-de-logos var(--duracao, 48s) linear infinite;
+
+  @keyframes faixa-de-logos {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
 
   /* Shine Border: o feixe dá uma volta completa pela borda a cada --duration */
   @keyframes shine {
@@ -306,6 +396,7 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-muted: var(--primary-muted);
+  --color-primary-suave: var(--primary-suave);
   --color-success-muted: var(--success-muted);
   --color-warning-muted: var(--warning-muted);
   --color-error-muted: var(--error-muted);
@@ -326,8 +417,11 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-input-background: var(--input-background);
+  --color-input-fundo: var(--input-fundo);
+  --color-input-borda: var(--input-borda);
   --color-switch-background: var(--switch-background);
   --color-ring: var(--ring);
+  --color-sobreposicao: var(--sobreposicao);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -342,9 +436,13 @@
   --color-warning: var(--warning);
   --color-warning-text: var(--warning-text);
   --color-success-text: var(--success-text);
+  /* Sem ele, text-success-foreground não gera CSS e o texto do BotaoDeEnvio no "feito" fica na cor do texto da página
+     sobre o verde (3,8:1). */
+  --color-success-foreground: var(--success-foreground);
   --color-info-text: var(--info-text);
   --color-error-text: var(--error-text);
   --color-error: var(--error);
+  --color-error-foreground: var(--error-foreground);   /* o "!" branco da MensagemDeErro */
   --color-info: var(--info);
   --color-violet: var(--violet);
   --color-violet-foreground: var(--violet-foreground);
@@ -377,6 +475,9 @@
   --color-crimson-900: var(--crimson-900);
   --color-crimson-950: var(--crimson-950);
 
+  /* 6 px: só a caixa de marcar (Checkbox e CaixaDeConsentimento). Com o --radius-sm (8 px), a caixa de
+     20 px parecia redonda e se confundia com o rádio; nenhum passo da escala dava um quadrado claro. */
+  --radius-xs: calc(var(--radius) - 6px);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 4px);
@@ -394,7 +495,7 @@
 
 /* ── Scrollbar — light mode ── */
 :root {
-  scrollbar-color: #B3BDD0 #ECF0F5;
+  scrollbar-color: #B3BDD0 #F6F7F9;
   scrollbar-width: thin;
 }
 
@@ -404,7 +505,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #ECF0F5;
+  background: #F6F7F9;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -451,50 +552,58 @@
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
     line-height: 1.6;
+    /* Todo texto (títulos, rótulos e parágrafos) evita palavra sozinha na última linha. */
+    text-wrap: pretty;
+  }
+
+  /* Títulos quebram as linhas de forma natural: sem palavra sozinha na última linha e sem primeira linha curta
+     demais (text-wrap: pretty; o balance deixava "Deixar de / receber comunicados"). */
+  h1, h2, h3, h4, h5, h6, [role="heading"] {
+    text-wrap: pretty;
   }
 
   h1 {
-    font-size: 2.5rem;
+    font-size: var(--text-h1);
     font-weight: var(--font-weight-bold);
     line-height: 1.15;
     letter-spacing: -0.03em;
   }
 
   h2 {
-    font-size: 2rem;
+    font-size: var(--text-h2);
     font-weight: var(--font-weight-bold);
     line-height: 1.2;
     letter-spacing: -0.025em;
   }
 
   h3 {
-    font-size: 1.5rem;
+    font-size: var(--text-h3);
     font-weight: var(--font-weight-semibold);
     line-height: 1.3;
     letter-spacing: -0.02em;
   }
 
   h4 {
-    font-size: 1.25rem;
+    font-size: var(--text-h4);
     font-weight: var(--font-weight-semibold);
     line-height: 1.4;
     letter-spacing: -0.015em;
   }
 
   h5 {
-    font-size: 1.125rem;
+    font-size: var(--text-subtitle);
     font-weight: var(--font-weight-semibold);
     line-height: 1.4;
   }
 
   h6 {
-    font-size: 1rem;
+    font-size: var(--text-body);
     font-weight: var(--font-weight-semibold);
     line-height: 1.5;
   }
 
   label {
-    font-size: 0.875rem;
+    font-size: var(--text-body-sm);
     font-weight: var(--font-weight-medium);
     line-height: 1.5;
   }
@@ -505,12 +614,430 @@
     line-height: 1.5;
   }
 
+  /* Alvos de toque: no celular e em telas de dedo, todo botão, aba, campo e lista de seleção
+     tem pelo menos 44 × 44 px, mesmo quando o componente desenha algo menor no computador. Caixa de seleção, opção de
+     rádio e interruptor crescem a área de toque dentro do próprio componente (o desenho continua do mesmo tamanho).
+     Exceção: data-alvo-compacto, só para botões dentro de uma linha de texto (como o "i" de explicação de um rótulo),
+     que ganham a área de toque com uma margem invisível. */
+  @media (max-width: 639.98px), (pointer: coarse) {
+    :where(button, [role="button"], [role="tab"], select, summary, input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"], [type="color"], [type="file"])):not([data-alvo-compacto], [role="checkbox"], [role="radio"], [role="switch"], [role="slider"], [role="menuitem"], [role="option"]) {
+      min-height: 2.75rem;
+      min-width: 2.75rem;
+    }
+  }
+
   input, textarea, select {
     font-family: var(--font-sans);
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
     font-weight: var(--font-weight-normal);
   }
 }
+
+/* @ds-css-puro:navegacao-landing — início (bloco próprio da página Navegação de landing page; não misturar com outros) */
+/* ── Navegação de landing page ──
+   Classes de CSS puro das peças da página "Navegação de landing page": HeroComAba e AbaSaibaMais, CurvaSecao,
+   Parallax, MenuDeAncoras, ProgressoDeLeitura e SecaoFixa. São a fonte única do visual: os componentes React usam
+   estas mesmas classes, e as páginas em HTML do site usam as classes direto (exemplos na página do DS).
+   Mesmas classes e mesmas variáveis nos dois DS; só o fundo padrão do hero segue a marca.
+   Pontos de quebra: 640 px (sm) e 1024 px (lg), os do grid. data-tela="celular" ou "computador" força um dos
+   desenhos (demonstrações); sem ele, vale a largura da tela. */
+@layer components {
+  /* HeroComAba: o hero num painel arredondado, com a aba "Saiba mais" recortada no centro da base, na cor da seção
+     seguinte. Medidas para sites e landing pages:
+     computador — painel com 16 px de respiro e cantos de 32 px; aba de 320 × 56, topo com cantos de 40 px, texto de
+     16 px, 16 px entre o texto e a cápsula da seta (20 × 32, seta de 14 px).
+     celular e tablet — o hero vai de ponta a ponta; a seção seguinte começa com cantos de 28 px (a "tampa") e a aba
+     de 132 × 28 (cantos de 20 px, texto de 12 px, cápsula de 14 × 20, seta de 10 px) fica no centro dela.
+     Os raios e tamanhos da aba ficam em variáveis do próprio componente (fora da escala de raios de propósito: são
+     o desenho da aba no site, aprovado como está). */
+  .ds-hero-com-aba {
+    --hero-aba-cor: var(--card);
+    --hero-fundo: var(--background);
+    --hero-respiro: 0px;
+    --hero-raio: 0px;
+    --hero-tampa: 28px;
+    --aba-largura: 132px;
+    --aba-altura: 28px;
+    --aba-raio: 20px;
+    --aba-fonte: var(--text-label);
+    --aba-espaco: var(--space-2);
+    --aba-seta-largura: 14px;
+    --aba-seta-altura: 20px;
+    --aba-seta-icone: 10px;
+    --aba-seta-borda: var(--graphite-100);
+    position: relative;
+    padding: var(--hero-respiro);
+    background: var(--hero-aba-cor);
+  }
+  .dark .ds-hero-com-aba { --aba-seta-borda: var(--border-strong); }
+  /* Tela cheia (data-tela-cheia, o padrão): o hero termina exatamente na dobra, a borda de baixo da primeira tela,
+     onde ficam só a aba "Saiba mais" e a borda arredondada do cartão da seção seguinte, sem nada do conteúdo dela; a
+     aba nunca fica no meio da tela. No celular e no tablet, o painel tem a altura da tela visível (--hero-tela: 100svh,
+     que não pula quando a barra do navegador some; 100vh nos navegadores sem svh) menos o que fica acima do hero
+     (--hero-topo: o cabeçalho do site, --altura-cabecalho; o componente React mede sozinho). Numa caixa com rolagem
+     própria, --hero-tela é a altura da caixa. Se o conteúdo for maior, o hero cresce e a aba vai junto.
+     Espiada (data-espiada): exceção que deixa 96 px da seção seguinte à mostra na dobra
+     (--hero-espiada). Use só quando a página pede essa espiada. */
+  .ds-hero-com-aba {
+    --hero-tela: 100vh;
+    --hero-topo: var(--altura-cabecalho, 0px);
+    --hero-parada: var(--altura-cabecalho, 0px);
+    --hero-folga: var(--space-2);
+    --hero-espiada: 0px;
+  }
+  .ds-hero-com-aba[data-espiada] { --hero-espiada: var(--space-24); }
+  @supports (height: 100svh) {
+    .ds-hero-com-aba { --hero-tela: 100svh; }
+  }
+  .ds-hero-com-aba[data-tela-cheia] > .ds-hero-com-aba-painel { min-height: max(0px, calc(var(--hero-tela) - var(--hero-topo) - var(--hero-espiada))); }
+  .ds-hero-com-aba-painel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--hero-raio);
+    background: var(--hero-fundo);
+    padding-bottom: calc(var(--hero-tampa) + var(--aba-altura) + var(--space-6));
+  }
+  /* a tampa: o começo arredondado da seção seguinte (só no celular e no tablet) */
+  .ds-hero-com-aba-painel::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--hero-tampa);
+    border-radius: var(--hero-tampa) var(--hero-tampa) 0 0;
+    background: var(--hero-aba-cor);
+    pointer-events: none;
+  }
+  .ds-aba-saiba-mais {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: max(0px, calc(var(--hero-tampa) - 1px));
+    translate: -50% 0;
+    box-sizing: border-box;
+    width: var(--aba-largura);
+    height: var(--aba-altura);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--aba-espaco);
+    border: 0;
+    border-radius: var(--aba-raio) var(--aba-raio) 0 0;
+    background: var(--hero-aba-cor);
+    color: var(--foreground);
+    margin: 0;
+    appearance: none;
+    font-family: var(--font-sans);
+    font-size: var(--aba-fonte);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  /* área de toque de 44 px (a aba do celular desenha 28 px): 8 px invisíveis acima e abaixo */
+  .ds-aba-saiba-mais::before { content: ""; position: absolute; inset: -8px 0; }
+  .ds-aba-saiba-mais:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--primary); }
+  .ds-aba-saiba-mais-seta {
+    flex: none;
+    box-sizing: border-box;
+    width: var(--aba-seta-largura);
+    height: var(--aba-seta-altura);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--aba-seta-borda);
+    border-radius: 9999px;
+    color: var(--primary);
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+  .ds-aba-saiba-mais-seta svg { width: var(--aba-seta-icone); height: var(--aba-seta-icone); }
+  /* hover cinza (regra do DS: rosa só para selecionado) */
+  .ds-aba-saiba-mais:hover .ds-aba-saiba-mais-seta { background: var(--accent); }
+  /* computador: painel com respiro, cantos de 32 px e a aba grande, recortada na base do painel */
+  .ds-hero-com-aba[data-tela="computador"] {
+    --hero-respiro: var(--space-4);
+    --hero-raio: 32px;
+    --hero-tampa: 0px;
+    --aba-largura: 320px;
+    --aba-altura: 56px;
+    --aba-raio: 40px;
+    --aba-fonte: var(--text-body);
+    --aba-espaco: var(--space-4);
+    --aba-seta-largura: 20px;
+    --aba-seta-altura: 32px;
+    --aba-seta-icone: 14px;
+  }
+  .ds-hero-com-aba[data-tela="computador"] > .ds-hero-com-aba-painel { padding-bottom: calc(var(--aba-altura) + var(--space-5)); }
+  .ds-hero-com-aba[data-tela="computador"][data-tela-cheia] > .ds-hero-com-aba-painel { min-height: calc(var(--hero-tela) - 2 * var(--hero-respiro)); }
+  .ds-hero-com-aba[data-tela="computador"] > .ds-hero-com-aba-painel::after { display: none; }
+  .ds-hero-com-aba[data-tela="computador"] .ds-aba-saiba-mais { padding: var(--space-3); }
+  .ds-hero-com-aba[data-tela="computador"] .ds-aba-saiba-mais::before { inset: 0; }
+  @media (min-width: 1024px) {
+    .ds-hero-com-aba:not([data-tela="celular"]) {
+      --hero-respiro: var(--space-4);
+      --hero-raio: 32px;
+      --hero-tampa: 0px;
+      --aba-largura: 320px;
+      --aba-altura: 56px;
+      --aba-raio: 40px;
+      --aba-fonte: var(--text-body);
+      --aba-espaco: var(--space-4);
+      --aba-seta-largura: 20px;
+      --aba-seta-altura: 32px;
+      --aba-seta-icone: 14px;
+    }
+    .ds-hero-com-aba:not([data-tela="celular"]) > .ds-hero-com-aba-painel { padding-bottom: calc(var(--aba-altura) + var(--space-5)); }
+    .ds-hero-com-aba:not([data-tela="celular"])[data-tela-cheia] > .ds-hero-com-aba-painel { min-height: calc(var(--hero-tela) - 2 * var(--hero-respiro)); }
+    .ds-hero-com-aba:not([data-tela="celular"]) > .ds-hero-com-aba-painel::after { display: none; }
+    .ds-hero-com-aba:not([data-tela="celular"]) .ds-aba-saiba-mais { padding: var(--space-3); }
+    .ds-hero-com-aba:not([data-tela="celular"]) .ds-aba-saiba-mais::before { inset: 0; }
+  }
+  /* Dois estados no celular e no tablet (data-sobe, o padrão). O hero fica parado atrás (sticky, logo abaixo do que
+     fica acima dele, --hero-topo) e a seção seguinte é um cartão que sobe por cima dele. O cartão começa pela tampa
+     (.ds-hero-com-aba-tampa, logo depois do hero): a borda arredondada na cor da aba, com a aba no centro, encaixada
+     na dobra. O que vem depois do hero ganha uma camada acima dele e, sem fundo próprio, o do card; por isso o hero e
+     as seções seguintes ficam no mesmo contêiner, e botões flutuantes ficam fora dele. Depois do hero, o contêiner
+     precisa de pelo menos uma tela de conteúdo. No computador, nada muda: o hero rola com a página.
+     Grudado: a tampa gruda com o topo da aba (que se sobrepõe 1 px à tampa) 8 px abaixo do cabeçalho (--hero-parada, a altura do cabeçalho; em CSS
+     puro, --altura-cabecalho; mais --hero-folga, 8 px), e o resto da página rola por baixo dela, sem passar por baixo
+     nem por cima do cabeçalho. O script do componente leva o cartão de um estado ao outro num movimento só, sem
+     arraste, marca data-aberto na tampa (a seta da aba vira para cima) e, quando ela gruda, data-colada no hero: ele
+     passa para a frente das seções, recortado na faixa do cabeçalho, da folga e dos cantos da tampa (o fundo do hero
+     continua atrás da aba e dos cantos). Um menu de âncoras fixo logo depois gruda abaixo da borda do cartão
+     (--hero-cartao-topo, medido pelo script), sem cobrir a aba. */
+  .ds-hero-com-aba-tampa {
+    --hero-aba-cor: var(--card);
+    --hero-tampa: 28px;
+    --aba-largura: 132px;
+    --aba-altura: 28px;
+    --aba-raio: 20px;
+    --aba-fonte: var(--text-label);
+    --aba-espaco: var(--space-2);
+    --aba-seta-largura: 14px;
+    --aba-seta-altura: 20px;
+    --aba-seta-icone: 10px;
+    --aba-seta-borda: var(--graphite-100);
+    --hero-parada: var(--altura-cabecalho, 0px);
+    --hero-folga: var(--space-2);
+    display: none;
+  }
+  .dark .ds-hero-com-aba-tampa { --aba-seta-borda: var(--border-strong); }
+  .ds-hero-com-aba-tampa .ds-aba-saiba-mais { bottom: calc(100% - 1px); }
+  /* estado grudado: a seta vira para cima (Saiba mais ↑) */
+  .ds-hero-com-aba-tampa .ds-aba-saiba-mais-seta svg { transition: rotate var(--duration-normal) var(--ease-out); }
+  .ds-hero-com-aba-tampa[data-aberto] .ds-aba-saiba-mais-seta svg { rotate: 180deg; }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-hero-com-aba-tampa .ds-aba-saiba-mais-seta svg { transition: none; }
+  }
+  @media (max-width: 1023.98px) {
+    .ds-hero-com-aba[data-sobe]:not([data-tela="computador"]) { position: sticky; top: var(--hero-topo, 0px); z-index: 0; }
+    .ds-hero-com-aba[data-sobe]:not([data-tela="computador"]) > .ds-hero-com-aba-painel::after { display: none; }
+    .ds-hero-com-aba[data-sobe]:not([data-tela="computador"]) > .ds-hero-com-aba-painel > .ds-aba-saiba-mais { display: none; }
+    .ds-hero-com-aba-tampa:not([data-tela="computador"]) {
+      display: block;
+      position: relative;
+      z-index: 1;
+      height: var(--hero-tampa);
+      margin-top: calc(-1 * var(--hero-tampa));
+      border-radius: var(--hero-tampa) var(--hero-tampa) 0 0;
+      background: var(--hero-aba-cor);
+    }
+    :where(.ds-hero-com-aba-tampa:not([data-tela="computador"]) ~ *) { position: relative; z-index: 1; background-color: var(--card); }
+    .ds-hero-com-aba-tampa:not([data-tela="computador"]) ~ .ds-menu-de-ancoras[data-fixo] { top: var(--hero-cartao-topo, var(--menu-ancoras-topo, var(--altura-cabecalho, 0px))); }
+    .ds-hero-com-aba-tampa:not([data-tela="computador"]) { position: sticky; top: calc(var(--hero-parada) + var(--hero-folga) + var(--aba-altura) - 1px); z-index: 3; }
+    .ds-hero-com-aba[data-sobe]:not([data-tela="computador"])[data-colada] { z-index: 2; clip-path: inset(calc(-1 * var(--hero-topo, 0px)) 0 calc(100% - var(--hero-parada) - var(--hero-folga) - var(--aba-altura) + 1px + var(--hero-topo, 0px) - var(--hero-tampa)) 0); }
+    .ds-hero-com-aba[data-sobe]:not([data-tela="computador"])[data-colada]::before { content: ""; position: absolute; inset-inline: 0; bottom: 100%; height: var(--hero-topo, 0px); background: var(--hero-fundo); }
+  }
+  @media all {
+    .ds-hero-com-aba[data-sobe][data-tela="celular"] { position: sticky; top: var(--hero-topo, 0px); z-index: 0; }
+    .ds-hero-com-aba[data-sobe][data-tela="celular"] > .ds-hero-com-aba-painel::after { display: none; }
+    .ds-hero-com-aba[data-sobe][data-tela="celular"] > .ds-hero-com-aba-painel > .ds-aba-saiba-mais { display: none; }
+    .ds-hero-com-aba-tampa[data-tela="celular"] {
+      display: block;
+      position: relative;
+      z-index: 1;
+      height: var(--hero-tampa);
+      margin-top: calc(-1 * var(--hero-tampa));
+      border-radius: var(--hero-tampa) var(--hero-tampa) 0 0;
+      background: var(--hero-aba-cor);
+    }
+    :where(.ds-hero-com-aba-tampa[data-tela="celular"] ~ *) { position: relative; z-index: 1; background-color: var(--card); }
+    .ds-hero-com-aba-tampa[data-tela="celular"] ~ .ds-menu-de-ancoras[data-fixo] { top: var(--hero-cartao-topo, var(--menu-ancoras-topo, var(--altura-cabecalho, 0px))); }
+    .ds-hero-com-aba-tampa[data-tela="celular"] { position: sticky; top: calc(var(--hero-parada) + var(--hero-folga) + var(--aba-altura) - 1px); z-index: 3; }
+    .ds-hero-com-aba[data-sobe][data-tela="celular"][data-colada] { z-index: 2; clip-path: inset(calc(-1 * var(--hero-topo, 0px)) 0 calc(100% - var(--hero-parada) - var(--hero-folga) - var(--aba-altura) + 1px + var(--hero-topo, 0px) - var(--hero-tampa)) 0); }
+    .ds-hero-com-aba[data-sobe][data-tela="celular"][data-colada]::before { content: ""; position: absolute; inset-inline: 0; bottom: 100%; height: var(--hero-topo, 0px); background: var(--hero-fundo); }
+  }
+  /* a aba grande sobe da base do painel (0,7 s, curva snappy, depois de 0,6 s), como no site; parada com menos movimento */
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-hero-com-aba[data-tela="computador"] .ds-aba-saiba-mais { animation: ds-aba-entra 700ms var(--ease-snappy) 600ms both; }
+  }
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .ds-hero-com-aba:not([data-tela="celular"]) .ds-aba-saiba-mais { animation: ds-aba-entra 700ms var(--ease-snappy) 600ms both; }
+  }
+
+  /* CurvaSecao: borda curva entre duas seções (SVG decorativo, de ponta a ponta). 48 px no celular, 80 px a partir
+     de 640 px e 96 px a partir de 1024 px. A seção precisa de position: relative e overflow: hidden. */
+  .ds-curva-secao {
+    pointer-events: none;
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: var(--space-12);
+  }
+  .ds-curva-secao[data-posicao="topo"] { top: 0; }
+  .ds-curva-secao[data-posicao="base"] { bottom: 0; }
+  @media (min-width: 640px) { .ds-curva-secao { height: var(--space-20); } }
+  @media (min-width: 1024px) { .ds-curva-secao { height: var(--space-24); } }
+
+  /* Parallax: a camada de fundo anda mais devagar que o conteúdo. Só transform (sem mexer no layout): a camada passa
+     --parallax-sobra para cima e para baixo do bloco e desliza dentro dele enquanto o bloco atravessa a tela.
+     Sem JavaScript nos navegadores com animação ligada à rolagem (animation-timeline); o componente React cobre os
+     outros. Parada com menos movimento e, com data-toque="parado", nas telas de toque. */
+  .ds-parallax {
+    --parallax-velocidade: 0.2;
+    --parallax-sobra: calc(var(--parallax-velocidade) * 50vh);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    view-timeline-name: --ds-parallax;
+    view-timeline-axis: block;
+  }
+  .ds-parallax-camada {
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    top: calc(-1 * var(--parallax-sobra));
+    bottom: calc(-1 * var(--parallax-sobra));
+    pointer-events: none;
+    will-change: transform;
+  }
+  .ds-parallax-camada > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .ds-parallax:not([data-js]) .ds-parallax-camada {
+        animation: ds-parallax linear both;
+        animation-timeline: --ds-parallax;
+        animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-parallax-camada { top: 0; bottom: 0; transform: none !important; will-change: auto; }
+  }
+  @media (pointer: coarse) {
+    .ds-parallax[data-toque="parado"] .ds-parallax-camada { top: 0; bottom: 0; animation: none; transform: none !important; will-change: auto; }
+  }
+
+  /* MenuDeAncoras: os links para as seções da página, com a seção em leitura marcada (aria-current, no rosa de
+     selecionado). Fileira de chips que quebra de linha (nunca rola para o lado); vertical a partir de 1024 px com
+     data-orientacao="vertical"; no celular, data-celular="seletor" troca os chips por uma lista de seleção. */
+  .ds-menu-de-ancoras { font-family: var(--font-sans); }
+  .ds-menu-de-ancoras[data-fixo] { position: sticky; z-index: 10; top: var(--menu-ancoras-topo, var(--altura-cabecalho, 0px)); }
+  .ds-menu-de-ancoras[data-fixo][data-orientacao="horizontal"] {
+    padding-block: var(--space-2);
+    background: color-mix(in srgb, var(--card) 85%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border-bottom: 1px solid var(--border);
+  }
+  .ds-menu-de-ancoras-lista { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .ds-menu-de-ancoras-lista > li { min-width: 0; }
+  .ds-menu-de-ancoras-item {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--border-strong);
+    border-radius: 9999px;
+    background: var(--card);
+    color: var(--muted-foreground);
+    font-size: var(--text-body-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.3;
+    text-decoration: none;
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  }
+  .ds-menu-de-ancoras-item:hover { background: var(--accent); color: var(--foreground); }
+  .ds-menu-de-ancoras-item[aria-current="true"],
+  .ds-menu-de-ancoras-item[aria-current="true"]:hover { background: var(--primary-suave); border-color: var(--primary); color: var(--primary-text); }
+  .ds-menu-de-ancoras-item:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .ds-menu-de-ancoras-seletor { display: none; }
+  .ds-menu-de-ancoras[data-celular="seletor"] .ds-menu-de-ancoras-seletor { display: block; }
+  .ds-menu-de-ancoras[data-celular="seletor"] .ds-menu-de-ancoras-lista { display: none; }
+  /* vertical (computador): lista de linhas, a atual com um traço à esquerda além do rosa (nunca só cor) */
+  .ds-menu-de-ancoras[data-tela="computador"] .ds-menu-de-ancoras-seletor { display: none; }
+  .ds-menu-de-ancoras[data-tela="computador"] .ds-menu-de-ancoras-lista { display: flex; }
+  .ds-menu-de-ancoras[data-tela="computador"][data-orientacao="vertical"] .ds-menu-de-ancoras-lista { flex-direction: column; flex-wrap: nowrap; gap: var(--space-1); }
+  .ds-menu-de-ancoras[data-tela="computador"][data-orientacao="vertical"] .ds-menu-de-ancoras-item { position: relative; display: flex; width: 100%; min-height: 2.5rem; border-color: transparent; border-radius: var(--space-2); background: transparent; }
+  .ds-menu-de-ancoras[data-tela="computador"][data-orientacao="vertical"] .ds-menu-de-ancoras-item:hover { background: var(--accent); }
+  .ds-menu-de-ancoras[data-tela="computador"][data-orientacao="vertical"] .ds-menu-de-ancoras-item[aria-current="true"] { background: var(--primary-suave); border-color: transparent; }
+  .ds-menu-de-ancoras[data-tela="computador"][data-orientacao="vertical"] .ds-menu-de-ancoras-item[aria-current="true"]::before { content: ""; position: absolute; left: 0; top: var(--space-2); bottom: var(--space-2); width: 3px; border-radius: 9999px; background: var(--primary); }
+  @media (min-width: 1024px) {
+    .ds-menu-de-ancoras:not([data-tela="celular"]) .ds-menu-de-ancoras-seletor { display: none; }
+    .ds-menu-de-ancoras:not([data-tela="celular"]) .ds-menu-de-ancoras-lista { display: flex; }
+    .ds-menu-de-ancoras:not([data-tela="celular"])[data-orientacao="vertical"] .ds-menu-de-ancoras-lista { flex-direction: column; flex-wrap: nowrap; gap: var(--space-1); }
+    .ds-menu-de-ancoras:not([data-tela="celular"])[data-orientacao="vertical"] .ds-menu-de-ancoras-item { position: relative; display: flex; width: 100%; min-height: 2.5rem; border-color: transparent; border-radius: var(--space-2); background: transparent; }
+    .ds-menu-de-ancoras:not([data-tela="celular"])[data-orientacao="vertical"] .ds-menu-de-ancoras-item:hover { background: var(--accent); }
+    .ds-menu-de-ancoras:not([data-tela="celular"])[data-orientacao="vertical"] .ds-menu-de-ancoras-item[aria-current="true"] { background: var(--primary-suave); border-color: transparent; }
+    .ds-menu-de-ancoras:not([data-tela="celular"])[data-orientacao="vertical"] .ds-menu-de-ancoras-item[aria-current="true"]::before { content: ""; position: absolute; left: 0; top: var(--space-2); bottom: var(--space-2); width: 3px; border-radius: 9999px; background: var(--primary); }
+  }
+  @media (prefers-reduced-motion: reduce) { .ds-menu-de-ancoras-item { transition: none; } }
+  /* a seção de destino para logo abaixo do cabeçalho (e do menu fixo, quando houver) */
+  .ds-alvo-de-ancora { scroll-margin-top: var(--menu-ancoras-topo, var(--altura-cabecalho, 0px)); }
+  .ds-alvo-de-ancora:focus { outline: none; }
+
+  /* ProgressoDeLeitura: barra fina (4 px) no topo, na cor da marca, que enche conforme a página rola. Decorativa
+     (aria-hidden). Sem transição: acompanha a rolagem quadro a quadro, então não anima sozinha (menos movimento ok).
+     Sem JavaScript nos navegadores com animation-timeline; o componente React mede a rolagem nos outros. */
+  .ds-progresso-de-leitura {
+    position: fixed;
+    z-index: 50;
+    left: 0;
+    right: 0;
+    top: var(--progresso-topo, 0px);
+    height: var(--space-1);
+    pointer-events: none;
+  }
+  .ds-progresso-de-leitura[data-posicao="grudado"] { position: sticky; }
+  .ds-progresso-de-leitura[data-posicao="absoluto"] { position: absolute; }
+  .ds-progresso-de-leitura-barra {
+    height: 100%;
+    background: var(--primary);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--progresso, 0));
+  }
+  @supports (animation-timeline: scroll()) {
+    .ds-progresso-de-leitura:not([data-js]) .ds-progresso-de-leitura-barra { animation: ds-progresso linear both; animation-timeline: scroll(root block); }
+  }
+
+  /* SecaoFixa: no computador, o título ou a imagem fica parado ao lado enquanto a coluna de texto rola; no celular e
+     no tablet, tudo empilha. Para logo abaixo do cabeçalho do site, com o espaço padrão abaixo dele. */
+  .ds-secao-fixa { display: grid; gap: var(--space-8); }
+  .ds-secao-fixa-lado, .ds-secao-fixa-conteudo { min-width: 0; }
+  @media (min-width: 1024px) {
+    .ds-secao-fixa { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: var(--space-16); }
+    .ds-secao-fixa[data-lado="direita"] { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .ds-secao-fixa[data-lado="direita"] > .ds-secao-fixa-lado { order: 2; }
+    .ds-secao-fixa-lado { position: sticky; top: var(--secao-fixa-topo, calc(var(--altura-cabecalho, 0px) + var(--espaco-abaixo-do-cabecalho))); }
+  }
+}
+@keyframes ds-aba-entra { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
+@keyframes ds-parallax {
+  from { transform: translate3d(0, calc(-1 * var(--parallax-sobra)), 0); }
+  to { transform: translate3d(0, var(--parallax-sobra), 0); }
+}
+@keyframes ds-progresso { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* @ds-css-puro:navegacao-landing — fim */
 
 /* ── Grid e espaçamento ──
    Escala de 4 px (--space-*), grid de colunas que muda por tela, larguras máximas do conteúdo
@@ -540,6 +1067,12 @@
 
   --section-space: 64px;
   --section-space-hero: 96px;
+
+  /* Espaço abaixo do cabeçalho: a distância entre o fim do cabeçalho do site e o começo do conteúdo, em
+     toda página cujo conteúdo começa logo abaixo dele (página de erro, telas de conta, páginas internas). 32 px no
+     celular e no tablet; 64 px do desktop (1024 px, o mesmo ponto do grid de 12 colunas) em diante. Uso: a classe
+     .ds-abaixo-do-cabecalho, pt-[var(--espaco-abaixo-do-cabecalho)] ou a prop abaixoDoCabecalho da PaginaDeErro. */
+  --espaco-abaixo-do-cabecalho: var(--space-8);
 }
 /* tablet: 8 colunas */
 @media (min-width: 640px) {
@@ -555,6 +1088,7 @@
     --grid-columns: 12;
     --grid-margin: 32px;
     --section-space: 80px;
+    --espaco-abaixo-do-cabecalho: var(--space-16);
   }
 }
 
@@ -582,6 +1116,273 @@
 .ds-section { padding-block: var(--section-space); }
 .ds-section-hero { padding-block: var(--section-space-hero); }
 
+/* Conteúdo que começa logo abaixo do cabeçalho do site (32 px no celular, 64 px do desktop em diante) */
+.ds-abaixo-do-cabecalho { padding-top: var(--espaco-abaixo-do-cabecalho); }
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   @ds-css-puro:cards-acao:inicio
+   Ação nos cards e Card de publicação em CSS puro. Estas classes são a única
+   fonte do desenho da linha da ação dos cards (AcoesDoCard e CardFooter, ui/acoes-do-card.tsx e ui/card.tsx) e do
+   CardDePublicacao (ui/card-de-publicacao.tsx; o CardDeArtigo é o mesmo card): o componente em React só monta o HTML e
+   aplica estas classes. Páginas em HTML puro (as páginas originais do site) usam as classes direto, com os tokens deste
+   arquivo. Bloco igual nos dois design systems; só tokens com o mesmo nome nos dois. Fica em @layer components, para
+   que uma classe utilitária passada pelo produto (largura, margem) possa ajustar a peça.
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+@layer components {
+  /* ── Linha da ação do card ──
+     <div class="ds-acoes-do-card">
+       <span class="ds-acoes-do-card__info">10–12 min de leitura</span>      (opcional: informação à esquerda)
+       <a class="ds-acoes-do-card__botao …" href="…">Saiba mais</a>          (secundária, antes no HTML)
+       <a class="ds-acoes-do-card__botao …" href="…">Quero participar</a>    (principal, a última: fica na ponta direita)
+     </div>
+     1. Divisor em cima (--border) e a ação no lado DIREITO; a informação (tempo de leitura, data, preço) à esquerda.
+        ds-acoes-do-card--sem-divisor tira o divisor (quando o card já tem um logo acima).
+     2. Celular (tela abaixo de 640 px): os botões ocupam a largura toda do card; com 2 botões, um embaixo do outro, o
+        principal em cima. A informação fica numa linha só dela, em cima, à esquerda. Um link de texto ("Ler artigo")
+        continua à direita.
+     3. Do tablet em diante: os botões lado a lado, à direita. Se não couberem, quebram para a linha de baixo, ainda à
+        direita.
+     4. Com o BotaoDeAcoes (mais de 2 ações): a principal e o botão de ações ficam na mesma linha também no celular; a
+        principal ocupa o resto da largura.
+     O mesmo vale para o CardFooter do Card (data-slot="card-footer"). Em React, um Button do DS (data-slot="button")
+     já conta como botão; no HTML puro, marque o botão com ds-acoes-do-card__botao. */
+  .ds-acoes-do-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2) var(--space-3);
+    margin: 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+  }
+  .ds-acoes-do-card--sem-divisor { padding-top: 0; border-top: 0; }
+  /* Sem informação à esquerda: quando os botões não cabem lado a lado (card estreito no computador), quebram de baixo
+     para cima, e o principal (o último) fica em cima, como no celular. */
+  .ds-acoes-do-card:not(:has(> .ds-acoes-do-card__info)) { flex-wrap: wrap-reverse; }
+  .ds-acoes-do-card__info {
+    min-width: 0;
+    margin-inline-end: auto;
+    color: var(--muted-foreground);
+    font-size: var(--text-label, 0.75rem);
+    font-weight: var(--font-weight-medium);
+    line-height: 1rem;
+  }
+  @media (max-width: 639.98px) {
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) {
+      flex-direction: column-reverse;
+      flex-wrap: nowrap;
+      align-items: stretch;
+    }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):not(:has(> [data-slot=botao-de-acoes])) > :is([data-slot=button], .ds-acoes-do-card__botao) {
+      width: 100%;
+    }
+    /* informação e link de texto: numa linha só deles, em cima (column-reverse: a ordem maior fica em cima) */
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) > :not([data-slot=button], .ds-acoes-do-card__botao, [data-slot=card-divisor]) {
+      order: 1;
+      align-self: flex-start;
+    }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) > a:not([data-slot=button], .ds-acoes-do-card__botao) {
+      align-self: flex-end;
+    }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) { flex-wrap: wrap; }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > :is([data-slot=button], .ds-acoes-do-card__botao) { flex: 1 1 0; min-width: 0; }
+    :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > .ds-acoes-do-card__info { flex: 1 1 100%; }
+  }
+  /* Prévia "como fica no celular" na documentação: as mesmas regras dentro de [data-tela=celular]. */
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) {
+    flex-direction: column-reverse;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):not(:has(> [data-slot=botao-de-acoes])) > :is([data-slot=button], .ds-acoes-do-card__botao) {
+    width: 100%;
+  }
+  /* informação e link de texto: numa linha só deles, em cima (column-reverse: a ordem maior fica em cima) */
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) > :not([data-slot=button], .ds-acoes-do-card__botao, [data-slot=card-divisor]) {
+    order: 1;
+    align-self: flex-start;
+  }
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> :is([data-slot=button], .ds-acoes-do-card__botao)):not(:has(> [data-slot=botao-de-acoes])) > a:not([data-slot=button], .ds-acoes-do-card__botao) {
+    align-self: flex-end;
+  }
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) { flex-wrap: wrap; }
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > :is([data-slot=button], .ds-acoes-do-card__botao) { flex: 1 1 0; min-width: 0; }
+  [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > .ds-acoes-do-card__info { flex: 1 1 100%; }
+
+  /* ── Card de publicação (CardDePublicacao; o CardDeArtigo é o mesmo card) ──
+     <div class="ds-card-publicacao ds-card-publicacao--destaque">                    (--destaque | --horizontal | --vertical)
+       <article class="ds-card-publicacao__cartao">
+         <div class="ds-card-publicacao__midia">
+           <img class="ds-card-publicacao__foto" src="…" alt="…" loading="lazy">
+           <span class="ds-card-publicacao__selo ds-etiqueta-marcador ds-etiqueta-marcador--pequena"><span class="ds-etiqueta-marcador__ponto" aria-hidden="true"></span><span class="ds-etiqueta__texto">Mais recente</span></span>
+         </div>
+         <div class="ds-card-publicacao__corpo">
+           <p class="ds-card-publicacao__meta"><span class="ds-card-publicacao__categoria">Business design</span><span aria-hidden="true">•</span><span>01/09/2026</span></p>
+           <h3 class="ds-card-publicacao__titulo"><a class="ds-card-publicacao__link" href="…">Título da publicação</a></h3>
+           <p class="ds-card-publicacao__resumo">Resumo em até 3 linhas.</p>
+           <div class="ds-acoes-do-card ds-card-publicacao__rodape">
+             <span class="ds-acoes-do-card__info">10–12 min de leitura</span>
+             <span class="ds-card-publicacao__acao" aria-hidden="true">Ler artigo <svg …>→</svg></span>
+           </div>
+         </div>
+       </article>
+     </div>
+     O card inteiro é clicável pelo link do título (que se estende sobre o card); "Ler artigo" repete o convite só para
+     quem vê e fica à DIREITA da linha da ação, depois do divisor; o tempo de leitura fica à esquerda.
+     Formatos: destaque (foto e texto lado a lado, metade cada, a partir de 48rem do próprio card; título maior), horizontal
+     (foto à esquerda, 2/5, a partir de 26rem) e vertical (foto em cima). Resumo: até 3 linhas (2 no horizontal).
+     Hover: borda mais forte, título na cor de texto da primária, a foto aproxima um pouco e a seta se afasta; parado com
+     "menos movimento". Foco: anel --ring em volta do card. */
+  .ds-card-publicacao {
+    container: card-publicacao / inline-size;
+    box-sizing: border-box;
+    height: 100%;
+    font-family: var(--font-sans);
+  }
+  .ds-card-publicacao__cartao {
+    position: relative;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl, calc(var(--radius) + 12px));
+    background-color: var(--card);
+    color: var(--card-foreground);
+    transition: border-color var(--duration-normal) var(--ease-out);
+  }
+  .ds-card-publicacao__cartao:hover { border-color: var(--border-strong); }
+  .ds-card-publicacao__cartao:has(.ds-card-publicacao__link:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-card-publicacao__midia {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: var(--muted);
+  }
+  .ds-card-publicacao__foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale var(--duration-xslow) var(--ease-out);
+  }
+  .ds-card-publicacao__cartao:hover .ds-card-publicacao__foto { scale: 1.05; }
+  /* A etiqueta sobre a foto é a etiqueta com marcador pequena (.ds-etiqueta-marcador--pequena); aqui só a posição. */
+  .ds-card-publicacao__midia > .ds-card-publicacao__selo {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    max-width: calc(100% - 2 * var(--space-4));
+  }
+  .ds-card-publicacao__corpo {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: var(--space-6);
+  }
+  .ds-card-publicacao__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-2);
+    margin: 0 0 var(--space-3);
+    color: var(--muted-foreground);
+    font-size: var(--text-label, 0.75rem);
+    font-weight: var(--font-weight-medium);
+    line-height: 1rem;
+  }
+  .ds-card-publicacao__categoria {
+    color: var(--primary-text);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .ds-card-publicacao__titulo {
+    margin: 0;
+    color: var(--foreground);
+    font-size: var(--text-body, 1rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.375;
+    text-wrap: balance;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  .ds-card-publicacao__cartao:hover .ds-card-publicacao__titulo { color: var(--primary-text); }
+  .ds-card-publicacao__link { color: inherit; text-decoration: none; outline: none; }
+  /* o link do título cobre o card todo: o card inteiro abre a publicação */
+  .ds-card-publicacao__link::after { content: ""; position: absolute; inset: 0; }
+  .ds-card-publicacao__resumo {
+    display: -webkit-box;
+    margin: var(--space-3) 0 0;
+    overflow: hidden;
+    color: var(--muted-foreground);
+    font-size: var(--text-body-sm, 0.875rem);
+    line-height: 1.625;
+    text-wrap: pretty;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+  .ds-card-publicacao--horizontal .ds-card-publicacao__resumo { -webkit-line-clamp: 2; line-clamp: 2; }
+  .ds-card-publicacao__rodape { margin-top: auto; }
+  /* respiro mínimo entre o texto e o rodapé, mesmo quando o card estica na grade */
+  .ds-card-publicacao__corpo > :has(+ .ds-card-publicacao__rodape) { margin-bottom: var(--space-6); }
+  .ds-card-publicacao__acao {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--primary-text);
+    font-size: var(--text-body-sm, 0.875rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.25rem;
+    white-space: nowrap;
+    transition: gap var(--duration-fast) var(--ease-out);
+  }
+  .ds-card-publicacao__acao > svg { flex: none; width: 16px; height: 16px; }
+  .ds-card-publicacao__cartao:hover .ds-card-publicacao__acao { gap: var(--space-3); }
+  .ds-card-publicacao__so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  /* toque: o título tem pelo menos 44 px de área de toque (o card todo também abre a publicação) */
+  @media (max-width: 639.98px), (pointer: coarse) {
+    .ds-card-publicacao__link { display: inline-flex; min-height: 44px; align-items: center; }
+  }
+  /* destaque: título maior; foto e texto lado a lado a partir de 48rem do próprio card */
+  .ds-card-publicacao--destaque .ds-card-publicacao__titulo { font-size: var(--text-h4, 1.25rem); }
+  @container card-publicacao (min-width: 48rem) {
+    .ds-card-publicacao--destaque .ds-card-publicacao__cartao { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+    .ds-card-publicacao--destaque .ds-card-publicacao__midia { aspect-ratio: auto; min-height: 20rem; }
+    .ds-card-publicacao--destaque .ds-card-publicacao__corpo { padding: var(--space-8); }
+    .ds-card-publicacao--destaque .ds-card-publicacao__titulo { font-size: var(--text-h3, 1.5rem); }
+    .ds-card-publicacao--destaque .ds-card-publicacao__resumo { font-size: var(--text-body, 1rem); }
+  }
+  /* horizontal: foto à esquerda (2/5) a partir de 26rem do próprio card (cabe em 2 colunas) */
+  @container card-publicacao (min-width: 26rem) {
+    .ds-card-publicacao--horizontal .ds-card-publicacao__cartao { grid-template-columns: 2fr 3fr; grid-template-rows: none; }
+    .ds-card-publicacao--horizontal .ds-card-publicacao__midia { aspect-ratio: auto; min-height: 12rem; }
+  }
+  /* sem foto: o corpo ocupa o card todo */
+  .ds-card-publicacao__cartao:not(:has(.ds-card-publicacao__midia)) { grid-template-columns: none; grid-template-rows: 1fr; }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-card-publicacao__foto, .ds-card-publicacao__acao { transition: none; }
+    .ds-card-publicacao__cartao:hover .ds-card-publicacao__foto { scale: none; }
+    .ds-card-publicacao__cartao:hover .ds-card-publicacao__acao { gap: var(--space-2); }
+  }
+}
+/* @ds-css-puro:cards-acao:fim */
+
 /* ── Movimento ──
    Durações e curvas oficiais (documentadas em Movimento > Tokens). As curvas --ease-out, --ease-in e --ease-in-out
    também passam a valer para as classes ease-out, ease-in e ease-in-out do Tailwind. */
@@ -597,4 +1398,2159 @@
   --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
   --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   @ds-css-puro:inicio
+   Componentes em CSS puro. Estas classes são a única fonte do desenho do
+   LinkDeRedeSocial (ui/link-de-rede-social.tsx), da PilulaDeDestaque (ui/pilula-de-destaque.tsx), do
+   CardDeDepoimento (ui/card-de-depoimento.tsx), do BotaoWhatsApp (ui/botao-whatsapp.tsx) e das etiquetas (ui/etiqueta.tsx): o componente em React só
+   monta o HTML e aplica estas mesmas classes. Também a cápsula e as mensagens do CampoComBotao
+   (ui/campo-com-botao.tsx) e o botão suave em HTML puro (.ds-botao-suave).
+   Páginas em HTML puro (as páginas originais do site) usam as classes direto, com os tokens deste arquivo.
+   Bloco igual nos dois design systems (Dani Moscatelli e FindLook), menos o trecho marcado "Só no DS Dani Moscatelli"
+   (CardDeRedeSocial); só tokens com o mesmo nome nos dois. Os tamanhos de texto (--text-*) ficam no @theme do
+   Tailwind, que uma página sem Tailwind não lê: por isso levam o valor do próprio token como reserva. Fica em
+   @layer components, para que uma classe utilitária passada pelo produto (largura, margem) possa ajustar a peça.
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Sombra suave: difusa e clara, a das pílulas "Me siga nas redes sociais" do site original
+     (shadow-subtle-card). Nenhum token de sombra tinha esse desenho: o --shadow-sm é curto e escuro demais e o
+     --shadow-md, forte demais para uma pílula. Uso: peças pequenas que flutuam sobre fundo claro (LinkDeRedeSocial). */
+  --shadow-suave: 0 10px 30px -5px color-mix(in srgb, var(--graphite-950) 4%, transparent), 0 4px 12px -2px color-mix(in srgb, var(--graphite-950) 2%, transparent);
+
+  /* Cores oficiais das marcas (exceção à paleta do DS): só nos ícones das redes sociais e
+     de compartilhar, nunca em texto, fundo ou borda de outra peça. O TikTok é preto no claro e branco no escuro. */
+  --marca-linkedin: #0A66C2;
+  --marca-instagram: #E1306C;
+  --marca-whatsapp: #25D366;
+  --marca-facebook: #1877F2;
+  --marca-youtube: #FF0000;
+  --marca-tiktok: #000000;
+  --marca-behance: #1769FF;
+}
+.dark {
+  --shadow-suave: 0 10px 30px -5px rgba(0, 0, 0, 0.45), 0 4px 12px -2px rgba(0, 0, 0, 0.3);
+  --marca-tiktok: #FFFFFF;
+}
+
+@layer components {
+  /* ── LinkDeRedeSocial: pílula branca com o ícone da rede na cor oficial e o texto em --foreground ──
+     <a class="ds-link-rede-social ds-link-rede-social--linkedin" href="…" target="_blank" rel="noopener noreferrer">
+       <svg class="ds-link-rede-social__icone" aria-hidden="true" …>…</svg>
+       <span>Perfil profissional</span><span class="ds-so-leitor"> (abre em nova aba)</span>
+     </a>
+     Tamanhos: sm (padrão, a referência: 32 px, texto de 12 px, ícone de 14 px) e md (ds-link-rede-social--md: 40 px,
+     texto de 14 px, ícone de 16 px). No toque (celular ou tela de dedo), a área de toque tem 44 px de altura sem mudar
+     o desenho. Hover: fundo cinza claro (--accent), a pílula sobe 2 px e o ícone cresce um pouco; sem movimento com
+     "menos movimento". Foco: anel --ring. */
+  .ds-link-rede-social {
+    --ds-rede-cor: var(--foreground);
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--space-8);
+    padding: 0 var(--space-3);
+    border-radius: 9999px;
+    background-color: var(--card);
+    color: var(--foreground);
+    box-shadow: var(--shadow-suave);
+    font-family: var(--font-sans);
+    font-size: var(--text-label, 0.75rem);
+    font-weight: var(--font-weight-medium);
+    line-height: 1rem;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--duration-fast) var(--ease-out), translate var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out);
+  }
+  .ds-link-rede-social--md {
+    min-height: var(--space-10);
+    padding: 0 var(--space-4);
+    font-size: var(--text-body-sm, 0.875rem);
+    line-height: 1.25rem;
+  }
+  .ds-link-rede-social__icone {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: var(--ds-rede-cor);
+    transition: scale var(--duration-normal) var(--ease-out);
+  }
+  .ds-link-rede-social--md .ds-link-rede-social__icone { width: 16px; height: 16px; }
+  .ds-link-rede-social:hover { background-color: var(--accent); translate: 0 -2px; }
+  .ds-link-rede-social:hover .ds-link-rede-social__icone { scale: 1.1; }
+  .ds-link-rede-social:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-link-rede-social:active { translate: 0 0; }
+  /* Área de toque de 44 px no celular e em tela de dedo; o desenho continua com 32 px (ou 40 px no md). */
+  @media (max-width: 639.98px), (pointer: coarse) {
+    .ds-link-rede-social::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 50%;
+      min-height: 44px;
+      height: 100%;
+      transform: translateY(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-link-rede-social, .ds-link-rede-social__icone { transition: background-color var(--duration-fast) var(--ease-out); }
+    .ds-link-rede-social:hover { translate: none; }
+    .ds-link-rede-social:hover .ds-link-rede-social__icone { scale: none; }
+  }
+  .ds-link-rede-social--linkedin { --ds-rede-cor: var(--marca-linkedin); }
+  .ds-link-rede-social--instagram { --ds-rede-cor: var(--marca-instagram); }
+  .ds-link-rede-social--whatsapp { --ds-rede-cor: var(--marca-whatsapp); }
+  .ds-link-rede-social--facebook { --ds-rede-cor: var(--marca-facebook); }
+  .ds-link-rede-social--youtube { --ds-rede-cor: var(--marca-youtube); }
+  .ds-link-rede-social--tiktok { --ds-rede-cor: var(--marca-tiktok); }
+  .ds-link-rede-social--behance { --ds-rede-cor: var(--marca-behance); }
+
+  /* GrupoDeRedesSociais: os links centralizados, quebrando em linhas, 12 px entre eles (as áreas de toque de 44 px não se sobrepõem).
+     <ul class="ds-grupo-redes-sociais" aria-label="Redes sociais"><li><a class="ds-link-rede-social …">…</a></li>…</ul>
+     ds-grupo-redes-sociais--inicio: alinhados à esquerda (no fim de um texto alinhado à esquerda). */
+  .ds-grupo-redes-sociais {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ds-grupo-redes-sociais--inicio { justify-content: flex-start; }
+  .ds-grupo-redes-sociais > li { display: flex; margin: 0; padding: 0; }
+
+  /* ── PilulaDeDestaque: um destaque curto que não é clicável (números, qualidades, públicos) ──
+     <ul class="ds-grupo-pilulas-destaque" aria-label="Destaques">
+       <li class="ds-pilula-destaque"><svg class="ds-pilula-destaque__icone" aria-hidden="true" …>…</svg>35 recomendações</li>
+     </ul>
+     Fundo cinza bem claro (metade do --muted sobre o card), borda --border-strong, texto --foreground em 12 px
+     (14 px a partir de 768 px), ícone Lucide de 18 px em --primary-text. Sem hover, sem foco, sem cursor de clique. */
+  .ds-pilula-destaque {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--border-strong);
+    border-radius: 9999px;
+    background-color: color-mix(in srgb, var(--muted) 50%, var(--card));
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-label, 0.75rem);
+    font-weight: var(--font-weight-medium);
+    line-height: 1rem;
+    text-align: left;
+  }
+  @media (min-width: 768px) {
+    .ds-pilula-destaque { font-size: var(--text-body-sm, 0.875rem); line-height: 1.25rem; }
+  }
+  .ds-pilula-destaque__icone { flex: none; width: 18px; height: 18px; color: var(--primary-text); }
+  .ds-grupo-pilulas-destaque {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ds-grupo-pilulas-destaque--inicio { justify-content: flex-start; }
+
+  /* ── Etiquetas: os tipos, cada um com as situações em que é usado. Uma fonte só: EtiquetaComMarcador, EtiquetaDeSecao e EtiquetaDeTema
+     (ui/etiqueta.tsx) montam o HTML e aplicam estas classes. Celular primeiro; o tamanho de computador vale a partir
+     de 640 px (o mesmo corte do celular no DS). O letter-spacing deixa um espaço depois da última letra: a margem
+     negativa do texto (__texto) devolve esse espaço, para o texto ficar no centro da pílula. ── */
+
+  /* Etiqueta com marcador: a etiqueta de abertura do topo de uma página (hero, uma por página) e o destaque sobre a
+     foto de um card ("Mais recente", uma por card, sempre no tamanho do celular: --pequena).
+     <span class="ds-etiqueta-marcador"><span class="ds-etiqueta-marcador__ponto" aria-hidden="true"></span><span class="ds-etiqueta__texto">Nova plataforma</span></span>
+     Com ícone no lugar do ponto: <svg class="ds-etiqueta-marcador__icone" aria-hidden="true" …>…</svg>.
+     Fundo branco a 95%, borda graphite-200, sombra pequena, texto graphite-700 em negrito e caixa alta, ponto de 8 px
+     na cor da marca (parado, nunca pisca). Celular: 28 px, texto de 11 px, 0,18em, 12 px de respiro. Computador:
+     32 px, texto de 12 px, 0,2em, 16 px de respiro. ds-etiqueta-marcador--contorno: só borda clara e texto, sem
+     fundo nem sombra, para fundos escuros. */
+  .ds-etiqueta-marcador {
+    --ds-etq-fundo: color-mix(in srgb, var(--card) 95%, transparent);
+    --ds-etq-borda: var(--graphite-200);
+    --ds-etq-texto: var(--graphite-700);
+    --ds-etq-sombra: var(--shadow-sm);
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    max-width: 100%;
+    min-height: 28px;
+    margin: 0;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--ds-etq-borda);
+    border-radius: 9999px;
+    background-color: var(--ds-etq-fundo);
+    box-shadow: var(--ds-etq-sombra);
+    color: var(--ds-etq-texto);
+    font-family: var(--font-sans);
+    font-size: var(--text-caption, 0.6875rem);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.18em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .dark .ds-etiqueta-marcador {
+    --ds-etq-fundo: var(--card);
+    --ds-etq-borda: var(--border-strong);
+    --ds-etq-texto: var(--graphite-200);
+  }
+  .ds-etiqueta-marcador.ds-etiqueta-marcador--contorno {
+    --ds-etq-fundo: transparent;
+    --ds-etq-borda: color-mix(in srgb, var(--graphite-200) 40%, transparent);
+    --ds-etq-texto: var(--graphite-200);
+    --ds-etq-sombra: none;
+  }
+  .ds-etiqueta-marcador__ponto {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: var(--primary);
+  }
+  .ds-etiqueta-marcador__icone { flex: none; width: 14px; height: 14px; color: var(--primary); }
+  /* line-height 1,5 no texto: o overflow (para as reticências, último recurso) não corta o acento das maiúsculas (CENÁRIO). */
+  .ds-etiqueta__texto { min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; margin-inline-end: -0.18em; }
+  @media (min-width: 640px) {
+    .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena) {
+      min-height: 32px;
+      padding: 0 var(--space-4);
+      font-size: var(--text-label, 0.75rem);
+      letter-spacing: 0.2em;
+    }
+    .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena) .ds-etiqueta__texto { margin-inline-end: -0.2em; }
+  }
+
+  /* Etiqueta de seção: acima do título de uma seção, uma por seção, sem ponto e sem clique (por exemplo, "PROVA SOCIAL &
+     RECONHECIMENTO").
+     <span class="ds-etiqueta-secao"><span class="ds-etiqueta__texto">Prova social &amp; reconhecimento</span></span>
+     Fundo --etiqueta-secao-fundo (tom 50 da marca), borda --etiqueta-secao-borda (tom 100), texto --primary-text em
+     negrito e caixa alta, sombra mínima. No escuro, os tokens trocam sozinhos (marca a 15%, tom 300 a 35%). Celular:
+     25 px, texto de 11 px, 0,18em, 12 px de respiro. Computador: 30 px, texto de 12 px, 0,2em, 16 px de respiro. */
+  .ds-etiqueta-secao {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 25px;
+    margin: 0;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--etiqueta-secao-borda);
+    border-radius: 9999px;
+    background-color: var(--etiqueta-secao-fundo);
+    box-shadow: var(--shadow-xs);
+    color: var(--primary-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-caption, 0.6875rem);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.18em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    vertical-align: middle;
+    user-select: none;
+  }
+  @media (min-width: 640px) {
+    .ds-etiqueta-secao {
+      min-height: 30px;
+      padding: 0 var(--space-4);
+      font-size: var(--text-label, 0.75rem);
+      letter-spacing: 0.2em;
+    }
+    .ds-etiqueta-secao .ds-etiqueta__texto { margin-inline-end: -0.2em; }
+  }
+
+  /* Etiqueta de tema: a área, o segmento ou o assunto de um item ("Pesquisa", "Jornadas", "Varejo e comércio"). Várias
+     por item, em lista; não é clicável (para filtrar, use o ChipFiltravel).
+     <ul class="ds-grupo-etiquetas-tema" aria-label="Temas"><li class="ds-etiqueta-tema">Pesquisa</li>…</ul>
+     Retângulo de cantos de 8 px (a pílula fica para estado e filtro), 24 px de altura, fundo --muted, borda --border,
+     texto --foreground de 12 px em peso médio, como escrito (sem caixa alta), 8 px de respiro. */
+  .ds-etiqueta-tema {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 24px;
+    margin: 0;
+    padding: 0 var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 4px);
+    background-color: var(--muted);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-label, 0.75rem);
+    font-weight: var(--font-weight-medium);
+    line-height: 1rem;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .ds-grupo-etiquetas-tema {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* ── CardDeDepoimento: aspas, o depoimento, divisor e a pessoa embaixo (padrão dos dois DS) ──
+     <figure class="ds-card-depoimento">
+       <blockquote class="ds-card-depoimento__texto">
+         <span class="ds-card-depoimento__topo"><svg class="ds-card-depoimento__aspas" aria-hidden="true" …>…</svg></span>
+         “Texto do depoimento com <strong>o trecho principal</strong>.”
+       </blockquote>
+       <figcaption class="ds-card-depoimento__pessoa">
+         <img class="ds-card-depoimento__foto" src="…" alt="">   (ou <span class="ds-card-depoimento__iniciais" aria-hidden="true">DM</span>)
+         <span class="ds-card-depoimento__quem">
+           <span class="ds-card-depoimento__nome">Nome</span>
+           <span class="ds-card-depoimento__cargo">Cargo</span>
+           <span class="ds-card-depoimento__origem">Recomendação no LinkedIn</span>   (opcional)
+         </span>
+       </figcaption>
+     </figure>
+     Card só de borda (sem sombra parada), cantos de 24 px, 24 px de respiro. Texto de 14 px em --muted-foreground (o
+     <strong> em --foreground); aspas de 20 px em cinza (--muted-foreground: ícone decorativo); foto de 48 px com anel
+     --primary-muted. O selo do perfil e a nota (opcionais) são a etiqueta de tema e a Avaliacao do DS, no componente em
+     React.
+     Mesma altura: os cards lado a lado (grade, trilha ou carrossel) têm sempre a altura do maior depoimento. O card
+     estica na célula (min-height: 100% dentro de um item; como item direto de uma grade ou trilha flex, o esticar
+     padrão, align-items: stretch) e a pessoa fica presa embaixo, com a altura de um nome e de um cargo em duas linhas
+     cada, então os divisores ficam na mesma linha.
+     Cargo: no máximo duas linhas, com reticências no fim da segunda. Sem dica com o cargo inteiro; o texto completo
+     continua no HTML, então os leitores de tela leem o cargo inteiro.
+     Hover: a mesma animação do card com luz (bloco "@ds-css-puro:card-com-luz", o card de frente). O card leva também .ds-com-luz e, como primeiro filho, <span class="ds-luz-cursor"
+     aria-hidden="true"></span>; a luz suave na cor da marca segue o cursor por dentro do card (no claro, --primary a
+     8%) e o card sobe 6 px com a sombra --shadow-xl; o contorno não acende (o card leva também
+     .ds-com-luz--sem-contorno). Só com mouse; no toque, nada. Foco pelo teclado num link dentro do card: a luz aparece
+     parada. Num carrossel ou numa trilha com rolagem, deixe 16 px em cima e 80 px embaixo dos cards, antes dos
+     controles, para a subida e a sombra não serem cortadas. Com "menos movimento": o card
+     não sobe e a luz não segue o cursor (fica parada, vinda do alto do card). Em HTML puro, ligue o movimento da luz
+     com ligarLuzDoCursor() (ui/ligar-luz-do-cursor.ts); o componente em React já liga.
+     Tema escuro: o card vira o vidro do card com luz (o mesmo do card do "Escopo de atuação": vidro claro, borda clara e
+     o filete de luz no topo), com a luz do tema escuro; o tema claro não muda. */
+  .ds-card-depoimento {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-height: 100%;
+    margin: 0;
+    padding: var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 12px);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    font-family: var(--font-sans);
+    text-align: left;
+    transition: translate var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out), border-color var(--duration-normal) var(--ease-out);
+  }
+  /* O conteúdo fica acima da luz (.ds-luz-cursor, do card com luz). */
+  .ds-card-depoimento > :not(.ds-luz-cursor) { position: relative; z-index: 1; }
+  /* Hover como o do card de frente (card com luz): sombra --shadow-xl e, sem "menos movimento", sobe 6 px. A luz vem
+     do .ds-com-luz; o contorno não acende (.ds-com-luz--sem-contorno). */
+  @media (hover: hover) and (pointer: fine) {
+    .ds-card-depoimento:hover { box-shadow: var(--shadow-xl); }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .ds-card-depoimento:hover { translate: 0 calc(var(--space-1) * -1.5); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-card-depoimento { transition: none; }
+  }
+  /* Tema escuro: o vidro do card com luz (o mesmo do card de frente, bloco "@ds-css-puro:card-com-luz"), com a luz do
+     tema escuro (--primary a 22%). No vidro, o divisor é o branco do vidro e o texto corrido fica um pouco mais claro,
+     para continuar com 4,5:1 ou mais com a luz por cima. */
+  :is(.dark .ds-card-depoimento, .ds-card-depoimento.dark) .ds-card-depoimento__pessoa { border-top-color: color-mix(in srgb, var(--primary-foreground) 7%, transparent); }
+  :is(.dark .ds-card-depoimento, .ds-card-depoimento.dark) .ds-card-depoimento__texto,
+  :is(.dark .ds-card-depoimento, .ds-card-depoimento.dark) .ds-card-depoimento__cargo { color: color-mix(in srgb, var(--muted-foreground) 65%, var(--foreground)); }
+  .ds-card-depoimento__texto {
+    position: relative;
+    flex: 1 1 auto;
+    margin: 0;
+    padding: 0;
+    color: var(--muted-foreground);
+    font-size: var(--text-body-sm, 0.875rem);
+    line-height: 1.625;
+  }
+  .ds-card-depoimento__texto strong { font-weight: var(--font-weight-semibold); color: var(--foreground); }
+  .ds-card-depoimento__topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+  .ds-card-depoimento__aspas { display: block; flex: none; width: 20px; height: 20px; color: var(--muted-foreground); }
+  .ds-card-depoimento__pessoa {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin: 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+  }
+  .ds-card-depoimento__foto,
+  .ds-card-depoimento__iniciais {
+    box-sizing: border-box;
+    flex: none;
+    width: var(--space-12);
+    height: var(--space-12);
+    border-radius: 9999px;
+  }
+  .ds-card-depoimento__foto { display: block; object-fit: cover; box-shadow: 0 0 0 2px var(--primary-muted); }
+  .ds-card-depoimento__iniciais {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-muted);
+    color: var(--primary-text);
+    font-size: var(--text-body-sm, 0.875rem);
+    font-weight: var(--font-weight-bold);
+  }
+  /* A pessoa tem sempre a altura de um nome em duas linhas mais o cargo em duas linhas (o nome nunca é cortado):
+     assim um nome ou um cargo comprido não sobe o divisor e os divisores dos cards lado a lado ficam na mesma linha. */
+  .ds-card-depoimento__quem {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: calc(var(--text-body-sm, 0.875rem) * 1.43 * 2 + var(--text-label, 0.75rem) * 1.33 * 2);
+  }
+  .ds-card-depoimento__nome { display: block; color: var(--foreground); font-size: var(--text-body-sm, 0.875rem); font-weight: var(--font-weight-bold); line-height: 1.43; }
+  /* Cargo em até duas linhas, com reticências no fim da segunda (o texto inteiro fica no HTML). Reserva sempre as duas
+     linhas, para a origem e o selo do perfil ficarem na mesma altura em todos os cards e os divisores, alinhados. */
+  .ds-card-depoimento__cargo {
+    box-sizing: content-box;
+    display: -webkit-box;
+    min-height: calc(var(--text-label, 0.75rem) * 1.33 * 2);
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    color: var(--muted-foreground);
+    font-size: var(--text-label, 0.75rem);
+    line-height: 1.33;
+    overflow-wrap: anywhere;
+  }
+  .ds-card-depoimento__origem { display: block; margin-top: var(--space-1); color: var(--primary-text); font-size: var(--text-label, 0.75rem); font-weight: var(--font-weight-medium); line-height: 1.33; }
+  .ds-card-depoimento__perfil { display: flex; margin-top: var(--space-2); }
+
+  /* ── Carrossel de depoimentos (igual nos dois DS): os cards de depoimento lado a lado, com as setas embaixo ──
+     <div class="ds-carrossel-depoimentos">
+       <div class="ds-carrossel-depoimentos__trilha" id="depoimentos-trilha" role="region" aria-label="Depoimentos" tabindex="0">
+         <div class="ds-carrossel-depoimentos__item"><figure class="ds-card-depoimento ds-com-luz ds-com-luz--sem-contorno">…</figure></div>
+         …
+       </div>
+       <div class="ds-carrossel-depoimentos__nav">
+         <button type="button" class="ds-carrossel-depoimentos__botao" data-carrossel="anterior" aria-controls="depoimentos-trilha" aria-label="Depoimentos anteriores" data-ds-dica="Depoimentos anteriores"><svg (ArrowLeft da Lucide)…></button>
+         <button type="button" class="ds-carrossel-depoimentos__botao" data-carrossel="proximo" aria-controls="depoimentos-trilha" aria-label="Próximos depoimentos" data-ds-dica="Próximos depoimentos"><svg (ArrowRight)…></button>
+       </div>
+     </div>
+     Em HTML puro, as setas andam com ligarCarrosselDeDepoimentos() (ui/ligar-carrossel-de-depoimentos.ts); o
+     componente CarrosselDeDepoimentos (React) monta este mesmo HTML e liga sozinho.
+     Um card por tela no celular (88%, o próximo aparece na borda), dois a partir de 640 px e três a partir de 1024 px, com
+     o respiro entre eles (16 px no celular, 24 px a partir de 640 px; assim nenhuma fresta do card seguinte aparece na
+     borda) e a mesma altura (a do maior depoimento). A trilha rola para o lado (com o dedo, o mouse, as setas
+     ou o teclado) e para no começo de cada card.
+     Respiro para o hover (a regra do componente, também no tema escuro): 16 px em cima, para a subida de 6 px (a trilha
+     começa 16 px antes, sobre o que vem acima, e se apaga aos poucos ali, para a sombra não terminar numa linha); 96 px
+     embaixo, para a sombra --shadow-xl, com os controles subindo 48 px por cima do fim desse respiro (ficam 48 px entre
+     o card e as setas); e, dos lados, a trilha avança sobre o respiro da seção (--ds-carrossel-respiro: 16 px no
+     celular, 24 px a partir de 640 px) e se apaga aos poucos nesse respiro (máscara em degradê), para a sombra não
+     terminar numa linha nas laterais; os cards continuam alinhados ao texto (scroll-padding). A seção em volta precisa de pelo menos esse respiro dos lados.
+     Setas: botões redondos de contorno (o secundário do DS), 40 px com mouse e 44 px no toque, com a dica do DS;
+     ficam desabilitadas no começo e no fim. Com "menos movimento", a trilha anda sem rolagem suave. */
+  .ds-carrossel-depoimentos {
+    --ds-carrossel-respiro: var(--space-4, 1rem);
+    position: relative;
+  }
+  .ds-carrossel-depoimentos__trilha {
+    display: flex;
+    gap: var(--ds-carrossel-respiro);
+    margin: calc(-1 * var(--space-4, 1rem)) calc(-1 * var(--ds-carrossel-respiro)) calc(-1 * var(--space-12, 3rem));
+    padding: var(--space-8, 2rem) var(--ds-carrossel-respiro) var(--space-24, 6rem);
+    scroll-padding-inline: var(--ds-carrossel-respiro);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--ds-carrossel-respiro), #000 calc(100% - var(--ds-carrossel-respiro)), transparent), linear-gradient(to bottom, transparent, #000 var(--space-4, 1rem));
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 var(--ds-carrossel-respiro), #000 calc(100% - var(--ds-carrossel-respiro)), transparent), linear-gradient(to bottom, transparent, #000 var(--space-4, 1rem));
+    mask-composite: intersect;
+  }
+  .ds-carrossel-depoimentos__trilha::-webkit-scrollbar { display: none; }
+  .ds-carrossel-depoimentos__trilha:focus-visible { -webkit-mask-image: none; mask-image: none; }
+  .ds-carrossel-depoimentos__trilha:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; border-radius: var(--radius-md, 12px); }
+  .ds-carrossel-depoimentos__item {
+    flex: 0 0 88%;
+    min-width: 0;
+    display: flex;
+    scroll-snap-align: start;
+  }
+  .ds-carrossel-depoimentos__item > * { flex: 1 1 auto; min-width: 0; }
+  .ds-carrossel-depoimentos__nav {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3, 0.75rem);
+  }
+  .ds-carrossel-depoimentos__botao {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--input);
+    border-radius: 9999px;
+    background: var(--card);
+    color: var(--foreground);
+    cursor: pointer;
+    transition: background-color var(--duration-fast, 150ms) var(--ease-out, ease-out), border-color var(--duration-fast, 150ms) var(--ease-out, ease-out);
+  }
+  .ds-carrossel-depoimentos__botao svg { width: 1rem; height: 1rem; pointer-events: none; }
+  .ds-carrossel-depoimentos__botao:hover { background: var(--accent); border-color: var(--border-strong); }
+  .ds-carrossel-depoimentos__botao:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring); }
+  .ds-carrossel-depoimentos__botao:disabled { cursor: not-allowed; border-color: transparent; background: var(--disabled); color: var(--disabled-foreground); }
+  .dark .ds-carrossel-depoimentos__botao { background: color-mix(in srgb, var(--input-fundo) 30%, transparent); }
+  .dark .ds-carrossel-depoimentos__botao:hover { background: color-mix(in srgb, var(--input-fundo) 50%, transparent); }
+  .dark .ds-carrossel-depoimentos__botao:disabled { background: var(--disabled); }
+  @media (max-width: 639px), (pointer: coarse) {
+    .ds-carrossel-depoimentos__botao { width: 2.75rem; height: 2.75rem; }
+  }
+  @media (min-width: 640px) {
+    .ds-carrossel-depoimentos { --ds-carrossel-respiro: var(--space-6, 1.5rem); }
+    .ds-carrossel-depoimentos__item { flex-basis: calc((100% - var(--ds-carrossel-respiro)) / 2); }
+  }
+  @media (min-width: 1024px) {
+    .ds-carrossel-depoimentos__item { flex-basis: calc((100% - 2 * var(--ds-carrossel-respiro)) / 3); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-carrossel-depoimentos__trilha { scroll-behavior: auto; }
+    .ds-carrossel-depoimentos__botao { transition: none; }
+  }
+
+  /* ── Dica em HTML puro (igual nos dois DS): o balão do padrão de tooltips para páginas sem React ──
+     <button aria-label="Voltar ao topo" data-ds-dica="Voltar ao topo">…</button>
+     <a class="ds-botao-whatsapp" … data-ds-dica="Conversar no WhatsApp" data-ds-dica-lado="esquerda">…</a>
+     O mesmo desenho do Tooltip do DS: fundo --popover, borda de 1 px --border-strong, cantos --radius-md (12 px), sombra
+     --shadow-md, 14 px seminegrito e a seta com a mesma borda fina. Abre ao passar o mouse e no foco do teclado; no
+     toque, abre ao tocar e fecha ao tocar fora (o :hover do navegador do celular). Lados: em cima (padrão) ou
+     data-ds-dica-lado="esquerda". O texto também vai no aria-label: a dica repete o nome, não o substitui. Nunca o
+     atributo title. O elemento precisa estar posicionado (relative, fixed ou absolute); sem posição, vira relative. */
+  :where([data-ds-dica]) { position: relative; }
+  [data-ds-dica]::before,
+  [data-ds-dica]::after {
+    position: absolute;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--duration-fast) var(--ease-out), visibility var(--duration-fast) var(--ease-out);
+  }
+  [data-ds-dica]::before {
+    content: attr(data-ds-dica);
+    bottom: calc(100% + 12px);
+    left: 50%;
+    translate: -50% 0;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: 16rem;
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: var(--shadow-md);
+    font-family: var(--font-sans, inherit);
+    font-size: var(--text-body-sm, 0.875rem);
+    font-weight: var(--font-weight-semibold, 600);
+    line-height: 1.25rem;
+    letter-spacing: normal;
+    text-align: center;
+    text-transform: none;
+    white-space: normal;
+  }
+  [data-ds-dica]::after {
+    content: "";
+    bottom: calc(100% + 6.5px);
+    left: 50%;
+    width: 11px;
+    height: 11px;
+    translate: -50% 0;
+    rotate: 45deg;
+    box-sizing: border-box;
+    background: var(--popover);
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+  }
+  [data-ds-dica][data-ds-dica-lado="esquerda"]::before { bottom: auto; left: auto; top: 50%; right: calc(100% + 12px); translate: 0 -50%; }
+  [data-ds-dica][data-ds-dica-lado="esquerda"]::after {
+    bottom: auto; left: auto; top: 50%; right: calc(100% + 6.5px); translate: 0 -50%;
+    border-bottom: 0; border-top: 1px solid var(--border-strong);
+  }
+  [data-ds-dica]:hover::before, [data-ds-dica]:hover::after,
+  [data-ds-dica]:focus-visible::before, [data-ds-dica]:focus-visible::after { opacity: 1; visibility: visible; }
+  @media (prefers-reduced-motion: reduce) {
+    [data-ds-dica]::before, [data-ds-dica]::after { transition: none; }
+  }
+
+  /* ── BotaoWhatsApp: botão flutuante do WhatsApp (igual nos dois DS) ──
+     <a class="ds-botao-whatsapp" href="https://wa.me/…" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp (abre em nova aba)">
+       <svg class="ds-botao-whatsapp__icone" aria-hidden="true" …>…</svg>
+     </a>
+     56 px, verde oficial (--marca-whatsapp) com ícone branco de 28 px, sombra --shadow-md,
+     20 px da borda (24 px a partir de 640 px) mais a área segura do aparelho, camada 45 (acima das faixas fixas, 43, e
+     dos outros flutuantes, 44). --na-caixa: dentro de uma caixa (demonstrações). .ds-espaco-botao-whatsapp: no último
+     bloco da página (o rodapé), para o botão nunca cobrir o fim do conteúdo. */
+  .ds-botao-whatsapp {
+    position: fixed;
+    right: calc(var(--space-5) + env(safe-area-inset-right, 0px));
+    bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+    z-index: 45;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 9999px;
+    background-color: var(--marca-whatsapp);
+    color: var(--primary-foreground);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: scale var(--duration-normal) var(--ease-out);
+  }
+  .ds-botao-whatsapp--na-caixa { position: absolute; right: var(--space-5); bottom: var(--space-5); }
+  .ds-botao-whatsapp__icone { display: block; width: 28px; height: 28px; }
+  .ds-botao-whatsapp:hover { scale: 1.05; }
+  .ds-botao-whatsapp:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  @media (min-width: 640px) {
+    .ds-botao-whatsapp { right: calc(var(--space-6) + env(safe-area-inset-right, 0px)); bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px)); }
+    .ds-botao-whatsapp--na-caixa { right: var(--space-6); bottom: var(--space-6); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-botao-whatsapp { transition: none; }
+    .ds-botao-whatsapp:hover { scale: none; }
+  }
+  .ds-espaco-botao-whatsapp { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+
+  /* ── AvisoDoWhatsApp: o balão ao lado do botão do WhatsApp (igual nos dois DS) ──
+     No modelo dos balões do DS, aberto à esquerda do botão para não cobrir os ícones de redes sociais.
+     <div class="ds-aviso-whatsapp">
+       <a class="ds-aviso-whatsapp__acao" href="https://wa.me/…" target="_blank" rel="noopener">
+         <span class="ds-aviso-whatsapp__icone" aria-hidden="true"><svg…/></span>
+         <span class="ds-aviso-whatsapp__textos"><span class="ds-aviso-whatsapp__titulo">Tem um projeto?</span>
+           <span class="ds-aviso-whatsapp__texto">Vamos conversar sobre ele.</span>
+           <span class="ds-so-leitor"> Conversar com a Dani no WhatsApp (abre em nova aba)</span></span>
+       </a>
+       <button type="button" class="ds-aviso-whatsapp__fechar" aria-label="Fechar aviso"><svg…/></button>
+     </div>
+     A partir de 640 px, o desenho dos balões do DS (Tooltip informacional): fundo --popover, borda de 1 px
+     --border-strong, cantos --radius (12 px), sombra --shadow-md e a seta com a mesma borda fina. À esquerda do botão,
+     centralizado na altura dele, com a seta apontando para o botão e 12 px entre os dois; largura do conteúdo, até 320 px
+     e nunca além da tela. Até 639 px, o aviso de sempre do site (ver o bloco "Celular" abaixo). Camada 44 (abaixo do
+     botão, 45). O X tem 32 px de desenho e 44 px de toque. Entra 0,6 s depois de a página
+     abrir, deslizando a partir do botão, e balança 3 vezes em direção a ele (no celular, para baixo); parado com "menos
+     movimento" ou --parado. O nome do link começa pelo texto visível (regra 2.5.3 da WCAG); o destino vai no .ds-so-leitor.
+     Fechar: atributo hidden (no HTML puro, o script da página põe o hidden e guarda na sessão). */
+  .ds-aviso-whatsapp {
+    position: fixed;
+    right: calc(var(--space-5) + 56px + var(--space-3) + env(safe-area-inset-right, 0px));
+    bottom: calc(var(--space-5) + 28px + env(safe-area-inset-bottom, 0px));
+    z-index: 44;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    width: max-content;
+    max-width: min(20rem, calc(100vw - var(--space-5) - var(--space-5) - 56px - var(--space-3) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+    translate: 0 50%;
+    transform-origin: right center;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: var(--shadow-md);
+    font-family: var(--font-sans, inherit);
+    text-align: left;
+    animation: ds-aviso-whatsapp-entra var(--duration-slow) var(--ease-out) var(--duration-xslow) both, ds-aviso-whatsapp-balanca 2.6s var(--ease-in-out) 1.2s 3;
+  }
+  .ds-aviso-whatsapp[hidden] { display: none; }
+  /* A seta: o mesmo losango de 11 px com a borda fina da dica, na borda direita, apontando para o botão. */
+  .ds-aviso-whatsapp::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -6.5px;
+    width: 11px;
+    height: 11px;
+    translate: 0 -50%;
+    rotate: 45deg;
+    box-sizing: border-box;
+    background: var(--popover);
+    border-top: 1px solid var(--border-strong);
+    border-right: 1px solid var(--border-strong);
+    pointer-events: none;
+  }
+  .ds-aviso-whatsapp__acao {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) 0 var(--space-3) var(--space-4);
+    border-radius: var(--radius);
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ds-aviso-whatsapp__acao:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-aviso-whatsapp__icone {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    background: var(--primary-muted);
+    color: var(--primary-text);
+    transition: scale var(--duration-normal) var(--ease-out);
+  }
+  .ds-aviso-whatsapp__icone svg { display: block; width: 20px; height: 20px; }
+  .ds-aviso-whatsapp__acao:hover .ds-aviso-whatsapp__icone { scale: 1.05; }
+  .ds-aviso-whatsapp__textos { display: block; min-width: 0; }
+  .ds-aviso-whatsapp__titulo { display: block; color: var(--foreground); font-size: var(--text-body, 1rem); font-weight: var(--font-weight-bold); line-height: 1.375; }
+  .ds-aviso-whatsapp__texto { display: block; margin-top: var(--space-1); color: var(--muted-foreground); font-size: var(--text-body-sm, 0.875rem); line-height: 1.43; }
+  .ds-aviso-whatsapp__fechar {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: var(--space-2) var(--space-2) 0 var(--space-1);
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+  .ds-aviso-whatsapp__fechar::before { content: ""; position: absolute; inset: -6px; }
+  .ds-aviso-whatsapp__fechar svg { display: block; width: 16px; height: 16px; }
+  .ds-aviso-whatsapp__fechar:hover { background: var(--muted); color: var(--foreground); }
+  .ds-aviso-whatsapp__fechar:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-aviso-whatsapp--na-caixa {
+    position: absolute;
+    right: calc(var(--space-5) + 56px + var(--space-3));
+    bottom: calc(var(--space-5) + 28px);
+    max-width: min(20rem, calc(100% - var(--space-5) - var(--space-5) - 56px - var(--space-3)));
+  }
+  @media (min-width: 640px) {
+    .ds-aviso-whatsapp {
+      right: calc(var(--space-6) + 56px + var(--space-3) + env(safe-area-inset-right, 0px));
+      bottom: calc(var(--space-6) + 28px + env(safe-area-inset-bottom, 0px));
+      max-width: min(20rem, calc(100vw - var(--space-6) - var(--space-6) - 56px - var(--space-3) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+    }
+    .ds-aviso-whatsapp--na-caixa {
+      right: calc(var(--space-6) + 56px + var(--space-3));
+      bottom: calc(var(--space-6) + 28px);
+      max-width: min(20rem, calc(100% - var(--space-6) - var(--space-6) - 56px - var(--space-3)));
+    }
+  }
+  /* Celular (até 639 px) e --compacto: o aviso de sempre do site, com o desenho do site. Ocupa a largura à
+     esquerda do botão (da margem de 20 px até 12 px antes do botão), embaixo, na altura do
+     botão; cantos de 16 px, borda --border, sombra --shadow-xl, ícone de 32 px na cor --primary, título de 13 px, texto
+     de 12 px, respiros de 10 px e a seta de 14 px de cantos arredondados; balança para baixo. Os 13 px e os 10 px não são
+     tokens: são os valores do site, mantidos de propósito no celular. */
+  @media (max-width: 639px) {
+    .ds-aviso-whatsapp {
+      left: calc(var(--space-5) + env(safe-area-inset-left, 0px));
+      right: calc(var(--space-5) + 56px + var(--space-3) + env(safe-area-inset-right, 0px));
+      bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+      width: auto;
+      max-width: none;
+      min-height: 56px;
+      translate: none;
+      transform-origin: center;
+      border-color: var(--border);
+      border-radius: calc(var(--radius) + 4px);
+      box-shadow: var(--shadow-xl);
+      animation: ds-aviso-whatsapp-entra-celular var(--duration-slow) var(--ease-out) var(--duration-xslow) both, ds-aviso-whatsapp-balanca-celular 2.6s var(--ease-in-out) 1.2s 3;
+    }
+    .ds-aviso-whatsapp::after {
+      top: calc(50% - 7px);
+      right: -8px;
+      width: 14px;
+      height: 14px;
+      translate: none;
+      rotate: 135deg;
+      border-top: 1px solid var(--border);
+      border-right: 0;
+      border-left: 1px solid var(--border);
+      border-radius: 3px;
+    }
+    .ds-aviso-whatsapp .ds-aviso-whatsapp__acao { gap: 10px; padding: 10px 0 10px var(--space-3); border-radius: calc(var(--radius) + 4px); }
+    .ds-aviso-whatsapp .ds-aviso-whatsapp__icone { width: 32px; height: 32px; color: var(--primary); }
+    .ds-aviso-whatsapp .ds-aviso-whatsapp__titulo { font-size: 13px; line-height: 1.375; }
+    .ds-aviso-whatsapp .ds-aviso-whatsapp__texto { margin-top: 2px; font-size: var(--text-label, 0.75rem); line-height: 1.625; }
+    .ds-aviso-whatsapp .ds-aviso-whatsapp__fechar { margin: var(--space-2) var(--space-2) 0 0; }
+  }
+  /* --compacto: o desenho do celular em qualquer largura (demonstrações) */
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto {
+    left: calc(var(--space-5) + env(safe-area-inset-left, 0px));
+    right: calc(var(--space-5) + 56px + var(--space-3) + env(safe-area-inset-right, 0px));
+    bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-width: none;
+    min-height: 56px;
+    translate: none;
+    transform-origin: center;
+    border-color: var(--border);
+    border-radius: calc(var(--radius) + 4px);
+    box-shadow: var(--shadow-xl);
+    animation: ds-aviso-whatsapp-entra-celular var(--duration-slow) var(--ease-out) var(--duration-xslow) both, ds-aviso-whatsapp-balanca-celular 2.6s var(--ease-in-out) 1.2s 3;
+  }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto::after {
+    top: calc(50% - 7px);
+    right: -8px;
+    width: 14px;
+    height: 14px;
+    translate: none;
+    rotate: 135deg;
+    border-top: 1px solid var(--border);
+    border-right: 0;
+    border-left: 1px solid var(--border);
+    border-radius: 3px;
+  }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__acao { gap: 10px; padding: 10px 0 10px var(--space-3); border-radius: calc(var(--radius) + 4px); }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__icone { width: 32px; height: 32px; color: var(--primary); }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__titulo { font-size: 13px; line-height: 1.375; }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__texto { margin-top: 2px; font-size: var(--text-label, 0.75rem); line-height: 1.625; }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto .ds-aviso-whatsapp__fechar { margin: var(--space-2) var(--space-2) 0 0; }
+  .ds-aviso-whatsapp--na-caixa.ds-aviso-whatsapp--compacto { left: var(--space-5); right: calc(var(--space-5) + 56px + var(--space-3)); bottom: var(--space-5); }
+  @media (max-width: 639px) {
+    .ds-aviso-whatsapp.ds-aviso-whatsapp--na-caixa { left: var(--space-5); right: calc(var(--space-5) + 56px + var(--space-3)); bottom: var(--space-5); }
+  }
+  .ds-aviso-whatsapp.ds-aviso-whatsapp--parado { animation: none; }
+  @keyframes ds-aviso-whatsapp-entra {
+    from { opacity: 0; transform: translateX(8px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes ds-aviso-whatsapp-balanca {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(4px); }
+  }
+  @keyframes ds-aviso-whatsapp-entra-celular {
+    from { opacity: 0; transform: translateY(8px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes ds-aviso-whatsapp-balanca-celular {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-aviso-whatsapp, .ds-aviso-whatsapp.ds-aviso-whatsapp--compacto { animation: none; }
+    .ds-aviso-whatsapp__icone, .ds-aviso-whatsapp__fechar { transition: none; }
+    .ds-aviso-whatsapp__acao:hover .ds-aviso-whatsapp__icone { scale: none; }
+  }
+
+  /* ── CampoComBotao: um campo e um botão numa cápsula branca flutuante ──
+     <div class="ds-campo-com-botao-bloco">
+       <form class="ds-campo-com-botao" novalidate>
+         <label class="ds-so-leitor" for="aviso-campo">Seu e-mail corporativo</label>
+         <input class="ds-campo-com-botao__campo" id="aviso-campo" type="email" autocomplete="email" placeholder="Seu e-mail corporativo" aria-describedby="aviso-mensagem">
+         <button class="ds-campo-com-botao__botao ds-botao-suave" type="submit" data-estado="ocioso">
+           <svg data-icone="ocioso" …>(Bell)</svg><svg data-icone="enviando" …>(LoaderCircle)</svg><svg data-icone="sucesso" …>(Check)</svg>
+           <span class="ds-campo-com-botao__rotulo" aria-live="polite">Notificar lançamento</span>
+         </button>
+       </form>
+       <div class="ds-campo-com-botao__mensagens" id="aviso-mensagem" aria-live="polite">
+         <p class="ds-campo-com-botao__mensagem">Texto de apoio (exemplo).</p>
+         (erro: <p class="ds-campo-com-botao__mensagem ds-campo-com-botao__mensagem--erro"><svg …>(XCircle)</svg>Informe um e-mail válido.</p>)
+       </div>
+     </div>
+     Cápsula: branco a 95% (--card), sombra --shadow-md, 8 px de respiro e 8 px entre as peças. Celular: cantos de 16 px,
+     campo do DS com borda (44 px, texto de 16 px) e botão na largura inteira embaixo. A partir de 640 px: pílula, campo
+     sem borda (40 px; 44 px em tela de dedo) e botão à direita; o anel de foco e a borda de erro passam para a cápsula.
+     Botão: pílula de 44 px; data-estado "ocioso" | "enviando" (a cor dele a 80%, giro, sem clique) | "sucesso" (verde
+     de sucesso com o check) | "erro" (volta ao texto de sempre; o motivo vai nas mensagens). O React (CampoComBotao)
+     usa a cápsula e as mensagens destas classes, com o Input e o Button (variant="suave") do DS por dentro. */
+  .ds-campo-com-botao-bloco { min-width: 0; }
+  .ds-campo-com-botao {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+    width: 100%;
+    margin: 0;
+    padding: var(--space-2);
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius) + 4px);
+    background-color: color-mix(in srgb, var(--card) 95%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-md);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    transition: box-shadow var(--duration-normal) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  }
+  .dark .ds-campo-com-botao { border-color: var(--border-strong); }
+  .ds-campo-com-botao:hover { box-shadow: var(--shadow-lg); }
+  .ds-campo-com-botao__campo {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    margin: 0;
+    padding: 0 var(--space-3);
+    border: var(--input-borda-largura) solid var(--input-borda);
+    border-radius: var(--radius);
+    background-color: var(--input-background);
+    color: var(--foreground);
+    font: inherit;
+    font-size: var(--text-body, 1rem);
+    line-height: 1.5;
+    outline: none;
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+  .dark .ds-campo-com-botao__campo { background-color: color-mix(in srgb, var(--input-fundo) 30%, transparent); }
+  .ds-campo-com-botao__campo::placeholder { color: var(--muted-foreground); opacity: 1; }
+  .ds-campo-com-botao__campo:focus-visible { border-color: var(--ring); outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-campo-com-botao__campo[aria-invalid="true"] { border-color: var(--error); }
+  .ds-campo-com-botao__botao {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    padding: 0 var(--space-5);
+    border: 0;
+    border-radius: 9999px;
+    font-family: inherit;
+    font-size: var(--text-button, 0.875rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+  }
+  .ds-campo-com-botao__botao:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ds-campo-com-botao__botao svg { display: block; flex: none; width: 16px; height: 16px; }
+  .ds-campo-com-botao__botao [data-icone] { display: none; }
+  .ds-campo-com-botao__botao[data-estado="ocioso"] [data-icone="ocioso"],
+  .ds-campo-com-botao__botao[data-estado="erro"] [data-icone="ocioso"],
+  .ds-campo-com-botao__botao[data-estado="enviando"] [data-icone="enviando"],
+  .ds-campo-com-botao__botao[data-estado="sucesso"] [data-icone="sucesso"] { display: block; }
+  .ds-campo-com-botao__botao [data-icone="enviando"] { animation: ds-campo-com-botao-giro 1s linear infinite; }
+  @keyframes ds-campo-com-botao-giro { to { rotate: 360deg; } }
+  /* Suave: rosa clarinho, texto num vermelho mais escuro (o Button variant="suave" usa os mesmos tokens). */
+  .ds-botao-suave { background-color: var(--primary-muted); color: var(--primary-text); }
+  .ds-botao-suave:hover { background-color: color-mix(in srgb, var(--primary) 8%, var(--primary-muted)); }
+  /* Principal: o botão cheio, para quando esta é a ação principal da página. */
+  .ds-botao-principal { background-color: var(--primary); color: var(--primary-foreground); }
+  .ds-botao-principal:hover { background-color: var(--primary-hover); }
+  /* Enviando: a própria cor a 80%, sem clique. Sucesso: verde com o check. Desabilitado: cinza (a ação não está disponível). */
+  .ds-campo-com-botao__botao[data-estado="enviando"] { opacity: 0.8; pointer-events: none; cursor: progress; }
+  .ds-campo-com-botao__botao[data-estado="sucesso"],
+  .ds-campo-com-botao__botao[data-estado="sucesso"]:hover { background-color: var(--success); color: var(--success-foreground); }
+  .ds-campo-com-botao__botao:disabled,
+  .ds-campo-com-botao__botao:disabled:hover { background-color: var(--disabled); color: var(--disabled-foreground); cursor: not-allowed; }
+  .ds-campo-com-botao__mensagens { margin-top: var(--space-3); padding-inline: var(--space-2); }
+  .ds-campo-com-botao__mensagens:empty { display: none; }
+  .ds-campo-com-botao__mensagem {
+    margin: 0;
+    color: var(--muted-foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-body-sm, 0.875rem);
+    line-height: 1.25rem;
+  }
+  .ds-campo-com-botao__mensagem--erro { display: flex; align-items: flex-start; gap: var(--space-2); color: var(--error-text); font-weight: var(--font-weight-medium); }
+  .ds-campo-com-botao__mensagem--erro svg { display: block; flex: none; width: 16px; height: 16px; margin-top: 2px; }
+  @media (min-width: 640px) {
+    .ds-campo-com-botao { flex-direction: row; align-items: center; border-radius: 9999px; }
+    .ds-campo-com-botao:has(input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+    .ds-campo-com-botao:has(input[aria-invalid="true"]) { border-color: var(--error); }
+    .ds-campo-com-botao__campo {
+      flex: 1 1 auto;
+      width: auto;
+      height: 40px;
+      padding: 0 var(--space-3) 0 var(--space-4);
+      border: 0;
+      border-radius: 9999px;
+      background-color: transparent;
+    }
+    .dark .ds-campo-com-botao__campo { background-color: transparent; }
+    .ds-campo-com-botao__campo:focus-visible { outline: none; }
+    .ds-campo-com-botao__botao { width: auto; }
+    .ds-campo-com-botao__mensagens { padding-inline: var(--space-6); }
+  }
+  @media (min-width: 640px) and (pointer: coarse) {
+    .ds-campo-com-botao__campo { height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-campo-com-botao, .ds-campo-com-botao__campo, .ds-campo-com-botao__botao { transition: none; }
+    .ds-campo-com-botao__botao [data-icone="enviando"] { animation: none; }
+  }
+
+  /* Texto só para leitores de tela (o aviso "(abre em nova aba)" dos links externos). */
+  .ds-so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  /* ── Só no DS Dani Moscatelli: CardDeRedeSocial ("Veja todas as 35 recomendações na íntegra") ──
+     <section class="ds-card-rede-social ds-card-rede-social--linkedin" aria-label="…">
+       <span class="ds-card-rede-social__icone"><svg aria-hidden="true" …>(BadgeCheck)</svg></span>
+       <div class="ds-card-rede-social__texto"><h3 class="ds-card-rede-social__titulo">…</h3><p class="ds-card-rede-social__descricao">…</p></div>
+       <div class="ds-card-rede-social__rodape"><a class="ds-card-rede-social__botao" href="…"><span class="ds-card-rede-social__rotulo">(svg da rede)Acessar…</span></a></div>
+     </section>
+     Padrão dos cards do DS: só borda, cantos de 24 px, 24 px de respiro, ícone numa base de 44 px (cantos de 16 px),
+     16 px do ícone ao título, 4 px do título ao texto, 24 px até o rodapé. Card com ação: divisor (1 px, --border) e,
+     16 px abaixo, o botão em pílula: largura inteira no celular, canto direito do tablet em diante (40 px; 44 px no
+     toque). Abaixo de 640 px, vertical; a
+     partir de 640 px, horizontal (ícone à esquerda, 24 px até o texto; rodapé na largura inteira). Selo na cor da rede
+     sobre a base cinza clara (--muted): ícone informativo, regra dos 3 estados; botão na cor da rede só no LinkedIn (texto branco 5,7:1), nas outras na primária. */
+  .ds-card-rede-social {
+    --ds-rede-cor: var(--primary-text);
+    --ds-rede-botao: var(--primary);
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-4);
+    margin: 0;
+    padding: var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 12px);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    font-family: var(--font-sans);
+    text-align: left;
+  }
+  .ds-card-rede-social--linkedin { --ds-rede-cor: var(--marca-linkedin); --ds-rede-botao: var(--marca-linkedin); }
+  .ds-card-rede-social--instagram { --ds-rede-cor: var(--marca-instagram); }
+  .ds-card-rede-social--whatsapp { --ds-rede-cor: var(--marca-whatsapp); }
+  .ds-card-rede-social--facebook { --ds-rede-cor: var(--marca-facebook); }
+  .ds-card-rede-social--youtube { --ds-rede-cor: var(--marca-youtube); }
+  .ds-card-rede-social--tiktok { --ds-rede-cor: var(--marca-tiktok); }
+  .ds-card-rede-social--behance { --ds-rede-cor: var(--marca-behance); }
+  .ds-card-rede-social__icone {
+    box-sizing: border-box;
+    display: flex;
+    align-self: start;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: calc(var(--radius) + 4px);
+    background-color: var(--muted);
+    color: var(--ds-rede-cor);
+  }
+  .ds-card-rede-social__icone svg { display: block; width: 20px; height: 20px; }
+  .ds-card-rede-social__texto { min-width: 0; }
+  .ds-card-rede-social__titulo {
+    margin: 0;
+    color: var(--foreground);
+    font-size: var(--text-h4, 1.25rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+  .ds-card-rede-social__descricao {
+    margin: var(--space-1) 0 0;
+    color: var(--muted-foreground);
+    font-size: var(--text-body-sm, 0.875rem);
+    line-height: 1.625;
+  }
+  .ds-card-rede-social__rodape {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin-top: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+  }
+  .ds-card-rede-social__botao {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    max-width: 100%;
+    min-height: var(--space-10);
+    padding: 0 var(--space-4);
+    border-radius: 9999px;
+    background-color: var(--ds-rede-botao);
+    color: var(--primary-foreground);
+    font-size: var(--text-button, 0.875rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+  .ds-card-rede-social__botao:hover { background-color: color-mix(in srgb, var(--ds-rede-botao) 82%, var(--graphite-950)); }
+  .ds-card-rede-social__botao:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  /* O ícone vai dentro do rótulo, na linha do texto: se o texto quebrar, o ícone fica junto da primeira linha. */
+  .ds-card-rede-social__rotulo { text-wrap: balance; }
+  .ds-card-rede-social__marca { display: inline-block; width: 16px; height: 16px; margin-right: var(--space-2); vertical-align: -3px; }
+  @media (max-width: 639.98px), (pointer: coarse) {
+    .ds-card-rede-social__botao { min-height: 44px; padding-block: var(--space-2); }
+  }
+  /* Ação do card: no card estreito (celular), o botão ocupa a largura inteira;
+     do tablet em diante, fica no canto direito da linha da ação. */
+  @media (max-width: 639.98px) {
+    .ds-card-rede-social__botao { flex: 1 1 100%; }
+  }
+  @media (min-width: 640px) {
+    .ds-card-rede-social { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-6); }
+    .ds-card-rede-social__rodape { grid-column: 1 / -1; }
+  }
+  /* fim do trecho só do DS Dani Moscatelli */
+}
+/* @ds-css-puro:fim */
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   @ds-css-puro:card-com-luz:inicio
+   Card com luz, padrão dos dois DS no claro e no escuro. Duas peças, as duas daqui:
+   1. A luz que segue o cursor (.ds-com-luz + .ds-luz-cursor), que qualquer card pode usar: um brilho suave na cor da
+      marca que acompanha o mouse por dentro do card e o contorno que acende de leve. Tema claro: --primary a 8% sobre o
+      card branco. Tema escuro: --primary a 22% (a "Luz vermelha suave" da opção A). Contorno no hover: --primary-text
+      a 35% nos dois temas. Sem contorno aceso: .ds-com-luz--sem-contorno no card (a luz continua; a borda não muda),
+      como no card de depoimento.
+   2. O card de frente (.ds-card-frente), para frentes de atuação, serviços ou eixos de um programa: ícone na base, título,
+      subtítulo na cor da marca, texto, divisor e as etiquetas de tema (.ds-etiqueta-tema), com a luz. Opcionais: o
+      número grande no canto e a barra que cresce no topo.
+   Estas classes são a única fonte do desenho: os componentes em React (ui/card-frente.tsx e ui/luz-do-cursor.tsx) só
+   montam o HTML com elas; as páginas em HTML puro usam as classes direto e ligam a luz com ligarLuzDoCursor() de
+   ui/ligar-luz-do-cursor.ts. Bloco igual nos dois design systems (Dani Moscatelli e FindLook); só tokens com o mesmo
+   nome nos dois. Os tamanhos de texto (--text-*) levam o valor do próprio token como reserva (páginas sem Tailwind).
+
+   Tema: o card segue o tema de onde está. Dentro de .dark (a página toda ou só uma seção, como o "Escopo de atuação",
+   ou o próprio card com a classe dark) ele vira o vidro claro sobre o fundo escuro; fora, é o card branco do DS.
+
+   <div class="ds-grade-frentes" role="region" aria-label="Frentes de atuação">
+     <article class="ds-card-frente ds-com-luz" aria-labelledby="frente-1">
+       <span class="ds-luz-cursor" aria-hidden="true"></span>
+       <span class="ds-card-frente__barra" aria-hidden="true"></span>        (opcional)
+       <span class="ds-card-frente__numero" aria-hidden="true">01</span>     (opcional)
+       <div class="ds-card-frente__corpo">
+         <span class="ds-card-frente__icone" aria-hidden="true"><svg>…</svg></span>
+         <h3 class="ds-card-frente__titulo" id="frente-1">Pesquisa e Estratégia de Experiência</h3>
+         <p class="ds-card-frente__subtitulo">Compreender pessoas e identificar oportunidades</p>
+         <p class="ds-card-frente__texto">Investigamos necessidades…</p>
+       </div>
+       <div class="ds-card-frente__temas">
+         <ul class="ds-grupo-etiquetas-tema" aria-label="Temas"><li class="ds-etiqueta-tema">Pesquisa</li>…</ul>
+       </div>
+     </article>
+   </div>
+   <script type="module">import { ligarLuzDoCursor } from "…/ui/ligar-luz-do-cursor"; ligarLuzDoCursor();</script>
+
+   Hover (só com mouse; no toque nada disso acontece): a luz aparece e segue o cursor, o contorno acende, o card sobe
+   6 px com a sombra --shadow-xl, o ícone dá um pequeno balanço, o número ganha a cor de destaque e a barra cresce.
+   No claro, a base do ícone fica cheia na cor da marca (ícone branco); no escuro, o ícone continua no vidro (o card não
+   é clicável). Foco pelo teclado num link dentro do card: a luz e o contorno
+   aparecem parados. Com "menos movimento": o card não sobe, o ícone não balança e a luz não segue o cursor: ela fica
+   parada, vinda do alto do card. Sem desfoque (menos transparência): o vidro vira fundo sólido.
+   Contraste medido com a luz no ponto mais forte (30/11/2026): textos ≥ 4,5:1 nos dois temas e nos dois DS.
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+@layer components {
+  /* ── 1. A luz que segue o cursor (peça reutilizável) ── */
+  .ds-com-luz {
+    --ds-luz-cor: color-mix(in srgb, var(--primary) 8%, transparent);
+    --ds-luz-borda: color-mix(in srgb, var(--primary-text) 35%, transparent);
+    --ds-luz-x: 50%;
+    --ds-luz-y: 0%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  :is(.dark .ds-com-luz, .ds-com-luz.dark) { --ds-luz-cor: color-mix(in srgb, var(--primary) 22%, transparent); }
+  .ds-luz-cursor {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: radial-gradient(260px circle at var(--ds-luz-x) var(--ds-luz-y), var(--ds-luz-cor), transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-normal) var(--ease-out);
+  }
+  /* Foco pelo teclado num link ou botão dentro do card: a luz parada e o contorno aceso. */
+  .ds-com-luz:has(:focus-visible) > .ds-luz-cursor { opacity: 1; }
+  /* :is(…, .dark …) dá a força do vidro escuro, para o contorno aceso valer também lá. */
+  :is(.ds-com-luz, .dark .ds-com-luz):not(.ds-com-luz--sem-contorno):has(:focus-visible) { border-color: var(--ds-luz-borda); }
+  @media (hover: hover) and (pointer: fine) {
+    .ds-com-luz:hover > .ds-luz-cursor { opacity: 1; }
+    :is(.ds-com-luz, .dark .ds-com-luz):not(.ds-com-luz--sem-contorno):hover { border-color: var(--ds-luz-borda); }
+  }
+
+  /* ── 2. O card de frente ── */
+  .ds-card-frente {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    height: 100%;
+    padding: var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 12px);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    font-family: var(--font-sans);
+    transition: translate var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out), border-color var(--duration-normal) var(--ease-out);
+  }
+  @media (min-width: 640px) { .ds-card-frente { padding: var(--space-8); } }
+  .ds-card-frente__corpo, .ds-card-frente__temas { position: relative; z-index: 1; min-width: 0; }
+  .ds-card-frente__icone {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--space-12) + var(--space-2));
+    height: calc(var(--space-12) + var(--space-2));
+    margin-bottom: var(--space-6);
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius) + 4px);
+    background-color: var(--primary-muted);
+    color: var(--primary-text);
+    transition: background-color var(--duration-normal) var(--ease-out), color var(--duration-normal) var(--ease-out), border-color var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out);
+  }
+  .ds-card-frente__icone > svg { width: 1.75rem; height: 1.75rem; }
+  .ds-card-frente__titulo {
+    margin: 0 0 var(--space-1);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-h4, 1.25rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.75rem;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+  .ds-card-frente__subtitulo {
+    margin: 0 0 var(--space-3);
+    color: var(--primary-text);
+    font-size: var(--text-body-sm, 0.875rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.25rem;
+    text-wrap: pretty;
+  }
+  .ds-card-frente__texto {
+    margin: 0 0 var(--space-6);
+    color: var(--muted-foreground);
+    font-size: var(--text-body-sm, 0.875rem);
+    line-height: 1.625;
+    text-wrap: pretty;
+  }
+  .ds-card-frente__temas { padding-top: var(--space-4); border-top: 1px solid var(--border); }
+  /* Sem temas: o texto fecha o card, sem o respiro de baixo. */
+  .ds-card-frente__corpo:last-child > .ds-card-frente__texto:last-child { margin-bottom: 0; }
+  /* Número grande decorativo (opcional), no canto superior direito. */
+  .ds-card-frente__numero {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-5);
+    z-index: 0;
+    color: color-mix(in srgb, var(--foreground) 8%, transparent);
+    font-size: var(--text-display-lg, 3rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    transition: color var(--duration-normal) var(--ease-out), transform var(--duration-slow) var(--ease-snappy);
+  }
+  /* Barra na cor da marca que cresce no topo (opcional). */
+  .ds-card-frente__barra {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 0;
+    height: var(--space-1);
+    background-color: var(--primary);
+    pointer-events: none;
+    transition: width var(--duration-slow) var(--ease-snappy);
+  }
+
+  /* Tema escuro: vidro claro sobre o fundo escuro (o GlassCard translúcido do DS), com o filete de luz no topo. O
+     branco do vidro é o --primary-foreground (branco nos dois temas e nos dois DS). O mesmo vidro vale para o card de
+     depoimento (.ds-card-depoimento) no tema escuro. */
+  :is(.dark .ds-card-frente, .ds-card-frente.dark, .dark .ds-card-depoimento, .ds-card-depoimento.dark) {
+    border-color: color-mix(in srgb, var(--primary-foreground) 12%, transparent);
+    background-color: color-mix(in srgb, var(--primary-foreground) 4%, transparent);
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+    backdrop-filter: blur(10px) saturate(150%);
+  }
+  :is(.dark .ds-card-frente, .ds-card-frente.dark, .dark .ds-card-depoimento, .ds-card-depoimento.dark)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, color-mix(in srgb, var(--primary-foreground) 30%, transparent), transparent);
+    pointer-events: none;
+  }
+  :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__icone {
+    border-color: color-mix(in srgb, var(--primary-foreground) 15%, transparent);
+    background-color: color-mix(in srgb, var(--primary-foreground) 8%, transparent);
+    color: var(--primary-foreground);
+  }
+  :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__temas { border-top-color: color-mix(in srgb, var(--primary-foreground) 7%, transparent); }
+  /* Escuro: subtítulo e texto corrido um pouco mais claros que o padrão do tema, para continuarem com 4,5:1 ou mais
+     quando a luz passa por cima deles numa seção de fundo colorido (medido sobre manchas
+     vermelhas: com --muted-foreground o texto caía para 3,8:1 debaixo da luz). */
+  :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__subtitulo { color: color-mix(in srgb, var(--primary-text) 75%, var(--primary-foreground)); }
+  :is(.dark .ds-card-frente, .ds-card-frente.dark) .ds-card-frente__texto { color: color-mix(in srgb, var(--muted-foreground) 65%, var(--foreground)); }
+  @media (prefers-reduced-transparency: reduce) {
+    :is(.dark .ds-card-frente, .ds-card-frente.dark, .dark .ds-card-depoimento, .ds-card-depoimento.dark) { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--secondary); }
+  }
+
+  /* Hover (só com mouse). */
+  @media (hover: hover) and (pointer: fine) {
+    .ds-card-frente:hover { box-shadow: var(--shadow-xl); }
+    .ds-card-frente:hover .ds-card-frente__icone {
+      border-color: var(--primary);
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      box-shadow: 0 var(--space-2) var(--space-5) color-mix(in srgb, var(--primary) 25%, transparent);
+      animation: ds-card-frente-balanco 0.6s var(--ease-back) both;
+    }
+    :is(.dark .ds-card-frente, .ds-card-frente.dark):hover .ds-card-frente__icone {
+      border-color: color-mix(in srgb, var(--primary-foreground) 15%, transparent);
+      background-color: color-mix(in srgb, var(--primary-foreground) 8%, transparent);
+      color: var(--primary-foreground);
+      box-shadow: none;
+    }
+    .ds-card-frente:hover .ds-card-frente__numero { color: var(--primary-muted); transform: translateY(var(--space-1)) scale(1.06); }
+    .ds-card-frente:hover .ds-card-frente__barra { width: 100%; }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .ds-card-frente:hover { translate: 0 calc(var(--space-1) * -1.5); }
+  }
+
+  /* Entrada ao rolar (dentro de um SurgirAoRolar escalonado do DS): o ícone "salta" e as etiquetas entram em cascata
+     depois do card. */
+  [data-surgir][data-estado="oculto"] .ds-card-frente__icone,
+  [data-surgir][data-estado="oculto"] .ds-card-frente .ds-etiqueta-tema { opacity: 0; }
+  [data-surgir][data-estado="visto"] .ds-card-frente__icone {
+    animation: ds-card-frente-surge 0.55s var(--ease-back) both;
+    animation-delay: calc(var(--surgir-i, 0) * 0.03s + 0.1s);
+  }
+  [data-surgir][data-estado="visto"] .ds-card-frente .ds-etiqueta-tema {
+    animation: ds-card-frente-tema 0.45s var(--ease-snappy) both;
+    animation-delay: calc(var(--surgir-i, 0) * 0.03s + 0.2s + var(--ds-tema-i, 0) * 0.04s);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-surgir][data-estado="visto"] .ds-card-frente:hover .ds-card-frente__icone { animation: ds-card-frente-balanco 0.6s var(--ease-back) both; }
+  }
+
+  /* Menos movimento: nada sobe, balança ou cresce; a luz aparece parada (o script não a move). */
+  @media (prefers-reduced-motion: reduce) {
+    .ds-luz-cursor, .ds-card-frente, .ds-card-frente__icone, .ds-card-frente__numero, .ds-card-frente__barra { transition: none; }
+    .ds-card-frente .ds-card-frente__icone, .ds-card-frente .ds-etiqueta-tema { animation: none !important; opacity: 1 !important; }
+    .ds-card-frente:hover .ds-card-frente__numero { transform: none; }
+  }
+
+  /* ── Grade de frentes: 1 coluna até 767 px (um card embaixo do outro, sem rolagem lateral), 2 a partir de 768 px e 3
+     a partir de 1024 px; cards lado a lado sempre com a mesma altura. ── */
+  .ds-grade-frentes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--space-4);
+  }
+  .ds-grade-frentes > * { height: 100%; }
+  @media (min-width: 768px) {
+    .ds-grade-frentes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); max-width: 64rem; margin-inline: auto; }
+  }
+  @media (min-width: 1024px) {
+    .ds-grade-frentes { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 80rem; }
+  }
+}
+@keyframes ds-card-frente-balanco {
+  0% { transform: rotate(0) scale(1); }
+  30% { transform: rotate(-8deg) scale(1.12); }
+  60% { transform: rotate(5deg) scale(1.1); }
+  100% { transform: rotate(0) scale(1.08); }
+}
+@keyframes ds-card-frente-surge {
+  from { opacity: 0; transform: scale(0.6) rotate(-10deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ds-card-frente-tema {
+  from { opacity: 0; transform: translateY(var(--space-2)); }
+  to { opacity: 1; transform: none; }
+}
+/* @ds-css-puro:card-com-luz:fim */
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   @ds-css-puro:lista-de-pilares:inicio
+   Só no DS Dani Moscatelli (o DS FindLook não tem a ListaDePilares). ListaDePilares: passos em sequência com a luz entre
+   eles (por exemplo, os passos de "Como funciona a parceria"). Estas classes são
+   a única fonte do desenho: o componente em React (ui/lista-de-pilares.tsx) só monta o HTML e aplica estas mesmas
+   classes; as páginas em HTML puro (as páginas originais do site) usam as classes direto.
+
+   <div class="ds-pilares">                    (ds-pilares--compacto: ícone menor · ds-pilares--sem-linha · ds-pilares--parado)
+     <ol class="ds-pilares__lista" aria-label="Como funciona a parceria">
+       <li class="ds-pilares__passo">
+         <span class="ds-pilares__icone" aria-hidden="true"><svg>…</svg></span>
+         <h3 class="ds-pilares__titulo">Compartilhe<br> o seu desafio.</h3>
+         <p class="ds-pilares__texto">O seu contexto e as necessidades do negócio orientam a investigação.</p>
+       </li>
+       <li class="ds-pilares__ligacao" aria-hidden="true"><span class="ds-pilares__feixe"></span><span class="ds-pilares__no"></span></li>
+       <li class="ds-pilares__passo">…</li>
+     </ol>
+   </div>
+
+   Ícone num círculo só com contorno, que nunca se preenche: quando a luz passa, o círculo acende por fora, com o mesmo
+   halo rosa do nó (--ds-pilares-pulso), e depois apaga. O passo 1 acende quando a luz sai dele; os outros, quando a luz
+   chega.
+   Exceção à regra do ícone com base: o ícone marca cada etapa da sequência e fica na cor da marca, mesmo sem clique.
+   Responsiva pela largura do próprio bloco (contêiner), com os mesmos pontos do site: um embaixo do outro, com a
+   linha vertical, abaixo de 45rem (720 px); lado a lado de 45rem a 60rem; maior a partir de 60rem (960 px).
+   Medidas do site que não são tokens ficam em variáveis do próprio bloco (--ds-pilares-*). Até 5 passos.
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+@layer components {
+  .ds-pilares { container: ds-pilares / inline-size; }
+  .ds-pilares__lista {
+    --ds-pilares-icone: 4rem;               /* círculo do ícone: 64 px */
+    --ds-pilares-icone-svg: 2rem;           /* ícone: 32 px, traço 1,75 */
+    --ds-pilares-contorno: 2px;
+    --ds-pilares-cor: var(--primary);       /* contorno e ícone: 4,6:1 no branco */
+    --ds-pilares-texto-cor: var(--graphite-500);
+    --ds-pilares-titulo: var(--text-body, 1rem);
+    --ds-pilares-titulo-altura: 1.3;
+    --ds-pilares-texto: 0.9375rem;          /* 15 px (o site; sem token) */
+    --ds-pilares-texto-largura: 18rem;
+    --ds-pilares-ligacao: 3.5rem;           /* linha vertical no celular */
+    --ds-pilares-ciclo: 2.8s;               /* uma volta da luz */
+    --ds-pilares-pulso: color-mix(in srgb, var(--primary) 18%, transparent); /* halo do nó e do círculo quando a luz passa */
+    --ds-pilares-halo-no: 6px;              /* largura do halo no nó de 14 px */
+    --ds-pilares-halo-icone: calc(var(--ds-pilares-icone) * 0.1875); /* no círculo: 12 px (64 px) e 10,5 px (56 px) */
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 72rem;
+    font-family: var(--font-sans);
+  }
+  .ds-pilares--compacto .ds-pilares__lista { --ds-pilares-icone: 3.5rem; --ds-pilares-icone-svg: 1.75rem; }
+  .dark .ds-pilares__lista { --ds-pilares-cor: var(--primary-text); --ds-pilares-texto-cor: var(--muted-foreground); }
+  .ds-pilares__passo { text-align: center; }
+  .ds-pilares__icone {
+    --ds-pilares-halo: var(--ds-pilares-halo-icone);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ds-pilares-icone);
+    height: var(--ds-pilares-icone);
+    margin: 0 auto;
+    border: var(--ds-pilares-contorno) solid var(--ds-pilares-cor);
+    border-radius: 9999px;
+    color: var(--ds-pilares-cor);
+  }
+  .ds-pilares__icone svg { width: var(--ds-pilares-icone-svg); height: var(--ds-pilares-icone-svg); stroke-width: 1.75; }
+  .ds-pilares__titulo {
+    margin: var(--space-6) 0 var(--space-3);
+    font-size: var(--ds-pilares-titulo);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--ds-pilares-titulo-altura);
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+  .ds-pilares__titulo br { display: none; }
+  .ds-pilares__texto {
+    margin: 0 auto;
+    max-width: var(--ds-pilares-texto-largura);
+    font-size: var(--ds-pilares-texto);
+    line-height: 1.6;
+    color: var(--ds-pilares-texto-cor);
+    text-wrap: pretty;
+  }
+  /* ligação entre os passos: linha fina, um nó no meio e a luz que percorre a linha */
+  .ds-pilares__ligacao { position: relative; flex: none; width: 2px; height: var(--ds-pilares-ligacao); margin: var(--space-6) 0; }
+  .ds-pilares__feixe { position: absolute; inset: 0; overflow: hidden; background: color-mix(in srgb, var(--primary) 30%, transparent); }
+  .ds-pilares__feixe::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 55%;
+    transform: translateY(-100%);
+    background: linear-gradient(180deg, transparent, var(--crimson-200) 30%, var(--primary) 85%, transparent);
+  }
+  .ds-pilares__no {
+    --ds-pilares-halo: var(--ds-pilares-halo-no);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: var(--card);
+    border: 2px solid var(--primary);
+    translate: -50% -50%;
+  }
+  .ds-pilares--sem-linha .ds-pilares__ligacao { visibility: hidden; }
+
+  /* lado a lado (a partir de 45rem de largura) */
+  @container ds-pilares (width >= 45rem) {
+    .ds-pilares__lista {
+      --ds-pilares-titulo: 1.1875rem;       /* 19 px (o site; sem token) */
+      --ds-pilares-titulo-altura: 1.25;
+      flex-direction: row;
+      align-items: flex-start;
+      max-width: 64rem;
+    }
+    .ds-pilares__passo { flex: 1 1 0; }
+    .ds-pilares__titulo br { display: inline; }
+    .ds-pilares__ligacao { flex: 0.5 1 0; min-width: 24px; width: auto; height: 2px; margin: calc(var(--ds-pilares-icone) / 2 - 1px) 0 0; }
+    .ds-pilares__feixe { inset: 0 -0.5rem; }
+    .ds-pilares__feixe::after {
+      bottom: 0;
+      right: auto;
+      width: 55%;
+      height: auto;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, var(--crimson-200) 30%, var(--primary) 85%, transparent);
+    }
+  }
+  @container ds-pilares (width >= 60rem) {
+    .ds-pilares__lista {
+      --ds-pilares-titulo: var(--text-h3, 1.5rem);
+      --ds-pilares-texto: var(--text-body, 1rem);
+      --ds-pilares-texto-largura: 20rem;
+      max-width: 72rem;
+    }
+    .ds-pilares__passo { flex: 1.5 1 0; }
+    .ds-pilares__ligacao { flex: 0.8 1 0; min-width: 60px; }
+  }
+
+  /* ── Movimento (só sem "menos movimento" e sem ds-pilares--parado) ──
+     A luz atravessa cada ligação em 62% da volta (2,8 s); a 2ª ligação sai 1,1 s depois da 1ª. O nó e os círculos usam
+     o mesmo pulso (ds-pilares-pulso): o halo cresce por fora em 0,34 s e se apaga aos poucos até o fim da volta. O 1º
+     círculo acende quando a luz sai dele; os outros, quando a luz chega neles. O miolo do círculo nunca muda. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__feixe::after { animation: ds-pilares-feixe-v var(--ds-pilares-ciclo) cubic-bezier(0.33, 0.1, 0.25, 1) infinite; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__no { animation: ds-pilares-pulso var(--ds-pilares-ciclo) ease-in-out infinite; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__icone { animation: ds-pilares-pulso var(--ds-pilares-ciclo) ease-in-out -0.86s infinite; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__ligacao:nth-child(4) .ds-pilares__feixe::after, .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__ligacao:nth-child(4) .ds-pilares__no { animation-delay: 1.1s; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__ligacao:nth-child(6) .ds-pilares__feixe::after, .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__ligacao:nth-child(6) .ds-pilares__no { animation-delay: 2.2s; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__ligacao:nth-child(8) .ds-pilares__feixe::after, .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__ligacao:nth-child(8) .ds-pilares__no { animation-delay: 3.3s; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__passo:nth-child(3) .ds-pilares__icone { animation-delay: 0.19s; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__passo:nth-child(5) .ds-pilares__icone { animation-delay: 1.29s; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__passo:nth-child(7) .ds-pilares__icone { animation-delay: 2.39s; }
+    .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__passo:nth-child(9) .ds-pilares__icone { animation-delay: 3.49s; }
+    @container ds-pilares (width >= 45rem) {
+      .ds-pilares:not(.ds-pilares--parado):not(.ds-pilares--sem-linha) .ds-pilares__feixe::after { animation-name: ds-pilares-feixe; }
+    }
+  }
+}
+@keyframes ds-pilares-feixe { 0% { transform: translateX(-100%); } 62%, 100% { transform: translateX(181.82%); } }
+@keyframes ds-pilares-feixe-v { 0% { transform: translateY(-100%); } 62%, 100% { transform: translateY(181.82%); } }
+@keyframes ds-pilares-pulso { 0%, 20%, 100% { box-shadow: 0 0 0 0 transparent; } 32% { box-shadow: 0 0 0 var(--ds-pilares-halo) var(--ds-pilares-pulso); } }
+/* @ds-css-puro:lista-de-pilares:fim */
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   @ds-css-puro:card-convite:inicio
+   Só no DS Dani Moscatelli. CardDeConvite: o convite que fecha uma página (por exemplo, um card "Vamos construir juntos?"
+   no fim da página). Card branco grande e bem arredondado; à esquerda, a mídia num círculo com um anel rosa suave
+   (a foto de quem convida ou um ícone); à direita, a etiqueta de seção, o título, o texto (com um trecho em negrito, se
+   quiser), um divisor fino e, embaixo, a assinatura opcional (nome e uma linha) à esquerda e a ação à direita: a pílula
+   cheia na cor da marca e, se houver, um link secundário antes dela.
+   Título: todo na cor da marca; com um destaque (.ds-card-convite__destaque), o título fica na cor do texto e só o
+   destaque na cor da marca. Estas classes são a única fonte do desenho: o componente
+   em React (ui/card-de-convite.tsx) só monta o HTML e aplica estas mesmas classes; as páginas em HTML puro (as páginas
+   originais do site) usam as classes direto (htmlDoCardDeConvite monta o HTML).
+
+   <article class="ds-card-convite" aria-labelledby="convite-titulo">
+     <span class="ds-card-convite__luz" aria-hidden="true"></span>
+     <div class="ds-card-convite__foto"><img src="/dani-assinatura.webp" alt="" width="160" height="160"></div>
+       (ou, no lugar da foto: <div class="ds-card-convite__icone" aria-hidden="true"><svg>…</svg></div>)
+     <div class="ds-card-convite__conteudo">
+       <p class="ds-card-convite__selo"><span class="ds-etiqueta-secao"><span class="ds-etiqueta__texto">Um convite</span></span></p>
+       <h2 class="ds-card-convite__titulo" id="convite-titulo">Vamos construir juntos?</h2>
+       <p class="ds-card-convite__texto">Texto do convite, com <strong>o trecho principal</strong> em negrito.</p>
+       <div class="ds-card-convite__rodape">
+         <p class="ds-card-convite__assinatura"><strong>Marina Alves</strong><span>Consultoria de experiência</span></p>   (opcional)
+         <div class="ds-card-convite__acoes">
+           <a class="ds-card-convite__link" href="#guia">Tirar dúvidas no Guia</a>          (opcional, antes no HTML)
+           <a class="ds-card-convite__botao" href="…">Quero ser parceiro<svg aria-hidden="true">…</svg></a>
+         </div>
+       </div>
+     </div>
+   </article>
+
+   Celular (até 767 px): uma coluna, tudo centralizado, foto de 96 px; a assinatura em cima e a ação embaixo. Com o link
+   secundário, num rodapé de menos de 40rem, o botão e o link ficam na largura toda, o botão em cima. Do tablet em diante (768 px): foto de 160 px à
+   esquerda e o conteúdo à direita, alinhado à esquerda; assinatura e ação na mesma linha, a ação na ponta direita.
+   Raio de 36, 48 (640 px) e 56 px (1024 px). Sem sombra parada (card só com borda); a sombra difusa aparece com o mouse
+   em cima, do tablet em diante. Dentro de [data-tela=celular] (prévia do celular na documentação), sempre o desenho do
+   celular. Medidas do site que não são tokens ficam em variáveis do próprio bloco (--ds-card-convite-*).
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+@layer components {
+  .ds-card-convite {
+    --ds-card-convite-raio: 36px;              /* 36, 48 e 56 px (o site; sem token) */
+    --ds-card-convite-foto: 6rem;              /* 96 px no celular e 160 px do tablet em diante (foto ou ícone) */
+    --ds-card-convite-icone: 2.5rem;           /* ícone no círculo: 40 px no celular e 64 px do tablet em diante */
+    --ds-card-convite-titulo-cor: var(--primary);   /* 4,7:1 no branco, título grande */
+    --ds-card-convite-texto-cor: var(--graphite-500);
+    --ds-card-convite-apoio: 0.8125rem;        /* 13 px: linha da assinatura (o site; sem token) */
+    --ds-card-convite-botao-texto: 0.9375rem;  /* 15 px: texto do botão (o site; sem token) */
+    --ds-card-convite-sombra: 0 2px 8px color-mix(in srgb, var(--graphite-950) 3%, transparent), 0 24px 64px -16px color-mix(in srgb, var(--graphite-950) 14%, transparent);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--space-6);
+    padding: var(--space-8) var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: var(--ds-card-convite-raio);
+    background: var(--card);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    text-align: center;
+    transition: box-shadow var(--duration-normal) var(--ease-out);
+  }
+  .dark .ds-card-convite, .ds-card-convite.dark {
+    --ds-card-convite-titulo-cor: var(--primary-text);
+    --ds-card-convite-texto-cor: var(--muted-foreground);
+  }
+  /* brilho suave na cor da marca, no canto de baixo à esquerda */
+  .ds-card-convite__luz {
+    position: absolute;
+    z-index: -1;
+    left: -2.5rem;
+    bottom: -5rem;
+    width: 10rem;
+    height: 10rem;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--primary) 5%, transparent);
+    filter: blur(64px);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .ds-card-convite__foto img {
+    display: block;
+    width: var(--ds-card-convite-foto);
+    height: var(--ds-card-convite-foto);
+    max-width: 100%;
+    margin: 0 auto;
+    border: 3px solid var(--card);
+    border-radius: 9999px;
+    object-fit: cover;
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 10%, transparent); /* anel rosa suave */
+  }
+  /* ícone no lugar da foto: o mesmo círculo e o mesmo anel; base cinza e ícone na cor da marca (ícone informativo) */
+  .ds-card-convite__icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ds-card-convite-foto);
+    height: var(--ds-card-convite-foto);
+    margin: 0 auto;
+    border: 3px solid var(--card);
+    border-radius: 9999px;
+    background: var(--muted);
+    color: var(--primary-text);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 10%, transparent);
+  }
+  .ds-card-convite__icone svg { width: var(--ds-card-convite-icone); height: var(--ds-card-convite-icone); stroke-width: 1.75; }
+  .ds-card-convite__conteudo { min-width: 0; width: 100%; }
+  .ds-card-convite__selo { display: flex; justify-content: center; margin: 0 0 var(--space-4); }
+  .ds-card-convite__titulo {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-h3, 1.5rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ds-card-convite-titulo-cor);
+    text-wrap: pretty;
+  }
+  .ds-card-convite__titulo:has(.ds-card-convite__destaque) { color: var(--foreground); }
+  .ds-card-convite__destaque { color: var(--ds-card-convite-titulo-cor); }
+  .ds-card-convite__texto {
+    margin: 0;
+    font-size: var(--text-body-sm, 0.875rem);
+    line-height: 1.55;
+    color: var(--ds-card-convite-texto-cor);
+  }
+  .ds-card-convite__texto strong { font-weight: var(--font-weight-semibold); color: var(--foreground); }
+  .ds-card-convite__rodape {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    margin-top: 1.75rem;                       /* 28 px (o site) */
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border);
+    container: ds-card-convite-rodape / inline-size;
+  }
+  .ds-card-convite__assinatura { display: flex; flex-direction: column; align-items: center; margin: 0; }
+  .ds-card-convite__assinatura strong {
+    font-size: var(--text-body, 1rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+    color: var(--foreground);
+  }
+  .ds-card-convite__assinatura span { font-size: var(--ds-card-convite-apoio); line-height: 1.5; color: var(--ds-card-convite-texto-cor); }
+  /* ações: o link secundário (opcional) e o botão, na ponta direita. Com o link, num rodapé estreito (menos de 40rem),
+     os dois ficam na largura toda, um embaixo do outro, o botão em cima: o link nunca fica sozinho embaixo do botão. */
+  .ds-card-convite__acoes {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2) var(--space-5);
+  }
+  .ds-card-convite__botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: 3rem;
+    padding: 0 var(--space-6);
+    border: 1px solid var(--primary);
+    border-radius: 9999px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font: inherit;
+    font-size: var(--ds-card-convite-botao-texto);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+  .ds-card-convite__botao svg { width: 1.125rem; height: 1.125rem; flex: none; transition: transform var(--duration-fast) var(--ease-out); }
+  .ds-card-convite__botao:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .ds-card-convite__botao:hover svg { transform: translateX(2px); }
+  .ds-card-convite__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;                       /* alvo de toque de 44 px */
+    padding: 0 var(--space-2);
+    border-radius: 9999px;
+    color: var(--primary-text);
+    font-size: var(--ds-card-convite-botao-texto);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+    text-decoration: none;
+    text-underline-offset: 4px;
+  }
+  .ds-card-convite__link:hover { text-decoration: underline; }
+  .ds-card-convite__botao:focus-visible, .ds-card-convite__link:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--card), 0 0 0 4px color-mix(in srgb, var(--primary) 60%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-card-convite, .ds-card-convite__botao, .ds-card-convite__botao svg { transition: none; }
+    .ds-card-convite__botao:hover svg { transform: none; }
+  }
+
+  @media (min-width: 640px) {
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) { --ds-card-convite-raio: 48px; }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) .ds-card-convite__titulo { font-size: var(--text-display-md, 2.25rem); }
+  }
+  @media (min-width: 768px) {
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) {
+      --ds-card-convite-foto: 10rem;
+      --ds-card-convite-icone: 4rem;
+      grid-template-columns: auto minmax(0, 1fr);
+      justify-items: stretch;
+      align-items: start;
+      gap: var(--space-12);
+      padding: var(--space-12);
+      text-align: start;
+    }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite):hover { box-shadow: var(--ds-card-convite-sombra); }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) .ds-card-convite__selo { justify-content: flex-start; }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) .ds-card-convite__texto { font-size: var(--text-body, 1rem); line-height: 1.7; }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) .ds-card-convite__rodape { flex-direction: row; }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) .ds-card-convite__assinatura { align-items: flex-start; }
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) .ds-card-convite__acoes { margin-inline-start: auto; justify-content: flex-end; }
+  }
+  @media (min-width: 1024px) {
+    .ds-card-convite:not([data-tela=celular] .ds-card-convite) { --ds-card-convite-raio: 56px; }
+  }
+  @container ds-card-convite-rodape (width < 40rem) {
+    .ds-card-convite__acoes:has(> :nth-child(2)) { flex-direction: column-reverse; align-items: stretch; width: 100%; margin-inline-start: 0; }
+  }
+}
+/* @ds-css-puro:card-convite:fim */
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   @ds-css-puro:painel-lateral:inicio
+   Faixas do painel lateral (SidePanel, ui/side-panel.tsx): o cabeçalho e a barra de ação ficam numa faixa clara que
+   se dissolve em degradê no conteúdo, sem linha divisória. Em cima, a faixa vai da cor cheia (na borda do painel) ao
+   transparente; embaixo, o espelho: do transparente à cor cheia, e o conteúdo rola por baixo do degradê, que o
+   apaga aos poucos antes do botão. Estas classes são a única fonte desse desenho: o SidePanel em React aplica as
+   mesmas classes, e páginas em HTML puro (as páginas originais do site) usam as classes direto. Também servem para
+   montar a mesma moldura num Sheet (ui/sheet.tsx). Bloco igual nos dois design systems (Dani Moscatelli e FindLook).
+   - .ds-painel-lateral__topo: no cabeçalho. 32 px de respiro embaixo, onde fica o degradê.
+   - .ds-painel-lateral__corpo: no corpo rolável. Quando há barra de ação depois dele, ganha 32 px a mais embaixo,
+     para o último campo sair inteiro de baixo do degradê ao rolar até o fim.
+   - .ds-painel-lateral__acoes: na barra de ação. Sobe 32 px sobre o corpo (o degradê); só o botão recebe o clique,
+     então a rolagem e o toque no degradê continuam chegando ao conteúdo.
+   - .ds-painel-lateral__rodape: a nota opcional embaixo do botão (cadeado + "Ambiente seguro."), centralizada, na
+     mesma faixa da barra de ação, sem linha entre as duas e sem nome de marca ao lado.
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Cor da faixa: cinza azulado claro no tema claro; no escuro, um grafite um tom acima do fundo do painel. */
+  --painel-lateral-faixa: var(--graphite-50);
+}
+.dark {
+  --painel-lateral-faixa: var(--graphite-800);
+}
+
+@layer components {
+  .ds-painel-lateral__topo {
+    padding-bottom: var(--space-8);
+    background: linear-gradient(to bottom, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%);
+  }
+  .ds-painel-lateral__corpo { padding-bottom: var(--space-4); }
+  .ds-painel-lateral__corpo:has(~ .ds-painel-lateral__acoes) { padding-bottom: calc(var(--space-4) + var(--space-8)); }
+  .ds-painel-lateral__acoes {
+    position: relative;
+    z-index: 10;
+    margin-top: calc(-1 * var(--space-8));
+    padding-top: calc(var(--space-8) + var(--space-3));
+    padding-bottom: var(--space-3);
+    background: linear-gradient(to top, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%);
+    pointer-events: none;
+  }
+  .ds-painel-lateral__acoes > * { pointer-events: auto; }
+  .ds-painel-lateral__rodape {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    padding-block: 0 var(--space-3);
+    background: var(--painel-lateral-faixa);
+    color: var(--muted-foreground);
+    font-size: var(--text-caption, 0.6875rem);
+    line-height: 1.5;
+    text-align: center;
+  }
+  .ds-painel-lateral__rodape svg { width: 12px; height: 12px; flex-shrink: 0; }
+}
+/* @ds-css-puro:painel-lateral:fim */
+
+/* ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   @ds-css-puro:beneficios-dos-dois-lados
+   BeneficiosDosDoisLados: o que cada lado ganha, num card só.
+   Estas classes são a única fonte do desenho: o componente em React (ui/beneficios-dos-dois-lados.tsx) só monta o
+   HTML e aplica estas mesmas classes; as páginas em HTML puro (as páginas originais do site) usam as classes direto.
+   Bloco igual nos dois design systems (Dani Moscatelli e FindLook); só tokens com o mesmo nome nos dois. Os tamanhos
+   de texto (--text-*) ficam no @theme do Tailwind, que uma página sem Tailwind não lê: por isso levam o valor do
+   próprio token como reserva.
+
+   <div class="ds-beneficios-lados">                                   (dois lados; três: ds-beneficios-lados--tres)
+     <div class="ds-beneficios-lados__card">
+       <div class="ds-beneficios-lados__alternador" role="radiogroup" aria-label="Benefícios">
+         <label class="ds-beneficios-lados__opcao">
+           <input type="radio" name="beneficios-1" value="empresa" checked>
+           <svg aria-hidden="true">…</svg><span>Para sua empresa</span>
+         </label>
+         <label class="ds-beneficios-lados__opcao">…</label>
+       </div>
+       <div class="ds-beneficios-lados__lados">
+         <div class="ds-beneficios-lados__lado">
+           <div class="ds-beneficios-lados__cabecalho">
+             <span class="ds-beneficios-lados__base" aria-hidden="true"><svg>…</svg></span>
+             <p class="ds-beneficios-lados__rotulo">Para sua empresa</p>
+           </div>
+           <h3 class="ds-beneficios-lados__titulo">…</h3>
+           <ul class="ds-beneficios-lados__lista">
+             <li><svg class="ds-beneficios-lados__check" aria-hidden="true">…</svg><span>…</span></li>
+           </ul>
+         </div>
+         <div class="ds-beneficios-lados__divisor" aria-hidden="true"></div>
+         <div class="ds-beneficios-lados__lado">…</div>
+       </div>
+     </div>
+   </div>
+
+   Celular (contêiner estreito): o alternador compacto no alto (trilho cinza, a opção escolhida em branco com borda e
+   sombra leve, o ícone dela colorido; rádios de verdade, com setas do teclado) e, embaixo, o título e a lista do lado escolhido.
+   Com espaço (contêiner a partir de 40rem; 56rem com três lados): sem alternador; os lados lado a lado no mesmo card,
+   separados por uma linha, cada um com o ícone informativo (colorido na base cinza clara, o mesmo do IconeComBase
+   tom="informativo"), a etiqueta em maiúsculas, o título e a lista. Etiqueta, título e lista começam na mesma altura
+   em todas as colunas (subgrid), mesmo com títulos de tamanhos diferentes. Lista: CircleCheckBig de 20 px em
+   --primary-text. Movimento só sem "menos movimento".
+   ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+@layer components {
+  .ds-beneficios-lados {
+    container: ds-beneficios-lados / inline-size;
+    min-width: 0;
+    font-family: var(--font-sans);
+    color: var(--foreground);
+  }
+  .ds-beneficios-lados__card {
+    box-sizing: border-box;
+    height: 100%;
+    padding: var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 12px);
+    background-color: var(--card);
+    color: var(--card-foreground);
+  }
+
+  /* ── Alternador compacto (só no contêiner estreito) ── */
+  .ds-beneficios-lados__alternador {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--space-1);
+    height: var(--space-10);
+    margin-bottom: var(--space-6);
+    padding: var(--space-1);
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background-color: var(--muted);
+  }
+  .ds-beneficios-lados__opcao {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-2);
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    color: var(--muted-foreground);
+    font-size: var(--text-label, 0.75rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1rem;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out);
+  }
+  /* Área de toque de 44 px de altura, sem mudar o desenho. */
+  .ds-beneficios-lados__opcao::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: calc(var(--space-10) + var(--space-1));
+    transform: translateY(-50%);
+  }
+  .ds-beneficios-lados__opcao > span { overflow: hidden; text-overflow: ellipsis; }
+  .ds-beneficios-lados__opcao > svg { flex: none; width: 0.875rem; height: 0.875rem; }
+  .ds-beneficios-lados__opcao > input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+    opacity: 0;
+  }
+  .ds-beneficios-lados__opcao:hover { color: var(--foreground); }
+  /* Opção escolhida: o polegar branco, com borda e sombra leve (o mesmo desenho do alternador compacto). As opções têm a
+     largura do próprio nome, para o nome inteiro caber mesmo no celular estreito. */
+  .ds-beneficios-lados__opcao:has(> input:checked) {
+    border-color: var(--border);
+    background-color: var(--card);
+    box-shadow: var(--shadow-sm);
+    color: var(--foreground);
+  }
+  .ds-beneficios-lados__opcao:has(> input:checked) > svg { color: var(--primary-text, var(--primary)); }
+  .ds-beneficios-lados__opcao:has(> input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+  /* Contêiner bem estreito (menos de 22rem, telas de 360 px ou menos): menos respiro, para o nome inteiro de cada lado
+     caber na opção, com o ícone, sem reticências. */
+  @container ds-beneficios-lados (width < 22rem) {
+    .ds-beneficios-lados__card { padding: var(--space-4); }
+    .ds-beneficios-lados__opcao { gap: var(--space-1); padding: 0 var(--space-1); }
+  }
+
+  /* ── Lados ── */
+  .ds-beneficios-lados__lados, .ds-beneficios-lados__lado { min-width: 0; }
+  .ds-beneficios-lados__cabecalho { display: flex; min-width: 0; align-items: center; gap: var(--space-3); }
+  .ds-beneficios-lados__base {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-10);
+    height: var(--space-10);
+    border-radius: var(--radius);
+    background-color: var(--muted);
+    color: var(--primary-text, var(--primary));
+  }
+  .ds-beneficios-lados__base > svg { width: 1.25rem; height: 1.25rem; }
+  .ds-beneficios-lados__rotulo {
+    margin: 0;
+    min-width: 0;
+    color: var(--primary-text, var(--primary));
+    font-size: var(--text-label, 0.75rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .ds-beneficios-lados__titulo {
+    margin: 0;
+    min-width: 0;
+    color: var(--foreground);
+    font-family: var(--font-display, var(--font-sans));
+    font-size: var(--text-h4, 1.25rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+  .ds-beneficios-lados__lista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ds-beneficios-lados__lista > li {
+    display: flex;
+    gap: var(--space-3);
+    min-width: 0;
+    color: var(--muted-foreground);
+    font-size: var(--text-body, 1rem);
+    line-height: 1.5;
+  }
+  .ds-beneficios-lados__check {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.125rem;
+    color: var(--primary-text, var(--primary));
+    stroke-width: 2.25;
+  }
+
+  /* Contêiner estreito: o alternador e só o lado escolhido (o 1º, o 3º e o 5º filhos são lados; entre eles, os divisores). */
+  @container ds-beneficios-lados (width < 40rem) {
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres) .ds-beneficios-lados__lado { display: none; flex-direction: column; gap: var(--space-4); animation: ds-beneficios-lados-entra var(--duration-normal) var(--ease-out); }
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres) .ds-beneficios-lados__cabecalho, .ds-beneficios-lados:not(.ds-beneficios-lados--tres) .ds-beneficios-lados__divisor { display: none; }
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres):has(.ds-beneficios-lados__opcao:nth-child(1) > input:checked) .ds-beneficios-lados__lado:nth-child(1),
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres):has(.ds-beneficios-lados__opcao:nth-child(2) > input:checked) .ds-beneficios-lados__lado:nth-child(3),
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres):has(.ds-beneficios-lados__opcao:nth-child(3) > input:checked) .ds-beneficios-lados__lado:nth-child(5) { display: flex; }
+  }
+  /* Contêiner estreito: o alternador e só o lado escolhido (o 1º, o 3º e o 5º filhos são lados; entre eles, os divisores). */
+  @container ds-beneficios-lados (width < 56rem) {
+    .ds-beneficios-lados--tres .ds-beneficios-lados__lado { display: none; flex-direction: column; gap: var(--space-4); animation: ds-beneficios-lados-entra var(--duration-normal) var(--ease-out); }
+    .ds-beneficios-lados--tres .ds-beneficios-lados__cabecalho, .ds-beneficios-lados--tres .ds-beneficios-lados__divisor { display: none; }
+    .ds-beneficios-lados--tres:has(.ds-beneficios-lados__opcao:nth-child(1) > input:checked) .ds-beneficios-lados__lado:nth-child(1),
+    .ds-beneficios-lados--tres:has(.ds-beneficios-lados__opcao:nth-child(2) > input:checked) .ds-beneficios-lados__lado:nth-child(3),
+    .ds-beneficios-lados--tres:has(.ds-beneficios-lados__opcao:nth-child(3) > input:checked) .ds-beneficios-lados__lado:nth-child(5) { display: flex; }
+  }
+  /* Com espaço: sem alternador; os lados em colunas. Etiqueta com etiqueta, título com título e lista com lista: cada
+     coluna ocupa as 3 linhas da grade (subgrid), e o vão entre as linhas vem da grade de fora. */
+  @container ds-beneficios-lados (width >= 40rem) {
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres) .ds-beneficios-lados__card { padding: var(--space-8); }
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres) .ds-beneficios-lados__alternador { display: none; }
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres) .ds-beneficios-lados__lados {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: var(--space-8);
+      row-gap: var(--space-4);
+    }
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres) .ds-beneficios-lados__lado { display: grid; grid-row: 1 / span 3; grid-template-rows: subgrid; }
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres) .ds-beneficios-lados__lado > * { align-self: start; }
+    .ds-beneficios-lados:not(.ds-beneficios-lados--tres) .ds-beneficios-lados__divisor { grid-row: 1 / span 3; background-color: var(--border); }
+  }
+  /* Com espaço: sem alternador; os lados em colunas. Etiqueta com etiqueta, título com título e lista com lista: cada
+     coluna ocupa as 3 linhas da grade (subgrid), e o vão entre as linhas vem da grade de fora. */
+  @container ds-beneficios-lados (width >= 56rem) {
+    .ds-beneficios-lados--tres .ds-beneficios-lados__card { padding: var(--space-8); }
+    .ds-beneficios-lados--tres .ds-beneficios-lados__alternador { display: none; }
+    .ds-beneficios-lados--tres .ds-beneficios-lados__lados {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr) 1px minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: var(--space-8);
+      row-gap: var(--space-4);
+    }
+    .ds-beneficios-lados--tres .ds-beneficios-lados__lado { display: grid; grid-row: 1 / span 3; grid-template-rows: subgrid; }
+    .ds-beneficios-lados--tres .ds-beneficios-lados__lado > * { align-self: start; }
+    .ds-beneficios-lados--tres .ds-beneficios-lados__divisor { grid-row: 1 / span 3; background-color: var(--border); }
+  }
+
+  /* ── Movimento (só sem "menos movimento") ── */
+  /* O lado escolhido aparece suave só no contêiner estreito (as colunas não se movem). */
+  @media (prefers-reduced-motion: reduce) {
+    .ds-beneficios-lados .ds-beneficios-lados__lado { animation: none !important; }
+    .ds-beneficios-lados__opcao { transition: none; }
+  }
+}
+@keyframes ds-beneficios-lados-entra {
+  from { opacity: 0; transform: translateY(var(--space-1)); }
+  to { opacity: 1; transform: none; }
 }

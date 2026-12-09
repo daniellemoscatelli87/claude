@@ -1,6 +1,6 @@
 // Contato: a mesma informação, as mesmas ações e os mesmos textos de public/admin/contatos/index.html, só com
 // componentes do Design System Dani Moscatelli:
-// - CabecalhoDaPagina (Opção A) com as abas Recebidos e Enviados (Tabs, número em Badge) e "Novo e-mail";
+// - CabecalhoDaPagina (Opção A) com as abas Recebidos e Enviados (AbasDaPagina do DS, com o número) e "Novo e-mail";
 // - filtros: CampoDeBusca (sem acento: nome, e-mail, empresa, assunto, mensagem, destinatários e origem) e Select
 //   (situação, também por ?situacao=);
 // - CaixaDeEntrada: a lista (IconeComBase com o estado, ChipDeEstado com a origem e o estado em texto) e a mensagem
@@ -11,7 +11,6 @@
 import * as React from "react";
 import { AtSign, CalendarCheck, CircleX, Globe, Mail, MailCheck, MailOpen, PenLine, Send, type LucideIcon } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { ChipDeEstado, type TomDoChip } from "@/components/ui/chip-de-estado";
 import { CampoDeBusca } from "@/components/ui/campo-de-busca";
 import { Label } from "@/components/ui/label";
@@ -19,11 +18,10 @@ import { Button } from "@/components/ui/button";
 import { CaixaDeEntrada, type ItemDaCaixa } from "@/components/ui/caixa-de-entrada";
 import { EstadoVazio } from "@/components/ui/estado-vazio";
 import { naTrilhaDaArea } from "@/casca/base";
-import { CabecalhoDaPagina } from "@/components/ui/painel-cabecalho";
+import { AbasDaPagina, CabecalhoDaPagina } from "@/components/ui/painel-cabecalho";
 import { IconeComBase } from "@/components/ui/painel-dados";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { diaCurto } from "@/lib/formatar";
 import { sb } from "@/lib/supabase";
 import { Leitura } from "./contato/Leitura";
@@ -153,17 +151,25 @@ export function Contatos() {
   const atualizar = (novoR: Mensagem) => setTodas((l) => (l || []).map((x) => (x.id === novoR.id ? novoR : x)));
 
   return (
-    <Tabs value={aba} onValueChange={(v) => mudarAba(v as AbaDoContato)} className="grid gap-6">
+    <div className="grid gap-6">
       <CabecalhoDaPagina {...naTrilhaDaArea()}
+        preTitulo="Área restrita"
         titulo="Contato"
-        descricao={todas ? <span data-resumo="">{resumo}</span> : undefined}
-        // A ação principal do DS: no computador, na linha da trilha; no celular e no tablet, na barra do pé da tela.
+        descricao={<>Mensagens recebidas pelo site e e-mails enviados.{todas && <> <span data-resumo="">{resumo}</span>.</>}</>}
+        // A ação principal do DS: no computador, ao lado do título; no celular e no tablet, na barra do pé da tela.
         acaoPrincipal={{ rotulo: "Novo e-mail", icone: <PenLine aria-hidden />, onClick: () => setNovo(true) }}
         abas={
-          <TabsList estilo="sublinhado" aria-label="Mensagens">
-            <TabsTrigger value="recebidos">Recebidos <Badge variant="outline">{nRecebidos}</Badge></TabsTrigger>
-            <TabsTrigger value="enviados">Enviados <Badge variant="outline">{lista.length - nRecebidos}</Badge></TabsTrigger>
-          </TabsList>
+          <AbasDaPagina
+            idBase="contato"
+            rotulo="Mensagens"
+            abas={[
+              // Sem número enquanto carrega (não mostrar "0" antes de saber).
+              { valor: "recebidos", rotulo: "Recebidos", quantidade: todas ? nRecebidos : undefined },
+              { valor: "enviados", rotulo: "Enviados", quantidade: todas ? lista.length - nRecebidos : undefined },
+            ]}
+            valor={aba}
+            onChange={(v) => mudarAba(v as AbaDoContato)}
+          />
         }
       />
 
@@ -189,9 +195,10 @@ export function Contatos() {
         </div>
       </section>
 
-      {(["recebidos", "enviados"] as AbaDoContato[]).map((valor) => (
-        <TabsContent key={valor} value={valor} forceMount>
-          {valor === aba && (!todas && !erro ? (
+      <div id="contato-painel" role="tabpanel" aria-labelledby={`contato-aba-${aba}`}>
+      {[aba].map((valor) => (
+        <React.Fragment key={valor}>
+          {(!todas && !erro ? (
             <Skeleton aria-busy="true" aria-label="Carregando as mensagens" className="h-96 rounded-xl" />
           ) : todas && (
             <CaixaDeEntrada
@@ -206,14 +213,15 @@ export function Contatos() {
               }}
             />
           ))}
-        </TabsContent>
+        </React.Fragment>
       ))}
+      </div>
 
       <NovoEmail
         aberto={novo} mudar={setNovo}
         aoEnviar={async (id) => { const l = await carregar(); if (l?.some((x) => x.id === id)) { setAba("enviados"); endereco("enviados", null); } }}
         verConversa={(id) => { setNovo(false); setAba("enviados"); setAberta(id); endereco("enviados", id); }}
       />
-    </Tabs>
+    </div>
   );
 }

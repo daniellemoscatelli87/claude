@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { ChevronRight, Menu, X } from "lucide-react";
+import { ChevronRight, Menu, Search, X } from "lucide-react";
 import { cn } from "./utils";
 import { Logo } from "./logo";
 import { Button } from "./button";
@@ -10,8 +10,8 @@ import { Button } from "./button";
 /**
  * CabecalhoDoSite (cabeçalho do site + menu do celular)
  *
- * O cabeçalho de todas as páginas do site do estúdio (src/compartilhado/partes.ts, menu.ts e menu.css), no modelo
- * documentado em Header e menus: logo, links das páginas, um botão de ação ("Contato") e, no celular, o menu em
+ * O cabeçalho de todas as páginas de um site, no modelo
+ * documentado em Cabeçalhos e menus › Site: logo, links das páginas, um botão de ação ("Contato") e, no celular, o menu em
  * folha inferior. Use-o no topo de cada página; os links são páginas, e a atual fica marcada.
  *
  * Comportamento:
@@ -23,6 +23,8 @@ import { Button } from "./button";
  *   selecionado, --primary-suave) e a ação em botão cheio.
  * - Some ao rolar para baixo e volta ao rolar para cima (esconderAoRolar); recebe o foco de volta pelo teclado.
  * - superficie="escura" (sobre foto ou fundo escuro no topo): no topo, links e botões em branco; ao rolar, volta ao claro.
+ * - Opcionais: busca (botão da lupa, antes das ações; no celular, ao lado do botão Menu) e contato (link com ícone,
+ *   antes das ações; no celular, no pé do menu, e de fora quando não há menu).
  *
  * Acessibilidade: <header> com <nav aria-label="Principal">, aria-current="page" na página atual (sublinhado + cor,
  * nunca só cor), menu do celular em janela (foco preso, Esc fecha, o foco volta ao botão Menu), alvos de 44 px no
@@ -32,6 +34,12 @@ import { Button } from "./button";
 export type ItemDoCabecalho = { id: string; rotulo: string; href: string };
 
 export type AcaoDoCabecalho = { rotulo: string; href?: string; onClick?: () => void; icone?: React.ReactNode };
+
+/** Busca do site: o botão da lupa abre a busca que a página já tem (janela, página de resultados). */
+export type BuscaDoCabecalho = { aoAbrir: () => void; rotulo?: string };
+
+/** Canal de contato direto (telefone, WhatsApp, e-mail): um link com ícone, discreto, antes das ações. */
+export type ContatoDoCabecalho = { rotulo: string; href: string; icone?: React.ReactNode };
 
 export type CabecalhoDoSiteProps = {
   itens: ItemDoCabecalho[];
@@ -55,8 +63,8 @@ export type CabecalhoDoSiteProps = {
   textos?: { principal?: string; menu?: string; abrirMenu?: string; fecharMenu?: string };
   className?: string;
   /* Props em comum com o CabecalhoDoSite do DS FindLook: os dois DS aceitam as mesmas; cada um mantém o
-     seu modelo de marca (aqui, a pílula ou a faixa; no FindLook, a faixa). */
-  /** Ação secundária, antes da principal (aqui, em texto; no FindLook, a pílula de contorno "Sou Lojista"). */
+     seu modelo de marca (aqui, a pílula ou a faixa; no DS FindLook, a faixa). */
+  /** Ação secundária, antes da principal (aqui, em texto; no DS FindLook, uma pílula de contorno). */
   acaoSecundaria?: AcaoDoCabecalho;
   /** Faixa transparente sobre a capa até rolar (padrão: sim, no modelo faixa). */
   transparenteNoTopo?: boolean;
@@ -68,6 +76,10 @@ export type CabecalhoDoSiteProps = {
   comoLink?: React.ElementType;
   /** Onde a folha do menu do celular é montada (demonstrações). Padrão: body. */
   containerDoMenu?: HTMLElement | null;
+  /** Busca (opcional): botão da lupa antes das ações; no celular, ao lado do botão Menu. */
+  busca?: BuscaDoCabecalho;
+  /** Contato direto (opcional): link com ícone antes das ações; no celular, no pé do menu (sem itens, fica de fora). */
+  contato?: ContatoDoCabecalho;
 };
 
 const ROLADO_APOS = 8;
@@ -131,6 +143,8 @@ function CabecalhoDoSite({
   telaLarga = "md",
   comoLink,
   containerDoMenu,
+  busca,
+  contato,
 }: CabecalhoDoSiteProps) {
   const A = (comoLink ?? "a") as React.ElementType;
   const tx = { principal: "Principal", menu: "Menu", abrirMenu: "Abrir menu", fecharMenu: "Fechar menu", ...textos };
@@ -174,6 +188,38 @@ function CabecalhoDoSite({
   const botaoSecundario = (extra?: string, aoClicar?: () => void) => acaoSecundaria && (
     <BotaoDaAcao A={A} a={acaoSecundaria} variant="ghost" slot="cabecalho-acao-secundaria" aoClicar={aoClicar}
       className={cn("px-4", escuro ? "text-white hover:bg-white/15 hover:text-white" : "text-foreground", extra)} />
+  );
+
+  // Busca: só o ícone, com o nome para leitores de tela e a dica ao passar o mouse; 44 px, como o botão Menu.
+  const botaoBusca = (sobreEscuro: boolean) => busca && (
+    <button
+      type="button"
+      data-slot="cabecalho-busca"
+      aria-label={busca.rotulo ?? "Buscar"}
+      title={busca.rotulo ?? "Buscar"}
+      onClick={busca.aoAbrir}
+      className={cn(
+        "flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-[var(--duration-fast)]",
+        sobreEscuro ? "text-white hover:bg-white/15" : "text-foreground hover:bg-accent",
+        foco,
+      )}
+    >
+      <Search aria-hidden className="size-5" />
+    </button>
+  );
+  // Contato: link de texto com ícone, mais discreto que as ações.
+  const linkContato = (sobreEscuro: boolean) => contato && (
+    <A
+      href={contato.href}
+      data-slot="cabecalho-contato"
+      className={cn(
+        "flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-sm text-body-sm font-semibold transition-colors duration-[var(--duration-fast)] [&_svg]:size-4 [&_svg]:shrink-0",
+        sobreEscuro ? "text-white hover:text-crimson-100" : "text-muted-foreground hover:text-primary-text",
+        foco,
+      )}
+    >
+      {contato.icone}{contato.rotulo}
+    </A>
   );
 
   const linkInicio = (conteudo: React.ReactNode, extra?: string) => (
@@ -220,6 +266,7 @@ function CabecalhoDoSite({
                 </A>
               ))}
             </nav>
+            {(busca || contato) && <div className="-mr-4 flex items-center gap-4 lg:-mr-6">{linkContato(false)}{botaoBusca(false)}</div>}
             {botaoSecundario("text-foreground hover:bg-accent")}
             {acao && <BotaoDaAcao A={A} a={acao} variant="outline" slot="cabecalho-acao" className={contornoDaAcao(false)} />}
           </header>
@@ -237,6 +284,7 @@ function CabecalhoDoSite({
             {linkInicio(rolado && iconeAoRolar ? <span className="motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95">{simbolo}</span> : completo)}
             <div className="flex items-center gap-6 lg:gap-8">
               {links}
+              {(busca || contato) && <div className="flex items-center gap-4">{linkContato(escuro)}{botaoBusca(escuro)}</div>}
               {acaoSecundaria && <span className="-mr-4 flex">{botaoSecundario()}</span>}
               {botaoAcao}
             </div>
@@ -258,10 +306,13 @@ function CabecalhoDoSite({
           {/* Sem itens: não há o que pôr no menu; o botão Menu some e as ações ficam na faixa. */}
           {itens.length === 0 ? (
             <div className="flex items-center gap-2">
+              {botaoBusca(escuro)}
               {acaoSecundaria && <BotaoDaAcao A={A} a={acaoSecundaria} variant="ghost" slot="cabecalho-acao-secundaria" className={cn("px-4", escuro ? "text-white hover:bg-white/15 hover:text-white" : "text-foreground")} />}
               {acao && <BotaoDaAcao A={A} a={acao} variant="outline" slot="cabecalho-acao" className={contornoDaAcao(escuro)} />}
             </div>
           ) : (
+          <div className="flex items-center gap-1">
+          {botaoBusca(escuro && !aberto)}
           <DialogPrimitive.Root open={aberto} onOpenChange={setAberto}>
             <DialogPrimitive.Trigger
               aria-label={tx.abrirMenu}
@@ -313,9 +364,11 @@ function CabecalhoDoSite({
                 </nav>
                 {acao && <BotaoDaAcao A={A} a={acao} variant="default" slot="cabecalho-acao" aoClicar={() => setAberto(false)} className="mt-4 h-12 w-full text-body" />}
                 {acaoSecundaria && <BotaoDaAcao A={A} a={acaoSecundaria} variant="outline" slot="cabecalho-acao-secundaria" aoClicar={() => setAberto(false)} className={cn("mt-2 h-12 w-full text-body", !acao && "mt-4")} />}
+                {contato && <div className="mt-3 flex justify-center">{linkContato(false)}</div>}
               </DialogPrimitive.Content>
             </DialogPrimitive.Portal>
           </DialogPrimitive.Root>
+          </div>
           )}
         </header>
       </div>

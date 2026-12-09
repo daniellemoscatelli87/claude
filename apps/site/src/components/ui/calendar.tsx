@@ -12,7 +12,7 @@ import { buttonVariants } from "./button";
  * Calendar (seletor de data de um campo; para ver o mês com compromissos, use a AgendaDoMes)
  *
  * Biblioteca (igual nos dois DS): react-day-picker 9, que funciona com React 16.8 a 19 (a 8 só aceitava
- * até o 18, e o produto FindLook usa o 19). As datas em português vêm do próprio react-day-picker
+ * até o 18, e um produto pode usar o 19). As datas em português vêm do próprio react-day-picker
  * (`react-day-picker/locale`); não é preciso instalar o date-fns no produto. A API das props é a do DayPicker 9
  * (mode, selected, onSelect, defaultMonth, disabled, locale…); só a interface de classes mudou por dentro.
  *

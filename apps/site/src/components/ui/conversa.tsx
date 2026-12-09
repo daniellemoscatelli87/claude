@@ -8,8 +8,8 @@ import { cn } from "./utils";
 /**
  * Conversa (histórico de mensagens em balões)
  *
- * A troca de mensagens entre duas partes, como a resposta por e-mail no Contato da área restrita e o convite da
- * simulação da Rede de Parceiros. As mensagens de quem usa o sistema ("eu") ficam no cinza de apoio (--secondary);
+ * A troca de mensagens entre duas partes, como a resposta por e-mail numa área administrativa e o convite numa
+ * simulação de uma página de apresentação. As mensagens de quem usa o sistema ("eu") ficam no cinza de apoio (--secondary);
  * as da outra pessoa ("outro"), no card com borda. Nunca o rosa de selecionado nem a primária cheia: balão não é
  * botão nem seleção.
  * alinhamento: "esquerda" (padrão) põe todas as mensagens na mesma borda esquerda, como um histórico de e-mails:

@@ -7,7 +7,7 @@ import { cn } from "./utils";
 
 /**
  * Seletor de etapa (igual nos dois DS): mostra em que etapa um processo está (Cadastro → Treinamento →
- * Ativa) e deixa mudar para outra com um toque. Veio da ficha da loja parceira no FindLook.
+ * Ativa) e deixa mudar para outra com um toque, como na ficha de um parceiro numa área administrativa.
  * Por que não os que já existiam: o Stepper é o progresso de um assistente (as etapas futuras não abrem e não têm
  * explicação); o SegmentedControl troca uma vista, sem ordem nem etapas já passadas. Aqui cada etapa tem nome,
  * explicação e a ação "Mover para cá", e a mudança é salva (estado salvando e o check de sucesso).

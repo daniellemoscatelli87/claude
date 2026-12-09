@@ -10,12 +10,12 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
  * Quadro (colunas de etapas com cartões, estilo kanban). O mesmo arquivo nos dois DS (FindLook e Dani Moscatelli),
  * com dois jeitos de usar e as mesmas props:
  *
- * 1. Cartões prontos (quadro de leitura, como o da Rede de Parceiros): cada coluna traz `cartoes` (título, uma linha de
+ * 1. Cartões prontos (quadro de leitura, como uma lista de parceiros por etapa): cada coluna traz `cartoes` (título, uma linha de
  *    apoio, etiqueta e pessoa; com `href` ou `onClick` o cartão vira link ou botão). As colunas ficam lado a lado
  *    quando cabem (cada uma precisa de 14rem) e, no estreito, uma embaixo da outra: 2 colunas a partir de 28rem; 3 a
  *    partir de 42rem; 4 em duas por linha a partir de 28rem e as quatro a partir de 56rem; 5 a partir de 70rem.
  *    Cartões entram em sequência quando o quadro aparece na tela (parados com "menos movimento").
- * 2. Itens que mudam de etapa (acompanhamento, como a Ativação de lojas): `itens` numa lista só, com `chave(item)`,
+ * 2. Itens que mudam de etapa (acompanhamento, como um funil de contatos): `itens` numa lista só, com `chave(item)`,
  *    `coluna(item)`, `cartao(item)` e `onMover`. Com o quadro de 56rem ou mais, as colunas lado a lado; antes disso,
  *    uma embaixo da outra, e o título de cada coluna abre e fecha a lista (as que têm itens começam abertas). Mover:
  *    arrastar com o mouse (a coluna que aceita fica tracejada e, embaixo do item, no rosa de destaque) ou o botão

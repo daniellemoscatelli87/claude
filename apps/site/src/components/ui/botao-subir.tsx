@@ -9,7 +9,7 @@ import { Dica } from "./tooltip";
  * BotaoSubir (voltar ao topo)
  *
  * Botão redondo de 56 px, de superfície clara com borda, que aparece quando o rodapé entra na tela e leva a pessoa
- * de volta ao topo (Projeto Piloto e Seja Parceiro). Fica ao lado do botão do WhatsApp: 88 px da direita
+ * de volta ao topo (páginas longas). Fica ao lado do botão do WhatsApp: 88 px da direita
  * (92 px a partir de 640 px), na mesma linha de base. Entra subindo 16 px e aparecendo; sem animação e com volta
  * instantânea para quem pede menos movimento.
  *

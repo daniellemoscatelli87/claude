@@ -6,8 +6,8 @@ import { cn } from "./utils";
 
 /**
  * Luzes difusas (tema escuro). Trazido do FindLook Design System, mesmo nome e mesma API, com as
- * cores deste DS (primária, violeta e crimson-600). No site do estúdio: os círculos de luz atrás da foto do hero da
- * página inicial e do card "Empresas atendidas" (`ih-luz`).
+ * cores deste DS (primária, violeta e crimson-600). Em sites e landing pages: os círculos de luz atrás da foto de um
+ * hero e de um card de destaque.
  *
  * Áreas de luz desfocadas, nas cores da marca, que ficam atrás de uma seção escura e dão ao vidro do painel
  * (GlassCard finish="painel") o que mostrar através dele. Movem-se devagar e param com "menos movimento".

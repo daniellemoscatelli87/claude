@@ -6,7 +6,7 @@ import { IconeDeRedeSocial, svgDaRedeSocial, type RedeSocial } from "./link-de-r
 /**
  * CardDeRedeSocial (convite para ver tudo numa rede social)
  *
- * O card "Veja todas as 35 recomendações na íntegra" da seção de depoimentos da página inicial: o selo de verificado,
+ * O card "Veja todas as 35 recomendações na íntegra" de uma seção de depoimentos: o selo de verificado,
  * o título, o texto e o botão em pílula que abre a rede ("Acessar Recomendações no LinkedIn"). Só no DS Dani
  * Moscatelli, na área das redes sociais, junto do LinkDeRedeSocial.
  *

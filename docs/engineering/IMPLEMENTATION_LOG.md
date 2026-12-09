@@ -6,14 +6,24 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
-## 2026-12-02 · Cópia do DS atualizada de uma vez no site e na área restrita (D-088)
+## 2026-12-06 · Abas sem "0" enquanto a página carrega
 
-- **Status:** feito e testado localmente; branch `claude/sincronizar-ds-completo` (a partir do `main` `0db5292`); não publicado.
-- **Arquivos:** `apps/site/src/components/ui/` (83 arquivos) e `apps/site/src/styles/theme.css`; `apps/area-restrita/src/components/ui/` (87 arquivos, 2 novos: `carrossel-de-depoimentos.tsx` e `ligar-carrossel-de-depoimentos.ts`) e `apps/area-restrita/src/styles/theme.css`; `design-system/CATALOGO.md` e `design-system/versao.txt` (`527f945141bf8a945fb31e47b6b88b4a0848cbb6`). Diferenças reais só em `card-de-depoimento.tsx`, `luz-do-cursor.tsx`, `hero-com-aba.tsx` e `theme.css`; o resto são comentários com data. Sem mudança em `apps/experience-intelligence` (o que o script mudou ali foi desfeito) nem no código das telas.
-- **Comando:** `DS_REF=527f945141bf8a945fb31e47b6b88b4a0848cbb6 bash scripts/sincronizar-design-system.sh`.
-- **Experience Intelligence congelado (02/12/2026, decisão da dona do produto):** as linhas do app na `design-system/arquivos.txt` foram comentadas (`#- `), com o motivo. Conferido rodando o script de novo: nenhum arquivo de `apps/experience-intelligence` muda, e o site e a área restrita continuam iguais ao DS `527f945`.
-- **Testes executados:** `apps/area-restrita`: `npm run typecheck` sem erro, `npm test` 50/50, `npm run conformidade` sem desvio novo, `npm run build` sem erro; `apps/site`: `npm run typecheck` sem erro, `npm test` 72/72, `npm run conformidade` sem desvio novo, `npm run build` sem erro; `npm run build` da raiz sem erro.
-- **Navegador:** capturas de página inteira antes (`main`) e depois (branch), a 1280 e 390 px com escala 2, de 18 páginas (página inicial original e prévia, Rede de Parceiros original e prévia, cadastro de parceiros, Projeto Piloto, pesquisa, privacidade, 404, login da área restrita e oito telas da área administrativa com uma sessão de teste local e dados vazios): 0 pixel diferente em 35 das 36; na Rede de Parceiros original a 1280 px, 316 pixels com variação de até 11/255 (suavização), que some ao repetir a captura. Console sem erros (só o 404 esperado da página 404).
+- **Status:** feito e testado localmente; branch `claude/sem-trilha-menu`; não publicado. Pedido da dona do produto ("Sim", 06/12/2026) ao ver o print de Lançamento carregando.
+- **Arquivos:** `apps/area-restrita/src/telas/{Lancamento,Contatos,Parceiros}.tsx`: o número das abas só aparece depois que os dados chegam; `tests/navegador/paginas.cjs` confere Lançamento carregando.
+- **Testes executados:** tipos sem erro, `vitest` 50/50, build sem erro; navegador `paginas` passou (1280 e 390 px); `parceiros-pesquisas` só com as 2 falhas de axe de Pesquisas que já existem no `main`.
+
+## 2026-12-06 · Pré-título, título e descrição em todo cabeçalho (D-089)
+
+- **Status:** feito e testado localmente; branch `claude/sem-trilha-menu`; não publicado. Os botões alinhados ao pré-título chegam com a sincronização do DS (pedido de publicação no DS aberto).
+- **Arquivos:** `apps/area-restrita/src/telas/{Inicio,Contatos,Reunioes,Parceiros,Comunicados,Pesquisas,Lancamento,Configuracoes}.tsx`; `apps/area-restrita/src/dados/pesquisas.ts` (`nome_curto`); testes `tests/navegador/paginas.cjs` (Reuniões lê a contagem em `[data-resumo]`) e `parceiros-pesquisas.cjs` (nome completo na lista, nome curto no título).
+- **Banco:** `supabase/migrations/20261206120000_pesquisas_nome_curto.sql` (aplicada no Supabase em 06/12/2026, antes da publicação): coluna `pesquisas.nome_curto` (até 40 caracteres) e "Moda em Curitiba" para `moda-curitiba`.
+- **Testes executados:** tipos sem erro, `vitest` 50/50, conformidade sem desvio novo, build do site sem erro; navegador a 1280 e 390 px: `inicio` e `paginas` passaram; `parceiros-pesquisas` com as 2 falhas de axe de Pesquisas (Inteligência e Dados), as mesmas do `main`.
+
+## 2026-12-06 · Trilha só quando há caminho (D-088)
+
+- **Status:** feito e testado localmente; branch `claude/sem-trilha-menu` (com a sincronização do DS `19d66d6`); não publicado.
+- **Arquivos:** `apps/area-restrita/src/casca/base.tsx` (`naTrilhaDaArea` sem argumentos não manda trilha); `apps/area-restrita/src/telas/Contatos.tsx` (comentário); cópias do DS pela sincronização (`breadcrumb.tsx`, `painel-cabecalho.tsx` e o catálogo).
+- **Testes executados:** `apps/area-restrita`: tipos sem erro, `vitest` 50/50, conformidade sem desvio novo, build sem erro; navegador `inicio`, `paginas` e `parceiros-pesquisas` a 1280 e 390 px (ver o relatório desta entrega).
 
 ## 2026-12-01 · Alertas: mensagem em título + descrição (correção do D-086)
 
@@ -114,6 +124,13 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 - **Arquivos:** `apps/site/src/compartilhado/site/GavetaDeContato.tsx` (tipo de negócio com `RadioGroup` + `OpcaoDeRadio`, rótulo "Qual é o seu tipo de negócio?", campo "Outro" alinhado; dias em 5 colunas com erro); `radio-group.tsx` de `apps/site` e `apps/area-restrita` (cópia do DS). Página original sem mudança.
 - **Testes executados:** `apps/site` typecheck sem erro, `vitest` 69/69, conformidade em zero; `apps/area-restrita` tsc e conformidade; navegador na prévia (`/site/previa/`) a 390 × 844 e 1280 × 800: tipo de negócio com 4 opções, linhas de 44 px ou mais, rádio alinhado à 1ª linha do título; enviar vazio mostra 10 mensagens de erro, rádios e dias marcados como inválidos; escolha por clique no texto e pelas setas; dias por clique e pela barra de espaço; a página não rola por trás; axe sem violações na gaveta (com erros e com escolhas); sem erros no console.
 
+## 2026-12-01 · Menu da conta e balões no modelo novo do DS (D-081)
+
+- **Revisão (seta no centro do avatar):** `menu-da-conta.tsx` dos dois apps copiado do DS `df6ad94`. Testes: tipos, testes (49 e 70), conformidade e build dos dois apps; `inicio.cjs` da área restrita passou; seta medida contra o centro do avatar a 390 e 1280 px: 0 px.
+
+- **Status:** publicado em 09/12/2026 com o "sim" da dona do produto (branch `claude/tooltips-publicar`, com o `main` juntado e o DS sincronizado na versão publicada `a4275e6`, que inclui um ajuste de tipo do `TooltipInformacional` para o React 18, sem mudança visual). Testes da publicação: tipos, testes (72 e 50), conformidade e build dos dois apps e da raiz; `inicio.cjs` da área restrita passou inteiro. Antes: feito e testado localmente no branch `claude/tooltips-todos`. DS: `aa87015` do branch `claude/tooltips-todos` do DS Dani Moscatelli (o mesmo de `claude/findlook-correcoes`, com o `main` do DS juntado), não publicado.
+- **Arquivos:** `components/ui/menu-da-conta.tsx`, `botao-de-acoes.tsx`, `tooltip.tsx`, `tooltip-informacional.tsx` e `painel-dados.tsx` de `apps/site` e `apps/area-restrita` (cópia dos arquivos do DS); teste de navegador `apps/area-restrita/tests/navegador/inicio.cjs` confere o menu da conta (seta, cabeçalho cinza, sem divisórias, 40 px e 44 px no celular).
+- **Testes:** `apps/site` e `apps/area-restrita`: tipos, testes (70 e 49), conformidade (base em zero); build da raiz e dos dois apps. Navegador, 1280 e 390 px: `inicio.cjs` da área restrita passou inteiro (menu da conta novo, sem erros no console); `paginas.cjs` e `parceiros-pesquisas.cjs` da área restrita e `inicio.cjs` e `paginas.cjs` do site com as mesmas falhas do `main` (alvo de toque do axe em listas e no 404, descadastro sem o servidor de funções), nenhuma nova. Capturas antes (`main`) e depois do menu da conta.
 
 ## 2026-12-01 · Borda dos campos: #E9E9EC com 2 px (D-077)
 

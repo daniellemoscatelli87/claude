@@ -10,7 +10,7 @@ import { UploadDropzone } from "./upload";
 /**
  * RecorteDeFoto (enviar uma foto e enquadrar: quadrado ou redondo)
  *
- * Veio da página de autorização da galeria da Rede de Parceiros (rede-parceiros/galeria/autorizar, em HTML): a pessoa
+ * Para uma foto de perfil ou de galeria: a pessoa
  * escolhe a foto, arrasta para enquadrar o rosto, ajusta o zoom, vê a prévia e usa a foto. O recorte é feito no próprio
  * aparelho, num canvas (sem biblioteca), e sai como um arquivo (Blob) do tamanho pedido, o que também tira os dados
  * escondidos da foto, como a localização.

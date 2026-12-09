@@ -4,11 +4,11 @@ import { cn } from "./utils";
 /**
  * ListaDePilares (3 a 5 ideias com ícone, em sequência)
  *
- * Passos em sequência com animação (o modelo dos passos "Como funciona a parceria" do Projeto Piloto): cada passo tem o ícone num círculo só com contorno, título e uma frase; entre os passos, uma linha
+ * Passos em sequência com animação (por exemplo, os passos de "Como funciona a parceria"): cada passo tem o ícone num círculo só com contorno, título e uma frase; entre os passos, uma linha
  * fina com um nó no meio e uma luz que percorre a linha. Quando a luz passa, o círculo acende por fora, com o mesmo
  * halo rosa do nó, e depois apaga; o miolo nunca se preenche (o passo 1 acende quando a luz sai dele; os outros, quando
  * a luz chega).
- * Usada também nos pilares "Contato · Relacionamento · Indicação" da Rede de Parceiros.
+ * Serve também a pilares como "Contato · Relacionamento · Indicação".
  *
  * O desenho está todo nas classes .ds-pilares… do theme.css (bloco @ds-css-puro:lista-de-pilares): este componente só
  * monta o HTML. As páginas em HTML puro usam as mesmas classes.

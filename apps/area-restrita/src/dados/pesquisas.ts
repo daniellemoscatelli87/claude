@@ -20,7 +20,7 @@ export type PerguntaDaPesquisa = {
 };
 export type CampoDoPerfil = { id: string; texto: string; opcoes: Opcao[]; condicao?: { campo: string; opcoes: string[] } };
 export type Questionario = { perguntas: PerguntaDaPesquisa[]; perfil?: CampoDoPerfil[] };
-export type Pesquisa = { slug: string; titulo: string; ativa: boolean; criada_em: string; atualizado_em?: string | null };
+export type Pesquisa = { slug: string; titulo: string; nome_curto?: string | null; ativa: boolean; criada_em: string; atualizado_em?: string | null };
 export type Resposta = {
   id: string; envio_id: string | null; nome: string | null; email: string | null; whatsapp: string | null; created_at: string; situacao: "completa" | "fora_de_curitiba" | "sem_compras" | "parcial" | string;
   respostas: Record<string, Valor>; relato: string | null; quer_novidades: boolean | null; visualizado_em: string | null; parou_em: string | null; atualizado_em: string | null;
@@ -50,7 +50,7 @@ export async function carregarLista() {
 export const separar = (todas: Resposta[]) => ({ R: todas.filter((x) => x.situacao !== "parcial"), RP: todas.filter((x) => x.situacao === "parcial") });
 export async function carregarPainel(s: string): Promise<{ erro: string } | DadosDoPainel> {
   const [p, r, i, q] = await Promise.all([
-    sb.from("pesquisas").select("slug, titulo, ativa, criada_em, atualizado_em").eq("slug", s).maybeSingle(),
+    sb.from("pesquisas").select("slug, titulo, nome_curto, ativa, criada_em, atualizado_em").eq("slug", s).maybeSingle(),
     sb.from("pesquisa_respostas").select("id, envio_id, nome, email, whatsapp, created_at, situacao, respostas, relato, quer_novidades, visualizado_em, parou_em, atualizado_em").eq("pesquisa", s).order("created_at", { ascending: false }).limit(10000),
     sb.from("pesquisa_interessados").select("id, envio_id, created_at, nome, email, whatsapp, consentimento_em, consentimento_versao").eq("pesquisa", s).order("created_at", { ascending: false }).limit(10000),
     fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ acao: "status", pesquisa: s }) }).then((x) => x.json()).catch(() => null),

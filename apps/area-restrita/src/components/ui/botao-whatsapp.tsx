@@ -32,7 +32,7 @@ import { Dica } from "./tooltip";
  * pronto em htmlDoAvisoDoWhatsApp.
  */
 
-// Valores padrão do Dani Moscatelli (o botão de todas as páginas do site; nas páginas em HTML, htmlDoBotaoWhatsApp).
+// Valores padrão da marca Dani Moscatelli (nas páginas em HTML, htmlDoBotaoWhatsApp).
 const PADRAO: { numero?: string; mensagem?: string; rotulo: string } = {
   numero: "5541997485414",
   mensagem: "Olá, Dani! Vim pelo site danimoscatelli.com.br e gostaria de conversar sobre um projeto.",

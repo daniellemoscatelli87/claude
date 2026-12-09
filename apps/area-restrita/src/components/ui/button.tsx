@@ -33,7 +33,7 @@ const buttonVariants = cva(
         // carregando seguem as regras de todos os botões (cinza; a própria cor a 80%).
         suave:
           "bg-primary-muted text-primary-text hover:bg-[color-mix(in_srgb,var(--primary)_8%,var(--primary-muted))]",
-        // Exclusão em contorno (especificação da área restrita, ADMIN_REACT.md §7.1): ação destrutiva que não
+        // Exclusão em contorno: ação destrutiva que não
         // é a principal da área ("Excluir", "Apagar tudo"); o vermelho cheio (destructive) fica só na confirmação.
         // Contorno e texto --error-text (5,5:1 no branco), hover --error-muted, foco com anel de erro.
         "exclusao-contorno":
@@ -64,16 +64,13 @@ const buttonVariants = cva(
         quadrado: "",
         padrao: "",
       },
-      // Quebra do texto: no celular (abaixo de 640 px), um texto que não cabe na largura quebra em mais de
-      // uma linha, centralizado, e o botão cresce para baixo (mínimo de 44 px, 8 px de respiro em cima e embaixo), em vez
-      // de passar da borda da tela. Com um texto curto nada muda: continua uma linha só, com 44 px. Do tablet em diante,
-      // uma linha só, como sempre. "nunca": uma linha em qualquer tela (para botões numa barra que rola para o lado).
-      // Botão com altura própria no className (h-12, size-9) fica em "nunca", a menos que quebra venha explícita.
-      // "sempre": pode quebrar em qualquer tela.
+      // Texto do botão: sempre uma linha só, em qualquer tela. O rótulo é curto (um verbo e, se preciso, o objeto)
+      // para caber, inclusive no celular; o que precisar de explicação vai no texto em volta, não no botão.
+      // A prop quebra continua aceita por compatibilidade: "celular", "sempre" e "nunca" dão o mesmo resultado.
       quebra: {
-        celular: "whitespace-nowrap max-sm:whitespace-normal max-sm:text-center max-sm:max-w-full",
+        celular: "whitespace-nowrap",
         nunca: "whitespace-nowrap",
-        sempre: "whitespace-normal text-center max-w-full",
+        sempre: "whitespace-nowrap",
       },
       // Camadas: quando o botão pode carregar (prop carregando passada, true ou false), o rótulo e o
       // "carregando" ficam empilhados na mesma célula; a largura é a da maior das duas e nada pula ao trocar.
@@ -82,12 +79,7 @@ const buttonVariants = cva(
         nao: "",
       },
     },
-    // Quando o texto pode quebrar, a altura passa a ser mínima (a mesma de sempre) e o botão cresce com as linhas.
     compoundVariants: [
-      { quebra: "celular", size: ["default", "sm", "lg"], class: "max-sm:h-auto max-sm:min-h-11 max-sm:py-2 toque:h-auto toque:min-h-11 pointer-coarse:h-auto pointer-coarse:min-h-11" },
-      { quebra: "sempre", size: "default", class: "h-auto min-h-10 py-2 toque:h-auto toque:min-h-11 max-sm:h-auto max-sm:min-h-11 pointer-coarse:h-auto pointer-coarse:min-h-11" },
-      { quebra: "sempre", size: "sm", class: "h-auto min-h-8 py-1.5 toque:h-auto toque:min-h-11 max-sm:h-auto max-sm:min-h-11 pointer-coarse:h-auto pointer-coarse:min-h-11" },
-      { quebra: "sempre", size: "lg", class: "h-auto min-h-11 py-2" },
       // Na pílula, 4 px a mais de cada lado: o texto não encosta na curva.
       { forma: "pilula", size: "default", class: "px-5 has-[>svg]:px-4" },
       { forma: "pilula", size: "sm", class: "px-4 has-[>svg]:px-3" },
@@ -104,8 +96,6 @@ const buttonVariants = cva(
       variant: "default",
       size: "default",
       forma: "pilula",
-      // Padrão "nunca" para quem usa buttonVariants() direto (dia do calendário, paginação, ações do AlertDialog): o
-      // desenho deles não muda. O componente Button liga a quebra do celular sozinho (veja quebraEfetiva).
       quebra: "nunca",
       camadas: "nao",
     },
@@ -115,7 +105,7 @@ const buttonVariants = cva(
 // Carregando: o botão que carrega continua colorido, levemente esmaecido. O botão
 // que está trabalhando fica na cor da própria variante (o vermelho do principal, o contorno do secundário), a 80% de
 // opacidade, sem receber clique nem passar o mouse. Desabilitado (cinza, --disabled) é outra coisa: a ação não está
-// disponível. Medido a 80%: texto branco sobre o principal 3,4:1 (Dani Moscatelli) e 4,0:1 (FindLook); texto escuro do
+// disponível. Medido a 80%: texto branco sobre o principal 3,4:1 (DS Dani Moscatelli) e 4,0:1 (DS FindLook); texto escuro do
 // contorno, 9:1 ou mais. Exportado para o BotaoDeEnvio e quem desenha o próprio conteúdo usarem o mesmo estado.
 const classeDoCarregando = "pointer-events-none opacity-80";
 
@@ -140,10 +130,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   ref,
 ) {
   const Comp = asChild ? Slot : "button";
-  // Quem dá uma altura própria ao botão (h-12, size-9…) fica com uma linha só, como antes: a quebra
-  // automática do celular trocaria essa altura pela mínima. Com quebra explícita, vale o que foi pedido.
-  const alturaPropria = /(^|\s)(h|size|min-h)-/.test(className ?? "");
-  const quebraEfetiva = quebra ?? (alturaPropria ? "nunca" : "celular");
+  // Uma linha só sempre; quebra fica aceita só por compatibilidade.
+  const quebraEfetiva = quebra ?? "nunca";
   // Carregando: camadas só quando o botão pode carregar (prop passada) e desenha o próprio conteúdo (asChild não).
   const ocupado = !!carregando;
   const comCamadas = carregando !== undefined && !asChild;

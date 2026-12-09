@@ -14,8 +14,8 @@ import { Input } from "./input";
  * DS.
  *
  * - Quem busca é o produto: `buscar(texto, sinal)` devolve as sugestões ({ id, titulo, linha }). O DS não chama nenhum
- *   serviço sozinho. Para repetir o comportamento da área restrita em HTML, use `buscaNoPhoton()` (o serviço Photon,
- *   com dados do OpenStreetMap, os mesmos parâmetros: 5 resultados, prioridade para a região de Curitiba e só Brasil).
+ *   serviço sozinho. Para uma busca pronta, use `buscaNoPhoton()` (o serviço Photon,
+ *   com dados do OpenStreetMap, com estes parâmetros: 5 resultados, prioridade para a região de Curitiba e só Brasil).
  * - Espera `atraso` (350 ms) depois da última tecla e só busca com `minimo` (3) letras ou mais; cancela a busca anterior.
  * - Estados na lista: procurando (girando, "Procurando endereços…"), sem resultado ("Nenhum endereço encontrado…"),
  *   erro ("Não foi possível buscar agora…"); em todos, a pessoa pode continuar escrevendo o endereço à mão.
@@ -168,11 +168,11 @@ function CampoDeEndereco({
   );
 }
 
-/* ── Busca no Photon (OpenStreetMap), igual à área restrita em HTML ── */
+/* ── Busca no Photon (OpenStreetMap) ── */
 const UF: Record<string, string> = { "Acre": "AC", "Alagoas": "AL", "Amapá": "AP", "Amazonas": "AM", "Bahia": "BA", "Ceará": "CE", "Distrito Federal": "DF", "Espírito Santo": "ES", "Goiás": "GO", "Maranhão": "MA", "Mato Grosso": "MT", "Mato Grosso do Sul": "MS", "Minas Gerais": "MG", "Pará": "PA", "Paraíba": "PB", "Paraná": "PR", "Pernambuco": "PE", "Piauí": "PI", "Rio de Janeiro": "RJ", "Rio Grande do Norte": "RN", "Rio Grande do Sul": "RS", "Rondônia": "RO", "Roraima": "RR", "Santa Catarina": "SC", "São Paulo": "SP", "Sergipe": "SE", "Tocantins": "TO" };
 type PropriedadesDoPhoton = { name?: string; street?: string; housenumber?: string; district?: string; city?: string; county?: string; state?: string; postcode?: string; countrycode?: string; osm_id?: number };
 
-/** O título e a linha de um resultado do Photon (o mesmo texto da área restrita em HTML). */
+/** O título e a linha de um resultado do Photon. */
 export function enderecoDoPhoton(p: PropriedadesDoPhoton) {
   const rua = [p.street, p.housenumber].filter(Boolean).join(", ");
   const local = p.name && p.name !== p.street ? p.name : "";
@@ -181,8 +181,8 @@ export function enderecoDoPhoton(p: PropriedadesDoPhoton) {
 }
 
 /**
- * Uma função `buscar` pronta, com o serviço Photon (photon.komoot.io, dados do OpenStreetMap): os mesmos parâmetros da
- * área restrita em HTML (até 5 resultados, prioridade para perto de lat/lon, padrão Curitiba, e só o país `pais`).
+ * Uma função `buscar` pronta, com o serviço Photon (photon.komoot.io, dados do OpenStreetMap): com estes parâmetros
+ * (até 5 resultados, prioridade para perto de lat/lon, padrão Curitiba, e só o país `pais`).
  * O produto escolhe se usa: o DS não chama o serviço sozinho.
  */
 export function buscaNoPhoton({ lat = -25.43, lon = -49.27, limite = 5, pais = "BR" }: { lat?: number; lon?: number; limite?: number; pais?: string } = {}) {

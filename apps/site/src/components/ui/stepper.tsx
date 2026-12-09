@@ -7,7 +7,7 @@ import { cn } from "./utils";
  * Stepper (indicador de etapas) — progresso de um formulário em várias telas.
  *
  * Trazido do FindLook Design System (mesmo nome e mesma API), com a escala deste DS: etapas em abas
- * numeradas ("01", "02"…), lado a lado sobre uma linha. Serve ao cadastro de parceiro da Rede de Parceiros e a
+ * numeradas ("01", "02"…), lado a lado sobre uma linha. Serve a um cadastro de parceiro e a
  * qualquer formulário em várias telas.
  * - Atual: número em círculo preenchido na primária, nome em negrito escuro e sublinhado de 3 px na primária
  *   (aria-current="step").

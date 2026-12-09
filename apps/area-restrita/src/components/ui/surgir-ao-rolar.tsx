@@ -9,16 +9,14 @@ const useLayoutSeguro = typeof window === "undefined" ? React.useEffect : React.
 /**
  * SurgirAoRolar e TituloQueSurge (entrada ao rolar)
  *
- * Os blocos entram quando chegam na tela, como no site do estúdio. Dois efeitos, os dois do site:
+ * Os blocos entram quando chegam na tela, como em sites e landing pages. Dois efeitos:
  *
  * subir    — Slide Up do Motion do DS: sobe 24 px e aparece em 0,7 s, curva snappy (0.16, 1, 0.3, 1).
- *            Projeto Piloto (classes .rv, .rv-cabecalho e .rv-grupo de src/projeto-piloto.ts).
- * desfoque — sobe 24 px saindo de um desfoque de 6 px, em 0,9 s (Home e Seja Parceiro, "textos que surgem",
- *            src/compartilhado/textos-surgem.ts).
+ * desfoque — sobe 24 px saindo de um desfoque de 6 px, em 0,9 s ("textos que surgem").
  *
  * escalonar — os filhos diretos entram um depois do outro (`passo` ms entre eles; até 12 filhos).
- * repetir   — o que volta a ficar abaixo da tela é recolhido e anima de novo na próxima descida (Projeto Piloto).
- *             Desligado (padrão): anima uma vez só (Home e Seja Parceiro).
+ * repetir   — o que volta a ficar abaixo da tela é recolhido e anima de novo na próxima descida.
+ *             Desligado (padrão): anima uma vez só.
  * raiz      — ref de um contêiner com rolagem própria (demonstrações); sem ela, a página.
  *
  * TituloQueSurge: o título surge palavra por palavra, saindo de um desfoque de 10 px e subindo um pouco

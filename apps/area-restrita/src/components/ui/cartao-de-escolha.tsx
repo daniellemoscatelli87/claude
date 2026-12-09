@@ -9,8 +9,8 @@ import { IconeComBase } from "./painel-dados";
 /**
  * Cartão de escolha (CartaoDeEscolha, dentro de um GrupoDeCartoesDeEscolha): escolha única entre poucas opções
  * grandes, com ícone, título e uma linha de explicação. Trazido do FindLook Design System, com o mesmo
- * nome e a mesma API; no DM, substitui os cartões selecionáveis feitos à mão (opções "não sei" do app EI, "Meu negócio
- * é…" da gaveta de contato do site).
+ * nome e a mesma API; no DM, substitui cartões selecionáveis feitos à mão (opções "não sei" de um
+ * questionário, "Meu negócio é…" de uma gaveta de contato).
  *
  * Quando usar: 2 a 4 opções que mudam o caminho da pessoa e precisam de uma frase de explicação. Para opções curtas
  * (uma ou duas palavras), use o Controle segmentado; para listas longas, o Select; para várias escolhas ao mesmo tempo,

@@ -7,8 +7,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar";
 
 /**
- * Casca do painel (área restrita, painéis de produto): a moldura padrão do site do design
- * system e da área restrita, trazida do FindLook Design System (ui/painel-shell.tsx) com as cores deste DS.
+ * Casca do painel (área administrativa, painéis de produto): a moldura padrão do site do design
+ * system e de áreas administrativas, trazida do FindLook Design System (ui/painel-shell.tsx) com as cores deste DS.
  * BarraSuperiorDoPainel branca de ponta a ponta no alto (logo à esquerda; busca, notificações e perfil à direita) e,
  * embaixo dela, o menu lateral branco com linha à direita, sobre o fundo cinza da página (--background). No topo do
  * menu, o botão "≡ Menu" (BotaoRecolherMenu, dentro de TopoDoMenu) recolhe e expande: expandido (ícone + nome, 240 px)
@@ -130,7 +130,7 @@ type MenuLateralProps = React.ComponentProps<"aside"> & {
   /** A partir de qual largura de tela o menu pode recolher (padrão: 1024 px). Abaixo dela, fica sempre expandido. */
   midia?: string;
   /**
-   * Página que rola inteira (área restrita): altura do cabeçalho fixo acima do menu, em px (64 para a
+   * Página que rola inteira (área administrativa): altura do cabeçalho fixo acima do menu, em px (64 para a
    * BarraSuperiorDoPainel). O menu vira uma coluna branca da altura da página toda (nunca termina no meio dela) e o
    * conteúdo dele fica grudado logo abaixo do cabeçalho enquanto a página rola. Sem ele, o menu ocupa a altura do
    * contêiner (h-full), para painéis com rolagem própria.

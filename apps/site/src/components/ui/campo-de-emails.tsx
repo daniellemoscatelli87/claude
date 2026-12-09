@@ -11,7 +11,7 @@ import { sugestoesDeEmail } from "./campo-de-email";
  * Para (destinatários), Cc e Cco de um e-mail novo, convites para várias pessoas. Enquanto a pessoa digita, aparecem
  * as sugestões de domínio do CampoDeEmail ("ana@gm" → "ana@gmail.com"). Cada e-mail digitado vira uma
  * etiqueta quando a pessoa aperta Enter, vírgula, ponto e vírgula, espaço ou sai do campo; colar uma lista separa os
- * e-mails sozinho. Veio do "Novo e-mail" do Contato da área restrita (etiquetas `ne-tag` feitas à mão).
+ * e-mails sozinho.
  *
  * - Etiqueta válida: cinza de apoio com o e-mail e o botão Remover (nome lido: "Remover ana@exemplo.com").
  * - Etiqueta com formato inválido: borda e texto de erro, ícone de alerta e "formato inválido" para leitores de tela;
