@@ -1,6 +1,7 @@
 import './projeto-piloto.css';
 import './compartilhado/menu';
 import { ligarLuzDoCursor } from '../apps/site/src/components/ui/ligar-luz-do-cursor';
+import { ligarHeroComAba } from '../apps/site/src/components/ui/ligar-hero-com-aba';
 
 /* Mesmo projeto Supabase e mesma chave publicável já usados no formulário de contato da página inicial.
    A tabela parceiro_piloto só aceita inserção pelo site (RLS); a leitura é restrita ao admin. */
@@ -548,32 +549,6 @@ form.addEventListener('change', (e) => {
   iniciar();
 })();
 
-/* ---------- Celular e tablet: a foto do topo fica fixa atrás do menu; o card branco do conteúdo sobe, prende logo abaixo
-   do menu (a "tampa" arredondada fica parada) e o conteúdo rola por baixo dela ---------- */
-(() => {
-  const h = document.getElementById('site-header');
-  const card = document.querySelector<HTMLElement>('.divisao-hero');
-  if (!h || !card) return;
-  const pequeno = window.matchMedia('(max-width: 1023px)');
-  const tampa = document.createElement('div');
-  tampa.className = 'pp-tampa';
-  tampa.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(tampa);
-  const raiz = document.documentElement;
-  let agendado = false;
-  const f = () => {
-    agendado = false;
-    if (!pequeno.matches) { raiz.style.removeProperty('--pp-tampa'); return; }
-    const topo = Math.max(card.getBoundingClientRect().top, h.offsetHeight);
-    raiz.style.setProperty('--pp-tampa', `${Math.round(topo)}px`);
-  };
-  f();
-  window.addEventListener('scroll', () => { if (!agendado) { agendado = true; requestAnimationFrame(f); } }, { passive: true });
-  window.addEventListener('resize', f);
-  // recalcula também quando a página termina de carregar, ao voltar/chegar pelo histórico do Safari e quando o tamanho de
-  // algo muda (fontes e imagens que chegam depois mudam a posição da folha)
-  window.addEventListener('load', f);
-  window.addEventListener('pageshow', f);
-  requestAnimationFrame(() => requestAnimationFrame(f));
-  if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => f()); ro.observe(document.body); }
-})();
+/* ---------- Hero: o HeroComAba do DS (a aba na dobra e, no celular e no tablet, o cartão do conteúdo que sobe por cima
+   da foto em dois estados, grudando abaixo do menu) ---------- */
+ligarHeroComAba(document.querySelector<HTMLElement>('.pp-heroi') ?? document);

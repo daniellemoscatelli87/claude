@@ -38,8 +38,13 @@
 
 <!-- Conteúdo principal -->
 <main id="conteudo">
-<!-- Hero: painel arredondado com a alça "Saiba mais" (mesma estrutura do Projeto Piloto e do Seja Parceiro) -->
-<section class="ih-hero" aria-labelledby="ih-titulo">
+<!-- Hero: o HeroComAba do DS em HTML puro (classes .ds-hero-com-aba, ligado por ligarHeroComAba em src/em-breve.ts):
+     painel arredondado com a aba "Saiba mais"; no celular e no tablet, o cartão com as seções sobe por cima dele em dois
+     estados (na dobra ou grudado abaixo do cabeçalho). data-espiada (a exceção do DS para este site): a dobra deixa 96 px
+     do cartão à mostra, o lugar do botão do WhatsApp e do aviso "Tem um projeto?", sem cobrir a aba; esses 96 px do
+     cartão ficam sem texto (src/em-breve.css). Aqui só o conteúdo do hero e o lugar dele. -->
+<section class="ih-hero ds-hero-com-aba" data-tela-cheia data-espiada data-sobe aria-labelledby="ih-titulo">
+<div class="ds-hero-com-aba-painel">
 <div class="ih-hero-grade w-full max-w-7xl mx-auto px-6 lg:px-10">
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center lg:items-stretch">
 
@@ -94,10 +99,12 @@
     </div>
   </div>
 </div>
-<a href="#depoimentos" class="ih-alca">Saiba mais<span class="ih-alca-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="m18 14-6 6-6-6"/></svg></span></a>
+<a href="#ih-folha" class="ds-aba-saiba-mais">Saiba mais<span class="ds-aba-saiba-mais-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span></a>
+</div>
 </section>
+<div class="ds-hero-com-aba-tampa" data-sobe><button class="ds-aba-saiba-mais" type="button" data-alvo-compacto aria-expanded="false" aria-controls="ih-folha">Saiba mais<span class="ds-aba-saiba-mais-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span></button></div>
 
-<div class="ih-folha">
+<div class="ih-folha" id="ih-folha">
 <!-- Celular e tablet: o campo de e-mail e as redes sociais descem do hero para cá (src/em-breve.ts) -->
 <div id="ih-movel" class="ih-movel"></div>
 <!-- Seções levadas da página IE-3: Prova social e reconhecimento, Insights e artigos, Empresas atendidas -->

@@ -578,9 +578,8 @@ body.parceiros-inicio { background: var(--graphite-50) linear-gradient(var(--car
 .rx-acc-corpo { padding-left: calc(1.5rem + 1.5rem + .875rem); }
 @media (max-width: 639px) { .rx-acc-corpo { padding-left: 1.125rem; } }
 /* hero ocupa a primeira tela inteira: a seção seguinte só aparece ao rolar */
-.rp-hero { min-height: calc(100svh - var(--altura-cabecalho, 100px)); display: flex; align-items: center; padding-top: 2rem !important; padding-bottom: 3rem !important; }
+.rp-hero { display: flex; align-items: center; padding-top: 2rem !important; padding-bottom: 3rem !important; }
 .rp-hero > .rp-container { width: 100%; }
-@media (max-width: 1023px) { .rp-hero { min-height: 0; } }
 
 /* Troca: ecossistema de avatares no hero; lista animada de cadastros na seção "Quem buscamos" */
 .rp-hero .rx-orbita { margin: 0 auto; }
@@ -643,7 +642,7 @@ body.parceiros-inicio { background: var(--graphite-50) linear-gradient(var(--car
 /* HERO com a diagramação da Experience Intelligence 3: grade de 12 colunas (texto 7, imagem 5) em 72rem,
    selo branco com ponto pulsando, título 2.65rem, texto 17px, CTA + "Como funciona" com seta; a imagem
    sobe 50px e o pé dela fica por trás da folha branca, que começa logo abaixo (cantos de 56px) */
-.rp-hero { min-height: 0 !important; display: block !important; padding: 2rem 0 3rem !important; overflow: visible !important; background: transparent !important; }
+.rp-hero { display: block !important; padding: 2rem 0 3rem !important; overflow: visible !important; background: transparent !important; }
 @media (min-width: 768px) { .rp-hero { padding-top: 3.5rem !important; } }
 @media (min-width: 1024px) { .rp-hero { padding-bottom: 0 !important; } }
 .rp-hero > .rp-container { max-width: 72rem; }
@@ -1012,7 +1011,7 @@ body.parceiros-inicio { background: var(--graphite-50) !important; }
 /* Computador: o hero ocupa a tela toda e da folha branca de baixo aparece só um filete de 15px na dobra
    (altura = tela − cabeçalho − margem de 43px acima da folha − 15px). O texto fica centralizado e a foto continua apoiada na folha. */
 @media (min-width: 1024px) {
-  .rp-hero { display: flex !important; flex-direction: column; min-height: calc(100svh - var(--altura-cabecalho, 99px) - 43px - 15px) !important; }
+  .rp-hero { display: flex !important; flex-direction: column; }
   .rp-hero > .rp-hero-grade { flex: 1 0 auto; width: 100%; }
 }
 @media (min-width: 1024px) and (max-height: 820px) { .rp-hero { padding-top: .75rem !important; padding-bottom: 1.5rem !important; } }
@@ -1099,29 +1098,18 @@ body.parceiros-inicio { background: var(--graphite-50) !important; }
    Hero no estilo do Projeto Piloto (só no computador): painel arredondado com 16 px de respiro nas bordas,
    alça "Saiba mais" recortada no centro da base, foto parada enquanto o painel sobe (efeito janela).
    ========================================================================= */
-.rp-alca { display: none; }
+/* O painel (inclusive a altura de tela cheia), a aba e a entrada dela são do HeroComAba do DS (.ds-hero-com-aba); aqui
+   só o lugar do hero sob o cabeçalho, a cor do painel e o arranjo do conteúdo. */
+.rp-heroi { margin-top: calc(-1 * var(--altura-cabecalho, 68px)); }
+html body .rp-heroi > .rp-hero { overflow: hidden !important; background: var(--graphite-50) !important; }
 @media (min-width: 1024px) {
   body.parceiros-inicio { background: var(--card) !important; }
-  .rp-hero { position: relative; isolation: isolate; overflow: hidden !important; margin: calc(-1 * var(--altura-cabecalho, 99px) + 1rem) 1rem 0 !important;
-    padding-top: calc(var(--altura-cabecalho, 99px) - 1rem + 92px) !important; padding-bottom: 0 !important; min-height: calc(100svh - 2rem) !important; border-radius: 32px; background: var(--graphite-50) !important; }
+  .rp-hero { padding-top: calc(var(--altura-cabecalho, 99px) - 1rem + 92px) !important; padding-bottom: 0 !important; }
   .rp-hero-modelo { transform: translate3d(0, var(--rp-janela, 0px), 0) !important; }
   .rp-modelo-sobe { bottom: 0 !important; }
   .rp-modelo-sobe img { margin-bottom: 0 !important; max-height: calc(100svh - var(--rp-hero-foto-folga, 64px)) !important; }
-  /* alça */
-  .rp-alca { position: absolute; z-index: 30; left: 0; right: 0; bottom: 0; margin: 0 auto; width: 320px; height: 56px; padding: 12px; display: flex; align-items: center; justify-content: center; gap: 16px;
-    border-radius: 40px 40px 0 0; background: var(--card); color: var(--foreground); font-size: 1rem; font-weight: 600; text-decoration: none; }
-  .rp-alca-seta { width: 20px; height: 32px; border-radius: 9999px; border: 1px solid var(--graphite-100); color: var(--primary); display: flex; align-items: center; justify-content: center; transition: background-color .2s ease; }
-  .rp-alca-seta svg { width: 14px; height: 14px; }
-  .rp-alca:hover .rp-alca-seta { background: var(--primary-suave); }
-  .rp-alca:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--primary); }
-  /* a folha branca continua logo abaixo do painel */
-  .rx-folha { margin-top: 1rem !important; }
 }
 @media (min-width: 1024px) and (max-height: 820px) { .rp-hero { padding-top: calc(var(--altura-cabecalho, 99px) - 1rem + .75rem) !important; } }
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .rp-alca { animation: rp-alca-entra .7s cubic-bezier(0.16, 1, 0.3, 1) .6s both; }
-}
-@keyframes rp-alca-entra { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
 
 /* Hero (computador): 3 cardzinhos flutuantes perto dos personagens (área, ícone pequeno e status) */
 .rp-flu { display: none; }
@@ -1199,8 +1187,7 @@ body.parceiros-inicio { background: var(--graphite-50) !important; }
    ========================================================================= */
 @media (max-width: 1023px) {
   body.parceiros-inicio { background: var(--card) !important; }
-  .rp-hero { position: relative; isolation: isolate; display: flex !important; flex-direction: column; margin: calc(-1 * var(--altura-cabecalho, 68px) + .5rem) .5rem 0 !important;
-    padding: calc(var(--altura-cabecalho, 68px) + .75rem) 0 0 !important; min-height: calc(100svh - 1rem) !important; border-radius: 24px; background: var(--graphite-50) !important; overflow: hidden !important; }
+  .rp-hero { display: flex !important; flex-direction: column; padding: calc(var(--altura-cabecalho, 68px) + .75rem) 0 0 !important; }
   .rp-hero > .rp-hero-grade { flex: 1 0 auto; display: flex !important; flex-direction: column; gap: 0 !important; }
   .rp-hero-texto { flex: none; }
   .rp-hero .rp-selo { margin-bottom: .875rem; }
@@ -1213,15 +1200,6 @@ body.parceiros-inicio { background: var(--graphite-50) !important; }
   .rp-modelo-sobe { position: absolute !important; inset: 0 !important; width: auto !important; max-width: none !important; }
   .rp-modelo-sobe img { width: 100% !important; height: 100% !important; max-height: none !important; margin: 0 !important; object-fit: cover !important; object-position: 50% 6% !important;
     -webkit-mask-image: none !important; mask-image: none !important; }
-  /* alça */
-  .rp-alca { position: absolute; z-index: 30; left: 0; right: 0; bottom: 0; margin: 0 auto; width: 220px; height: 48px; padding: 8px; display: flex; align-items: center; justify-content: center; gap: 12px;
-    border-radius: 28px 28px 0 0; background: var(--card); color: var(--foreground); font-size: .9375rem; font-weight: 600; text-decoration: none; }
-  .rp-alca-seta { width: 18px; height: 28px; border-radius: 9999px; border: 1px solid var(--graphite-100); color: var(--primary); display: flex; align-items: center; justify-content: center; }
-  .rp-alca-seta svg { width: 13px; height: 13px; }
-  .rx-folha { margin-top: .5rem !important; }
-}
-@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
-  .rp-alca { animation: rp-alca-entra .7s cubic-bezier(0.16, 1, 0.3, 1) .5s both; }
 }
 @media (max-width: 1023px) {
   .rp-hero h1 { font-size: clamp(1.375rem, 6.2vw, 2.25rem) !important; margin-bottom: .625rem !important; }
@@ -1241,20 +1219,20 @@ body.parceiros-inicio { background: var(--graphite-50) !important; }
    flutuante ao lado do WhatsApp) fica fixo atrás do menu transparente, sem logo; a folha branca sobe por cima e
    prende logo abaixo do menu com a tampa arredondada; o conteúdo rola por baixo dela.
    ========================================================================= */
-.rp-tampa, .rp-hero-espaco { display: none; }
 @media (max-width: 1023px) {
   .parceiros-inicio .site-header, .parceiros-inicio .site-header.is-scrolled, html body.parceiros-inicio .site-header.is-scrolled { transform: none !important; translate: none !important; background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   html body.parceiros-inicio .site-header.is-hidden { transform: none !important; }
   html body.parceiros-inicio .site-header #menu-botao { color: var(--foreground) !important; }
   html:has(body.parceiros-inicio) { scroll-padding-top: calc(var(--altura-cabecalho, 68px) + 2.5rem); }
-  .rp-alca, .rp-hero .rp-acoes { display: none !important; }
-  .rp-hero { position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; z-index: 20 !important; margin: 0 !important; border-radius: 0 !important;
-    min-height: 100svh !important; padding-top: calc(var(--altura-cabecalho, 68px) + .25rem) !important;
-    clip-path: inset(0 0 calc(100% - var(--rp-tampa, 100vh) - 28px) 0); }
-  .rp-hero-espaco { display: block; }
+  .rp-hero .rp-acoes { display: none !important; }
+  .rp-hero { padding-top: calc(var(--altura-cabecalho, 68px) + .25rem) !important; }
   .rp-hero-modelo { min-height: 260px; }
-  .rx-folha { position: relative; margin: -28px 0 0 !important; border-radius: 0 !important; border-left: 0 !important; border-right: 0 !important; }
-  .rp-tampa { display: block; position: fixed; z-index: 21; left: 0; right: 0; top: var(--rp-tampa, 100vh); height: 28px; background: var(--card); border-radius: 28px 28px 0 0; pointer-events: none; }
+  /* a folha emenda na tampa do DS: sem a borda de cima (antes ela ficava escondida 28 px por baixo da tampa) */
+  .rx-folha { position: relative; margin: 0 !important; border-radius: 0 !important; border-left: 0 !important; border-right: 0 !important; border-top: 0 !important; }
+  /* na dobra, os 96 px do cartão (espiada) ficam sem texto; com o cartão grudado, o conteúdo do hero some da faixa
+     entre o cabeçalho e a aba (data-colada, do DS) */
+  html body .rx-folha > .rx-secao:first-of-type { padding-top: 6.5rem !important; }
+  .rp-heroi[data-colada] .rp-hero-grade { visibility: hidden; }
 }
 @media (max-width: 1023px) { .rx-folha { z-index: 1 !important; } }
 /* celular: card de convite do DS sem cantos arredondados no topo e sem borda no topo (emenda na folha de cima) */
@@ -1270,11 +1248,10 @@ body.parceiros-inicio { background: var(--graphite-50) !important; }
 }
 /* celular e tablet: o hero termina um pouco antes da dobra, para um pedacinho da folha branca aparecer acima do botão,
    emendando na foto dos personagens */
-@media (max-width: 1023px) { .rp-hero { min-height: calc(100svh - 62px) !important; } }
 @media (max-width: 1023px) { .rp-hero-modelo { min-height: 200px !important; } }
 /* computador: sem o card branco grande por trás do conteúdo (o fundo da página já é branco) */
 @media (min-width: 1024px) {
-  html body .rx-folha { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; margin-top: 1rem !important; }
+  html body .rx-folha { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; margin-top: 0 !important; }
 }
 /* celular e tablet: título e descrição do hero 10 px mais abaixo */
 @media (max-width: 1023px) { .rp-hero h1, .rp-hero .rp-lead { position: relative; top: 10px; } }
@@ -3530,17 +3507,6 @@ html body .rx-pilar:not(:last-child)::after { content: none !important; display:
 }
 @media (max-width: 1023px) and (prefers-reduced-motion: reduce) { html body .rx-mt-palco.tl-anima ul.rx-mt-topicos > li .rx-mt-topico .rx-mt-tmarca { transition: none !important; } }
 
-/* Celular e tablet (Seja Parceiro): os cantos arredondados abaixo do menu são um recorte do topo fixo (e não uma faixa de cor
-   fixa), então o conteúdo que passa por baixo aparece com a cor dele */
-@media (max-width: 1023px) {
-  html body .rp-hero { clip-path: inset(0 0 calc(100% - var(--rp-tampa, 100vh) - 28px) 0) !important; /* só para o toque: a máscara desenha os cantos; sem este recorte, o topo fixo cobria os botões da folha no celular e no tablet (o recorte acompanha a tampa, até 28 px abaixo dela, onde a máscara já é transparente) */
-    -webkit-mask-image: linear-gradient(#000, #000), radial-gradient(circle at 100% 100%, transparent 27.5px, #000 28px), radial-gradient(circle at 0 100%, transparent 27.5px, #000 28px);
-    mask-image: linear-gradient(#000, #000), radial-gradient(circle at 100% 100%, transparent 27.5px, #000 28px), radial-gradient(circle at 0 100%, transparent 27.5px, #000 28px);
-    -webkit-mask-size: 100% var(--rp-tampa, 100vh), 28px 28px, 28px 28px; mask-size: 100% var(--rp-tampa, 100vh), 28px 28px, 28px 28px;
-    -webkit-mask-position: 0 0, 0 var(--rp-tampa, 100vh), 100% var(--rp-tampa, 100vh); mask-position: 0 0, 0 var(--rp-tampa, 100vh), 100% var(--rp-tampa, 100vh);
-    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-  .rp-tampa { visibility: hidden; } /* continua existindo só para a aba "Saiba mais" copiar a cor */
-}
 
 /* Cards de "Sobre a rede" (computador): no hover, além da borda animada, o card sobe levemente e a sombra cresce */
 @media (min-width: 1024px) and (hover: hover) {

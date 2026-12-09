@@ -29,8 +29,11 @@
 <!-- @cabecalho:parceiros -->
 <main id="conteudo">
 
-  <!-- Hero -->
-  <section class="rp-hero" aria-labelledby="rp-titulo">
+  <!-- Hero: o HeroComAba do DS em HTML puro (classes .ds-hero-com-aba, ligado por ligarHeroComAba em
+       src/rede-parceiros-inicio.ts). O painel é o .rp-hero; data-espiada (a exceção do DS para este site): a dobra deixa
+       96 px do cartão à mostra, o lugar dos botões flutuantes, sem cobrir a aba e sem texto da seção seguinte. -->
+  <section class="rp-heroi ds-hero-com-aba" data-tela-cheia data-espiada data-sobe aria-labelledby="rp-titulo">
+  <div class="rp-hero ds-hero-com-aba-painel">
     <div class="rp-container rp-hero-grade">
       <div class="rp-hero-texto">
         <p class="rp-selo"><span class="ds-etiqueta-marcador"><span class="ds-etiqueta-marcador__ponto" aria-hidden="true"></span><span class="ds-etiqueta__texto">DM | Partners &amp; Connections</span></span></p>
@@ -44,8 +47,10 @@
       </div>
       <div class="rp-hero-modelo" aria-hidden="true"><div class="rp-modelo-sobe"><img src="/rede-parceiros/hero-parceiros-v3.webp" alt="" width="1111" height="1416" fetchpriority="high"><div class="rp-flu rp-flu-1"><span class="rp-flu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></span><span class="rp-flu-txt"><strong>Design &amp; UX</strong><span><i ></i>Protótipo em validação</span></span></div><div class="rp-flu rp-flu-2"><span class="rp-flu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><span class="rp-flu-txt"><strong>Pesquisa</strong><span><i ></i>Entrevistas com usuários</span></span></div><div class="rp-flu rp-flu-3"><span class="rp-flu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span class="rp-flu-txt"><strong>Tecnologia</strong><span><i ></i>Integração em andamento</span></span></div></div></div>
     </div>
-    <a href="#rede" class="rp-alca">Saiba mais<span class="rp-alca-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="m18 14-6 6-6-6"/></svg></span></a>
+    <a href="#rede" class="ds-aba-saiba-mais">Saiba mais<span class="ds-aba-saiba-mais-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span></a>
+  </div>
   </section>
+  <div class="ds-hero-com-aba-tampa" data-sobe><button class="ds-aba-saiba-mais" type="button" data-alvo-compacto aria-expanded="false" aria-controls="rede">Saiba mais<span class="ds-aba-saiba-mais-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span></button></div>
 
 
 

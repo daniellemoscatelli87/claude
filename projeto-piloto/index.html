@@ -29,7 +29,11 @@
 <!-- @cabecalho:projeto -->
 
 <main id="conteudo">
-<section class="hero-piloto relative flex items-center pt-8 lg:pt-6 pb-[104px] overflow-hidden" id="hero" aria-labelledby="hero-titulo">
+<!-- Hero: o HeroComAba do DS em HTML puro (classes .ds-hero-com-aba, ligado por ligarHeroComAba em src/projeto-piloto.ts).
+     O painel é o #hero (a foto e o card); data-espiada (a exceção do DS para este site): a dobra deixa 96 px do cartão à
+     mostra, o lugar dos botões flutuantes, sem cobrir a aba e sem texto da seção seguinte. -->
+<section class="pp-heroi ds-hero-com-aba" data-tela-cheia data-espiada data-sobe aria-labelledby="hero-titulo">
+<div class="hero-piloto ds-hero-com-aba-painel relative flex items-center pt-8 lg:pt-6 pb-[104px] overflow-hidden" id="hero">
   <div class="absolute inset-0 -z-10 overflow-hidden bg-(color:--foreground)" id="hero-fundo"><picture><source media="(max-width: 639px)" srcset="/projeto-piloto-hero-mobile-v2.webp" type="image/webp" width="941" height="1672"><img alt="Dani Moscatelli em reunião com clientes no escritório do Dani Moscatelli Experience Design Studio" class="w-full h-full object-cover object-[35%_center] lg:object-[28%_center]" src="/projeto-piloto-hero-v11.webp" width="1671" height="941" fetchpriority="high"></picture></div>
   <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 lg:py-0 relative z-10 flex justify-end items-center">
     <div class="hero-card w-full bg-white/95 backdrop-blur-md rounded-3xl p-8 sm:py-12 sm:px-9 shadow-2xl border border-white/60 text-left flex flex-col items-start justify-center max-w-[528px]">
@@ -45,11 +49,10 @@
       </div>
     </div>
   </div>
-  <a href="#sobre-o-programa" class="rolar-abaixo group absolute bottom-6 lg:bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-row items-center gap-3 text-white text-sm font-semibold rounded-2xl px-3 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" style="text-shadow:0 1px 2px color-mix(in srgb, var(--graphite-950) 40%, transparent)">
-    <span>Saiba mais</span>
-    <span aria-hidden="true" class="rolar-seta w-10 h-10 rounded-full border border-white/50 bg-white/10 backdrop-blur-sm flex items-center justify-center group-hover:bg-white/20 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16"></path><path d="m18 14-6 6-6-6"></path></svg></span>
-  </a>
+  <a href="#sobre-o-programa" class="ds-aba-saiba-mais">Saiba mais<span class="ds-aba-saiba-mais-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span></a>
+</div>
 </section>
+<div class="ds-hero-com-aba-tampa" data-sobe><button class="ds-aba-saiba-mais" type="button" data-alvo-compacto aria-expanded="false" aria-controls="sobre-o-programa">Saiba mais<span class="ds-aba-saiba-mais-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span></button></div>
 <div class="divisao-hero"><div class="divisao-hero-cartao"><section class="transicao transicao-sobre pv pz relative pt-16 sm:pt-24 pb-20 sm:pb-28" id="sobre-o-programa" aria-labelledby="sobre-titulo"><div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
   <header class="pv-intro rv">
     <p class="flex justify-center mb-4"><span class="ds-etiqueta-secao"><span class="ds-etiqueta__texto">Programa Projeto Piloto</span></span></p>

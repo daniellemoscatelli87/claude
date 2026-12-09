@@ -3,6 +3,7 @@
 import './rede-parceiros-inicio.css';
 import './compartilhado/menu';
 import { textosSurgem } from './compartilhado/textos-surgem';
+import { ligarHeroComAba } from '../apps/site/src/components/ui/ligar-hero-com-aba';
 
 textosSurgem({
   titulos: 'main h1, main h2',
@@ -456,43 +457,9 @@ window.addEventListener('message', (e) => { if (e.origin === location.origin && 
   window.addEventListener('scroll', () => { if (!animando) { atual = alvo = window.scrollY; } }, { passive: true });
 })();
 
-/* ---------- Celular e tablet: mesma navegação do Projeto Piloto — o topo (hero) fica fixo atrás do menu; a folha branca
-   do conteúdo sobe por cima, prende logo abaixo do menu (tampa arredondada parada) e o conteúdo rola por baixo dela ---------- */
-(() => {
-  const h = document.getElementById('site-header');
-  const hero = document.querySelector<HTMLElement>('.rp-hero');
-  const folha = document.querySelector<HTMLElement>('.rx-folha');
-  if (!h || !hero || !folha) return;
-  const pequeno = window.matchMedia('(max-width: 1023px)');
-  const espaco = document.createElement('div');
-  espaco.className = 'rp-hero-espaco';
-  espaco.setAttribute('aria-hidden', 'true');
-  hero.after(espaco);
-  const tampa = document.createElement('div');
-  tampa.className = 'rp-tampa';
-  tampa.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(tampa);
-  const raiz = document.documentElement;
-  let agendado = false;
-  const f = () => {
-    agendado = false;
-    if (!pequeno.matches) { raiz.style.removeProperty('--rp-tampa'); espaco.style.height = ''; return; }
-    // o hero é fixo a partir do topo da tela; o espaço começa abaixo do cabeçalho, então desconta essa diferença
-    espaco.style.height = `${Math.max(0, hero.offsetHeight - (espaco.getBoundingClientRect().top + window.scrollY))}px`;
-    const topo = Math.max(folha.getBoundingClientRect().top, h.offsetHeight);
-    raiz.style.setProperty('--rp-tampa', `${Math.round(topo)}px`);
-  };
-  f();
-  window.addEventListener('scroll', () => { if (!agendado) { agendado = true; requestAnimationFrame(f); } }, { passive: true });
-  window.addEventListener('resize', f);
-  if ('ResizeObserver' in window) new ResizeObserver(f).observe(hero);
-  // recalcula também quando a página termina de carregar, ao voltar/chegar pelo histórico do Safari e quando o tamanho de
-  // algo muda (fontes e imagens que chegam depois mudam a posição da folha)
-  window.addEventListener('load', f);
-  window.addEventListener('pageshow', f);
-  requestAnimationFrame(() => requestAnimationFrame(f));
-  if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => f()); ro.observe(document.body); }
-})();
+/* ---------- Hero: o HeroComAba do DS (a aba na dobra e, no celular e no tablet, o cartão que sobe por cima do hero em
+   dois estados, grudando abaixo do menu) ---------- */
+ligarHeroComAba(document.querySelector<HTMLElement>('.rp-heroi') ?? document);
 
 /* ---------- "Onde buscamos": carrossel de setores (setas, pontos, arrastar e teclado) ---------- */
 {

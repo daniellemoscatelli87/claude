@@ -78,6 +78,8 @@ function travarFoco(painel: HTMLElement, aberto: () => boolean) {
    rolagem nativa do celular, sem encaixe nem movimento automático (no Safari do iPhone eles brigavam com a inércia da
    rolagem: a folha voltava para baixo e a tela parecia travada). */
 (() => {
+  // Páginas com o hero do DS (.ds-hero-com-aba): a aba e os dois estados do cartão vêm do DS (ligarHeroComAba).
+  if (document.querySelector('.ds-hero-com-aba')) return;
   const folha = document.querySelector<HTMLElement>('.ih-folha, .rx-folha, .divisao-hero');
   if (!folha) return;
   const raiz = document.documentElement;

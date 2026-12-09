@@ -4,7 +4,7 @@
 
 **A regra:** antes de criar ou alterar qualquer elemento visual (inclusive páginas de demonstração e templates), consulte este catálogo e use o componente, template ou padrão que já existe; não recrie à mão. Peça nova nasce em `src/app/components/ui/` pelo processo de `propostas/README.md`.
 
-**Resumo:** 157 arquivos de componentes em `src/app/components/ui/` com 478 componentes exportados · 110 templates e padrões ainda só em demonstração · 47 seções com marcação feita à mão · 176 tokens · 37 páginas e 287 âncoras no site (https://designsystem.danimoscatelli.com.br) · 84 propostas de componente.
+**Resumo:** 158 arquivos de componentes em `src/app/components/ui/` com 478 componentes exportados · 110 templates e padrões ainda só em demonstração · 47 seções com marcação feita à mão · 176 tokens · 37 páginas e 287 âncoras no site (https://designsystem.danimoscatelli.com.br) · 85 propostas de componente.
 
 Como procurar: use a busca do editor (Ctrl+F) pelo que a tela precisa (por exemplo "plano", "preço", "card", "alerta", "tabela", "chip"). "Onde ver" leva à página do site e à âncora da seção (`página#âncora`); no site, abra a página pelo menu e a seção pelo submenu.
 
@@ -960,6 +960,13 @@ Tudo o que está em `src/app/components/ui/`. Dentro do design system, importe d
 - **Funções e constantes:** `ligarCarrosselDeDepoimentos`
 - **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
 
+### ligar-hero-com-aba
+
+- **Arquivo:** [src/app/components/ui/ligar-hero-com-aba.ts](src/app/components/ui/ligar-hero-com-aba.ts)
+- **Quando usar:** ligarHeroComAba: liga o hero com a aba "Saiba mais" (classes .ds-hero-com-aba do theme.css). Para páginas de HTML puro; o componente HeroComAba (React) usa a mesma função. Mesmo comportamento descrito em hero-com-aba.tsx:
+- **Funções e constantes:** `alturaDoCabecalhoDoSite`, `secaoDeDestino`, `ligarHeroComAba`
+- **Onde ver:** nenhuma página do site importa este componente (sem demonstração).
+
 ### ligar-luz-do-cursor
 
 - **Arquivo:** [src/app/components/ui/ligar-luz-do-cursor.ts](src/app/components/ui/ligar-luz-do-cursor.ts)
@@ -1834,9 +1841,9 @@ Seções que montam peças direto na página, sem componente local, com 3 ou mai
 | Padrões do site › Elementos flutuantes (`site#site-flutuantes`) | [src/app/components/showcase/SitePatternsShowcase.tsx:200](src/app/components/showcase/SitePatternsShowcase.tsx#L200) | `AvisoDoWhatsApp`, `BotaoSubir`, `BotaoWhatsApp`, `Button`, `GradeDeCards`, `ItemDaGrade`, `PilulaDeAcao` | 15 |
 | Padrões do site › Divisores curvos (`site#site-curvas`) | [src/app/components/showcase/SitePatternsShowcase.tsx:626](src/app/components/showcase/SitePatternsShowcase.tsx#L626) | `CurvaSecao`, `EtiquetaDeSecao` | 3 |
 | Seções do site › Botão do WhatsApp (`secoes-site#secoes-botao-whatsapp`) | [src/app/components/showcase/shared/SecoesRedesEDestaques.tsx:238](src/app/components/showcase/shared/SecoesRedesEDestaques.tsx#L238) | `AvisoDoWhatsApp`, `BotaoWhatsApp`, `Button` | 10 |
-| Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:286](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L286) | `CurvaSecao`, `HeroComAba`, `MenuDeAncoras`, `ProgressoDeLeitura`, `SecaoFixa`, `SurgirAoRolar` | 5 |
-| Navegação de landing page › Curva entre seções (`navegacao-landing#nav-curva`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:352](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L352) | `CurvaSecao` | 4 |
-| Navegação de landing page › Menu de âncoras (`navegacao-landing#nav-menu-ancoras`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:458](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L458) | `CabecalhoDoSite`, `MenuDeAncoras` | 4 |
+| Navegação de landing page › Página de exemplo (`navegacao-landing#nav-exemplo`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:289](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L289) | `CurvaSecao`, `HeroComAba`, `MenuDeAncoras`, `ProgressoDeLeitura`, `SecaoFixa`, `SurgirAoRolar` | 5 |
+| Navegação de landing page › Curva entre seções (`navegacao-landing#nav-curva`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:355](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L355) | `CurvaSecao` | 4 |
+| Navegação de landing page › Menu de âncoras (`navegacao-landing#nav-menu-ancoras`) | [src/app/components/showcase/NavegacaoLandingShowcase.tsx:461](src/app/components/showcase/NavegacaoLandingShowcase.tsx#L461) | `CabecalhoDoSite`, `MenuDeAncoras` | 4 |
 | Header global › Logo no celular (`header-global#header-logo-celular`) | [src/app/components/showcase/shared/LogoNoCelularDocs.tsx:23](src/app/components/showcase/shared/LogoNoCelularDocs.tsx#L23) | `AlternadorCompacto` | 3 |
 
 ## 3. Tokens
@@ -2179,6 +2186,7 @@ Peças novas pedidas por um produto, no processo de [`propostas/README.md`](prop
 | [Tooltips: um padrão só (cinco tipos), motivo do botão desabilitado e mensagem abaixo](propostas/2026-11-30-tooltips.md) | — | aprovada (dona do produto, 29 e 30/11/2026: modelo `tooltip-modelo/tooltips-modelo.png` e as decisões do botão cinza e da mensagem abaixo) |
 | [Mais ações (BotaoMaisAcoes e JanelaDeAcoes)](propostas/2026-12-01-mais-acoes.md) | — | proposta |
 | [Trilha (breadcrumb)](propostas/2026-12-01-trilha.md) | `Trilha em src/app/components/ui/breadcrumb.tsx (o mesmo código nos dois DS), sobre as peças do Breadcrumb que já existiam` | proposta |
+| [Hero com a aba em HTML puro (ligarHeroComAba)](propostas/2026-12-02-ligar-hero-com-aba.md) | `ligarHeroComAba em src/app/components/ui/ligar-hero-com-aba.ts (usado também pelo HeroComAba de ui/hero-com-aba.tsx)` | proposta |
 
 ## 6. Páginas e âncoras do site
 

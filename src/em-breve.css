@@ -45,10 +45,10 @@ html { overflow-x: clip; }
    hero num painel arredondado com a alça "Saiba mais"; abaixo, a folha branca com as seções; rodapé claro.
    ========================================================================= */
 body.pagina-inicio { background: var(--card); }
-.ih-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--graphite-50); }
-.ih-alca { display: none; }
+/* Hero: o HeroComAba do DS (classes .ds-hero-com-aba); aqui só a cor do painel, o lugar dele sob o cabeçalho e o
+   arranjo do conteúdo. O painel, a aba, a tampa, os dois estados no celular e a entrada da aba são do DS. */
+.ih-hero { --hero-fundo: var(--graphite-50); margin-top: calc(-1 * var(--altura-cabecalho, 68px)); }
 .ih-movel { display: none; }
-.ih-tampa, .ih-hero-espaco { display: none; }
 /* as seções da IE-3 ficam direto na página (sem o card branco grande por trás), como no Seja Parceiro */
 html body #ie3-home > div { max-width: none !important; padding: 0 !important; margin: 0 !important; }
 html body #ie3-home > div > div { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
@@ -59,25 +59,19 @@ html body #ie3-home #depoimentos { border-top: 0 !important; }
 .ih-rodape .rodape-base span[aria-hidden] { color: var(--graphite-300); }
 .ih-rodape .rodape-topo { border-bottom-color: color-mix(in srgb, var(--foreground) 12%, transparent); }
 .ih-rodape .rodape-ds { color: var(--graphite-700); text-decoration-color: color-mix(in srgb, var(--graphite-700) 40%, transparent); }
-@keyframes ih-alca-entra { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
 
-/* Computador: painel com 16 px de respiro, menu por cima, alça recortada no centro da base */
+/* Computador: o menu flutua por cima do painel; o conteúdo fica no meio da altura do painel */
 @media (min-width: 1024px) {
-  .ih-hero { margin: calc(-1 * var(--altura-cabecalho, 99px) + 1rem) 1rem 0; padding: calc(var(--altura-cabecalho, 99px) - 1rem + 1rem) 0 4.75rem;
-    min-height: calc(100svh - 2rem); border-radius: 32px; display: flex; align-items: center; }
-  .ih-alca { position: absolute; z-index: 30; left: 0; right: 0; bottom: 0; margin: 0 auto; width: 320px; height: 56px; padding: 12px; display: flex; align-items: center; justify-content: center; gap: 16px;
-    border-radius: 40px 40px 0 0; background: var(--card); color: var(--foreground); font-size: 1rem; font-weight: 600; text-decoration: none; }
-  .ih-alca-seta { width: 20px; height: 32px; border-radius: 9999px; border: 1px solid var(--graphite-100); color: var(--primary); display: flex; align-items: center; justify-content: center; transition: background-color .2s ease; }
-  .ih-alca-seta svg { width: 14px; height: 14px; }
-  .ih-alca:hover .ih-alca-seta { background: var(--primary-suave); }
-  .ih-alca:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--primary); }
-  .ih-folha { margin-top: 1rem; }
-  /* o painel cabe na primeira tela, com a alça visível */
+  .ih-hero > .ds-hero-com-aba-painel { display: flex; align-items: center; padding-top: var(--altura-cabecalho, 99px); }
+  /* o painel cabe na primeira tela, com a aba visível */
   .ih-hero .contents > div:first-child { margin-top: 0; }
   .ih-hero .contents > div:first-child img { max-height: min(540px, calc(100svh - 360px)); }
+  /* foto e redes sociais sempre na mesma distância (64 px, a do site no ar em telas de 864 px ou mais de altura, que
+     era de 69 px): em telas mais baixas a foto encolhe, e o grupo fica no meio da coluna em vez de abrir um vão de até
+     200 px entre a foto e as redes */
+  html body .ih-hero .contents { justify-content: center; gap: var(--space-16); }
   .ih-hero .ih-redes { padding-bottom: 0; }
 }
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) { .ih-alca { animation: ih-alca-entra .7s cubic-bezier(0.16, 1, 0.3, 1) .6s both; } }
 
 /* Celular e tablet: mesma navegação do Seja Parceiro. O hero (texto no topo, foto na base) fica fixo atrás do menu
    transparente; a folha branca sobe por cima e prende logo abaixo do menu com a tampa arredondada.
@@ -86,8 +80,8 @@ html body #ie3-home #depoimentos { border-top: 0 !important; }
   .pagina-inicio .site-header, .pagina-inicio .site-header.is-scrolled, html body.pagina-inicio .site-header.is-scrolled { transform: none !important; translate: none !important; background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   html body.pagina-inicio .site-header.is-hidden { transform: none !important; }
   html:has(body.pagina-inicio) { scroll-padding-top: calc(var(--altura-cabecalho, 68px) + 2.5rem); }
-  .ih-hero { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; flex-direction: column; min-height: calc(100svh - 62px);
-    padding-top: calc(var(--altura-cabecalho, 68px) + .25rem); clip-path: inset(0 0 calc(100% - var(--ih-tampa, 100vh) - 28px) 0); }
+  /* o conteúdo em coluna: o texto no topo e a foto no espaço que sobra até a aba (a foto passa por trás da aba) */
+  .ih-hero > .ds-hero-com-aba-painel { display: flex; flex-direction: column; padding-top: calc(var(--altura-cabecalho, 68px) + .25rem); padding-bottom: var(--hero-tampa); }
   .ih-hero-grade { flex: 1 0 auto; display: flex; flex-direction: column; }
   .ih-hero-grade > .grid { flex: 1 0 auto; display: flex; flex-direction: column; gap: 0; }
   .ih-hero .coluna-inicio { flex: none; gap: 0; }
@@ -98,9 +92,6 @@ html body #ie3-home #depoimentos { border-top: 0 !important; }
   /* foto: ocupa o espaço que sobra até a base */
   .ih-hero .contents > div:first-child { order: 0; position: relative; flex: 1 1 0; min-height: 200px; margin: 1rem 0 0; max-width: none; }
   .ih-hero .contents > div:first-child img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain; object-position: 50% 100%; filter: none; }
-  .ih-hero-espaco { display: block; }
-  .ih-folha { position: relative; z-index: 1; margin-top: -28px; background: var(--card); }
-  .ih-tampa { display: block; position: fixed; z-index: 21; left: 0; right: 0; top: var(--ih-tampa, 100vh); height: 28px; background: var(--card); border-radius: 28px 28px 0 0; pointer-events: none; }
   .ih-movel { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding: 1.5rem 1.5rem 0; }
   .ih-movel .ih-form { display: flex; flex-direction: column; align-items: stretch; max-width: 34rem; }
   .ih-movel #notify-form { width: 100%; }
@@ -169,7 +160,6 @@ html body #ie3-home #artigos .rounded-2xl,
 /* Celular e tablet: o topo termina sempre na mesma altura do Projeto Piloto e do Seja Parceiro (filete do card branco
    na mesma posição); em telas baixas a foto encolhe para caber */
 @media (max-width: 1023px) {
-  html body .ih-hero { height: calc(100svh - 62px); min-height: 0; }
   html body .ih-hero .contents > div:first-child { min-height: 0; }
 }
 
@@ -222,20 +212,14 @@ html body #ie3-home .ih-clientes .ih-clientes-card { border-radius: 56px !import
 html body #ie3-home h2 { font-size: 1.5rem !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; font-weight: 700 !important; color: var(--foreground) !important; }
 html body #ie3-home h2 span { font-size: inherit !important; letter-spacing: inherit !important; }
 @media (min-width: 768px) { html body #ie3-home h2 { font-size: 2.25rem !important; } }
-/* Celular: o "Em breve" começa abaixo da tampa arredondada da folha (28px), sem ser cortado quando a folha cola no topo */
-@media (max-width: 1023px) { html body .ih-movel { padding-top: 2.5rem; } }
-
-/* Celular e tablet (Home): os cantos arredondados abaixo do menu são um recorte do topo fixo (e não uma faixa de cor
-   fixa), então o conteúdo que passa por baixo aparece com a cor dele */
+/* Celular e tablet: na dobra, o cartão aparece só como espaço (os 96 px da espiada do DS, onde ficam o botão do WhatsApp
+   e o aviso), sem nenhum texto da seção seguinte: o "Em breve" começa logo abaixo da dobra. Com o cartão grudado, o
+   conteúdo do hero some da faixa entre o cabeçalho e a aba (data-colada, do DS), onde só fica o fundo do hero. */
 @media (max-width: 1023px) {
-  html body .ih-hero { clip-path: inset(0 0 calc(100% - var(--ih-tampa, 100vh) - 28px) 0) !important; /* só para o toque: a máscara desenha os cantos; sem este recorte, o topo fixo cobria os botões da folha no celular e no tablet (o recorte acompanha a tampa, até 28 px abaixo dela, onde a máscara já é transparente) */
-    -webkit-mask-image: linear-gradient(#000, #000), radial-gradient(circle at 100% 100%, transparent 27.5px, #000 28px), radial-gradient(circle at 0 100%, transparent 27.5px, #000 28px);
-    mask-image: linear-gradient(#000, #000), radial-gradient(circle at 100% 100%, transparent 27.5px, #000 28px), radial-gradient(circle at 0 100%, transparent 27.5px, #000 28px);
-    -webkit-mask-size: 100% var(--ih-tampa, 100vh), 28px 28px, 28px 28px; mask-size: 100% var(--ih-tampa, 100vh), 28px 28px, 28px 28px;
-    -webkit-mask-position: 0 0, 0 var(--ih-tampa, 100vh), 100% var(--ih-tampa, 100vh); mask-position: 0 0, 0 var(--ih-tampa, 100vh), 100% var(--ih-tampa, 100vh);
-    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-  .ih-tampa { visibility: hidden; } /* continua existindo só para a aba "Saiba mais" copiar a cor */
+  html body .ih-movel { padding-top: 6.5rem; }
+  .ih-hero[data-colada] .ih-hero-grade { visibility: hidden; }
 }
+
 
 /* ---------- Regra dos cards do DS (D-064): cards só com borda, sem sombra parada. A sombra do passar do mouse
    continua; quem não tinha borda ganha o contorno do DS (--border) por dentro, sem mudar o tamanho do card. ---------- */
