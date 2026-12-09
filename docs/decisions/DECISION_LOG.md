@@ -818,7 +818,7 @@ Legenda de origem: **Dona do produto** (decidido por Dani Moscatelli) · **Propo
 
 ## D-081 · 01/12/2026 · Menu da conta e balões do DS no site: o modelo novo dos tooltips (DS `claude/tooltips-todos` aa87015)
 
-- **Publicação (09/12/2026):** com o "sim" da dona do produto, publicado junto dos dois DS (DS Dani Moscatelli `97fe3d7`) e da FindLook; o site passa a ter a cópia completa do DS publicado, e o `design-system/versao.txt` é atualizado.
+- **Publicação (09/12/2026):** com o "sim" da dona do produto, publicado junto dos dois DS (DS Dani Moscatelli `a4275e6`) e da FindLook; o site passa a ter a cópia completa do DS publicado, e o `design-system/versao.txt` é atualizado.
 - **Revisão (01/12/2026, DS `df6ad94`):** regra da dona do produto: "A seta tem que estar alinhada ao centro do avatar, ou ao centro do elemento que ela aponta; isso é uma regra do DS." A seta do menu da conta aponta para o centro do avatar, e não para o centro do botão inteiro (avatar e seta para baixo, mais o nome no computador). Medido a 390 e 1280 px: 0 px de diferença.
 
 - **Origem:** card da dona do produto "Problema na atualização dos tooltips" (01/12/2026): "parece que a atualização dos tooltips não foi refletida em todos os produtos". A captura dela é o menu do avatar da área administrativa da FindLook no ar: nome e e-mail, divisória, Meu perfil, divisória, Sair.

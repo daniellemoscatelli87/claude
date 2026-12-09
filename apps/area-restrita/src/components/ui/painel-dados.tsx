@@ -8,7 +8,7 @@ import { AcoesDoCard } from "./acoes-do-card";
 /**
  * Dados do painel: ícone com base, card de indicador (KPI), card com cabeçalho de ícone, divisor suave e link "ver tudo";
  * também os cards de resumo, de nível e de informação, o anel de progresso e a lista de condições
- * (vindos da publicação conjunta do FindLook, com os tons da regra de três estados).
+ * (com os tons da regra de três estados).
  * Trazidos do FindLook Design System (ui/painel-dados.tsx) com as cores deste DS. Os cards são o Card do DS (só borda,
  * sem sombra parada, cantos do Card).
  */
