@@ -10,14 +10,18 @@ import {
   DropdownMenuTrigger,
 } from "./dropdown-menu";
 import { GatilhoDaConta } from "./painel-shell";
+import { classeDoBalao, SetaDoBalao } from "./tooltip";
 import { cn } from "./utils";
 
 /**
  * MenuDaConta, CabecalhoDaConta, ItemDaConta e SeparadorDaConta (menu do perfil no cabeçalho)
  *
- * O menu que abre do avatar no cabeçalho do painel: no topo, o nome (semibold, --foreground) e o e-mail (menor, em
- * --muted-foreground), um divisor e as ações da conta com ícone (Configurações, Sair…). Padronizado a partir da área
- * restrita, com o mesmo desenho. Mesmo arquivo e mesma API nos dois DS.
+ * O menu que abre do avatar no cabeçalho do painel, no modelo de balão do DS (tipo 6 dos tooltips, "Tooltip do menu da
+ * conta"): branco (--popover), borda fina (--border-strong), cantos de 12 px, sombra média e a seta com borda que liga o
+ * balão ao avatar. No topo, um cabeçalho em cinza claro (--muted) com o nome (semibold, --foreground) e o e-mail
+ * (menor, em --muted-foreground); a seta aponta para o centro do avatar (não para o centro do botão inteiro, que tem
+ * também o nome e a seta para baixo); embaixo, a lista das ações da conta com ícone (Configurações, Sair…), sem
+ * divisórias, com 8 px de respiro e 40 px de altura por ação (44 px no toque). Mesmo arquivo e mesma API nos dois DS.
  *
  * Nome e e-mail são texto, nunca link: não sublinham, não mudam de cor e não respondem ao toque. No iPhone, o Safari
  * transforma e-mails e outros dados em links sozinho ("data detectors"); o cabeçalho anula esses links (cor herdada,
@@ -29,6 +33,7 @@ import { cn } from "./utils";
  * não aparece). Pelo teclado (Enter ou Espaço para abrir, Esc para fechar), o foco volta ao gatilho com o anel.
  *
  * O "Sair" fica neutro, como as outras ações (não é exclusão). Use ItemDaConta com asChild para um link do roteador.
+ * Grupos de ações se separam por espaço (SeparadorDaConta), nunca por linha.
  */
 
 type Interacao = "ponteiro" | "teclado";
@@ -48,7 +53,8 @@ export type MenuDaContaProps = Omit<React.ComponentProps<typeof DropdownMenuCont
   rotuloDoGatilho?: string;
   /** Classe do gatilho (o GatilhoDaConta do painel). */
   classeDoGatilho?: string;
-  /** Um gatilho próprio, no lugar do GatilhoDaConta (precisa aceitar ref e eventos, como um <button>). */
+  /** Um gatilho próprio, no lugar do GatilhoDaConta (precisa aceitar ref e eventos, como um <button>). A seta aponta
+   *  para o elemento marcado com data-avatar dentro dele (sem a marca, para o primeiro elemento: o avatar). */
   gatilho?: React.ReactElement;
   /** Abre e fecha controlado de fora, se precisar. */
   aberto?: boolean;
@@ -73,7 +79,9 @@ function MenuDaConta({
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align={align}
-        className={cn("min-w-56 max-w-80", className)}
+        sideOffset={6}
+        // O balão do DS: a seta fica fora da caixa, então o menu não corta o que passa da borda (overflow-visible).
+        className={cn(classeDoBalao, "min-w-56 max-w-80 overflow-visible p-0", className)}
         {...props}
         data-slot="menu-da-conta"
         onPointerDown={(e) => { ponteiro(); onPointerDown?.(e); }}
@@ -85,11 +93,48 @@ function MenuDaConta({
         }}
       >
         <CabecalhoDaConta nome={nome} email={email} detalhe={detalhe} />
-        <SeparadorDaConta />
-        {children}
+        <div data-slot="acoes-da-conta" className="grid p-2">{children}</div>
+        {/* A seta sai do cabeçalho, no mesmo cinza dele (--muted), com a borda fina do balão, e aponta para o centro do
+            avatar (regra dos balões: a seta fica no centro do elemento que ela aponta). */}
+        <SetaParaOAvatar />
       </DropdownMenuContent>
     </DropdownMenu>
   );
+}
+
+/**
+ * A seta do menu da conta, no centro do avatar: o gatilho tem o avatar, o nome e a seta para baixo, então o centro do
+ * botão não é o centro do avatar. A posição é medida enquanto o menu está aberto (acompanha o menu se ele se mover).
+ */
+function SetaParaOAvatar() {
+  const seta = React.useRef<HTMLSpanElement>(null);
+  React.useLayoutEffect(() => {
+    let quadro = 0;
+    const posicionar = () => {
+      const el = seta.current;
+      const menu = el?.closest<HTMLElement>("[data-slot=menu-da-conta]");
+      // O gatilho é o elemento que dá nome ao menu (aria-labelledby, do Radix).
+      const id = menu?.getAttribute("aria-labelledby");
+      const botao = id ? document.getElementById(id) : null;
+      if (el && menu && botao) {
+        const avatar = botao.querySelector<HTMLElement>("[data-avatar]") ?? (botao.firstElementChild as HTMLElement | null) ?? botao;
+        const a = avatar.getBoundingClientRect();
+        const m = menu.getBoundingClientRect();
+        const embaixo = menu.dataset.side !== "top";
+        // Medidas sem a escala da animação de entrada (o menu cresce de 95% a 100%).
+        const escala = menu.offsetWidth ? m.width / menu.offsetWidth : 1;
+        const x = Math.min(menu.offsetWidth - 16, Math.max(16, (a.left + a.width / 2 - m.left) / (escala || 1)));
+        el.style.left = `${x}px`;
+        el.style.top = embaixo ? "0px" : "100%";
+        el.style.transform = embaixo ? "translate(-50%, calc(-100% + 1px)) rotate(180deg)" : "translate(-50%, -1px)";
+        el.dataset.lado = embaixo ? "baixo" : "cima";
+      }
+      quadro = requestAnimationFrame(posicionar);
+    };
+    posicionar();
+    return () => cancelAnimationFrame(quadro);
+  }, []);
+  return <SetaDoBalao ref={seta} className="absolute data-[lado=baixo]:[&>span]:bg-muted" style={{ left: "50%", top: 0 }} />;
 }
 
 export type CabecalhoDaContaProps = Omit<React.ComponentProps<typeof DropdownMenuLabel>, "children"> & {
@@ -98,12 +143,13 @@ export type CabecalhoDaContaProps = Omit<React.ComponentProps<typeof DropdownMen
   detalhe?: string;
 };
 
-/** Nome e e-mail no topo do menu: texto simples, nunca link (anula também os links que o Safari do iPhone cria). */
+/** Nome e e-mail no topo do menu, num cabeçalho cinza claro (--muted): texto simples, nunca link (anula também os
+ *  links que o Safari do iPhone cria). */
 function CabecalhoDaConta({ nome, email, detalhe, className, ...props }: CabecalhoDaContaProps) {
   return (
     <DropdownMenuLabel
       className={cn(
-        "min-w-0 font-normal",
+        "min-w-0 rounded-t-md bg-muted px-4 py-3 font-normal",
         // Links criados pelo iPhone (x-apple-data-detectors) ou por outro detector: texto como o resto, sem toque.
         "[&_a]:cursor-default [&_a]:pointer-events-none [&_a]:text-inherit! [&_a]:no-underline!",
         className,
@@ -123,8 +169,13 @@ export type ItemDaContaProps = React.ComponentProps<typeof DropdownMenuItem> & {
   icone?: React.ReactNode;
 };
 
+// Ação da conta: 40 px de altura (44 px no toque e no celular), texto alinhado ao do cabeçalho, destaque cinza claro
+// (--accent) no mouse e no teclado e, só pelo teclado, o anel de foco do DS (depois de um toque, nenhum anel).
+const classeDoItem =
+  "min-h-10 gap-3 rounded-sm px-2 py-2 text-body-sm toque:min-h-11 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset";
+
 /** Uma ação da conta. Com asChild, o ícone entra dentro do link filho (ex.: o link do roteador do produto). */
-function ItemDaConta({ icone, asChild, children, ...props }: ItemDaContaProps) {
+function ItemDaConta({ icone, asChild, children, className, ...props }: ItemDaContaProps) {
   const comIcone = (filhos: React.ReactNode) => (
     <>
       {icone && <span aria-hidden className="contents">{icone}</span>}
@@ -133,17 +184,17 @@ function ItemDaConta({ icone, asChild, children, ...props }: ItemDaContaProps) {
   );
   if (asChild && React.isValidElement<{ children?: React.ReactNode }>(children)) {
     return (
-      <DropdownMenuItem asChild {...props} data-slot="item-da-conta">
+      <DropdownMenuItem asChild {...props} className={cn(classeDoItem, className)} data-slot="item-da-conta">
         {React.cloneElement(children, undefined, comIcone(children.props.children))}
       </DropdownMenuItem>
     );
   }
-  return <DropdownMenuItem {...props} data-slot="item-da-conta">{comIcone(children)}</DropdownMenuItem>;
+  return <DropdownMenuItem {...props} className={cn(classeDoItem, className)} data-slot="item-da-conta">{comIcone(children)}</DropdownMenuItem>;
 }
 
-/** Divisor entre grupos de ações (o mesmo do DropdownMenu). */
-function SeparadorDaConta(props: React.ComponentProps<typeof DropdownMenuSeparator>) {
-  return <DropdownMenuSeparator {...props} />;
+/** Separa grupos de ações por espaço (8 px), sem linha: o leitor de tela continua ouvindo o separador. */
+function SeparadorDaConta({ className, ...props }: React.ComponentProps<typeof DropdownMenuSeparator>) {
+  return <DropdownMenuSeparator {...props} className={cn("mx-0 my-1 bg-transparent", className)} />;
 }
 
 export { MenuDaConta, CabecalhoDaConta, ItemDaConta, SeparadorDaConta };
