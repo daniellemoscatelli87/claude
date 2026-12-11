@@ -31,11 +31,12 @@ function Moldura({ titulo, descricao, children }: { titulo: string; descricao: R
   return (
     <main className="flex min-h-svh items-center justify-center p-4">
       <Card className="w-full max-w-md">
-        <CardHeader className="gap-3">
+        {/* Cabeçalho centralizado, acompanhando o logo; os campos do formulário seguem alinhados à esquerda. */}
+        <CardHeader className="justify-items-center gap-3 text-center">
           <a href="/" aria-label="Ir para a página inicial" className="mx-auto mb-4 block w-fit">
             <img src="/logo-dm.png" alt="Dani Moscatelli | Experience Design Studio" className="block h-16 w-auto" />
           </a>
-          <EtiquetaComMarcador className="w-fit">Área restrita</EtiquetaComMarcador>
+          <EtiquetaComMarcador className="mx-auto w-fit">Área restrita</EtiquetaComMarcador>
           <Heading level={1} size="section">{titulo}</Heading>
           <CardDescription>{descricao}</CardDescription>
         </CardHeader>

@@ -4,11 +4,11 @@
 // rascunho no navegador, as três telas finais, o evento "cadastro_parceiro" e o aviso "dm-fechar-cadastro" à página
 // de fora (Esc e "Fechar" nas telas finais).
 // Peças do DS: MolduraDoCadastro (com o Stepper), EtapaDoCadastro (título com foco, aviso de obrigatórios, erro geral e
-// ResumoDeErros), BarraDaEtapa (Voltar e Próxima/Enviar, com "Enviando…"), EstadoFinal, Alert, Button, Avatar, Prosa,
+// ResumoDeErros), BarraDaEtapa (Voltar e Próxima/Enviar, com "Enviando…"), EstadoFinal, AlertaComAcao (com LinkDoAlerta), Button, Avatar, Prosa,
 // Logo, AvisoCookies e as peças de cada pergunta (Perguntas.tsx).
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, RotateCcw, X } from "lucide-react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { AlertaComAcao, LinkDoAlerta } from "@/components/ui/alerta-com-acao";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { BarraDaEtapa, EtapaDoCadastro, MolduraDoCadastro } from "@/components/ui/cadastro-em-etapas";
@@ -280,6 +280,7 @@ export function CadastroDeParceiro() {
               atual={etapa - 1}
               onIrPara={(i) => irPara(i + 1)}
               rotulo="Etapas do cadastro"
+              variante="barra"
               className={direto ? "" : "rounded-none border-0"}
             >
               <EtapaDoCadastro
@@ -306,24 +307,25 @@ export function CadastroDeParceiro() {
                 }
               >
                 {recuperado && (
-                  <Alert variant="info" className="mb-8">
-                    <RotateCcw aria-hidden />
-                    <AlertTitle>Recuperamos o seu preenchimento</AlertTitle>
-                    <AlertDescription>
-                      <p>Continue de onde parou.</p>
-                      <Button
+                  <AlertaComAcao
+                    tom="info"
+                    icone={<RotateCcw aria-hidden />}
+                    titulo="Seus dados foram recuperados"
+                    className="mb-8"
+                    acoes={
+                      <LinkDoAlerta
                         type="button"
-                        variant="link"
-                        className="px-0"
                         onClick={() => {
                           limparRascunho();
                           location.reload();
                         }}
                       >
                         Começar do zero
-                      </Button>
-                    </AlertDescription>
-                  </Alert>
+                      </LinkDoAlerta>
+                    }
+                  >
+                    Continue de onde parou ou:
+                  </AlertaComAcao>
                 )}
                 <div className="grid gap-8">
                   {secao.questions.map((q) => (

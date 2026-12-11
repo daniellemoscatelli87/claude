@@ -198,18 +198,19 @@ async function rodar(browser, largura) {
       `${L}: contadores do menu = consultas (${JSON.stringify(contadores)}; esperado Contato ${esperado.naoLidas}, Parceiros ${esperado.naoVistas}+${esperado.emails}, Projetos ${esperado.respostas})`);
   }
 
-  // Alinhamento no celular (dona do produto, 27/11/2026): no alerta, descrição, botão e link na mesma borda esquerda
-  // (o link na mesma linha do botão, centralizado com ele, ou embaixo, na mesma borda); nas linhas, a tag no x do nome.
+  // Alinhamento no celular (regra do alerta com ação do DS): texto e ações na coluna do texto, alinhados com o título
+  // (nunca com o ícone); a primeira ação (link ou três pontinhos) começa na borda do título; com descrição, o título
+  // fica no topo do ícone. Nas linhas, a tag no x do nome.
   if (largura < 640) {
     const al = await page.evaluate(() => {
       const a = document.querySelector("[data-prioridade]");
-      const r = (s) => a.querySelector(s).getBoundingClientRect();
-      const ic = r("[data-slot=alerta-com-acao-icone]"), ti = r("[data-slot=alerta-com-acao-titulo]"), de = r("[data-slot=alerta-com-acao-descricao]"), bo = r("[data-slot=botao-do-alerta]"), li = r("[data-slot=link-do-alerta]");
-      const mesmaLinha = Math.abs((bo.top + bo.height / 2) - (li.top + li.height / 2)) < 1;
-      return { icone: Math.round(ic.left), descricao: Math.round(de.left), botao: Math.round(bo.left), link: Math.round(li.left), mesmaLinha, tituloCentrado: Math.abs((ic.top + ic.height / 2) - (ti.top + ti.height / 2)) < 2 };
+      const r = (s) => a.querySelector(s)?.getBoundingClientRect();
+      const ic = r("[data-slot=alerta-com-acao-icone]"), ti = r("[data-slot=alerta-com-acao-titulo]"), de = r("[data-slot=alerta-com-acao-descricao]");
+      const primeira = a.querySelector("[data-slot=alerta-com-acao-acoes]").firstElementChild.getBoundingClientRect();
+      return { titulo: Math.round(ti.left), descricao: Math.round(de.left), acao: Math.round(primeira.left), icone: Math.round(ic.left), tituloNoTopo: Math.abs(ic.top - ti.top) < 2 };
     });
-    ok(al.descricao === al.icone && al.botao === al.icone && (al.mesmaLinha || al.link === al.icone) && al.tituloCentrado,
-      `${L}: alerta com uma borda esquerda só (${JSON.stringify(al)})`);
+    ok(al.descricao === al.titulo && al.acao === al.titulo && al.titulo > al.icone && al.tituloNoTopo,
+      `${L}: alerta com texto e ações na coluna do título (${JSON.stringify(al)})`);
     const linhas = await page.evaluate(() => [...document.querySelectorAll("section[aria-labelledby=h-contato] [data-slot=linha-de-lista], section[aria-labelledby=h-parceiros] [data-slot=linha-de-lista]")].map((l) => {
       const t = l.querySelector("[data-slot=linha-de-lista-conteudo]").getBoundingClientRect(), c = l.querySelector("[data-slot=chip-de-estado]").getBoundingClientRect();
       const data = [...l.querySelector("[data-slot=linha-de-lista-fim]").querySelectorAll("span")].pop().getBoundingClientRect();
