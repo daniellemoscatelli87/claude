@@ -433,8 +433,8 @@ function CabecalhoDaPagina({
       <Heading level={nivel} size="page" id={idDoTitulo} tabIndex={idDoTitulo ? -1 : undefined} className="leading-[1.1] outline-none">
         {titulo}
       </Heading>
-      {subtitulo && <p data-slot="subtitulo-da-pagina" className="mt-3 text-subtitle leading-snug text-foreground [text-wrap:pretty] [&_strong]:font-bold">{subtitulo}</p>}
-      {descricao && <p data-slot="descricao-da-pagina" className={cn("max-w-[65ch] text-body leading-relaxed text-muted-foreground [text-wrap:pretty]", subtitulo ? "mt-2" : "mt-3")}>{descricao}</p>}
+      {subtitulo && <p data-slot="subtitulo-da-pagina" className="mt-3 text-subtitle leading-snug text-foreground [&_strong]:font-bold">{subtitulo}</p>}
+      {descricao && <p data-slot="descricao-da-pagina" className={cn("max-w-[65ch] text-body leading-relaxed text-muted-foreground", subtitulo ? "mt-2" : "mt-3")}>{descricao}</p>}
     </>
   );
   const textoDoCabecalho = (
