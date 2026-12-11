@@ -36,7 +36,9 @@ src/app/components/ui/grade-de-cards.tsx  apps/experience-intelligence/src/compo
 src/app/components/ui/divisor-do-card.tsx apps/experience-intelligence/src/components/ui/divisor-do-card.tsx
 src/app/components/ui/separator.tsx       apps/experience-intelligence/src/components/ui/separator.tsx
 src/app/components/ui/alert.tsx          apps/experience-intelligence/src/components/ui/alert.tsx
-src/app/components/ui/alerta-com-acao.tsx apps/experience-intelligence/src/components/ui/alerta-com-acao.tsx
+# alerta-com-acao.tsx saiu da lista do app (11/12/2026, com o sim da dona do produto): a versão nova usa a dica (tooltip),
+# que o app em stand-by não tem, e travava a sincronização do site e da área restrita. Nenhuma tela do app usa o componente.
+# Volta para a lista quando o app for retomado (junto com a atualização pendente do Next.js do app).
 src/app/components/ui/badge.tsx          apps/experience-intelligence/src/components/ui/badge.tsx
 src/app/components/ui/progress.tsx       apps/experience-intelligence/src/components/ui/progress.tsx
 src/app/components/ui/avatar.tsx         apps/experience-intelligence/src/components/ui/avatar.tsx
