@@ -182,7 +182,7 @@ export function CardDeResultado({
       <CardHeader className="flex flex-row items-start gap-3">
         <div className="grid min-w-0 flex-1 gap-1">
           {rotulo && <p className="text-label font-semibold text-muted-foreground">{rotulo}</p>}
-          <Titulo id={idDoTitulo} className="text-body font-bold leading-snug text-foreground [text-wrap:pretty]">{titulo}</Titulo>
+          <Titulo id={idDoTitulo} className="text-body font-bold leading-snug text-foreground">{titulo}</Titulo>
           {linha.length > 0 && (
             <p className="text-body-sm text-muted-foreground">
               {linha.map((x, i) => <React.Fragment key={i}>{i > 0 && " · "}{x}</React.Fragment>)}

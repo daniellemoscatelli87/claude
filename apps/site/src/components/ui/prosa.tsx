@@ -19,11 +19,11 @@ function Prosa({ tamanho = "md", html, className, children, ...props }: ProsaPro
     <div
       data-slot="prosa"
       className={cn(
-        "max-w-[var(--content-reading)] text-pretty text-foreground [overflow-wrap:anywhere]",
+        "max-w-[var(--content-reading)] text-foreground [overflow-wrap:anywhere]",
         tamanho === "sm" ? "text-body-sm leading-relaxed" : "text-body leading-[1.7]",
         "[&>*+*]:mt-4",
-        "[&_h1]:text-h2 [&_h1]:font-bold [&_h1]:leading-tight [&_h1]:tracking-[-0.02em] [&_h1]:text-balance [&_h1+*]:mt-6",
-        "[&_h2]:mt-12 [&_h2]:text-h3 [&_h2]:font-bold [&_h2]:leading-tight [&_h2]:tracking-[-0.02em] [&_h2]:text-balance [&_h2+*]:mt-4",
+        "[&_h1]:text-h2 [&_h1]:font-bold [&_h1]:leading-tight [&_h1]:tracking-[-0.02em] [&_h1+*]:mt-6",
+        "[&_h2]:mt-12 [&_h2]:text-h3 [&_h2]:font-bold [&_h2]:leading-tight [&_h2]:tracking-[-0.02em] [&_h2+*]:mt-4",
         "[&_h3]:mt-8 [&_h3]:text-subtitle [&_h3]:font-semibold [&_h3]:leading-snug [&_h3+*]:mt-2",
         "[&>:first-child]:mt-0",
         "[&_p]:text-muted-foreground [&_li]:text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground",
