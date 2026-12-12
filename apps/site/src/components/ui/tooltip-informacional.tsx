@@ -124,7 +124,7 @@ function TooltipInformacional({
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               {rotulo && <p className="m-0 text-body-sm text-muted-foreground">{rotulo}</p>}
-              <p id={idDoTitulo} className="m-0 text-h4 font-bold leading-tight tracking-[-0.01em] text-foreground [text-wrap:pretty]">{titulo}</p>
+              <p id={idDoTitulo} className="m-0 text-h4 font-bold leading-tight tracking-[-0.01em] text-foreground">{titulo}</p>
               {descricao && <p className="m-0 mt-1 text-label text-muted-foreground">{descricao}</p>}
             </div>
             {/* Na prévia, o lugar do X fica reservado: ao fixar, o cartão não muda de tamanho. */}

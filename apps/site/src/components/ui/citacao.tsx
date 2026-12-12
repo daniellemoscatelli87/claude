@@ -28,7 +28,7 @@ function Citacao({ children, autor, papel, cite, tamanho = "texto", className, .
   return (
     <figure data-slot="citacao" data-tamanho={tamanho} className={cn(destaque ? "relative max-w-3xl" : "border-l-4 border-primary pl-4", className)} {...props}>
       {destaque && <span aria-hidden className="mb-2 block font-[family-name:var(--font-accent)] text-display-lg leading-none text-primary-text">“</span>}
-      <blockquote cite={cite} className={cn("text-pretty text-foreground", destaque ? "text-h4 font-semibold leading-snug tracking-[-0.01em] sm:text-h3" : "text-body leading-relaxed")}>
+      <blockquote cite={cite} className={cn("text-foreground", destaque ? "text-h4 font-semibold leading-snug tracking-[-0.01em] sm:text-h3" : "text-body leading-relaxed")}>
         {children}
       </blockquote>
       {(autor || papel) && (
