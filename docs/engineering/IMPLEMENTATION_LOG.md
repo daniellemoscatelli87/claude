@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-12 · Rede de Parceiros (prévia): cadastro na janela do DS (D-090)
+
+- **Status:** feito e testado localmente; branch `claude/analise-sync-dez11` (PR 309); não publicado. Só a prévia em React (`/site/previa/rede-parceiros/`); a página no ar continua com o HTML original (D-064).
+- **Arquivos:** sincronização do DS Dani Moscatelli `87d6b25` (branch `componente/sobreposicoes`) em `apps/site` e `apps/area-restrita` (componente novo `sobreposicao.tsx`; `side-panel`, `cadastro-em-etapas`, `etiqueta`, `campo`, `label`, `escala-de-notas`, `simulacao`, `theme.css`); `apps/site/src/paginas/rede-parceiros/RedeDeParceiros.tsx` (a gaveta com a página dentro dá lugar à `Sobreposicao`); `apps/site/src/paginas/rede-parceiros-cadastro/CadastroDeParceiro.tsx` (modo `janela`: cabeçalho da janela com etiqueta, título, progresso e aviso, que encolhe ao rolar). `apps/experience-intelligence` ficou fora da sincronização (stand-by, D-048): o `side-panel` novo pede `sobreposicao` e `alert-dialog`, que não estão na lista dele.
+- **Testes executados:** `apps/site`: tipos sem erro e build sem erro; navegador (script de captura) a 390×844, 390×667 e 1280×860: painel lateral no celular e janela grande no computador, cabeçalho encolhe ao rolar e fica estável, Esc fecha, 0 erros no console.
+
 ## 2026-12-06 · Abas sem "0" enquanto a página carrega
 
 - **Status:** feito e testado localmente; branch `claude/sem-trilha-menu`; não publicado. Pedido da dona do produto ("Sim", 06/12/2026) ao ver o print de Lançamento carregando.

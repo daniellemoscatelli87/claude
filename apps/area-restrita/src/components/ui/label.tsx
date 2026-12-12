@@ -8,7 +8,8 @@ import { cn } from "./utils";
 /**
  * Label. `obrigatorio` põe o asterisco logo depois do texto, na mesma linha e quebrando junto com ele: o
  * Label é flex (para a caixa de marcar ao lado do texto), e um asterisco solto virava outro item e ia para a ponta
- * direita num rótulo longo. O asterisco é só visual (aria-hidden); o campo leva required ou aria-required.
+ * direita num rótulo longo. O asterisco fica preso à última palavra (espaço que não quebra), nunca sozinho na linha de
+ * baixo. É só visual (aria-hidden); o campo leva required ou aria-required.
  */
 function Label({
   className,
@@ -28,7 +29,7 @@ function Label({
       {obrigatorio ? (
         <span className="min-w-0 leading-snug">
           {children}
-          <span aria-hidden className="text-primary-text"> *</span>
+          <span aria-hidden className="text-primary-text">{"\u00A0*"}</span>
         </span>
       ) : children}
     </LabelPrimitive.Root>

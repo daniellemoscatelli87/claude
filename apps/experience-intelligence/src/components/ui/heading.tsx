@@ -7,8 +7,8 @@ import { cn } from "./utils";
  * Padrão do hero de sites e landing pages: Plus Jakarta Sans 700, tracking apertado, entrelinha 1,1 e a expressão-chave
  * na cor primária (`.destaque`). Escreva o destaque entre dois asteriscos:
  *   <Heading level={1}>Transforme a experiência das pessoas em **ativo estratégico** para o seu negócio.</Heading>
- * Regras: um destaque por título, de uma a três palavras, nunca o título inteiro. As linhas quebram com
- * text-wrap: pretty (sem palavra sozinha na última linha e sem primeira linha curta demais).
+ * Regras: um destaque por título, de uma a três palavras, nunca o título inteiro. O texto preenche cada linha até o
+ * fim, com a quebra normal.
  */
 
 const sizes = {
@@ -40,7 +40,7 @@ export function Heading({ level = 2, size, tone = "primary", className, children
   return (
     <Tag
       data-slot="heading"
-      className={cn("text-foreground [text-wrap:pretty]", sizes[sz], className)}
+      className={cn("text-foreground", sizes[sz], className)}
       style={{ fontFamily: "var(--font-sans)" }}
       {...props}
     >

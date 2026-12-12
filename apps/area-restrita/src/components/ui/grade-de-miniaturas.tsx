@@ -63,7 +63,7 @@ export function GradeDeMiniaturas({ itens, colunas = 2, maximo, vazio, rotulo, c
                   <ImageOff aria-hidden className="size-5 text-muted-foreground" />
                 )}
               </span>
-              <span className="mt-1 text-label font-medium leading-snug text-foreground [overflow-wrap:anywhere] [text-wrap:pretty]">{m.titulo}</span>
+              <span className="mt-1 text-label font-medium leading-snug text-foreground [overflow-wrap:anywhere]">{m.titulo}</span>
               {m.detalhe && <span className="line-clamp-2 text-caption leading-snug text-muted-foreground">{m.detalhe}</span>}
             </>
           );
