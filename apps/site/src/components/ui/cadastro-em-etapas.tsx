@@ -156,7 +156,7 @@ function ProgressoDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando
     <div data-slot="progresso-do-cadastro" data-compacto={compacto ? "" : undefined} className={cn("@container/progresso min-w-0", className)}>
       {corrente && (
         <div className="flex flex-col @min-[40rem]/progresso:flex-row @min-[40rem]/progresso:items-baseline @min-[40rem]/progresso:justify-between @min-[40rem]/progresso:gap-4">
-          <p key={atual} className={cn("min-w-0 text-subtitle font-bold leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none", compacto && "pr-10 sm:pr-8")}>
+          <p key={atual} className={cn("min-w-0 text-body font-bold sm:text-subtitle leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none", compacto && "pr-10 sm:pr-8")}>
             {semViuvas(corrente.titulo)}
           </p>
           <div
