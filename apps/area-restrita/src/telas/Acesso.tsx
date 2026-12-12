@@ -82,9 +82,9 @@ export function Entrar({ emailInicial, aoEsquecer }: { emailInicial: string; aoE
         {/* Template de login do DS: "Esqueci minha senha" (link com o cadeado) logo abaixo do campo de senha. */}
         <div className="grid justify-items-start gap-1">
           <PasswordInput id="entrar-senha" label="Senha" autoComplete="current-password" required value={senha} onValueChange={setSenha} textos={TEXTOS_SENHA} className="w-full" />
-          <Button type="button" variant="link" size="sm" className="h-auto gap-2 whitespace-normal px-0 text-left has-[>svg]:px-0" onClick={() => aoEsquecer(email)}>
+          <Button type="button" variant="link" size="sm" className="gap-2 px-0 has-[>svg]:px-0" onClick={() => aoEsquecer(email)}>
             <LockKeyhole aria-hidden="true" />
-            Esqueci minha senha ou ainda não tenho senha
+            Esqueci minha senha
           </Button>
         </div>
         <Lembrar id="entrar-lembrar" marcado={lembrar} mudar={setLembrar} />
