@@ -15,8 +15,9 @@ import { Campo, AnuncioDeErros, type ErroDoResumo } from "./campo";
  * Cadastro em etapas (trazido do FindLook Design System: mesmos nomes e mesma API; só as peças gerais,
  * sem formulários de um produto). Serve a um cadastro de parceiro e a qualquer formulário longo:
  * - MolduraDoCadastro: card com o Stepper do DS no topo (abas, ícones ou barra) ou numa coluna à esquerda (vertical).
- *   Com mais de 5 etapas, o Stepper dá lugar à Barra de progresso do DS (Progress), com "Etapa X de N" e o nome da
- *   etapa em cima, em qualquer variante: muitas etapas lado a lado ficam apertadas e difíceis de ler.
+ *   Com mais de 5 etapas, o Stepper dá lugar à Barra de progresso do DS (Progress), com o nome da etapa em cima e
+ *   "Etapa X de N" embaixo dele no celular (à direita, na mesma linha, no computador); o trilho da barra fica cinza
+ *   claro até começar a ser preenchido. Em qualquer variante: muitas etapas lado a lado ficam apertadas e difíceis de ler.
  * - EtapaDoCadastro: título só para leitores de tela (o nome da etapa aparece no Stepper; o título recebe o foco a
  *   cada etapa), explicação, aviso de campos obrigatórios, erro geral,
  *   formulário, coluna lateral e a barra de ações presa ao pé. Os erros dos campos aparecem só embaixo de cada campo,
@@ -93,17 +94,18 @@ function MolduraDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando, 
     return (
       <div data-slot="moldura-do-cadastro" data-variante="progresso" className={cn("@container/moldura min-w-0 rounded-xl border border-border bg-card", className)}>
         <div data-slot="progresso-do-cadastro" className="px-4 pt-6 @min-[40rem]/moldura:px-8 @min-[40rem]/moldura:pt-8">
+          {/* Nome da etapa primeiro; "Etapa X de N" embaixo dele no celular e à direita, na mesma linha, no computador. */}
           {corrente && (
-            <>
-              <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-                Etapa {atual + 1} de {total}
-              </p>
-              <p key={atual} className="mt-1 text-subtitle font-bold leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
+            <div className="flex flex-col gap-1 @min-[40rem]/moldura:flex-row @min-[40rem]/moldura:items-baseline @min-[40rem]/moldura:justify-between @min-[40rem]/moldura:gap-4">
+              <p key={atual} className="min-w-0 text-subtitle font-bold leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
                 {semViuvas(corrente.titulo)}
               </p>
-            </>
+              <p className="shrink-0 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                Etapa {atual + 1} de {total}
+              </p>
+            </div>
           )}
-          <Progress value={valor} aria-label={rotulo} getValueLabel={() => (corrente ? `Etapa ${atual + 1} de ${total}: ${corrente.titulo}` : `${valor}%`)} className="mt-4" />
+          <Progress value={valor} aria-label={rotulo} getValueLabel={() => (corrente ? `Etapa ${atual + 1} de ${total}: ${corrente.titulo}` : `${valor}%`)} className="mt-4 bg-disabled" />
         </div>
         {conteudo}
       </div>
