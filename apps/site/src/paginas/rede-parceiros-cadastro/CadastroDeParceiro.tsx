@@ -11,7 +11,8 @@ import { ArrowRight, RotateCcw, X } from "lucide-react";
 import { AlertaComAcao, LinkDoAlerta } from "@/components/ui/alerta-com-acao";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { BarraDaEtapa, EtapaDoCadastro, MolduraDoCadastro } from "@/components/ui/cadastro-em-etapas";
+import { AvisoDeObrigatorios, BarraDaEtapa, EtapaDoCadastro, MolduraDoCadastro, ProgressoDoCadastro } from "@/components/ui/cadastro-em-etapas";
+import { SobreposicaoCabecalho, SobreposicaoCorpo, SobreposicaoRecolhivel } from "@/components/ui/sobreposicao";
 import { EstadoFinal } from "@/components/ui/estado-vazio";
 import { Heading } from "@/components/ui/heading";
 import { Prosa } from "@/components/ui/prosa";
@@ -68,7 +69,11 @@ function Assinatura({ foto = false, lema = false }: { foto?: boolean; lema?: boo
   );
 }
 
-export function CadastroDeParceiro() {
+/**
+ * Sem `janela`: a página do cadastro (aberta direto ou dentro do iframe). Com `janela`: o cabeçalho e o corpo de uma
+ * Sobreposição do DS (a página de fora abre a janela e a fecha com `janela.fechar`).
+ */
+export function CadastroDeParceiro({ janela }: { janela?: { fechar: () => void } } = {}) {
   const [etapa, setEtapa] = useState(1);
   const [r, setR] = useState<Respostas>({});
   const [erros, setErros] = useState<Record<string, string>>({});
@@ -82,12 +87,20 @@ export function CadastroDeParceiro() {
   const tituloRef = useRef<HTMLHeadingElement>(null);
   const trocouDeEtapa = useRef(false);
   const restaurou = useRef(false);
+  const corpo = useRef<HTMLDivElement>(null);
+  const fecharCadastro = janela?.fechar ?? fechar;
+  const subir = (suave: boolean) => {
+    const opcoes: ScrollToOptions = { top: 0, behavior: suave && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" };
+    if (janela) corpo.current?.scrollTo(opcoes);
+    else window.scrollTo(opcoes);
+  };
 
   // Medição: na gaveta, o aviso de cookies é o da página de fora (a escolha vale nas duas); aberto direto, o do DS.
   useEffect(() => {
-    const janela = naJanela();
-    setDireto(!janela);
-    if (janela) {
+    if (janela) return; // na janela da própria página, a medição e o aviso de cookies já são os da página
+    const noIframe = naJanela();
+    setDireto(!noIframe);
+    if (noIframe) {
       instalarEventos();
       if (lerEscolhaCookies() === "aceito") ligarMedicao();
     }
@@ -113,6 +126,7 @@ export function CadastroDeParceiro() {
   // Esc fecha a gaveta (como o X), menos quando uma lista do Select ou a janela da política está aberta (o Esc fecha só
   // a lista ou a janela).
   useEffect(() => {
+    if (janela) return; // na janela da própria página, o Esc é o da Sobreposição
     const aoTeclar = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || document.querySelector('[data-radix-popper-content-wrapper], [data-slot="dialog-content"]')) return;
       fechar();
@@ -124,7 +138,7 @@ export function CadastroDeParceiro() {
   // A cada etapa, volta ao topo e o título recebe o foco (leitores de tela anunciam a etapa).
   useEffect(() => {
     if (!trocouDeEtapa.current) return;
-    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    subir(true);
     tituloRef.current?.focus({ preventScroll: true });
   }, [etapa]);
 
@@ -170,7 +184,7 @@ export function CadastroDeParceiro() {
   const terminar = (f: Final) => {
     limparRascunho();
     setFinal(f);
-    window.scrollTo({ top: 0 });
+    subir(false);
   };
 
   async function enviar() {
@@ -222,7 +236,129 @@ export function CadastroDeParceiro() {
   const resumo = secao.questions
     .filter((q) => erros[q.id])
     .map((q) => ({ id: alvo(q), rotulo: `${q.n}. ${q.label}`, mensagem: erros[q.id] }));
-  const botaoFechar = <Button variant="outline" onClick={fechar}>Fechar</Button>;
+  const botaoFechar = <Button variant="outline" onClick={fecharCadastro}>Fechar</Button>;
+
+  const conteudoDoCadastro = (dentro: boolean) => (
+    <>
+      {final === "sucesso" && (
+        <EstadoFinal titulo={nome ? `Boas-vindas, ${nome}!` : "Boas-vindas!"} acoes={!direto && botaoFechar} comemorar className={dentro ? "px-4 py-8 sm:px-8" : "px-4"}>
+          <Prosa>
+            <p>É um prazer receber você na rede de parceiros da <strong>Dani Moscatelli | Experience Design Studio</strong>!</p>
+            <p>Acreditamos no valor de conectar talentos, conhecimentos e diferentes perspectivas para criar novas oportunidades.</p>
+            <p>Agora, você faz parte do nosso ecossistema e poderá colaborar em projetos do Studio, além de trocar experiências, compartilhar conhecimentos e desenvolver novas parcerias.</p>
+            <p>A participação não estabelece vínculo contratual. Eventuais colaborações serão acordadas conforme cada projeto.</p>
+            <p><strong>Que esta seja a primeira de muitas conexões de valor!</strong></p>
+          </Prosa>
+          <Assinatura foto lema />
+        </EstadoFinal>
+      )}
+      {final === "pj" && (
+        <EstadoFinal tom="info" titulo="Agradecemos pelo seu interesse!" acoes={!direto && botaoFechar} className={dentro ? "px-4 py-8 sm:px-8" : "px-4"}>
+          <Prosa>
+            <p>A Rede de Parceiros | Dani Moscatelli Experience Design Studio é uma iniciativa voltada à conexão com profissionais independentes que tenham interesse em colaborar em projetos futuros na modalidade de prestação de serviços (PJ).</p>
+            <p>Como esse modelo não corresponde ao seu interesse profissional neste momento, não será possível prosseguir com o cadastro.</p>
+            <p>Agradecemos seu tempo e esperamos que possamos nos conectar em outras oportunidades!</p>
+          </Prosa>
+          <Assinatura />
+        </EstadoFinal>
+      )}
+      {final === "consentimento" && (
+        <EstadoFinal tom="info" titulo="Sua privacidade é importante para nós!" acoes={!direto && botaoFechar} className={dentro ? "px-4 py-8 sm:px-8" : "px-4"}>
+          <Prosa>
+            <p>Para integrar a Rede de Parceiros | Dani Moscatelli Experience Design Studio, precisamos da sua autorização para armazenar e utilizar as informações profissionais fornecidas, exclusivamente para as finalidades apresentadas neste formulário.</p>
+            <p>Respeitamos sua decisão de não conceder essa autorização. Por esse motivo, não poderemos incluir seu perfil em nossa base de parceiros.</p>
+            <p>Agradecemos seu interesse e sua disponibilidade!</p>
+          </Prosa>
+          <Assinatura />
+        </EstadoFinal>
+      )}
+
+      {!final && (
+        <MolduraDoCadastro
+          etapas={ETAPAS}
+          atual={etapa - 1}
+          onIrPara={(i) => irPara(i + 1)}
+          rotulo="Etapas do cadastro"
+          variante="barra"
+          dentroDeJanela={dentro}
+          className={direto || dentro ? "" : "rounded-none border-0"}
+        >
+          <EtapaDoCadastro
+            titulo={secao.title}
+            tituloRef={tituloRef}
+            obrigatorios={dentro ? undefined : OBRIGATORIOS}
+            erro={geral || undefined}
+            resumoDeErros={resumo}
+            onSubmit={continuar}
+            barra={
+              <BarraDaEtapa
+                onVoltar={etapa > 1 ? () => irPara(etapa - 1) : undefined}
+                carregando={enviando}
+                textoCarregando="Enviando…"
+                rotuloContinuar={
+                  etapa === TOTAL_DE_ETAPAS ? (
+                    <>Enviar cadastro <ArrowRight aria-hidden /></>
+                  ) : (
+                    <>Próxima <ArrowRight aria-hidden /></>
+                  )
+                }
+                className={direto || dentro ? "" : "rounded-none"}
+              />
+            }
+          >
+            {recuperado && (
+              <AlertaComAcao
+                tom="info"
+                icone={<RotateCcw aria-hidden />}
+                titulo="Seus dados foram recuperados"
+                className="mb-8"
+                acoes={
+                  <LinkDoAlerta
+                    type="button"
+                    onClick={() => {
+                      limparRascunho();
+                      location.reload();
+                    }}
+                  >
+                    Começar do zero
+                  </LinkDoAlerta>
+                }
+              >
+                Continue de onde parou ou:
+              </AlertaComAcao>
+            )}
+            <div className="grid gap-8">
+              {secao.questions.map((q) => (
+                <div key={q.id} data-q={q.id} hidden={!visible(q, r)}>
+                  <PerguntaDoCadastro q={q} r={r} erro={erros[q.id] || undefined} mudar={mudar} aoSairDoEmail={q.id === "email" ? verificarEmail : undefined} />
+                </div>
+              ))}
+            </div>
+          </EtapaDoCadastro>
+        </MolduraDoCadastro>
+      )}
+    </>
+  );
+
+  if (janela) {
+    return (
+      <>
+        <SobreposicaoCabecalho etiqueta="Rede de Parceiros" titulo="Quero ser parceiro" compactarAoRolar={!final}>
+          {!final && (
+            <>
+              <ProgressoDoCadastro etapas={ETAPAS} atual={etapa - 1} rotulo="Etapas do cadastro" />
+              <SobreposicaoRecolhivel>
+                <AvisoDeObrigatorios className="pt-2">{OBRIGATORIOS}</AvisoDeObrigatorios>
+              </SobreposicaoRecolhivel>
+            </>
+          )}
+        </SobreposicaoCabecalho>
+        <SobreposicaoCorpo ref={corpo} className="px-0 sm:px-0">
+          {conteudoDoCadastro(true)}
+        </SobreposicaoCorpo>
+      </>
+    );
+  }
 
   return (
     <>
@@ -241,102 +377,7 @@ export function CadastroDeParceiro() {
             )}
           </div>
 
-          {final === "sucesso" && (
-            <EstadoFinal titulo={nome ? `Boas-vindas, ${nome}!` : "Boas-vindas!"} acoes={!direto && botaoFechar} comemorar className="px-4">
-              <Prosa>
-                <p>É um prazer receber você na rede de parceiros da <strong>Dani Moscatelli | Experience Design Studio</strong>!</p>
-                <p>Acreditamos no valor de conectar talentos, conhecimentos e diferentes perspectivas para criar novas oportunidades.</p>
-                <p>Agora, você faz parte do nosso ecossistema e poderá colaborar em projetos do Studio, além de trocar experiências, compartilhar conhecimentos e desenvolver novas parcerias.</p>
-                <p>A participação não estabelece vínculo contratual. Eventuais colaborações serão acordadas conforme cada projeto.</p>
-                <p><strong>Que esta seja a primeira de muitas conexões de valor!</strong></p>
-              </Prosa>
-              <Assinatura foto lema />
-            </EstadoFinal>
-          )}
-          {final === "pj" && (
-            <EstadoFinal tom="info" titulo="Agradecemos pelo seu interesse!" acoes={!direto && botaoFechar} className="px-4">
-              <Prosa>
-                <p>A Rede de Parceiros | Dani Moscatelli Experience Design Studio é uma iniciativa voltada à conexão com profissionais independentes que tenham interesse em colaborar em projetos futuros na modalidade de prestação de serviços (PJ).</p>
-                <p>Como esse modelo não corresponde ao seu interesse profissional neste momento, não será possível prosseguir com o cadastro.</p>
-                <p>Agradecemos seu tempo e esperamos que possamos nos conectar em outras oportunidades!</p>
-              </Prosa>
-              <Assinatura />
-            </EstadoFinal>
-          )}
-          {final === "consentimento" && (
-            <EstadoFinal tom="info" titulo="Sua privacidade é importante para nós!" acoes={!direto && botaoFechar} className="px-4">
-              <Prosa>
-                <p>Para integrar a Rede de Parceiros | Dani Moscatelli Experience Design Studio, precisamos da sua autorização para armazenar e utilizar as informações profissionais fornecidas, exclusivamente para as finalidades apresentadas neste formulário.</p>
-                <p>Respeitamos sua decisão de não conceder essa autorização. Por esse motivo, não poderemos incluir seu perfil em nossa base de parceiros.</p>
-                <p>Agradecemos seu interesse e sua disponibilidade!</p>
-              </Prosa>
-              <Assinatura />
-            </EstadoFinal>
-          )}
-
-          {!final && (
-            <MolduraDoCadastro
-              etapas={ETAPAS}
-              atual={etapa - 1}
-              onIrPara={(i) => irPara(i + 1)}
-              rotulo="Etapas do cadastro"
-              variante="barra"
-              className={direto ? "" : "rounded-none border-0"}
-            >
-              <EtapaDoCadastro
-                titulo={secao.title}
-                tituloRef={tituloRef}
-                obrigatorios={OBRIGATORIOS}
-                erro={geral || undefined}
-                resumoDeErros={resumo}
-                onSubmit={continuar}
-                barra={
-                  <BarraDaEtapa
-                    onVoltar={etapa > 1 ? () => irPara(etapa - 1) : undefined}
-                    carregando={enviando}
-                    textoCarregando="Enviando…"
-                    rotuloContinuar={
-                      etapa === TOTAL_DE_ETAPAS ? (
-                        <>Enviar cadastro <ArrowRight aria-hidden /></>
-                      ) : (
-                        <>Próxima <ArrowRight aria-hidden /></>
-                      )
-                    }
-                    className={direto ? "" : "rounded-none"}
-                  />
-                }
-              >
-                {recuperado && (
-                  <AlertaComAcao
-                    tom="info"
-                    icone={<RotateCcw aria-hidden />}
-                    titulo="Seus dados foram recuperados"
-                    className="mb-8"
-                    acoes={
-                      <LinkDoAlerta
-                        type="button"
-                        onClick={() => {
-                          limparRascunho();
-                          location.reload();
-                        }}
-                      >
-                        Começar do zero
-                      </LinkDoAlerta>
-                    }
-                  >
-                    Continue de onde parou ou:
-                  </AlertaComAcao>
-                )}
-                <div className="grid gap-8">
-                  {secao.questions.map((q) => (
-                    <div key={q.id} data-q={q.id} hidden={!visible(q, r)}>
-                      <PerguntaDoCadastro q={q} r={r} erro={erros[q.id] || undefined} mudar={mudar} aoSairDoEmail={q.id === "email" ? verificarEmail : undefined} />
-                    </div>
-                  ))}
-                </div>
-              </EtapaDoCadastro>
-            </MolduraDoCadastro>
-          )}
+          {conteudoDoCadastro(false)}
         </div>
       </main>
       {direto && <PecasDoSite whatsapp={false} />}

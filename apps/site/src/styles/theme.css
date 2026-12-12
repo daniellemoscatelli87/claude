@@ -1644,13 +1644,41 @@
   /* line-height 1,5 no texto: o overflow (para as reticências, último recurso) não corta o acento das maiúsculas (CENÁRIO). */
   .ds-etiqueta__texto { min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; margin-inline-end: -0.18em; }
   @media (min-width: 640px) {
-    .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena) {
+    .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena):not(.ds-etiqueta-marcador--m):not(.ds-etiqueta-marcador--p):not(.ds-etiqueta-marcador--auto-p) {
       min-height: 32px;
       padding: 0 var(--space-4);
       font-size: var(--text-label, 0.75rem);
       letter-spacing: 0.2em;
     }
-    .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena) .ds-etiqueta__texto { margin-inline-end: -0.2em; }
+    .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena):not(.ds-etiqueta-marcador--m):not(.ds-etiqueta-marcador--p):not(.ds-etiqueta-marcador--auto-p) .ds-etiqueta__texto { margin-inline-end: -0.2em; }
+  }
+  /* Tamanhos fixos. P: 24 px, texto de 11 px, 0,14em, 8 px de respiro e ponto de 6 px, para cabeçalhos compactos
+     (o de uma janela, no celular). M (--m; --pequena é o nome antigo do mesmo tamanho): 28 px em qualquer tela, para o
+     destaque sobre a foto de um card. G (--g): 32 px em qualquer tela. --auto-p: P no celular e M a partir de 640 px. */
+  .ds-etiqueta-marcador.ds-etiqueta-marcador--g {
+    min-height: 32px;
+    padding: 0 var(--space-4);
+    font-size: var(--text-label, 0.75rem);
+    letter-spacing: 0.2em;
+  }
+  .ds-etiqueta-marcador.ds-etiqueta-marcador--g .ds-etiqueta__texto { margin-inline-end: -0.2em; }
+  .ds-etiqueta-marcador.ds-etiqueta-marcador--p {
+    min-height: 24px;
+    padding: 0 var(--space-2);
+    letter-spacing: 0.14em;
+  }
+  .ds-etiqueta-marcador--p .ds-etiqueta-marcador__ponto { width: 6px; height: 6px; }
+  .ds-etiqueta-marcador--p .ds-etiqueta-marcador__icone { width: 12px; height: 12px; }
+  .ds-etiqueta-marcador--p .ds-etiqueta__texto { margin-inline-end: -0.14em; }
+  @media (max-width: 639.98px) {
+    .ds-etiqueta-marcador.ds-etiqueta-marcador--auto-p {
+      min-height: 24px;
+      padding: 0 var(--space-2);
+      letter-spacing: 0.14em;
+    }
+    .ds-etiqueta-marcador--auto-p .ds-etiqueta-marcador__ponto { width: 6px; height: 6px; }
+    .ds-etiqueta-marcador--auto-p .ds-etiqueta-marcador__icone { width: 12px; height: 12px; }
+    .ds-etiqueta-marcador--auto-p .ds-etiqueta__texto { margin-inline-end: -0.14em; }
   }
 
   /* Etiqueta de seção: acima do título de uma seção, uma por seção, sem ponto e sem clique (por exemplo, "PROVA SOCIAL &
@@ -3283,7 +3311,21 @@
     padding-bottom: var(--space-8);
     background: linear-gradient(to bottom, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%);
   }
+  /* Cabeçalho de uma Sobreposição (ui/sobreposicao.tsx, também o do SidePanel): o degradê de 24 px fica por cima do
+     corpo, como o da barra de ação, e o conteúdo rola por baixo dele; assim o cabeçalho ocupa menos altura. Só o que
+     está dentro do cabeçalho recebe o clique. */
+  .ds-painel-lateral__topo.ds-painel-lateral__topo--sobre {
+    padding-bottom: var(--space-6);
+    margin-bottom: calc(-1 * var(--space-6));
+    background: linear-gradient(to bottom, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-6)), transparent 100%);
+    pointer-events: none;
+  }
+  .ds-painel-lateral__topo--sobre > * { pointer-events: auto; }
+  .ds-painel-lateral__topo--sobre + .ds-painel-lateral__corpo { padding-top: calc(var(--space-6) + var(--space-2)); }
   .ds-painel-lateral__corpo { padding-bottom: var(--space-4); }
+  /* Cadastro em etapas dentro da janela (MolduraDoCadastro dentroDeJanela): a etapa ocupa o corpo todo e a barra de
+     botões fica no pé da janela, mesmo quando o formulário é curto. */
+  .ds-painel-lateral__corpo:has(> [data-slot="moldura-do-cadastro"][data-janela]) { display: flex; flex-direction: column; padding-bottom: 0; }
   .ds-painel-lateral__corpo:has(~ .ds-painel-lateral__acoes) { padding-bottom: calc(var(--space-4) + var(--space-8)); }
   .ds-painel-lateral__acoes {
     position: relative;

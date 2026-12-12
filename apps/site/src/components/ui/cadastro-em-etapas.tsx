@@ -10,6 +10,7 @@ import { Alert, AlertDescription, AlertTitle } from "./alert";
 import { IconeComBase } from "./painel-dados";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./accordion";
 import { Campo, AnuncioDeErros, type ErroDoResumo } from "./campo";
+import { useSobreposicaoCompacta } from "./sobreposicao";
 
 /**
  * Cadastro em etapas (trazido do FindLook Design System: mesmos nomes e mesma API; só as peças gerais,
@@ -65,15 +66,23 @@ type MolduraDoCadastroProps = {
    * pessoa fechar.
    */
   aviso?: React.ReactNode;
+  /**
+   * Dentro de uma janela (Sobreposição ou SidePanel): sem a borda do card, que a janela já faz esse papel. Com mais de 5
+   * etapas, o progresso sai da moldura e vai para o cabeçalho da janela (ProgressoDoCadastro), que encolhe ao rolar. A
+   * etapa ocupa o corpo todo da janela e a barra de botões fica no pé dela, mesmo com poucos campos.
+   */
+  dentroDeJanela?: boolean;
   children: React.ReactNode;
   className?: string;
 };
 
-function MolduraDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando, desabilitadas, onIrPara, rotulo = "Etapas do cadastro", variante = "abas", tituloDaLista, aviso, children, className }: MolduraDoCadastroProps) {
+function MolduraDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando, desabilitadas, onIrPara, rotulo = "Etapas do cadastro", variante = "abas", tituloDaLista, aviso, dentroDeJanela = false, children, className }: MolduraDoCadastroProps) {
+  const caixa = dentroDeJanela ? "@container/moldura flex min-w-0 flex-1 flex-col" : "@container/moldura min-w-0 rounded-xl border border-border bg-card";
+  const janela = dentroDeJanela ? "" : undefined;
   const comuns = { etapas, atual, concluidas, comAtencao, aguardando, desabilitadas, onIrPara, rotulo };
   /* Área de conteúdo: os avisos (se houver) e a etapa. Os avisos usam o mesmo respiro lateral da etapa. */
   const conteudo = (
-    <div data-slot="conteudo-do-cadastro" className="@container/conteudo min-w-0">
+    <div data-slot="conteudo-do-cadastro" className={cn("@container/conteudo min-w-0", dentroDeJanela && "flex flex-1 flex-col")}>
       {aviso && (
         <div data-slot="avisos-da-etapa" className="space-y-4 px-4 pt-6 @min-[40rem]/conteudo:px-8 @min-[40rem]/conteudo:pt-8">
           {aviso}
@@ -86,34 +95,20 @@ function MolduraDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando, 
      de N" e o nome da etapa atual; a barra enche conforme as etapas já preenchidas (feitas, com algo a corrigir ou em
      análise), como na pesquisa em etapas. */
   if (etapas.length > 5) {
-    const total = etapas.length;
-    const feitas = concluidas ?? etapas.map((_, i) => i).filter((i) => i < atual);
-    const preenchidas = new Set([...feitas, ...(comAtencao ?? []), ...(aguardando ?? [])]).size;
-    const valor = Math.round((Math.min(preenchidas, total) / total) * 100);
-    const corrente = etapas[atual];
     return (
-      <div data-slot="moldura-do-cadastro" data-variante="progresso" className={cn("@container/moldura min-w-0 rounded-xl border border-border bg-card", className)}>
-        <div data-slot="progresso-do-cadastro" className="px-4 pt-6 @min-[40rem]/moldura:px-8 @min-[40rem]/moldura:pt-8">
-          {/* Nome da etapa primeiro; "Etapa X de N" embaixo dele no celular e à direita, na mesma linha, no computador. */}
-          {corrente && (
-            <div className="flex flex-col gap-1 @min-[40rem]/moldura:flex-row @min-[40rem]/moldura:items-baseline @min-[40rem]/moldura:justify-between @min-[40rem]/moldura:gap-4">
-              <p key={atual} className="min-w-0 text-subtitle font-bold leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
-                {semViuvas(corrente.titulo)}
-              </p>
-              <p className="shrink-0 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-                Etapa {atual + 1} de {total}
-              </p>
-            </div>
-          )}
-          <Progress value={valor} aria-label={rotulo} getValueLabel={() => (corrente ? `Etapa ${atual + 1} de ${total}: ${corrente.titulo}` : `${valor}%`)} className="mt-4 bg-disabled" />
-        </div>
+      <div data-slot="moldura-do-cadastro" data-janela={janela} data-variante="progresso" className={cn(caixa, className)}>
+        {!dentroDeJanela && (
+          <div className="px-4 pt-6 @min-[40rem]/moldura:px-8 @min-[40rem]/moldura:pt-8">
+            <ProgressoDoCadastro etapas={etapas} atual={atual} concluidas={concluidas} comAtencao={comAtencao} aguardando={aguardando} rotulo={rotulo} />
+          </div>
+        )}
         {conteudo}
       </div>
     );
   }
   if (variante === "vertical") {
     return (
-      <div data-slot="moldura-do-cadastro" data-variante="vertical" className={cn("@container/moldura min-w-0 rounded-xl border border-border bg-card", className)}>
+      <div data-slot="moldura-do-cadastro" data-janela={janela} data-variante="vertical" className={cn(caixa, className)}>
         <div className="@min-[56rem]/moldura:grid @min-[56rem]/moldura:grid-cols-[18rem_minmax(0,1fr)]">
           <div data-slot="lista-de-etapas" className="hidden border-r border-border p-6 @min-[56rem]/moldura:block">
             <div className="sticky top-6">
@@ -132,11 +127,58 @@ function MolduraDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando, 
     );
   }
   return (
-    <div data-slot="moldura-do-cadastro" data-variante={variante} className={cn("@container/moldura min-w-0 rounded-xl border border-border bg-card", className)}>
+    <div data-slot="moldura-do-cadastro" data-janela={janela} data-variante={variante} className={cn(caixa, className)}>
       <div className={cn("px-4 pt-6 @min-[40rem]/moldura:px-8", variante === "abas" ? "@min-[40rem]/moldura:pt-4" : "@min-[40rem]/moldura:pt-8")}>
         <Stepper {...comuns} variante={variante} />
       </div>
       {conteudo}
+    </div>
+  );
+}
+
+type ProgressoDoCadastroProps = Pick<MolduraDoCadastroProps, "etapas" | "atual" | "concluidas" | "comAtencao" | "aguardando" | "rotulo"> & { className?: string };
+
+/**
+ * Progresso de um cadastro com mais de 5 etapas: o nome da etapa atual, "Etapa X de N" (embaixo do nome no celular e à
+ * direita, na mesma linha, a partir de 640 px) e a Barra de progresso do DS, com o trilho cinza claro até começar a ser
+ * preenchido. A barra enche conforme as etapas já preenchidas (feitas, com algo a corrigir ou em análise).
+ * Fica na MolduraDoCadastro ou, numa janela, no cabeçalho dela (SobreposicaoCabecalho com compactarAoRolar): quando o
+ * cabeçalho encolhe, "Etapa X de N" some e ficam o nome da etapa e a barra.
+ */
+function ProgressoDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando, rotulo = "Etapas do cadastro", className }: ProgressoDoCadastroProps) {
+  const compacto = useSobreposicaoCompacta();
+  const total = etapas.length;
+  const feitas = concluidas ?? etapas.map((_, i) => i).filter((i) => i < atual);
+  const preenchidas = new Set([...feitas, ...(comAtencao ?? []), ...(aguardando ?? [])]).size;
+  const valor = Math.round((Math.min(preenchidas, total) / total) * 100);
+  const corrente = etapas[atual];
+  return (
+    <div data-slot="progresso-do-cadastro" data-compacto={compacto ? "" : undefined} className={cn("@container/progresso min-w-0", className)}>
+      {corrente && (
+        <div className="flex flex-col @min-[40rem]/progresso:flex-row @min-[40rem]/progresso:items-baseline @min-[40rem]/progresso:justify-between @min-[40rem]/progresso:gap-4">
+          <p key={atual} className={cn("min-w-0 text-subtitle font-bold leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none", compacto && "pr-10 sm:pr-8")}>
+            {semViuvas(corrente.titulo)}
+          </p>
+          <div
+            aria-hidden={compacto || undefined}
+            data-recolhivel=""
+            className={cn(
+              "grid shrink-0 transition-[grid-template-rows,opacity] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none",
+              compacto ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100",
+            )}
+          >
+            <p className="min-h-0 overflow-hidden pt-1 text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground @min-[40rem]/progresso:pt-0">
+              Etapa {atual + 1} de {total}
+            </p>
+          </div>
+        </div>
+      )}
+      <Progress
+        value={valor}
+        aria-label={rotulo}
+        getValueLabel={() => (corrente ? `Etapa ${atual + 1} de ${total}: ${corrente.titulo}` : `${valor}%`)}
+        className={cn("bg-disabled transition-[margin] duration-[var(--duration-normal)] motion-reduce:transition-none", compacto ? "mt-3" : "mt-4")}
+      />
     </div>
   );
 }
@@ -181,12 +223,20 @@ function comAsteriscoMarcado(texto: string) {
   ));
 }
 
+/**
+ * O aviso de campos obrigatórios sozinho, para usar fora da etapa (por exemplo, no cabeçalho de uma janela, dentro de
+ * SobreposicaoRecolhivel). Sem texto, mostra o padrão.
+ */
+function AvisoDeObrigatorios({ children = AVISO_DE_OBRIGATORIOS, className }: { children?: string; className?: string }) {
+  return <p data-slot="aviso-de-obrigatorios" className={cn("text-body-sm leading-5 text-muted-foreground", className)}>{comAsteriscoMarcado(children)}</p>;
+}
+
 function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, tituloDoErro, resumoDeErros, lateral, barra, onSubmit, children }: EtapaDoCadastroProps) {
   return (
-    <form data-slot="etapa-do-cadastro" onSubmit={(e) => (onSubmit ? onSubmit(e) : e.preventDefault())} noValidate className="@container/etapa">
+    <form data-slot="etapa-do-cadastro" onSubmit={(e) => (onSubmit ? onSubmit(e) : e.preventDefault())} noValidate className="@container/etapa in-data-[janela]:flex in-data-[janela]:flex-1 in-data-[janela]:flex-col">
       <div
         className={cn(
-          "grid gap-8 px-4 pt-6 pb-10 @min-[40rem]/etapa:px-8 @min-[40rem]/etapa:pt-8",
+          "grid content-start gap-8 px-4 pt-6 pb-10 in-data-[janela]:flex-1 in-data-[janela]:pt-0! @min-[40rem]/etapa:px-8 @min-[40rem]/etapa:pt-8",
           lateral && "@min-[56rem]/etapa:grid-cols-[minmax(0,1fr)_minmax(15rem,18rem)] @min-[56rem]/etapa:gap-8",
         )}
       >
@@ -269,7 +319,7 @@ function BarraDaEtapa({ onVoltar, rotuloVoltar = "Voltar", rotuloContinuar, carr
         data-slot="barra-da-etapa"
         data-presa={presa || undefined}
         className={cn(
-          "ds-painel-lateral__acoes sticky bottom-0 z-20 flex flex-wrap-reverse justify-end gap-3 rounded-b-xl px-4 pb-[max(var(--space-3),env(safe-area-inset-bottom))] data-[presa]:rounded-b-none @min-[40rem]/etapa:px-8",
+          "ds-painel-lateral__acoes sticky bottom-0 z-20 flex flex-wrap-reverse justify-end gap-3 rounded-b-xl px-4 pb-[max(var(--space-3),env(safe-area-inset-bottom))] data-[presa]:rounded-b-none in-data-[janela]:rounded-b-none @min-[40rem]/etapa:px-8",
           className,
         )}
       >
@@ -388,6 +438,6 @@ function LinhaDeDado({ rotulo, valor, vazio = "Não informado", className }: { r
 }
 
 export {
-  CampoDoCadastro, MolduraDoCadastro, EtapaDoCadastro, BarraDaEtapa, LateralDaEtapa, ListaDeRevisao, BlocoDeRevisao, LinhaDeDado,
+  CampoDoCadastro, MolduraDoCadastro, ProgressoDoCadastro, AvisoDeObrigatorios, EtapaDoCadastro, BarraDaEtapa, LateralDaEtapa, ListaDeRevisao, BlocoDeRevisao, LinhaDeDado,
 };
-export type { MolduraDoCadastroProps, EtapaDoCadastroProps, BarraDaEtapaProps, LateralDaEtapaProps, BlocoDeRevisaoProps };
+export type { MolduraDoCadastroProps, ProgressoDoCadastroProps, EtapaDoCadastroProps, BarraDaEtapaProps, LateralDaEtapaProps, BlocoDeRevisaoProps };

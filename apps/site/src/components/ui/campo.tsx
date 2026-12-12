@@ -15,7 +15,7 @@ import { Alert, AlertDescription, AlertTitle } from "./alert";
  * - Sem children: desenha um Input do DS com o resto das props (type, value, onChange, placeholder…).
  * - Com children em função: entrega { id, "aria-invalid", "aria-describedby", required } para outro controle do DS
  *   (Select, Textarea, PasswordInput…):  <Campo rotulo="Mensagem" erro={erro}>{p => <Textarea {...p} />}</Campo>
- * - obrigatorio: acrescenta " *" ao rótulo (o aviso "* Campos obrigatórios" fica no topo do formulário) e required.
+ * - obrigatorio: acrescenta " *" ao rótulo (o aviso "Campo(s) marcado(s) com (*) são obrigatório(s)." fica no topo do formulário) e required.
  * - Ajuda embaixo; com erro, o erro ocupa o lugar da ajuda (ícone + texto na cor de erro, nunca só a cor). Com
  *   `manterAjudaNoErro`, a ajuda continua, embaixo do erro (o erro primeiro, colado ao campo,
  *   porque é o que a pessoa precisa resolver; a ajuda depois, porque continua valendo).
@@ -78,7 +78,7 @@ function Campo({
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <Label htmlFor={id} className={cn("inline text-body-sm font-semibold leading-snug", erro && "text-error-text")}>
           {rotulo}
-          {obrigatorio && <span aria-hidden className="text-primary-text"> *</span>}
+          {obrigatorio && <span aria-hidden className="text-primary-text">{"\u00A0*"}</span>}
           {opcional && <span className="font-normal text-muted-foreground"> (opcional)</span>}
         </Label>
         {acaoDoRotulo && <span className="text-body-sm">{acaoDoRotulo}</span>}
