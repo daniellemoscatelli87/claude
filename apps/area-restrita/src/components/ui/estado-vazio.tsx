@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { CheckCircle2, Info, XCircle, AlertCircle } from "lucide-react";
-import { cn } from "./utils";
+import { cn, semViuvasNos } from "./utils";
 import { Confete } from "./confete";
 import { IconeComBase, tomSemClique } from "./painel-dados";
 import { Card } from "./card";
@@ -81,7 +81,7 @@ function EstadoVazio({ icone, titulo: t, descricao, acoes, tom = "informativo", 
         {icone ? <IconeComBase tom={tomSemClique(tom)} tamanho="md">{icone}</IconeComBase> : <span />}
         <div className="min-w-0 self-center">
           <H className="m-0 text-body-sm font-semibold text-foreground">{t}</H>
-          {descricao && <p className="m-0 mt-1 text-body-sm text-muted-foreground">{descricao}</p>}
+          {descricao && <p className="m-0 mt-1 text-body-sm text-muted-foreground">{semViuvasNos(descricao)}</p>}
           {acoes && <div className="mt-3 flex flex-wrap items-center gap-3">{acoes}</div>}
         </div>
       </div>
@@ -108,7 +108,7 @@ function EstadoVazio({ icone, titulo: t, descricao, acoes, tom = "informativo", 
         </IconeComBase>
       ) : null}
       <H className={cn("m-0 max-w-md font-semibold text-foreground", tamanho === "sm" ? "text-body" : "text-subtitle")}>{t}</H>
-      {descricao && <p className={cn("m-0 mt-2 max-w-md text-muted-foreground", tamanho === "sm" ? "text-body-sm" : "text-body-sm sm:text-body")}>{descricao}</p>}
+      {descricao && <p className={cn("m-0 mt-2 max-w-md text-muted-foreground", tamanho === "sm" ? "text-body-sm" : "text-body-sm sm:text-body")}>{semViuvasNos(descricao)}</p>}
       <Acoes className={tamanho === "sm" ? "mt-4" : undefined}>{acoes}</Acoes>
     </div>
   );
@@ -148,7 +148,7 @@ function EstadoFinal({ tom = "sucesso", icone, titulo: t, descricao, acoes, nive
         {icone ?? <Icone />}
       </span>
       <H ref={ref} tabIndex={-1} className="m-0 text-h3 font-bold leading-tight tracking-[-0.02em] text-foreground outline-none">{t}</H>
-      {descricao && <p className="m-0 mt-3 text-body leading-relaxed text-muted-foreground">{descricao}</p>}
+      {descricao && <p className="m-0 mt-3 text-body leading-relaxed text-muted-foreground">{semViuvasNos(descricao)}</p>}
       {children && <div className="mt-6 w-full text-left">{children}</div>}
       <Acoes>{acoes}</Acoes>
       {comemorar && <Confete ativo />}
@@ -209,7 +209,7 @@ function PaginaDeErro({ codigo, ilustracao, titulo: t, descricao, acoes, telaChe
           ) : null}
           {/* Título numa linha só no celular: 24 px até 480 px de largura, 32 px até 640 px e 36 px depois. */}
           <h1 className="m-0 text-h3 font-bold leading-tight tracking-[-0.03em] text-foreground @min-[30rem]/erro:text-h2 @min-[40rem]/erro:text-display-md">{t}</h1>
-          {descricao && <p className="m-0 mt-3 max-w-xs text-body leading-relaxed text-muted-foreground">{descricao}</p>}
+          {descricao && <p className="m-0 mt-3 max-w-xs text-body leading-relaxed text-muted-foreground">{semViuvasNos(descricao)}</p>}
           {/* Uma ação só fica centralizada na largura do texto; duas ou mais seguem a regra das Acoes. */}
           <Acoes className="[&:has(>:only-child)]:items-center">{acoes}</Acoes>
         </Card>
@@ -221,7 +221,7 @@ function PaginaDeErro({ codigo, ilustracao, titulo: t, descricao, acoes, telaChe
             <p aria-hidden className="m-0 mb-4 text-h1 font-bold leading-none tracking-[-0.04em] text-primary-text tabular-nums sm:text-display-lg">{codigo}</p>
           ) : null}
           <h1 className="m-0 text-h2 font-bold leading-tight tracking-[-0.03em] text-foreground">{t}</h1>
-          {descricao && <p className="m-0 mt-3 text-body leading-relaxed text-muted-foreground">{descricao}</p>}
+          {descricao && <p className="m-0 mt-3 text-body leading-relaxed text-muted-foreground">{semViuvasNos(descricao)}</p>}
           <Acoes className="mt-8">{acoes}</Acoes>
         </div>
       )}

@@ -81,8 +81,9 @@ const COMPLETO = {
         const caixas = await p.evaluate(() => [...document.querySelectorAll('button[role="checkbox"]')].filter((el) => el.getBoundingClientRect().width > 0).map((el) => { const r = el.getBoundingClientRect(); return Math.round(Math.max(r.width, r.height)); }).filter((x) => x < 20));
         ok(caixas.length === 0, `390px etapa ${etapa}: caixas de seleção visíveis (área de toque de 44 px pelo DS)`);
         const bordas = await p.evaluate(() => {
+          // O título da etapa fica só para leitores de tela (o nome aparece no stepper, regra do DS): mede só o que aparece.
           const sel = ["[data-slot=etapa-do-cadastro] h2", "[data-slot=etapa-do-cadastro] h2 + p", "[data-q] legend, [data-q] label", "[data-slot=stepper] ol"];
-          return sel.map((s) => { const el = document.querySelector(s); return el ? Math.round(el.getBoundingClientRect().left) : null; });
+          return sel.map((s) => { const el = document.querySelector(s); const r = el?.getBoundingClientRect(); return r && r.width > 1 ? Math.round(r.left) : null; });
         });
         ok(new Set(bordas.filter((x) => x !== null)).size === 1, `390px etapa ${etapa}: título, aviso, perguntas e etapas na mesma borda esquerda ${JSON.stringify(bordas)}`);
       }
@@ -105,7 +106,7 @@ const COMPLETO = {
       await p.fill("#email", "maria@exemplo.com");
       await p.locator("#email").blur();
       await p.waitForTimeout(500);
-      ok(await p.getByText(/Este e-mail já está cadastrado na Rede de Parceiros/).first().isVisible(), "e-mail já cadastrado: aviso na hora (email_ja_cadastrado)");
+      ok(await p.getByText(/Este e-mail já está cadastrado na\sRede de\sParceiros/).first().isVisible(), "e-mail já cadastrado: aviso na hora (email_ja_cadastrado)");
       await p.locator('[data-slot="campo-estado-cidade"] button[role=combobox]').first().click();
       await p.getByRole("option", { name: "Paraná" }).click();
       await p.waitForTimeout(500);

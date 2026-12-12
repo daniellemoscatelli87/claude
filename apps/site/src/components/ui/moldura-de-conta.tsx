@@ -1,5 +1,5 @@
 import * as React from "react";
-import { cn } from "./utils";
+import { cn, semViuvasNos } from "./utils";
 import { Logo } from "./logo";
 import { EtiquetaComMarcador } from "./etiqueta";
 
@@ -7,23 +7,24 @@ import { EtiquetaComMarcador } from "./etiqueta";
  * MolduraDeConta (telas de acesso)
  *
  * A moldura das telas de conta: entrar, criar ou definir senha, esqueci a senha, link expirado, sem acesso. Página
- * inteira no fundo da página, com um card estreito centralizado: logo (link para o início), selo opcional
- * ("Área administrativa"), título, uma frase de apoio, o formulário (children) e um rodapé opcional (links como
- * "Voltar para entrar"). Substitui o template Auth, que era só demonstração.
+ * inteira no fundo da página: o logo oficial centralizado no topo, fora do card (link para o início), e embaixo um
+ * card estreito com a etiqueta opcional ("Área restrita"), o título, uma frase de apoio, o formulário (children) e
+ * um rodapé opcional (links como "Ainda não tem conta? Criar conta").
  *
- * Alinhamento: logo, selo, título e texto alinhados à esquerda na mesma borda do formulário (a mesma coluna); no
- * celular o card ocupa a largura toda com 16 px de margem e 24 px de respiro. O rodapé fica embaixo do formulário,
- * separado por um divisor, alinhado à mesma borda.
+ * Alinhamento: logo, etiqueta, título e frase centralizados; campos, botões e alertas do formulário alinhados à
+ * esquerda, na largura toda do card. O rodapé fica embaixo do formulário, separado por um divisor, centralizado.
+ * Dentro do formulário: "Esqueci minha senha" logo abaixo do campo de senha (Button variant="link" com ícone), e o
+ * botão principal no fim, na largura toda, com ícone; o alerta de erro vem abaixo do botão.
  * `lateral`: a coluna da marca à esquerda do formulário, do 768 px em diante (no celular ela some); `comoLink`: o
  * link do produto no logo. Mesma API da MolduraDeConta do DS FindLook.
- * Acessibilidade: <main> com o título em <h1>; o link do logo tem nome ("Página inicial"); mensagens de erro e
- * sucesso vão num Alert dentro do formulário (aria-live no produto).
+ * Acessibilidade: <main> com o título em <h1>; o link do logo tem nome ("Ir para a página inicial"); mensagens de
+ * erro e sucesso vão num Alert dentro do formulário (aria-live no produto).
  */
 
 export type MolduraDeContaProps = Omit<React.ComponentProps<"main">, "title"> & {
   titulo: React.ReactNode;
   descricao?: React.ReactNode;
-  /** Selo acima do título, por exemplo "Área administrativa". */
+  /** Etiqueta acima do título, por exemplo "Área restrita". */
   selo?: React.ReactNode;
   /** Logo próprio (padrão: o Logo horizontal do DS). */
   logo?: React.ReactNode;
@@ -58,35 +59,37 @@ function MolduraDeConta({
   return (
     <main
       data-slot="moldura-de-conta"
-      className={cn("flex w-full items-center justify-center bg-background px-4 py-12", telaCheia && "min-h-svh", className)}
+      className={cn("flex w-full flex-col items-center justify-center bg-background px-4 py-12", telaCheia && "min-h-svh", className)}
       {...props}
     >
+      <Link
+        href={inicioHref}
+        aria-label={rotuloInicio}
+        className="mb-8 inline-flex min-h-11 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      >
+        {logo ?? <Logo variante="horizontal" superficie="auto" className="h-14" />}
+      </Link>
       <div className={cn(
         "w-full overflow-hidden rounded-xl border border-border bg-card text-card-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-[var(--duration-slow)]",
         lateral ? "max-w-4xl md:grid md:grid-cols-[0.9fr_1.1fr]" : "max-w-md",
       )}>
         {lateral && <div className="hidden border-r border-border bg-primary-muted p-8 md:flex md:flex-col md:justify-center">{lateral}</div>}
         <div className="p-6 sm:p-8">
-        <Link
-          href={inicioHref}
-          aria-label={rotuloInicio}
-          className="mb-8 inline-flex rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        >
-          {logo ?? <Logo variante="horizontal" superficie="auto" className="h-12" />}
-        </Link>
-        {selo && (
-          <div className="mb-3">
-            {typeof selo === "string" ? <EtiquetaComMarcador>{selo}</EtiquetaComMarcador> : selo}
+          <div data-slot="moldura-de-conta-topo" className="text-center">
+            {selo && (
+              <div className="mb-6 flex justify-center">
+                {typeof selo === "string" ? <EtiquetaComMarcador>{selo}</EtiquetaComMarcador> : selo}
+              </div>
+            )}
+            <h1 className="m-0 text-h2 font-bold leading-tight tracking-[-0.02em] text-foreground">{semViuvasNos(titulo)}</h1>
+            {descricao && <p className="m-0 mt-2 text-body-sm leading-relaxed text-muted-foreground sm:text-body">{semViuvasNos(descricao)}</p>}
           </div>
-        )}
-        <h1 className="text-h3 font-bold leading-tight tracking-[-0.02em] text-foreground">{titulo}</h1>
-        {descricao && <p className="mt-2 text-body-sm leading-relaxed text-muted-foreground sm:text-body">{descricao}</p>}
-        <div className="mt-6">{children}</div>
-        {rodape && (
-          <div data-slot="moldura-de-conta-rodape" className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border pt-4 text-body-sm">
-            {rodape}
-          </div>
-        )}
+          <div className="mt-8">{children}</div>
+          {rodape && (
+            <div data-slot="moldura-de-conta-rodape" className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-border pt-4 text-center text-body-sm">
+              {rodape}
+            </div>
+          )}
         </div>
       </div>
     </main>

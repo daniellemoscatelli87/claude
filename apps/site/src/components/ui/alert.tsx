@@ -4,7 +4,7 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { ChevronDown, CircleAlert, CircleCheck, Info, CircleX, X } from "lucide-react";
 
-import { cn } from "./utils";
+import { cn, semViuvasNos } from "./utils";
 
 /**
  * Alerta (padrão de todos os alertas)
@@ -25,12 +25,12 @@ import { cn } from "./utils";
  *    estica para ficar da altura do vizinho.
  *  - Fechar ("x") opcional (`onFechar`): botão de 32 px na cor de texto do estado, com o nome `rotuloFechar`. Use o "x"
  *    só quando fechar não esconde nada que a pessoa ainda precisa resolver. Nunca junto com a seta do acordeão.
- *  - Acordeão: no celular, uma descrição com mais de duas linhas fica recolhida e abre pelo título (com a seta à
- *    direita do título). Aberto, o título sobe para o topo do ícone e a descrição vem logo embaixo. A seta tem uma
- *    coluna só dela, à direita: a descrição nunca passa por baixo da seta. Alerta com seta não se fecha: enquanto é
- *    acordeão, o "x" não aparece. `recolhivel` força o acordeão em qualquer tela (true) ou desliga (false). Alerta com
- *    ação nunca vira acordeão.
- *  - Ações (botão e link): use o AlertaComAcao, com o mesmo desenho.
+ *  - Acordeão: só quando ligado (`recolhivel`), para um erro que precisa de muita explicação. A maioria dos alertas
+ *    fica aberta, sem acordeão. Fechado, mostra o título e, embaixo, o "Saiba mais" (link na cor de texto do estado,
+ *    com a seta) que convida a abrir; aberto, a descrição vem logo abaixo do título e o link vira "Ver menos", no fim.
+ *    Alerta com acordeão não se fecha: o "x" não aparece. Alerta com ação nunca vira acordeão.
+ *  - Ações (botão e link): use o AlertaComAcao, com o mesmo desenho. Link dentro de qualquer alerta é sempre o
+ *    LinkDoAlerta, na cor de texto do estado (alerta azul, link azul), nunca o link da cor da marca.
  * role: "alert" para aviso, erro e destructive; "status" para os demais (dá para trocar pela prop role).
  * `tamanho` continua aceito ("padrao" e "compacto" têm hoje o mesmo desenho).
  */
@@ -74,67 +74,45 @@ const ICONE_DA_VARIANTE: Record<Variante, React.ElementType> = { default: Info, 
 const BASE_DO_ICONE =
   "flex size-10 shrink-0 items-center justify-center rounded-md bg-[color:var(--alerta-base-cor,color-mix(in_srgb,var(--alerta-cor)_var(--alerta-base),var(--card)))] text-[color:var(--alerta-icone)] [&>svg]:size-5 [&>svg]:shrink-0";
 
-const useLayoutIsomorfico = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
+/** Textos do link que abre e fecha o acordeão. */
+type RotulosDoAcordeao = { abrir: string; fechar: string };
+const ROTULOS_DO_ACORDEAO: RotulosDoAcordeao = { abrir: "Saiba mais", fechar: "Ver menos" };
 
 /**
- * Acordeão da descrição (Alert e AlertaComAcao): no celular (abaixo de 640 px), uma descrição com mais de duas linhas
- * fica recolhida e abre pelo título. `recolhivel` true força o acordeão em qualquer tela; false desliga.
+ * Acordeão da descrição (Alert e AlertaComAcao): só com `recolhivel` true. Fechado, aparece o título e o "Saiba mais";
+ * aberto, a descrição e o "Ver menos".
  */
-function useDescricaoRecolhivel(recolhivel: boolean | undefined, podeRecolher: boolean) {
+function useDescricaoRecolhivel(recolhivel: boolean | undefined, podeRecolher: boolean, rotulos: RotulosDoAcordeao = ROTULOS_DO_ACORDEAO) {
   const refMedida = React.useRef<HTMLDivElement>(null);
   const idDescricao = React.useId();
-  const [longa, setLonga] = React.useState(false);
   const [aberto, setAberto] = React.useState(false);
-  useLayoutIsomorfico(() => {
-    if (recolhivel !== undefined || !podeRecolher) return;
-    const el = refMedida.current;
-    if (!el || typeof window.matchMedia !== "function") return;
-    const celular = window.matchMedia("(max-width: 639.98px)");
-    /* Decide pela largura do alerta: quando o acordeão liga, o "x" sai e o texto ganha largura; sem esta trava, o
-       texto caberia em duas linhas, o acordeão desligaria e o alerta ficaria indo e voltando. */
-    let largura = -1;
-    const medir = () => {
-      const alerta = el.closest("[data-slot=alert], [data-slot=alerta-com-acao]");
-      const atual = Math.round(alerta?.getBoundingClientRect().width ?? 0);
-      if (atual === largura) return;
-      largura = atual;
-      setLonga(celular.matches && el.scrollHeight > 44);
-    };
-    const mudouDeTela = () => { largura = -1; medir(); };
-    medir();
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(medir) : null;
-    ro?.observe(el);
-    celular.addEventListener("change", mudouDeTela);
-    return () => {
-      ro?.disconnect();
-      celular.removeEventListener("change", mudouDeTela);
-    };
-  }, [recolhivel, podeRecolher]);
-  const ativo = podeRecolher && (recolhivel === true || (recolhivel === undefined && longa));
-  return { refMedida, idDescricao, ativo, aberto, alternar: () => setAberto((a) => !a) };
+  const ativo = podeRecolher && recolhivel === true;
+  return { refMedida, idDescricao, ativo, aberto, rotulos, alternar: () => setAberto((a) => !a) };
 }
 
 type EstadoDoAcordeao = ReturnType<typeof useDescricaoRecolhivel>;
 const ContextoDoAlerta = React.createContext<EstadoDoAcordeao | null>(null);
 
-/** Título do acordeão: botão com a seta, na cor do título. Fechado, ocupa a altura do ícone; aberto, fica na altura da
- *  linha, colado no topo do ícone. O alvo de toque passa de 44 px por uma margem invisível (data-alvo-compacto), para a
- *  regra de toque não empurrar o texto para o meio do ícone. */
-function TituloRecolhivel({ estado, children, className }: { estado: EstadoDoAcordeao; children: React.ReactNode; className?: string }) {
+/** Link do acordeão: "Saiba mais" com a seta para baixo (fechado) e "Ver menos" com a seta para cima (aberto), no
+ *  mesmo desenho do LinkDoAlerta: sublinhado, na cor de texto do estado, 32 px de altura e área de toque de 44 px por
+ *  fora, sem aparecer. Diz aos leitores de tela se a descrição está aberta. */
+function LinkDoAcordeao({ estado, className }: { estado: EstadoDoAcordeao; className?: string }) {
   return (
     <button
       type="button"
+      data-slot="alerta-saiba-mais"
       data-alvo-compacto=""
       aria-expanded={estado.aberto}
       aria-controls={estado.idDescricao}
       onClick={estado.alternar}
       className={cn(
-        "relative flex w-full items-center justify-between gap-2 rounded-sm text-left font-bold text-[color:inherit] outline-none before:absolute before:-inset-y-3 before:inset-x-0 before:content-[''] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-        !estado.aberto && "min-h-10",
+        "relative mt-1 inline-flex min-h-8 w-fit max-w-full items-center gap-1 self-start rounded-full bg-transparent text-left text-body-sm font-semibold leading-snug text-[color:var(--alerta-texto,var(--alerta-texto-principal,var(--foreground)))] underline decoration-[color:color-mix(in_oklab,currentColor_35%,transparent)] underline-offset-4 outline-none hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+        "transition-[color,text-decoration-color] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none",
+        "toque:after:absolute toque:after:top-1/2 toque:after:left-1/2 toque:after:h-11 toque:after:w-full toque:after:min-w-11 toque:after:-translate-x-1/2 toque:after:-translate-y-1/2 toque:after:content-['']",
         className,
       )}
     >
-      <span className="min-w-0">{children}</span>
+      {estado.aberto ? estado.rotulos.fechar : estado.rotulos.abrir}
       <ChevronDown
         aria-hidden
         className={cn("size-4 shrink-0 transition-transform duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none", estado.aberto && "rotate-180")}
@@ -153,8 +131,6 @@ function CorpoRecolhivel({ estado, children, className, ...props }: { estado: Es
       className={cn(
         "grid min-w-0 transition-[grid-template-rows,opacity,visibility,margin] duration-[var(--duration-normal)] ease-[var(--ease-out)] motion-reduce:transition-none",
         recolhido ? "invisible mt-0 grid-rows-[0fr] opacity-0" : "mt-1 grid-rows-[1fr] opacity-100",
-        // A coluna da seta (16 px + 8 px de folga) fica livre também embaixo do título.
-        estado?.ativo && "pr-6",
         className,
       )}
       {...props}
@@ -198,6 +174,7 @@ function Alert({
   rotuloFechar = "Fechar",
   ocultarIconeNoCelular = false,
   recolhivel,
+  rotulosDoAcordeao,
   children,
   ...props
 }: React.ComponentProps<"div"> &
@@ -208,8 +185,10 @@ function Alert({
     rotuloFechar?: string;
     /** No celular (abaixo de 640 px), tira o ícone para o alerta ficar menor. */
     ocultarIconeNoCelular?: boolean;
-    /** Acordeão: true em qualquer tela, false nunca; sem a prop, só no celular com descrição de mais de duas linhas. */
+    /** Acordeão (só para um erro que precisa de muita explicação): true liga; sem a prop, o alerta fica aberto. */
     recolhivel?: boolean;
+    /** Textos do link do acordeão (padrão "Saiba mais" e "Ver menos"). */
+    rotulosDoAcordeao?: RotulosDoAcordeao;
   }) {
   const variant: Variante = (tom ? VARIANTE_DO_TOM[tom] : variantProp) ?? "default";
   const urgente = variant === "warning" || variant === "error" || variant === "destructive";
@@ -220,7 +199,7 @@ function Alert({
   const temDescricao = texto.some((c) => React.isValidElement(c) && c.type === AlertDescription);
   const IconePadrao = ICONE_DA_VARIANTE[variant];
   const iconeFinal = icone === false ? null : (icone ?? iconeFilho ?? <IconePadrao aria-hidden />);
-  const estado = useDescricaoRecolhivel(props["aria-hidden"] ? false : recolhivel, temTitulo && temDescricao);
+  const estado = useDescricaoRecolhivel(props["aria-hidden"] ? false : recolhivel, temTitulo && temDescricao, rotulosDoAcordeao);
   return (
     <ContextoDoAlerta.Provider value={estado}>
       <div
@@ -256,14 +235,13 @@ function Alert({
 }
 
 function AlertTitle({ className, children, ...props }: React.ComponentProps<"div">) {
-  const estado = React.useContext(ContextoDoAlerta);
   return (
     <div
       data-slot="alert-title"
       className={cn("min-w-0 font-bold text-[color:var(--alerta-texto-principal,var(--foreground))]", className)}
       {...props}
     >
-      {estado?.ativo ? <TituloRecolhivel estado={estado}>{children}</TituloRecolhivel> : children}
+      {semViuvasNos(children)}
     </div>
   );
 }
@@ -271,18 +249,21 @@ function AlertTitle({ className, children, ...props }: React.ComponentProps<"div
 function AlertDescription({ className, children, ...props }: React.ComponentProps<"div">) {
   const estado = React.useContext(ContextoDoAlerta);
   return (
-    <CorpoRecolhivel data-slot="alert-description" estado={estado} {...props}>
-      <div
-        className={cn(
-          "grid gap-1 text-muted-foreground [&_p]:leading-5 [&_strong]:font-bold [&_strong]:text-current",
-          className,
-        )}
-      >
-        {children}
-      </div>
-    </CorpoRecolhivel>
+    <>
+      <CorpoRecolhivel data-slot="alert-description" estado={estado} {...props}>
+        <div
+          className={cn(
+            "grid gap-1 text-muted-foreground [&_p]:leading-5 [&_strong]:font-bold [&_strong]:text-current [&_ol]:m-0 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:m-0 [&_ul]:list-disc [&_ul]:pl-5 [&_li+li]:mt-1 [&_li::marker]:font-bold [&_li::marker]:text-current",
+            className,
+          )}
+        >
+          {semViuvasNos(children)}
+        </div>
+      </CorpoRecolhivel>
+      {estado?.ativo && <LinkDoAcordeao estado={estado} />}
+    </>
   );
 }
 
-export { Alert, AlertTitle, AlertDescription, BotaoFecharDoAlerta, TituloRecolhivel, CorpoRecolhivel, useDescricaoRecolhivel, BASE_DO_ICONE as baseDoIconeDoAlerta };
-export type { TomDoAlerta };
+export { Alert, AlertTitle, AlertDescription, BotaoFecharDoAlerta, LinkDoAcordeao, CorpoRecolhivel, useDescricaoRecolhivel, BASE_DO_ICONE as baseDoIconeDoAlerta };
+export type { TomDoAlerta, RotulosDoAcordeao };

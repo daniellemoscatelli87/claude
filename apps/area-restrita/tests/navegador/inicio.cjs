@@ -150,7 +150,7 @@ async function rodar(browser, largura) {
   ok(true, `${L}: login leva à Início com a saudação`);
   ok(await page.locator("[data-kpi]").count() === 4, `${L}: 4 cards de número`);
   const prioridade = page.locator("[data-prioridade]");
-  ok((await prioridade.innerText()).includes("Responda as mensagens") && (await prioridade.getAttribute("data-tom")) === "aviso", `${L}: o que pede ação vem primeiro, no tom de atenção (âmbar), dizendo o que fazer`);
+  ok((await prioridade.innerText()).replace(/\u00A0/g, " ").includes("Responda as mensagens") && (await prioridade.getAttribute("data-tom")) === "aviso", `${L}: o que pede ação vem primeiro, no tom de atenção (âmbar), dizendo o que fazer`);
   ok(await prioridade.getByRole("link", { name: "Responder mensagens" }).getAttribute("href") === naPrevia("contatos", "contatos/?situacao=pendentes"), `${L}: com pendentes, a ação leva às não respondidas`);
   ok(await page.locator('[data-kpi="mensagens"] a').getAttribute("href") === naPrevia("contatos", "contatos/"), `${L}: o card de mensagens inteiro leva à caixa de entrada`);
   ok((await page.locator('[data-kpi="mensagens"] a').innerText()).trim() === "Mensagens", `${L}: o link do card é o rótulo, sem "Ver ..." repetido`);

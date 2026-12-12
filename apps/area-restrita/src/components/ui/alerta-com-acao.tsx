@@ -5,8 +5,8 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
 import { AlertCircle, Check, CheckCircle2, Clock, EllipsisVertical, Info, XCircle } from "lucide-react";
 
-import { cn } from "./utils";
-import { BotaoFecharDoAlerta, CorpoRecolhivel, TituloRecolhivel, baseDoIconeDoAlerta, useDescricaoRecolhivel } from "./alert";
+import { cn, semViuvasNos } from "./utils";
+import { BotaoFecharDoAlerta, CorpoRecolhivel, LinkDoAcordeao, baseDoIconeDoAlerta, useDescricaoRecolhivel, type RotulosDoAcordeao } from "./alert";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./dropdown-menu";
 import { Dica } from "./tooltip";
 
@@ -32,9 +32,10 @@ import { Dica } from "./tooltip";
  *    a secundária vai para um botão redondo de 3 pontinhos verticais ("Mais ações"), de 32 px, com o mesmo fundo do
  *    botão principal, no lugar dela, à esquerda da principal, que abre o menu do DS (DropdownMenu); volta para a linha quando há espaço de novo;
  *  - Fechar ("x") opcional, na cor de texto do tom;
- *  - acordeão: só sem ações (alerta com ação nunca vira acordeão). Sem ações, no celular, uma descrição com mais de
- *    duas linhas fica recolhida e abre pelo título; alerta com seta não se fecha (o "x" some enquanto é acordeão).
- *    `recolhivel` força (true) ou desliga (false);
+ *  - só um link, sem botão principal: vale quando a única ação é secundária (por exemplo, "Começar do zero"); o link
+ *    fica embaixo do texto, alinhado com o título, na cor de texto do tom;
+ *  - acordeão: só sem ações e só quando ligado (`recolhivel`), para um erro que precisa de muita explicação; fechado,
+ *    mostra o título e o "Saiba mais"; alerta com acordeão não se fecha (o "x" não aparece);
  *  - uma lista de requisitos (o que já foi cumprido e o que falta) é um status, não um alerta: mostre-a fora do alerta;
  *  - role="alert" para aviso e erro; role="status" para info e sucesso.
  * Tudo vem dos tokens: cor do estado (--info, --success, --warning, --error), cor de texto do estado
@@ -91,8 +92,10 @@ type AlertaComAcaoProps = Omit<React.ComponentProps<"div">, "title"> & {
   destaque?: boolean;
   /** No celular (abaixo de 640 px), tira o ícone para o alerta ficar menor. */
   ocultarIconeNoCelular?: boolean;
-  /** Acordeão: true em qualquer tela, false nunca; sem a prop, só no celular com descrição de mais de duas linhas. */
+  /** Acordeão (só sem ações, para um erro que precisa de muita explicação): true liga; sem a prop, fica aberto. */
   recolhivel?: boolean;
+  /** Textos do link do acordeão (padrão "Saiba mais" e "Ver menos"). */
+  rotulosDoAcordeao?: RotulosDoAcordeao;
   /** Lista de condições embaixo do texto, cada uma marcada como cumprida ou não. Prefira mostrar requisitos fora do alerta. */
   itens?: { texto: React.ReactNode; cumprido: boolean }[];
   /** Prefixos lidos pelos leitores de tela antes de cada condição. */
@@ -111,6 +114,7 @@ function AlertaComAcao({
   destaque: _destaque,
   ocultarIconeNoCelular = false,
   recolhivel,
+  rotulosDoAcordeao,
   itens,
   rotulosDosItens = { cumprido: "Cumprido: ", pendente: "Ainda não cumprido: " },
   rotuloMaisAcoes = "Mais ações",
@@ -119,7 +123,7 @@ function AlertaComAcao({
   ...props
 }: AlertaComAcaoProps) {
   const Icone = ICONE_DO_TOM[tom];
-  const estado = useDescricaoRecolhivel(acoes != null ? false : recolhivel, children != null);
+  const estado = useDescricaoRecolhivel(acoes != null ? false : recolhivel, children != null, rotulosDoAcordeao);
   return (
     <ContextoDoAlerta.Provider value={tom}>
       <div
@@ -141,15 +145,16 @@ function AlertaComAcao({
         </span>
         <div data-slot="alerta-com-acao-conteudo" className={cn("flex min-h-10 min-w-0 flex-col justify-center", ocultarIconeNoCelular && "max-sm:min-h-0")}>
           <div data-slot="alerta-com-acao-titulo" className="min-w-0 font-bold text-[color:var(--alerta-texto)]">
-            {estado.ativo ? <TituloRecolhivel estado={estado}>{titulo}</TituloRecolhivel> : titulo}
+            {semViuvasNos(titulo)}
           </div>
           {children != null && (
             <CorpoRecolhivel data-slot="alerta-com-acao-descricao" estado={estado}>
               <div className="text-muted-foreground [&_strong]:font-bold [&_strong]:text-current [&>p+p]:mt-1 [&_ol]:m-0 [&_ol]:mt-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:m-0 [&_ul]:mt-1 [&_ul]:list-disc [&_ul]:pl-5 [&_li+li]:mt-1 [&_li::marker]:font-bold [&_li::marker]:text-current">
-                {children}
+                {semViuvasNos(children)}
               </div>
             </CorpoRecolhivel>
           )}
+          {estado.ativo && <LinkDoAcordeao estado={estado} />}
           {/* Condições embaixo do texto, em cartões brancos (cumprida: check verde; pendente: relógio). */}
           {itens && itens.length > 0 && (
             <ul data-slot="alerta-com-acao-itens" className="m-0 mt-3 flex min-w-0 list-none flex-wrap gap-2 p-0">
@@ -175,7 +180,9 @@ function AlertaComAcao({
           )}
         </div>
         {/* Ações sempre embaixo do texto, na coluna do texto (alinhadas com o título, nunca com o ícone), lado a lado e
-            centralizadas na altura uma da outra: link à esquerda, botão cheio à direita. */}
+            centralizadas na altura uma da outra: link à esquerda, botão cheio à direita. Distância até o texto: 4 px
+            quando só há links (o link tem 32 px de altura, então o texto dele fica a cerca de 10 px da descrição) e
+            8 px quando há botão cheio. */}
         {acoes != null && (
           <AcoesDoAlerta acoes={acoes} ocultarIconeNoCelular={ocultarIconeNoCelular} rotuloMaisAcoes={rotuloMaisAcoes} />
         )}
@@ -242,7 +249,7 @@ function AcoesDoAlerta({
       data-slot="alerta-com-acao-acoes"
       data-recolhidas={recolher ? "" : undefined}
       className={cn(
-        "col-start-2 mt-3 flex min-w-0 flex-nowrap items-center [&>[data-slot=link-do-alerta]]:px-0",
+        "col-start-2 mt-1 flex min-w-0 flex-nowrap items-center has-[[data-slot=botao-do-alerta]]:mt-2 [&>[data-slot=link-do-alerta]]:px-0",
         recolher ? "gap-x-2" : "gap-x-4",
         temSecundarias && !recolher && "[&>*]:shrink-0",
         ocultarIconeNoCelular && "max-sm:col-start-1",

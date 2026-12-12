@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Eye, EyeOff, XCircle } from "lucide-react";
-import { cn } from "./utils";
+import { cn, semViuvasNos } from "./utils";
 import { Input } from "./input";
 import { Label } from "./label";
 import { Alert, AlertDescription, AlertTitle } from "./alert";
@@ -109,8 +109,8 @@ function Campo({
         </div>
       )}
       {depois}
-      {erro && <MensagemDeErro id={`${id}-erro`}>{erro}</MensagemDeErro>}
-      {mostrarAjuda && <p id={`${id}-ajuda`} className="m-0 text-body-sm leading-5 text-muted-foreground">{ajuda}</p>}
+      {erro && <MensagemDeErro id={`${id}-erro`}>{semViuvasNos(erro)}</MensagemDeErro>}
+      {mostrarAjuda && <p id={`${id}-ajuda`} className="m-0 text-body-sm leading-5 text-muted-foreground">{semViuvasNos(ajuda)}</p>}
     </div>
   );
 }

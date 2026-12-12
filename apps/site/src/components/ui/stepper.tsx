@@ -19,7 +19,7 @@ import { ExclamationMark } from "./icones-complementares";
  *   sublinhado da etapa atual desliza de uma aba para a outra.
  * - "icones": trilha com um ícone por etapa, sobre a mesma linha de base das abas, com o trecho da etapa atual que
  *   desliza; o marcador da etapa atual acende e cresce depois que o trecho chega até ela.
- * - "barra": barra de progresso compacta, com "Etapa 2 de 5", o nome da etapa e a próxima. Para celular, gaveta,
+ * - "barra": barra de progresso compacta, com "Etapa 2 de 5", o nome da etapa e o percentual concluído. Para celular, gaveta,
  *   janela e qualquer espaço estreito. Só as partes coloridas, sem ícones: verde claro (passou), a primária cheia com o
  *   pulso (atual), rosa claro (precisa de atenção), âmbar claro (aguardando), azul claro (próxima) e o cinza claro de
  *   desabilitado (desabilitada).
@@ -98,7 +98,10 @@ export type StepperTextos = {
   desabilitada?: string;
   voltarPara?: string;
   todasConcluidas?: string;
+  /** Não aparece mais: a barra mostra o percentual concluído no lugar da próxima etapa. Mantido para não quebrar. */
   proxima?: string;
+  /** Texto depois do percentual na barra ("40% concluído"). */
+  concluidoPercentual?: string;
   editar?: string;
   voltar?: string;
   salvar?: string;
@@ -141,6 +144,7 @@ const TEXTOS_PADRAO: Required<StepperTextos> = {
   voltarPara: "Voltar para",
   todasConcluidas: "Todas as etapas concluídas",
   proxima: "Próxima",
+  concluidoPercentual: "concluído",
   editar: "Editar",
   voltar: "Voltar",
   salvar: "Salvar",
@@ -366,7 +370,10 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
   /* aria-disabled vai no item da lista da etapa desabilitada. */
   const desab = (e: Estado) => (e === "desabilitada" ? true : undefined);
   if (variante === "barra") {
-    const proxima = etapas[atual + 1];
+    /* Percentual do fluxo: as etapas já preenchidas (feitas, com algo a corrigir ou em análise) sobre o total. Fica à
+       direita, no lugar da próxima etapa: curto, nunca encosta no nome da etapa, mesmo quando ele é longo. */
+    const preenchidas = etapas.filter((_, i) => ["feita", "atencao", "aguardando"].includes(estado(i))).length;
+    const percentual = total > 0 ? Math.round((preenchidas / total) * 100) : 0;
     return (
       <nav aria-label={rotulo} data-slot="stepper" data-variante="barra" className={cn("@container/stepper w-full", className)}>
         <div aria-hidden className="flex items-end justify-between gap-4">
@@ -376,11 +383,9 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
             </p>
             {corrente && <p key={atual} className="mt-1 text-subtitle font-bold leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none">{corrente.titulo}</p>}
           </div>
-          {proxima && (
-            <p className="hidden shrink-0 text-body-sm text-muted-foreground @min-[24rem]/stepper:block">
-              {tx.proxima}: <span className="font-semibold text-foreground">{proxima.titulo}</span>
-            </p>
-          )}
+          <p data-slot="stepper-percentual" className="shrink-0 text-body-sm text-muted-foreground">
+            <span className="font-semibold tabular-nums text-foreground">{percentual}%</span> {tx.concluidoPercentual}
+          </p>
         </div>
         <ol className="mt-3 grid gap-1 py-2" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
           {etapas.map((_, i) => {

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { ArrowLeft, ArrowRight, XCircle } from "lucide-react";
-import { cn } from "./utils";
+import { cn, semViuvas } from "./utils";
 import { Button } from "./button";
 import { Stepper, type StepperEtapa, type StepperVariante } from "./stepper";
 import { Alert, AlertDescription, AlertTitle } from "./alert";
@@ -14,7 +14,8 @@ import { Campo, AnuncioDeErros, type ErroDoResumo } from "./campo";
  * Cadastro em etapas (trazido do FindLook Design System: mesmos nomes e mesma API; só as peças gerais,
  * sem formulários de um produto). Serve a um cadastro de parceiro e a qualquer formulário longo:
  * - MolduraDoCadastro: card com o Stepper do DS no topo (abas, ícones ou barra) ou numa coluna à esquerda (vertical).
- * - EtapaDoCadastro: título (recebe o foco a cada etapa), explicação, aviso de campos obrigatórios, erro geral,
+ * - EtapaDoCadastro: título só para leitores de tela (o nome da etapa aparece no Stepper; o título recebe o foco a
+ *   cada etapa), explicação, aviso de campos obrigatórios, erro geral,
  *   formulário, coluna lateral e a barra de ações presa ao pé. Os erros dos campos aparecem só embaixo de cada campo,
  *   mesmo com 2 ou mais, sem resumo no topo; ao Continuar, o foco vai para o primeiro campo com erro (irAoPrimeiroErro).
  * - BarraDaEtapa: Voltar (secundário) e Continuar (principal), juntos no canto inferior direito, com estado
@@ -70,7 +71,7 @@ function MolduraDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando, 
   const conteudo = (
     <div data-slot="conteudo-do-cadastro" className="@container/conteudo min-w-0">
       {aviso && (
-        <div data-slot="avisos-da-etapa" className="space-y-4 px-4 pt-8 @min-[40rem]/conteudo:px-8 @min-[40rem]/conteudo:pt-12">
+        <div data-slot="avisos-da-etapa" className="space-y-4 px-4 pt-6 @min-[40rem]/conteudo:px-8 @min-[40rem]/conteudo:pt-8">
           {aviso}
         </div>
       )}
@@ -135,18 +136,21 @@ function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, ti
     <form data-slot="etapa-do-cadastro" onSubmit={(e) => (onSubmit ? onSubmit(e) : e.preventDefault())} noValidate className="@container/etapa">
       <div
         className={cn(
-          "grid gap-8 px-4 pt-8 pb-10 @min-[40rem]/etapa:px-8 @min-[40rem]/etapa:pt-12",
+          "grid gap-8 px-4 pt-6 pb-10 @min-[40rem]/etapa:px-8 @min-[40rem]/etapa:pt-8",
           lateral && "@min-[56rem]/etapa:grid-cols-[minmax(0,1fr)_minmax(15rem,18rem)] @min-[56rem]/etapa:gap-8",
         )}
       >
-        <div className="min-w-0">
-          <h2 ref={tituloRef} tabIndex={-1} className="text-h3 font-bold leading-tight tracking-[-0.02em] text-foreground outline-none">
+        {/* O nome da etapa aparece só no Stepper; aqui o título fica só para leitores de tela (recebe o foco a cada
+            troca de etapa). O primeiro item visível (explicação, aviso de obrigatórios ou formulário) não tem margem
+            em cima: a distância até o Stepper é a do respiro da etapa (24 px no celular, 32 px do 640 px em diante). */}
+        <div className="min-w-0 [&>*:nth-child(2)]:mt-0">
+          <h2 ref={tituloRef} tabIndex={-1} className="sr-only">
             {titulo}
           </h2>
-          {explicacao && <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">{explicacao}</p>}
-          {obrigatorios && <p className="mt-5 text-body-sm leading-5 text-muted-foreground">{obrigatorios}</p>}
+          {explicacao && <p className="mt-0 max-w-2xl leading-relaxed text-muted-foreground">{semViuvas(explicacao)}</p>}
+          {obrigatorios && <p className="mt-4 text-body-sm leading-5 text-muted-foreground">{obrigatorios}</p>}
           {erro && (
-            <Alert variant="error" className="mt-5">
+            <Alert variant="error" className="mt-4">
               <XCircle aria-hidden />
               {tituloDoErro && <AlertTitle>{tituloDoErro}</AlertTitle>}
               <AlertDescription>{erro}</AlertDescription>
