@@ -30,6 +30,11 @@ import { AVATAR, CADASTRO, ESPECIALIDADES, IconeDaRede, PERGUNTAS, PILARES, SETO
 // Fotos de enfeite (pessoas fictícias) ao lado da frase: AvatarCircles decorativo, sem links e fora dos leitores de tela.
 const avatares = (ns: number[]) => ns.map((n) => ({ imageUrl: AVATAR(n) }));
 
+/** Na prévia (/site/previa/...), a gaveta abre a prévia do cadastro (o formulário com o DS); no site no ar, o cadastro publicado. */
+function enderecoDoCadastro() {
+  return location.pathname.startsWith("/site/previa/") ? `/site/previa${CADASTRO}` : CADASTRO;
+}
+
 export function RedeDeParceiros() {
   const [cadastro, setCadastro] = useState(false);
   const [pergunta, setPergunta] = useState("");
@@ -72,7 +77,7 @@ export function RedeDeParceiros() {
             <SidePanelContent closeLabel="Fechar cadastro" onCloseAutoFocus={(e) => { if (origem.current?.isConnected) { e.preventDefault(); origem.current.focus(); } }}>
               <SidePanelHeader eyebrow="Rede de Parceiros" title="Quero ser parceiro" />
               <SidePanelBody className="flex px-2 py-0 sm:px-4">
-                {cadastro && <iframe title="Formulário de cadastro na Rede de Parceiros" src={CADASTRO} className="min-h-0 w-full flex-1 border-0" />}
+                {cadastro && <iframe title="Formulário de cadastro na Rede de Parceiros" src={enderecoDoCadastro()} className="min-h-0 w-full flex-1 border-0" />}
               </SidePanelBody>
             </SidePanelContent>
           </SidePanel>
