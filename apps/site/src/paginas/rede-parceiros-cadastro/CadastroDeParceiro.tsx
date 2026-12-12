@@ -30,7 +30,7 @@ import { PerguntaDoCadastro, alvo } from "./Perguntas";
 
 type Final = "sucesso" | "pj" | "consentimento";
 const ETAPAS = SECTIONS.map((s) => ({ titulo: s.title }));
-const OBRIGATORIOS = "Campos marcados com * são obrigatórios.";
+const OBRIGATORIOS = "Campo(s) marcado(s) com (*) são obrigatório(s).";
 const naJanela = () => {
   try {
     return window.self !== window.top;

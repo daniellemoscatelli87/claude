@@ -19,7 +19,7 @@ import { ExclamationMark } from "./icones-complementares";
  *   sublinhado da etapa atual desliza de uma aba para a outra.
  * - "icones": trilha com um ícone por etapa, sobre a mesma linha de base das abas, com o trecho da etapa atual que
  *   desliza; o marcador da etapa atual acende e cresce depois que o trecho chega até ela.
- * - "barra": barra de progresso compacta, com "Etapa 2 de 5", o nome da etapa e o percentual concluído. Para celular, gaveta,
+ * - "barra": barra de progresso compacta, com "Etapa 2 de 5" e o nome da etapa. Para celular, gaveta,
  *   janela e qualquer espaço estreito. Só as partes coloridas, sem ícones: verde claro (passou), a primária cheia com o
  *   pulso (atual), rosa claro (precisa de atenção), âmbar claro (aguardando), azul claro (próxima) e o cinza claro de
  *   desabilitado (desabilitada).
@@ -27,6 +27,9 @@ import { ExclamationMark } from "./icones-complementares";
  *   linha de base ao lado da lista e o
  *   trecho da etapa atual. Vai numa coluna ao lado do formulário (ver MolduraDoCadastro variante="vertical").
  * - StepperAcordeao (neste arquivo): todas as etapas numa página só, a atual aberta.
+ * Até 5 etapas. Com mais de 5, use a Barra de progresso do DS (Progress), com "Etapa X de N" e o nome da etapa em
+ * cima: muitas etapas lado a lado ficam apertadas e difíceis de ler. O cadastro em etapas (MolduraDoCadastro) já troca
+ * sozinho.
  *
  * Estados (iguais em todos os modelos, só com tokens do DS; o estado nunca depende só da cor):
  * - Próxima (pendente): azul claro (--info-muted), número ou ícone em --info-text; bloqueada (não abre antes da hora).
@@ -98,10 +101,8 @@ export type StepperTextos = {
   desabilitada?: string;
   voltarPara?: string;
   todasConcluidas?: string;
-  /** Não aparece mais: a barra mostra o percentual concluído no lugar da próxima etapa. Mantido para não quebrar. */
+  /** Não aparece mais: a barra mostra só a etapa atual. Mantido para não quebrar. */
   proxima?: string;
-  /** Texto depois do percentual na barra ("40% concluído"). */
-  concluidoPercentual?: string;
   editar?: string;
   voltar?: string;
   salvar?: string;
@@ -144,7 +145,6 @@ const TEXTOS_PADRAO: Required<StepperTextos> = {
   voltarPara: "Voltar para",
   todasConcluidas: "Todas as etapas concluídas",
   proxima: "Próxima",
-  concluidoPercentual: "concluído",
   editar: "Editar",
   voltar: "Voltar",
   salvar: "Salvar",
@@ -370,22 +370,13 @@ export function Stepper({ etapas, atual, concluidas, comAtencao, aguardando, des
   /* aria-disabled vai no item da lista da etapa desabilitada. */
   const desab = (e: Estado) => (e === "desabilitada" ? true : undefined);
   if (variante === "barra") {
-    /* Percentual do fluxo: as etapas já preenchidas (feitas, com algo a corrigir ou em análise) sobre o total. Fica à
-       direita, no lugar da próxima etapa: curto, nunca encosta no nome da etapa, mesmo quando ele é longo. */
-    const preenchidas = etapas.filter((_, i) => ["feita", "atencao", "aguardando"].includes(estado(i))).length;
-    const percentual = total > 0 ? Math.round((preenchidas / total) * 100) : 0;
     return (
       <nav aria-label={rotulo} data-slot="stepper" data-variante="barra" className={cn("@container/stepper w-full", className)}>
-        <div aria-hidden className="flex items-end justify-between gap-4">
-          <div className="min-w-0">
-            <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-              {corrente ? `${tx.etapa} ${atual + 1} ${tx.de} ${total}` : tx.todasConcluidas}
-            </p>
-            {corrente && <p key={atual} className="mt-1 text-subtitle font-bold leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none">{corrente.titulo}</p>}
-          </div>
-          <p data-slot="stepper-percentual" className="shrink-0 text-body-sm text-muted-foreground">
-            <span className="font-semibold tabular-nums text-foreground">{percentual}%</span> {tx.concluidoPercentual}
+        <div aria-hidden className="min-w-0">
+          <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+            {corrente ? `${tx.etapa} ${atual + 1} ${tx.de} ${total}` : tx.todasConcluidas}
           </p>
+          {corrente && <p key={atual} className="mt-1 text-subtitle font-bold leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none">{corrente.titulo}</p>}
         </div>
         <ol className="mt-3 grid gap-1 py-2" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
           {etapas.map((_, i) => {

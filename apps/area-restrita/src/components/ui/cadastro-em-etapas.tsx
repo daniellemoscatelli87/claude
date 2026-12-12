@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, XCircle } from "lucide-react";
 import { cn, semViuvas } from "./utils";
 import { Button } from "./button";
 import { Stepper, type StepperEtapa, type StepperVariante } from "./stepper";
+import { Progress } from "./progress";
 import { Alert, AlertDescription, AlertTitle } from "./alert";
 import { IconeComBase } from "./painel-dados";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./accordion";
@@ -14,6 +15,8 @@ import { Campo, AnuncioDeErros, type ErroDoResumo } from "./campo";
  * Cadastro em etapas (trazido do FindLook Design System: mesmos nomes e mesma API; só as peças gerais,
  * sem formulários de um produto). Serve a um cadastro de parceiro e a qualquer formulário longo:
  * - MolduraDoCadastro: card com o Stepper do DS no topo (abas, ícones ou barra) ou numa coluna à esquerda (vertical).
+ *   Com mais de 5 etapas, o Stepper dá lugar à Barra de progresso do DS (Progress), com "Etapa X de N" e o nome da
+ *   etapa em cima, em qualquer variante: muitas etapas lado a lado ficam apertadas e difíceis de ler.
  * - EtapaDoCadastro: título só para leitores de tela (o nome da etapa aparece no Stepper; o título recebe o foco a
  *   cada etapa), explicação, aviso de campos obrigatórios, erro geral,
  *   formulário, coluna lateral e a barra de ações presa ao pé. Os erros dos campos aparecem só embaixo de cada campo,
@@ -78,6 +81,34 @@ function MolduraDoCadastro({ etapas, atual, concluidas, comAtencao, aguardando, 
       {children}
     </div>
   );
+  /* Mais de 5 etapas: a Barra de progresso do DS (Progress) no lugar do Stepper, em qualquer variante. Em cima, "Etapa X
+     de N" e o nome da etapa atual; a barra enche conforme as etapas já preenchidas (feitas, com algo a corrigir ou em
+     análise), como na pesquisa em etapas. */
+  if (etapas.length > 5) {
+    const total = etapas.length;
+    const feitas = concluidas ?? etapas.map((_, i) => i).filter((i) => i < atual);
+    const preenchidas = new Set([...feitas, ...(comAtencao ?? []), ...(aguardando ?? [])]).size;
+    const valor = Math.round((Math.min(preenchidas, total) / total) * 100);
+    const corrente = etapas[atual];
+    return (
+      <div data-slot="moldura-do-cadastro" data-variante="progresso" className={cn("@container/moldura min-w-0 rounded-xl border border-border bg-card", className)}>
+        <div data-slot="progresso-do-cadastro" className="px-4 pt-6 @min-[40rem]/moldura:px-8 @min-[40rem]/moldura:pt-8">
+          {corrente && (
+            <>
+              <p className="text-label font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                Etapa {atual + 1} de {total}
+              </p>
+              <p key={atual} className="mt-1 text-subtitle font-bold leading-tight text-foreground animate-in fade-in slide-in-from-bottom-1 duration-[var(--duration-normal)] motion-reduce:animate-none">
+                {semViuvas(corrente.titulo)}
+              </p>
+            </>
+          )}
+          <Progress value={valor} aria-label={rotulo} getValueLabel={() => (corrente ? `Etapa ${atual + 1} de ${total}: ${corrente.titulo}` : `${valor}%`)} className="mt-4" />
+        </div>
+        {conteudo}
+      </div>
+    );
+  }
   if (variante === "vertical") {
     return (
       <div data-slot="moldura-do-cadastro" data-variante="vertical" className={cn("@container/moldura min-w-0 rounded-xl border border-border bg-card", className)}>
@@ -113,8 +144,11 @@ type EtapaDoCadastroProps = {
   explicacao?: string;
   /** Recebe o foco a cada troca de etapa (leitores de tela anunciam a nova etapa). */
   tituloRef?: React.Ref<HTMLHeadingElement>;
-  /** Texto "* Campos obrigatórios" (omita quando a etapa não tem campos). */
-  obrigatorios?: string;
+  /**
+   * Aviso de campos obrigatórios (omita quando a etapa não tem campos). `true` mostra o texto padrão, "Campo(s)
+   * marcado(s) com (*) são obrigatório(s).". Num texto próprio, o asterisco também fica na cor do asterisco dos campos.
+   */
+  obrigatorios?: string | true;
   /** Erro geral da etapa (por exemplo, falha ao salvar), num Alerta de erro. */
   erro?: React.ReactNode;
   /** Título do alerta de erro: o que aconteceu, curto (por exemplo, "Não foi possível salvar"). Com ele, `erro` vira a
@@ -130,6 +164,20 @@ type EtapaDoCadastroProps = {
   onSubmit?: (e: React.FormEvent<HTMLFormElement>) => void;
   children?: React.ReactNode;
 };
+
+/** Texto padrão do aviso de campos obrigatórios. */
+const AVISO_DE_OBRIGATORIOS = "Campo(s) marcado(s) com (*) são obrigatório(s).";
+
+/** O asterisco do aviso na mesma cor do asterisco dos campos (Campo e Label); o resto do texto segue cinza. */
+function comAsteriscoMarcado(texto: string) {
+  const partes = semViuvas(texto).split("*");
+  return partes.map((parte, i) => (
+    <React.Fragment key={i}>
+      {parte}
+      {i < partes.length - 1 && <span className="text-primary-text">*</span>}
+    </React.Fragment>
+  ));
+}
 
 function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, tituloDoErro, resumoDeErros, lateral, barra, onSubmit, children }: EtapaDoCadastroProps) {
   return (
@@ -148,7 +196,7 @@ function EtapaDoCadastro({ titulo, explicacao, tituloRef, obrigatorios, erro, ti
             {titulo}
           </h2>
           {explicacao && <p className="mt-0 max-w-2xl leading-relaxed text-muted-foreground">{semViuvas(explicacao)}</p>}
-          {obrigatorios && <p className="mt-4 text-body-sm leading-5 text-muted-foreground">{obrigatorios}</p>}
+          {obrigatorios && <p className="mt-4 text-body-sm leading-5 text-muted-foreground">{comAsteriscoMarcado(obrigatorios === true ? AVISO_DE_OBRIGATORIOS : obrigatorios)}</p>}
           {erro && (
             <Alert variant="error" className="mt-4">
               <XCircle aria-hidden />
