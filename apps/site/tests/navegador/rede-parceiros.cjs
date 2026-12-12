@@ -1,7 +1,7 @@
 // Rede de Parceiros em React (lote S4), no navegador, com o Google simulado na rede. 390, 768, 1024 e 1280 px: sem
 // erros no console (inclusive de hidratação, com e sem "menos movimento"), sem rolagem horizontal, axe (WCAG A/AA),
-// alvos de 44 px e uma borda esquerda a 390 px. Comportamento: o cadastro abre numa gaveta pelos links (com o
-// formulário /rede-parceiros/cadastro/ dentro) e fecha no X e no Esc; simulação (etapas por clique e pelo teclado);
+// alvos de 44 px e uma borda esquerda a 390 px. Comportamento: o cadastro abre numa janela pelos links (com o
+// cadastro em etapas dentro) e fecha no X e no Esc; simulação (etapas por clique e pelo teclado);
 // dúvidas em acordeão; pílula "Quero ser parceiro" e botão subir.
 //
 // Uso, na raiz, depois de "npm run build":
@@ -63,14 +63,13 @@ async function abrir(b, largura, movimento = "reduce") {
     }
   }
 
-  // Cadastro em gaveta
+  // Cadastro na janela
   {
     const { ctx, p, erros } = await abrir(b, 1280);
     await p.locator("main").getByRole("link", { name: "Quero ser parceiro" }).first().click();
     const g = p.getByRole("dialog", { name: "Quero ser parceiro" });
-    ok(await g.waitFor({ timeout: 3000 }).then(() => true, () => false), "cadastro: o link abre a gaveta");
-    ok((await g.locator("iframe").getAttribute("src")) === "/rede-parceiros/cadastro/", "cadastro: a gaveta carrega o formulário /rede-parceiros/cadastro/");
-    // com o foco na gaveta (dentro do formulário, o Esc é da página do cadastro, como antes)
+    ok(await g.waitFor({ timeout: 3000 }).then(() => true, () => false), "cadastro: o link abre a janela");
+    ok(await g.getByText("Informações profissionais e contato").first().waitFor({ timeout: 3000 }).then(() => true, () => false), "cadastro: a janela mostra a primeira etapa do cadastro");
     await g.getByRole("button", { name: "Fechar cadastro" }).focus();
     await p.keyboard.press("Escape");
     ok(await g.waitFor({ state: "hidden", timeout: 3000 }).then(() => true, () => false), "cadastro: Esc fecha");

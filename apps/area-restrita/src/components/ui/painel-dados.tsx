@@ -241,14 +241,21 @@ function tomDoIndicador(tom: TomDaBase, clicavel: boolean): TomDaBase {
 /* ── Divisor suave ───────────────────────────────────────────── */
 /**
  * Linha de 1 px que some nas laterais: degradê transparente → --border-strong → transparente, com o esmaecimento nos
- * últimos ~18% de cada lado. Separa partes de um card sem fechar uma caixa.
+ * últimos ~18% de cada lado. Separa partes de um card sem fechar uma caixa. `orientacao="vertical"`: a mesma linha
+ * de cima para baixo, que some no alto e embaixo (ocupa a altura de quem a contém).
  */
-function DivisorSuave({ className }: { className?: string }) {
+function DivisorSuave({ className, orientacao = "horizontal" }: { className?: string; orientacao?: "horizontal" | "vertical" }) {
   return (
     <div
       aria-hidden
       data-slot="divisor-suave"
-      className={cn("h-px w-full shrink-0 bg-[linear-gradient(to_right,transparent,var(--border-strong)_18%,var(--border-strong)_82%,transparent)]", className)}
+      data-orientacao={orientacao}
+      className={cn(
+        orientacao === "vertical"
+          ? "h-full w-px shrink-0 bg-[linear-gradient(to_bottom,transparent,var(--border-strong)_18%,var(--border-strong)_82%,transparent)]"
+          : "h-px w-full shrink-0 bg-[linear-gradient(to_right,transparent,var(--border-strong)_18%,var(--border-strong)_82%,transparent)]",
+        className,
+      )}
     />
   );
 }
@@ -301,8 +308,8 @@ function CardComCabecalho({ icone, titulo, descricao, acao, tom = "informativo",
           <IconeComBase tom={tomSemClique(tom)} tamanho={iconeGrande || destaque ? "lg" : "md"} className="self-start">{icone}</IconeComBase>
           {destaque && <span aria-hidden className="w-0.5 self-stretch rounded-full bg-primary" />}
           <div className="min-w-0 self-center">
-            <Titulo id={tid} className={cn("font-bold leading-snug tracking-[-0.01em] text-foreground [text-wrap:pretty]", destaque ? "text-h4" : "text-body-lg")}>{titulo}</Titulo>
-            {descricao && <p className="mt-1 text-body-sm leading-snug text-muted-foreground [text-wrap:pretty]">{descricao}</p>}
+            <Titulo id={tid} className={cn("font-bold leading-snug tracking-[-0.01em] text-foreground", destaque ? "text-h4" : "text-body-lg")}>{titulo}</Titulo>
+            {descricao && <p className="mt-1 text-body-sm leading-snug text-muted-foreground">{descricao}</p>}
           </div>
           {acao && <div data-slot="acao-do-cabecalho" className={cn("flex min-w-0 flex-wrap items-center gap-2 justify-self-start @xs:row-start-1 @xs:justify-self-end", destaque ? "col-start-3 @xs:col-start-4" : "col-start-2 @xs:col-start-3")}>{acao}</div>}
         </div>

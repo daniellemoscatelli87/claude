@@ -1,16 +1,14 @@
-// Entrar, definir senha, nova senha e sem acesso: os mesmos fluxos das páginas de HTML, montados só com
-// componentes do Design System Dani Moscatelli (Card, Heading, EtiquetaComMarcador, Label, Input, PasswordInput, PasswordConfirm,
-// Checkbox, Button, Alert). O DS ainda não tem o template de autenticação importável (AuthTemplate é só
-// demonstração): ver docs/engineering/ADMIN_REACT.md, peças que faltam.
+// Entrar, definir senha, nova senha e sem acesso: os mesmos fluxos das páginas de HTML, montados com o template de
+// login do Design System Dani Moscatelli (MolduraDeConta: logo fora do card, etiqueta, título e frase centralizados) e
+// os componentes dele (Label, Input, PasswordInput, PasswordConfirm, Checkbox, Button, Alert).
 import * as React from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
-import { Heading } from "@/components/ui/heading";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PasswordConfirm, PasswordInput, type PasswordRule } from "@/components/ui/password-field";
-import { EtiquetaComMarcador } from "@/components/ui/etiqueta";
+import { MolduraDeConta } from "@/components/ui/moldura-de-conta";
+import { LockKeyhole, LogIn } from "lucide-react";
 import { armazenamento, registrar, sb } from "@/lib/supabase";
 import { CHAVE_SESSAO } from "@/lib/armazenamento";
 import { useSessao } from "@/casca/sessao";
@@ -29,26 +27,17 @@ export function mensagemDeErro(m: string) {
 
 function Moldura({ titulo, descricao, children }: { titulo: string; descricao: React.ReactNode; children: React.ReactNode }) {
   return (
-    <main className="flex min-h-svh items-center justify-center p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="gap-3">
-          <a href="/" aria-label="Ir para a página inicial" className="mx-auto mb-4 block w-fit">
-            <img src="/logo-dm.png" alt="Dani Moscatelli | Experience Design Studio" className="block h-16 w-auto" />
-          </a>
-          <EtiquetaComMarcador className="w-fit">Área restrita</EtiquetaComMarcador>
-          <Heading level={1} size="section">{titulo}</Heading>
-          <CardDescription>{descricao}</CardDescription>
-        </CardHeader>
-        <CardContent>{children}</CardContent>
-      </Card>
-    </main>
+    <MolduraDeConta selo="Área restrita" titulo={titulo} descricao={descricao}>
+      {children}
+    </MolduraDeConta>
   );
 }
 
-function Enviar({ ocupado, rotulo, rotuloOcupado }: { ocupado: boolean; rotulo: string; rotuloOcupado: string }) {
+function Enviar({ ocupado, rotulo, rotuloOcupado, icone }: { ocupado: boolean; rotulo: string; rotuloOcupado: string; icone?: React.ReactNode }) {
   return (
     // Carregando do DS (28/11/2026): na cor do botão, a 80%, com o giro e o texto de ocupado; sem clique enquanto envia.
-    <Button type="submit" className="w-full" carregando={ocupado} textoCarregando={rotuloOcupado}>
+    <Button type="submit" size="lg" className="w-full" carregando={ocupado} textoCarregando={rotuloOcupado}>
+      {icone}
       {rotulo}
     </Button>
   );
@@ -84,19 +73,23 @@ export function Entrar({ emailInicial, aoEsquecer }: { emailInicial: string; aoE
   }
 
   return (
-    <Moldura titulo="Entrar" descricao="Use o e-mail e a senha de administrador.">
+    <Moldura titulo="Entrar" descricao="Acesse sua conta para continuar na plataforma.">
       <form onSubmit={enviar} noValidate className="grid gap-4">
         <div className="grid gap-2">
           <Label htmlFor="entrar-email">E-mail</Label>
           <Input id="entrar-email" type="email" autoComplete="username" required placeholder="seu@email.com" value={email} onChange={(e) => setEmail(e.target.value)} />
         </div>
-        <PasswordInput id="entrar-senha" label="Senha" autoComplete="current-password" required value={senha} onValueChange={setSenha} textos={TEXTOS_SENHA} />
+        {/* Template de login do DS: "Esqueci minha senha" (link com o cadeado) logo abaixo do campo de senha. */}
+        <div className="grid justify-items-start gap-1">
+          <PasswordInput id="entrar-senha" label="Senha" autoComplete="current-password" required value={senha} onValueChange={setSenha} textos={TEXTOS_SENHA} className="w-full" />
+          <Button type="button" variant="link" size="sm" className="gap-2 px-0 has-[>svg]:px-0" onClick={() => aoEsquecer(email)}>
+            <LockKeyhole aria-hidden="true" />
+            Esqueci minha senha
+          </Button>
+        </div>
         <Lembrar id="entrar-lembrar" marcado={lembrar} mudar={setLembrar} />
-        <Enviar ocupado={ocupado} rotulo="Entrar" rotuloOcupado="Entrando…" />
+        <Enviar ocupado={ocupado} rotulo="Entrar" rotuloOcupado="Entrando…" icone={<LogIn aria-hidden="true" />} />
         <Mensagem aviso={aviso} />
-        <Button type="button" variant="link" className="h-auto whitespace-normal" onClick={() => aoEsquecer(email)}>
-          Esqueci minha senha ou ainda não tenho senha
-        </Button>
       </form>
     </Moldura>
   );

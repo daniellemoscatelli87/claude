@@ -74,15 +74,17 @@ const COMPLETO = {
       }
       if (w === 390) {
         const pequenos = await p.evaluate(() => [...document.querySelectorAll("main a, main button, main input, main [role=combobox], main label[data-slot=cartao-de-escolha]")]
-          .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest(".sr-only, [aria-hidden=true], [hidden], [data-slot=stepper], p") && !(el.type === "checkbox" || el.type === "radio" || el.getAttribute("role") === "checkbox"); })
+          .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest(".sr-only, [aria-hidden=true], [hidden], [data-slot=stepper], p, [data-alvo-compacto]") && !(el.type === "checkbox" || el.type === "radio" || el.getAttribute("role") === "checkbox"); })
           .map((el) => ({ t: (el.textContent || el.getAttribute("aria-label") || el.placeholder || "").trim().slice(0, 30), h: Math.round(el.getBoundingClientRect().height) }))
           .filter((x) => x.h < 44));
         ok(pequenos.length === 0, `390px etapa ${etapa}: alvos de toque de 44 px${pequenos.length ? " -> " + JSON.stringify(pequenos) : ""}`);
         const caixas = await p.evaluate(() => [...document.querySelectorAll('button[role="checkbox"]')].filter((el) => el.getBoundingClientRect().width > 0).map((el) => { const r = el.getBoundingClientRect(); return Math.round(Math.max(r.width, r.height)); }).filter((x) => x < 20));
         ok(caixas.length === 0, `390px etapa ${etapa}: caixas de seleção visíveis (área de toque de 44 px pelo DS)`);
         const bordas = await p.evaluate(() => {
-          const sel = ["[data-slot=etapa-do-cadastro] h2", "[data-slot=etapa-do-cadastro] h2 + p", "[data-q] legend, [data-q] label", "[data-slot=stepper] ol"];
-          return sel.map((s) => { const el = document.querySelector(s); return el ? Math.round(el.getBoundingClientRect().left) : null; });
+          // O título da etapa fica só para leitores de tela (o nome aparece em cima, regra do DS): mede só o que aparece. Com mais
+          // de 5 etapas, o DS mostra a barra de progresso no lugar do stepper.
+          const sel = ["[data-slot=etapa-do-cadastro] h2", "[data-slot=etapa-do-cadastro] h2 + p", "[data-q] legend, [data-q] label", "[data-slot=stepper] ol, [data-slot=progresso-do-cadastro] [data-slot=progress]"];
+          return sel.map((s) => { const el = document.querySelector(s); const r = el?.getBoundingClientRect(); return r && r.width > 1 ? Math.round(r.left) : null; });
         });
         ok(new Set(bordas.filter((x) => x !== null)).size === 1, `390px etapa ${etapa}: título, aviso, perguntas e etapas na mesma borda esquerda ${JSON.stringify(bordas)}`);
       }
@@ -98,13 +100,14 @@ const COMPLETO = {
       await p.getByRole("button", { name: /Próxima/ }).click();
       await p.waitForTimeout(300);
       ok(await p.getByText("Informe o seu nome completo, com nome e sobrenome.").first().isVisible(), "etapa 1 vazia: erro do nome");
-      ok(await p.getByText(/Confira \d+ campos antes de continuar/).first().isVisible(), "etapa 1 vazia: resumo dos erros");
+      // Erros só abaixo de cada campo, sem resumo no topo (regra do cadastro em etapas do DS).
+      ok(!(await p.getByText(/Confira \d+ campos antes de continuar/).count()), "etapa 1 vazia: sem resumo dos erros no topo (erros só abaixo dos campos)");
       ok(await p.evaluate(() => document.activeElement?.id === "nome"), "foco na primeira pergunta com erro");
       await p.fill("#nome", "Maria");
       await p.fill("#email", "maria@exemplo.com");
       await p.locator("#email").blur();
       await p.waitForTimeout(500);
-      ok(await p.getByText(/Este e-mail já está cadastrado na Rede de Parceiros/).first().isVisible(), "e-mail já cadastrado: aviso na hora (email_ja_cadastrado)");
+      ok(await p.getByText(/Este e-mail já está cadastrado na\sRede de\sParceiros/).first().isVisible(), "e-mail já cadastrado: aviso na hora (email_ja_cadastrado)");
       await p.locator('[data-slot="campo-estado-cidade"] button[role=combobox]').first().click();
       await p.getByRole("option", { name: "Paraná" }).click();
       await p.waitForTimeout(500);
@@ -121,7 +124,7 @@ const COMPLETO = {
     // Etapa 2: "Outro" e fim PJ.
     {
       const { ctx, p } = await abrir(b, 390, { rascunho: { etapa: 2, r: { ...COMPLETO, atuacao_pj: "" }, em: 1 } });
-      ok(await p.getByText("Recuperamos o seu preenchimento", { exact: true }).first().isVisible(), "rascunho recuperado com o aviso");
+      ok(await p.getByText("Seus dados foram recuperados", { exact: true }).first().isVisible(), "rascunho recuperado com o aviso");
       await p.getByText("Outro.", { exact: true }).first().click();
       ok(await p.getByPlaceholder("Qual? Escreva aqui").first().isVisible(), "Outro: abre o campo para escrever");
       await p.getByText("Não tenho interesse em atuar como PJ.").click();

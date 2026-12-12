@@ -166,10 +166,10 @@ Ordem sugerida (junto com a área restrita): S7 (feito) → S1 → S2 → S3 →
 | Chamada depois da simulação | `Card` com divisor e `Button` no canto inferior direito, `AvatarCircles decorativo` (as fotos são enfeite: sem link e fora dos leitores de tela, também no hero) |
 | Dúvidas | `Accordion` (respostas no HTML mesmo fechadas), `Prosa`; e-mail com as marcas `email_off` (`compartilhado/EmailDoEstudio.tsx`) |
 | Convite | `PartnerCard` com a foto da Dani |
-| Cadastro | `SidePanel` com a página `/rede-parceiros/cadastro/` dentro (como a janela de antes); fecha no X, no Esc e pelo aviso `dm-fechar-cadastro` da própria página; evento `cadastro_parceiro_aberto` |
+| Cadastro | `Sobreposicao` (Janelas e folhas, DS `87d6b25`): janela grande centralizada no computador e painel lateral no celular, com o cadastro em etapas dentro (`MolduraDoCadastro dentroDeJanela`); o cabeçalho (etiqueta, título, progresso e aviso de obrigatórios) encolhe ao rolar e fica só o nome da etapa com a barra; fecha no X e no Esc; evento `cadastro_parceiro_aberto` |
 | Fixos | `PilulaDeAcao` ("Quero ser parceiro", depois do hero), `BotaoSubir`, `BotaoWhatsApp`, `RodapeSite variante="claro"` |
 
-**Diferenças em relação ao HTML:** a roda do ecossistema é o `DiagramaDeEcossistema` do DS (entra uma vez ao aparecer; conferido a 1280 px que cada linha termina na sua etiqueta); cada etapa da simulação mostra uma cena (as 9 telas de antes viram 4), com os campos de exemplo do `MockDeCampo` e sem botões de mentira; a galeria continua oculta (decisão da Dani de 23/11/2026) e a prévia `?galeria=exemplo` não foi levada; o cadastro abre numa gaveta lateral em vez da janela de tela cheia. Textos, links e eventos: os mesmos (testes `tests/rede-parceiros.test.ts` e `tests/navegador/rede-parceiros.cjs`).
+**Diferenças em relação ao HTML:** a roda do ecossistema é o `DiagramaDeEcossistema` do DS (entra uma vez ao aparecer; conferido a 1280 px que cada linha termina na sua etiqueta); cada etapa da simulação mostra uma cena (as 9 telas de antes viram 4), com os campos de exemplo do `MockDeCampo` e sem botões de mentira; a galeria continua oculta (decisão da Dani de 23/11/2026) e a prévia `?galeria=exemplo` não foi levada; o cadastro abre numa janela grande no computador e num painel lateral no celular, em vez da janela de tela cheia. Textos, links e eventos: os mesmos (testes `tests/rede-parceiros.test.ts` e `tests/navegador/rede-parceiros.cjs`).
 
 ## 6e. Lote S5 (cadastro de parceiro): componentes do DS em cada peça (DS `0685afb`)
 

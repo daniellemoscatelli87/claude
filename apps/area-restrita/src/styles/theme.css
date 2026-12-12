@@ -552,14 +552,7 @@
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
     line-height: 1.6;
-    /* Todo texto (títulos, rótulos e parágrafos) evita palavra sozinha na última linha. */
-    text-wrap: pretty;
-  }
-
-  /* Títulos quebram as linhas de forma natural: sem palavra sozinha na última linha e sem primeira linha curta
-     demais (text-wrap: pretty; o balance deixava "Deixar de / receber comunicados"). */
-  h1, h2, h3, h4, h5, h6, [role="heading"] {
-    text-wrap: pretty;
+    /* Todo texto (títulos, rótulos e parágrafos) preenche cada linha até o fim, com a quebra normal. */
   }
 
   h1 {
@@ -1211,6 +1204,32 @@
   [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > :is([data-slot=button], .ds-acoes-do-card__botao) { flex: 1 1 0; min-width: 0; }
   [data-tela=celular] :is(.ds-acoes-do-card, [data-slot=card-footer]):has(> [data-slot=botao-de-acoes]) > .ds-acoes-do-card__info { flex: 1 1 100%; }
 
+  /* Links no celular (AcoesDoCard linksNoCelular): rodapé de card que ocupa a tela toda no celular.
+     <div class="ds-acoes-do-card-links">
+       <div class="ds-acoes-do-card-links__largo">     (card largo: secundária em link + principal na pílula, no canto inferior direito)
+       <div class="ds-acoes-do-card-links__estreito">  (card estreito: linha divisória e as duas ações em link, espaçadas)
+     A largura que conta é a do card (consulta de contêiner), não a da tela. */
+  .ds-acoes-do-card-links { container-type: inline-size; }
+  .ds-acoes-do-card-links__largo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-4);
+    padding: 0 var(--space-6) var(--space-6);
+  }
+  .ds-acoes-do-card-links__estreito { display: none; }
+  @container (max-width: 39.99rem) {
+    .ds-acoes-do-card-links__largo { display: none; }
+    .ds-acoes-do-card-links__estreito {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      margin: 0 var(--space-4);
+      padding: var(--space-2) 0;
+      border-top: 1px solid var(--border);
+    }
+  }
+
   /* ── Card de publicação (CardDePublicacao; o CardDeArtigo é o mesmo card) ──
      <div class="ds-card-publicacao ds-card-publicacao--destaque">                    (--destaque | --horizontal | --vertical)
        <article class="ds-card-publicacao__cartao">
@@ -1308,7 +1327,6 @@
     font-size: var(--text-body, 1rem);
     font-weight: var(--font-weight-bold);
     line-height: 1.375;
-    text-wrap: balance;
     transition: color var(--duration-fast) var(--ease-out);
   }
   .ds-card-publicacao__cartao:hover .ds-card-publicacao__titulo { color: var(--primary-text); }
@@ -1322,7 +1340,6 @@
     color: var(--muted-foreground);
     font-size: var(--text-body-sm, 0.875rem);
     line-height: 1.625;
-    text-wrap: pretty;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
     line-clamp: 3;
@@ -1627,13 +1644,41 @@
   /* line-height 1,5 no texto: o overflow (para as reticências, último recurso) não corta o acento das maiúsculas (CENÁRIO). */
   .ds-etiqueta__texto { min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; margin-inline-end: -0.18em; }
   @media (min-width: 640px) {
-    .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena) {
+    .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena):not(.ds-etiqueta-marcador--m):not(.ds-etiqueta-marcador--p):not(.ds-etiqueta-marcador--auto-p) {
       min-height: 32px;
       padding: 0 var(--space-4);
       font-size: var(--text-label, 0.75rem);
       letter-spacing: 0.2em;
     }
-    .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena) .ds-etiqueta__texto { margin-inline-end: -0.2em; }
+    .ds-etiqueta-marcador:not(.ds-etiqueta-marcador--pequena):not(.ds-etiqueta-marcador--m):not(.ds-etiqueta-marcador--p):not(.ds-etiqueta-marcador--auto-p) .ds-etiqueta__texto { margin-inline-end: -0.2em; }
+  }
+  /* Tamanhos fixos. P: 24 px, texto de 11 px, 0,14em, 8 px de respiro e ponto de 6 px, para cabeçalhos compactos
+     (o de uma janela, no celular). M (--m; --pequena é o nome antigo do mesmo tamanho): 28 px em qualquer tela, para o
+     destaque sobre a foto de um card. G (--g): 32 px em qualquer tela. --auto-p: P no celular e M a partir de 640 px. */
+  .ds-etiqueta-marcador.ds-etiqueta-marcador--g {
+    min-height: 32px;
+    padding: 0 var(--space-4);
+    font-size: var(--text-label, 0.75rem);
+    letter-spacing: 0.2em;
+  }
+  .ds-etiqueta-marcador.ds-etiqueta-marcador--g .ds-etiqueta__texto { margin-inline-end: -0.2em; }
+  .ds-etiqueta-marcador.ds-etiqueta-marcador--p {
+    min-height: 24px;
+    padding: 0 var(--space-2);
+    letter-spacing: 0.14em;
+  }
+  .ds-etiqueta-marcador--p .ds-etiqueta-marcador__ponto { width: 6px; height: 6px; }
+  .ds-etiqueta-marcador--p .ds-etiqueta-marcador__icone { width: 12px; height: 12px; }
+  .ds-etiqueta-marcador--p .ds-etiqueta__texto { margin-inline-end: -0.14em; }
+  @media (max-width: 639.98px) {
+    .ds-etiqueta-marcador.ds-etiqueta-marcador--auto-p {
+      min-height: 24px;
+      padding: 0 var(--space-2);
+      letter-spacing: 0.14em;
+    }
+    .ds-etiqueta-marcador--auto-p .ds-etiqueta-marcador__ponto { width: 6px; height: 6px; }
+    .ds-etiqueta-marcador--auto-p .ds-etiqueta-marcador__icone { width: 12px; height: 12px; }
+    .ds-etiqueta-marcador--auto-p .ds-etiqueta__texto { margin-inline-end: -0.14em; }
   }
 
   /* Etiqueta de seção: acima do título de uma seção, uma por seção, sem ponto e sem clique (por exemplo, "PROVA SOCIAL &
@@ -2498,7 +2543,6 @@
     font-weight: var(--font-weight-bold);
     line-height: 1.3;
     letter-spacing: -0.01em;
-    text-wrap: pretty;
   }
   .ds-card-rede-social__descricao {
     margin: var(--space-1) 0 0;
@@ -2537,7 +2581,6 @@
   .ds-card-rede-social__botao:hover { background-color: color-mix(in srgb, var(--ds-rede-botao) 82%, var(--graphite-950)); }
   .ds-card-rede-social__botao:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
   /* O ícone vai dentro do rótulo, na linha do texto: se o texto quebrar, o ícone fica junto da primeira linha. */
-  .ds-card-rede-social__rotulo { text-wrap: balance; }
   .ds-card-rede-social__marca { display: inline-block; width: 16px; height: 16px; margin-right: var(--space-2); vertical-align: -3px; }
   @media (max-width: 639.98px), (pointer: coarse) {
     .ds-card-rede-social__botao { min-height: 44px; padding-block: var(--space-2); }
@@ -2672,7 +2715,6 @@
     font-weight: var(--font-weight-semibold);
     line-height: 1.75rem;
     letter-spacing: -0.01em;
-    text-wrap: pretty;
   }
   .ds-card-frente__subtitulo {
     margin: 0 0 var(--space-3);
@@ -2680,14 +2722,12 @@
     font-size: var(--text-body-sm, 0.875rem);
     font-weight: var(--font-weight-semibold);
     line-height: 1.25rem;
-    text-wrap: pretty;
   }
   .ds-card-frente__texto {
     margin: 0 0 var(--space-6);
     color: var(--muted-foreground);
     font-size: var(--text-body-sm, 0.875rem);
     line-height: 1.625;
-    text-wrap: pretty;
   }
   .ds-card-frente__temas { padding-top: var(--space-4); border-top: 1px solid var(--border); }
   /* Sem temas: o texto fecha o card, sem o respiro de baixo. */
@@ -2916,7 +2956,6 @@
     font-size: var(--ds-pilares-texto);
     line-height: 1.6;
     color: var(--ds-pilares-texto-cor);
-    text-wrap: pretty;
   }
   /* ligação entre os passos: linha fina, um nó no meio e a luz que percorre a linha */
   .ds-pilares__ligacao { position: relative; flex: none; width: 2px; height: var(--ds-pilares-ligacao); margin: var(--space-6) 0; }
@@ -3119,7 +3158,6 @@
     line-height: 1.2;
     letter-spacing: -0.02em;
     color: var(--ds-card-convite-titulo-cor);
-    text-wrap: pretty;
   }
   .ds-card-convite__titulo:has(.ds-card-convite__destaque) { color: var(--foreground); }
   .ds-card-convite__destaque { color: var(--ds-card-convite-titulo-cor); }
@@ -3250,13 +3288,19 @@
    - .ds-painel-lateral__corpo: no corpo rolável. Quando há barra de ação depois dele, ganha 32 px a mais embaixo,
      para o último campo sair inteiro de baixo do degradê ao rolar até o fim.
    - .ds-painel-lateral__acoes: na barra de ação. Sobe 32 px sobre o corpo (o degradê); só o botão recebe o clique,
-     então a rolagem e o toque no degradê continuam chegando ao conteúdo.
+     então a rolagem e o toque no degradê continuam chegando ao conteúdo. A faixa é levemente translúcida e o que
+     rola por baixo fica desfocado atrás dos botões; o desfoque some no alto junto com o degradê. Com "menos
+     transparência", a faixa fica sólida e sem desfoque. Vale para todo lugar que usa esta barra (o SidePanel, o
+     Sheet montado com estas classes e a barra das etapas de um cadastro).
    - .ds-painel-lateral__rodape: a nota opcional embaixo do botão (cadeado + "Ambiente seguro."), centralizada, na
      mesma faixa da barra de ação, sem linha entre as duas e sem nome de marca ao lado.
    ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
 :root {
   /* Cor da faixa: cinza azulado claro no tema claro; no escuro, um grafite um tom acima do fundo do painel. */
   --painel-lateral-faixa: var(--graphite-50);
+  /* Barra de ação: a mesma cor a 85% (como o cabeçalho do site ao rolar) e o desfoque de quem fica por baixo. */
+  --painel-lateral-faixa-vidro: color-mix(in srgb, var(--painel-lateral-faixa) 85%, transparent);
+  --painel-lateral-desfoque: 12px;
 }
 .dark {
   --painel-lateral-faixa: var(--graphite-800);
@@ -3267,7 +3311,21 @@
     padding-bottom: var(--space-8);
     background: linear-gradient(to bottom, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%);
   }
+  /* Cabeçalho de uma Sobreposição (ui/sobreposicao.tsx, também o do SidePanel): o degradê de 24 px fica por cima do
+     corpo, como o da barra de ação, e o conteúdo rola por baixo dele; assim o cabeçalho ocupa menos altura. Só o que
+     está dentro do cabeçalho recebe o clique. */
+  .ds-painel-lateral__topo.ds-painel-lateral__topo--sobre {
+    padding-bottom: var(--space-6);
+    margin-bottom: calc(-1 * var(--space-6));
+    background: linear-gradient(to bottom, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-6)), transparent 100%);
+    pointer-events: none;
+  }
+  .ds-painel-lateral__topo--sobre > * { pointer-events: auto; }
+  .ds-painel-lateral__topo--sobre + .ds-painel-lateral__corpo { padding-top: calc(var(--space-6) + var(--space-2)); }
   .ds-painel-lateral__corpo { padding-bottom: var(--space-4); }
+  /* Cadastro em etapas dentro da janela (MolduraDoCadastro dentroDeJanela): a etapa ocupa o corpo todo e a barra de
+     botões fica no pé da janela, mesmo quando o formulário é curto. */
+  .ds-painel-lateral__corpo:has(> [data-slot="moldura-do-cadastro"][data-janela]) { display: flex; flex-direction: column; padding-bottom: 0; }
   .ds-painel-lateral__corpo:has(~ .ds-painel-lateral__acoes) { padding-bottom: calc(var(--space-4) + var(--space-8)); }
   .ds-painel-lateral__acoes {
     position: relative;
@@ -3275,7 +3333,20 @@
     margin-top: calc(-1 * var(--space-8));
     padding-top: calc(var(--space-8) + var(--space-3));
     padding-bottom: var(--space-3);
-    background: linear-gradient(to top, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%);
+    background: linear-gradient(to top, var(--painel-lateral-faixa-vidro) 0, var(--painel-lateral-faixa-vidro) calc(100% - var(--space-8)), transparent 100%);
+    pointer-events: none;
+  }
+  /* Desfoque atrás dos botões: cobre a barra inteira, por baixo dos botões, e some no alto com o mesmo degradê. */
+  .ds-painel-lateral__acoes::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    -webkit-backdrop-filter: blur(var(--painel-lateral-desfoque));
+    backdrop-filter: blur(var(--painel-lateral-desfoque));
+    -webkit-mask-image: linear-gradient(to top, #000 0, #000 calc(100% - var(--space-8)), transparent 100%);
+    mask-image: linear-gradient(to top, #000 0, #000 calc(100% - var(--space-8)), transparent 100%);
     pointer-events: none;
   }
   .ds-painel-lateral__acoes > * { pointer-events: auto; }
@@ -3285,13 +3356,19 @@
     justify-content: center;
     gap: var(--space-1);
     padding-block: 0 var(--space-3);
-    background: var(--painel-lateral-faixa);
+    background: var(--painel-lateral-faixa-vidro);
     color: var(--muted-foreground);
     font-size: var(--text-caption, 0.6875rem);
     line-height: 1.5;
     text-align: center;
   }
   .ds-painel-lateral__rodape svg { width: 12px; height: 12px; flex-shrink: 0; }
+  /* Com "menos transparência": faixa sólida e sem desfoque. */
+  @media (prefers-reduced-transparency: reduce) {
+    .ds-painel-lateral__acoes { background: linear-gradient(to top, var(--painel-lateral-faixa) 0, var(--painel-lateral-faixa) calc(100% - var(--space-8)), transparent 100%); }
+    .ds-painel-lateral__acoes::before { display: none; }
+    .ds-painel-lateral__rodape { background: var(--painel-lateral-faixa); }
+  }
 }
 /* @ds-css-puro:painel-lateral:fim */
 
@@ -3466,7 +3543,6 @@
     font-weight: var(--font-weight-bold);
     line-height: 1.3;
     letter-spacing: -0.01em;
-    text-wrap: pretty;
   }
   .ds-beneficios-lados__lista {
     display: flex;

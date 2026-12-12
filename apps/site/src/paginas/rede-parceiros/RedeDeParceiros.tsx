@@ -1,6 +1,7 @@
 // Rede de Parceiros (rede-parceiros/index.html), em React com o DS (D-053, lote S4). Mesmos textos, endereço, cabeça,
-// links e eventos. O cadastro continua sendo a página /rede-parceiros/cadastro/, aberta numa gaveta (como a janela
-// da página de HTML) ou no endereço próprio (Ctrl/⌘ + clique, sem JavaScript). Peças do DS: SITE_REACT.md, seção 6d.
+// links e eventos. O cadastro abre numa Sobreposição do DS (janela grande no computador, painel lateral no celular),
+// com o mesmo formulário da página /rede-parceiros/cadastro/, que continua no endereço próprio (Ctrl/⌘ + clique, sem
+// JavaScript). Peças do DS: SITE_REACT.md, seção 6d.
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowRight, Code2, Palette, Search, Users } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -18,13 +19,14 @@ import { CardDeConvite } from "@/components/ui/card-de-convite";
 import { PilulaDeAcao } from "@/components/ui/pilula-de-acao";
 import { Prosa } from "@/components/ui/prosa";
 import { EtiquetaComMarcador } from "@/components/ui/etiqueta";
-import { SidePanel, SidePanelBody, SidePanelContent, SidePanelHeader } from "@/components/ui/side-panel";
+import { Sobreposicao, SobreposicaoConteudo } from "@/components/ui/sobreposicao";
 import { Simulacao } from "@/components/ui/simulacao";
 import { SurgirAoRolar } from "@/components/ui/surgir-ao-rolar";
 import { CabecalhoDeSecao } from "@/compartilhado/site/CabecalhoDeSecao";
 import { CascaDoSite } from "@/compartilhado/site/CascaDoSite";
 import { registrarEvento } from "@/compartilhado/site/navegacao";
 import { CenaCadastro, CenaColaboracao, CenaConvite, CenaOportunidades } from "./Cenas";
+import { CadastroDeParceiro } from "../rede-parceiros-cadastro/CadastroDeParceiro";
 import { AVATAR, CADASTRO, ESPECIALIDADES, IconeDaRede, PERGUNTAS, PILARES, SETORES } from "./conteudo";
 
 // Fotos de enfeite (pessoas fictícias) ao lado da frase: AvatarCircles decorativo, sem links e fora dos leitores de tela.
@@ -47,16 +49,8 @@ export function RedeDeParceiros() {
       setCadastro(true);
       registrarEvento("cadastro_parceiro_aberto");
     };
-    // a página do cadastro pede para fechar a janela quando termina
-    const aoReceber = (e: MessageEvent) => {
-      if (e.origin === location.origin && e.data === "dm-fechar-cadastro") setCadastro(false);
-    };
     document.addEventListener("click", aoClicar);
-    window.addEventListener("message", aoReceber);
-    return () => {
-      document.removeEventListener("click", aoClicar);
-      window.removeEventListener("message", aoReceber);
-    };
+    return () => document.removeEventListener("click", aoClicar);
   }, []);
 
   return (
@@ -68,14 +62,17 @@ export function RedeDeParceiros() {
         <>
           <PilulaDeAcao rotulo="Quero ser parceiro" href={CADASTRO} mostrarApos={hero} esconderCom={[convite]} />
           <BotaoSubir />
-          <SidePanel open={cadastro} onOpenChange={setCadastro}>
-            <SidePanelContent closeLabel="Fechar cadastro" onCloseAutoFocus={(e) => { if (origem.current?.isConnected) { e.preventDefault(); origem.current.focus(); } }}>
-              <SidePanelHeader eyebrow="Rede de Parceiros" title="Quero ser parceiro" />
-              <SidePanelBody className="flex px-2 py-0 sm:px-4">
-                {cadastro && <iframe title="Formulário de cadastro na Rede de Parceiros" src={CADASTRO} className="min-h-0 w-full flex-1 border-0" />}
-              </SidePanelBody>
-            </SidePanelContent>
-          </SidePanel>
+          <Sobreposicao open={cadastro} onOpenChange={setCadastro}>
+            <SobreposicaoConteudo
+              modelo="grande"
+              alturaFixa
+              modeloNoCelular="lateral"
+              rotuloFechar="Fechar cadastro"
+              onCloseAutoFocus={(e) => { if (origem.current?.isConnected) { e.preventDefault(); origem.current.focus(); } }}
+            >
+              {cadastro && <CadastroDeParceiro janela={{ fechar: () => setCadastro(false) }} />}
+            </SobreposicaoConteudo>
+          </Sobreposicao>
         </>
       }
     >
