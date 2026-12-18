@@ -116,13 +116,13 @@ html body #ie3-home #depoimentos { border-top: 0 !important; }
 @media (max-width: 1023px) { .ih-tag-pc { display: none; } .ih-tag-movel { display: inline-flex; } }
 .ih-p3 p { margin: 0; }
 @media (max-width: 1023px) { .ih-movel .ih-tag { align-self: center; margin-bottom: -.75rem; } }
-/* Celular: faixa escura com desfoque atrás do botão do WhatsApp e do aviso "Tem um projeto?" (a mesma do Projeto Piloto
+/* Celular: faixa clara com desfoque (o vidro da barra de ações do painel lateral do DS) atrás do botão do WhatsApp e do aviso "Tem um projeto?" (a mesma do Projeto Piloto
    e do Seja Parceiro); aparece enquanto o aviso estiver na tela */
 .faixa-flutuante { display: none; }
 @media (max-width: 767px) {
   .faixa-flutuante { display: block; position: fixed; left: 0; right: 0; bottom: 0; height: 7.5rem; z-index: 43; pointer-events: none;
-    background: linear-gradient(to top, color-mix(in srgb, var(--graphite-950) 60%, transparent) 0%, color-mix(in srgb, var(--graphite-950) 35%, transparent) 45%, transparent 100%);
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    background: linear-gradient(to top, var(--painel-lateral-faixa-vidro, color-mix(in srgb, var(--painel-lateral-faixa, var(--graphite-50)) 85%, transparent)) 0%, var(--painel-lateral-faixa-vidro, color-mix(in srgb, var(--painel-lateral-faixa, var(--graphite-50)) 85%, transparent)) 60%, transparent 100%);
+    -webkit-backdrop-filter: blur(var(--painel-lateral-desfoque, 12px)); backdrop-filter: blur(var(--painel-lateral-desfoque, 12px));
     -webkit-mask-image: linear-gradient(to top, #000 40%, transparent); mask-image: linear-gradient(to top, #000 40%, transparent);
     opacity: 0; transition: opacity .3s ease; }
   body:has(.ds-aviso-whatsapp:not([hidden])) .faixa-flutuante { opacity: 1; }
