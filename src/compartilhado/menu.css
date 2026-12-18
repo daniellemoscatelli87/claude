@@ -445,12 +445,13 @@ html.menu-aberto { overflow: hidden; }
 html body .gaveta-topo { padding-bottom: 2rem !important; border-bottom: 0 !important;
   background: linear-gradient(180deg, var(--graphite-50) 0%, var(--graphite-50) 72%, transparent 100%) !important; }
 
-/* celular: a faixa clara atrás dos botões flutuantes continua 6rem abaixo da borda da tela. No Safari do iPhone, ao chegar
+/* celular: a faixa branca atrás dos botões flutuantes continua 6rem abaixo da borda da tela; branca a 92% e desfoque
+   total até 6rem acima da borda (acima do aviso e dos botões), sumindo nos 3rem seguintes. No Safari do iPhone, ao chegar
    de outra página já rolada, a tela mostra um pedaço além da borda informada ao site; sem isso ele ficava branco.
-   Dentro da tela, o degradê é o mesmo de antes. */
+   */
 @media (max-width: 767px) {
-  html body .faixa-flutuante { bottom: -6rem; height: 13.5rem;
-    background: linear-gradient(to top, var(--painel-lateral-faixa-vidro, color-mix(in srgb, var(--painel-lateral-faixa, var(--graphite-50)) 85%, transparent)) 0, var(--painel-lateral-faixa-vidro, color-mix(in srgb, var(--painel-lateral-faixa, var(--graphite-50)) 85%, transparent)) 9rem, transparent 13.5rem);
-    -webkit-backdrop-filter: blur(var(--painel-lateral-desfoque, 12px)); backdrop-filter: blur(var(--painel-lateral-desfoque, 12px));
-    -webkit-mask-image: linear-gradient(to top, #000 9rem, transparent 13.5rem); mask-image: linear-gradient(to top, #000 9rem, transparent 13.5rem); }
+  html body .faixa-flutuante { bottom: -6rem; height: 15rem;
+    background: linear-gradient(to top, color-mix(in srgb, var(--card) 92%, transparent) 0, color-mix(in srgb, var(--card) 92%, transparent) 12rem, transparent 15rem);
+    -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+    -webkit-mask-image: linear-gradient(to top, #000 12rem, transparent 15rem); mask-image: linear-gradient(to top, #000 12rem, transparent 15rem); }
 }
