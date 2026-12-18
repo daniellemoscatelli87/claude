@@ -100,9 +100,8 @@ export function Inicio() {
                 Para que a experiência **prometida** seja a experiência **entregue**.
               </Heading>
               <div className="flex max-w-xl flex-col gap-3 text-body leading-relaxed text-muted-foreground sm:text-body-lg">
-                <p className="hidden lg:block">Nem sempre o problema está onde aparece. Reclamações, clientes que não voltam ou serviços que não funcionam como deveriam podem revelar falhas que vão além do atendimento.</p>
                 <p className="lg:hidden">Para isso o studio investiga a experiência do cliente e os bastidores do negócio para identificar falhas e desenvolver soluções que melhorem serviços, processos e resultados.</p>
-                <p className="hidden lg:block">Investigo a experiência do cliente e os bastidores do negócio para identificar as causas desses problemas e desenvolver soluções que melhorem serviços, processos e resultados.</p>
+                <p className="hidden lg:block">Conecto a experiência do cliente aos bastidores do negócio, identificando falhas, oportunidades e soluções que gerem valor para pessoas e organizações.</p>
               </div>
             </SurgirAoRolar>
 
@@ -124,7 +123,7 @@ export function Inicio() {
               {/* no celular, "Em breve" fica abaixo da foto, como etiqueta de seção (como na página original, 29/11/2026) */}
               <EtiquetaDeSecao className="lg:hidden">Em breve</EtiquetaDeSecao>
               <p className="max-w-xl text-body font-semibold leading-relaxed text-foreground sm:text-body-lg">
-                Enquanto o novo site do estúdio ganha forma, sigo atendendo projetos de experiência digital, física e híbrida. Deixe seu e-mail para acompanhar o lançamento ou vamos conversar sobre os desafios do seu negócio.
+                O novo site está em desenvolvimento, mas o estúdio já está em atividade. Acompanhe o lançamento ou vamos conversar sobre seu próximo projeto.
               </p>
               <AvisoDeLancamento />
             </SurgirAoRolar>
