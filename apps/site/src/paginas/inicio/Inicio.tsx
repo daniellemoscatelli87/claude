@@ -100,7 +100,7 @@ export function Inicio() {
                 Para que a experiência **prometida** seja a experiência **entregue**.
               </Heading>
               <div className="flex max-w-xl flex-col gap-3 text-body leading-relaxed text-muted-foreground sm:text-body-lg">
-                <p className="lg:hidden">Para isso o studio investiga a experiência do cliente e os bastidores do negócio para identificar falhas e desenvolver soluções que melhorem serviços, processos e resultados.</p>
+                <p className="lg:hidden">Conecto a experiência do cliente aos bastidores do negócio, identificando falhas, oportunidades e soluções que gerem valor para pessoas e organizações.</p>
                 <p className="hidden lg:block">Conecto a experiência do cliente aos bastidores do negócio, identificando falhas, oportunidades e soluções que gerem valor para pessoas e organizações.</p>
               </div>
             </SurgirAoRolar>
