@@ -53,7 +53,7 @@ function EscalaDeNotas({
       <div>
         <p id={`${id}-rotulo`} className="m-0 text-body font-semibold leading-snug text-foreground">
           {rotulo}
-          {obrigatorio && <span aria-hidden className="text-primary-text"> *</span>}
+          {obrigatorio && <span aria-hidden className="text-primary-text">{"\u00A0*"}</span>}
         </p>
         {descricao && <p id={`${id}-descricao`} className="m-0 mt-1 text-body-sm leading-5 text-muted-foreground">{descricao}</p>}
       </div>

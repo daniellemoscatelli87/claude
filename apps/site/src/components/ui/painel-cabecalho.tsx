@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { createPortal } from "react-dom";
-import { cn } from "./utils";
+import { cn, semViuvasNos } from "./utils";
 import { Heading } from "./heading";
 import { abasSublinhadas } from "./tabs";
 import { Button } from "./button";
@@ -431,10 +431,10 @@ function CabecalhoDaPagina({
   const corpoDoCabecalho = (
     <>
       <Heading level={nivel} size="page" id={idDoTitulo} tabIndex={idDoTitulo ? -1 : undefined} className="leading-[1.1] outline-none">
-        {titulo}
+        {semViuvasNos(titulo)}
       </Heading>
-      {subtitulo && <p data-slot="subtitulo-da-pagina" className="mt-3 text-subtitle leading-snug text-foreground [text-wrap:pretty] [&_strong]:font-bold">{subtitulo}</p>}
-      {descricao && <p data-slot="descricao-da-pagina" className={cn("max-w-[65ch] text-body leading-relaxed text-muted-foreground [text-wrap:pretty]", subtitulo ? "mt-2" : "mt-3")}>{descricao}</p>}
+      {subtitulo && <p data-slot="subtitulo-da-pagina" className="mt-3 text-subtitle leading-snug text-foreground [&_strong]:font-bold">{subtitulo}</p>}
+      {descricao && <p data-slot="descricao-da-pagina" className={cn("max-w-[65ch] text-body leading-relaxed text-muted-foreground", subtitulo ? "mt-2" : "mt-3")}>{semViuvasNos(descricao)}</p>}
     </>
   );
   const textoDoCabecalho = (

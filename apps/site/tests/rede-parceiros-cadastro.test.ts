@@ -121,7 +121,8 @@ describe("Cadastro de parceiro: os mesmos textos", () => {
   it("a etapa 1 sai pronta no HTML, com as perguntas e o aviso de obrigatórios", () => {
     for (const q of SECTIONS[0].questions) expect(novo).toContain(`${q.n}. ${q.label}`);
     expect(novo).toContain("Cadastro na Rede de Parceiros");
-    expect(novo).toContain("Campos marcados com * são obrigatórios.");
+    // O asterisco do aviso vem num elemento próprio (vermelho, como o dos campos): o texto corrido o separa com espaços.
+    expect(novo.replace(/\u00A0/g, " ").replace(/\( \* \)/g, "(*)")).toContain("Campo(s) marcado(s) com (*) são obrigatório(s).");
   });
   // A introdução (passo 0) nunca aparecia: a página sempre abria direto na etapa 1 (script `show(EMBUTIDO ? 1 : 0)` com
   // `embutido` sempre ligado). Os textos dela já estão na página da Rede de Parceiros; não foi levada (SITE_REACT.md, 6e).

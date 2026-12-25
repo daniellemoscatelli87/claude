@@ -277,7 +277,7 @@ function MockDeCampo({ rotulo, valor = "", tipo = "texto", opcoes = [], selecion
     <div data-slot="mock-de-campo" data-tipo={tipo} className={cn("min-w-0 space-y-2", largo && "col-span-full", className)}>
       <p className="text-body-sm font-semibold leading-snug text-foreground">
         {rotulo}
-        {obrigatorio && <span aria-hidden className="text-primary-text"> *</span>}
+        {obrigatorio && <span aria-hidden className="text-primary-text">{"\u00A0*"}</span>}
         {(tipo === "texto" || tipo === "area" || tipo === "selecao") && <span className="sr-only">: {valor}</span>}
       </p>
       {tipo === "opcoes" ? (
