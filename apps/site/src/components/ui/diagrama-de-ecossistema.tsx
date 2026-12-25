@@ -172,7 +172,7 @@ function DiagramaDeEcossistema({
                 style={{ "--x": x(lx), "--y": y(ly), "--w": `${larguraDaPetala.toFixed(2)}%`, "--i": i, "--atraso": "450ms" } as React.CSSProperties}
               >
                 {item.icone && <span aria-hidden className="flex shrink-0 text-primary-text [&>svg]:size-5">{item.icone}</span>}
-                <span className="min-w-0 text-pretty">{item.rotulo}</span>
+                <span className="min-w-0">{item.rotulo}</span>
               </li>
             );
           })}
@@ -197,7 +197,7 @@ function DiagramaDeEcossistema({
                   style={{ "--x": x(ex), "--y": y(ey), "--i": i, "--atraso": "1100ms" } as React.CSSProperties}
                 >
                   {item.icone && <span aria-hidden className="flex shrink-0 text-primary-text [&>svg]:size-4">{item.icone}</span>}
-                  <span className="min-w-0 text-pretty">{item.rotulo}</span>
+                  <span className="min-w-0">{item.rotulo}</span>
                 </li>
               ))}
             </ul>

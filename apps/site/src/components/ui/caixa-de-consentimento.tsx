@@ -100,12 +100,12 @@ const CaixaDeConsentimento = React.forwardRef<HTMLInputElement, CaixaDeConsentim
           </span>
         </span>
         <span className="min-w-0">
-          <span id={tituloId} className="block text-body font-semibold leading-snug text-foreground text-pretty">{titulo}</span>
+          <span id={tituloId} className="block text-body font-semibold leading-snug text-foreground">{titulo}</span>
           {texto && (
             <span
               id={textoId}
               className={cn(
-                "mt-1 block space-y-1 text-body-sm leading-[1.55] text-graphite-600 text-pretty dark:text-muted-foreground",
+                "mt-1 block space-y-1 text-body-sm leading-[1.55] text-graphite-600 dark:text-muted-foreground",
                 "[&_a]:whitespace-nowrap [&_a]:rounded-sm [&_a]:font-semibold [&_a]:text-primary-text [&_a]:underline [&_a]:underline-offset-4 [&_a]:outline-none [&_a:focus-visible]:ring-2 [&_a:focus-visible]:ring-ring",
               )}
             >
