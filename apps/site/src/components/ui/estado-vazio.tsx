@@ -80,8 +80,8 @@ function EstadoVazio({ icone, titulo: t, descricao, acoes, tom = "informativo", 
       <div data-slot="estado-vazio" data-tom={tom} data-variante="lista" className={cn("grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 px-4 py-4", className)} {...props}>
         {icone ? <IconeComBase tom={tomSemClique(tom)} tamanho="md">{icone}</IconeComBase> : <span />}
         <div className="min-w-0 self-center">
-          <H className="m-0 text-body-sm font-semibold text-foreground text-pretty">{t}</H>
-          {descricao && <p className="m-0 mt-1 text-body-sm text-pretty text-muted-foreground">{descricao}</p>}
+          <H className="m-0 text-body-sm font-semibold text-foreground">{t}</H>
+          {descricao && <p className="m-0 mt-1 text-body-sm text-muted-foreground">{descricao}</p>}
           {acoes && <div className="mt-3 flex flex-wrap items-center gap-3">{acoes}</div>}
         </div>
       </div>
@@ -107,8 +107,8 @@ function EstadoVazio({ icone, titulo: t, descricao, acoes, tom = "informativo", 
           {icone}
         </IconeComBase>
       ) : null}
-      <H className={cn("m-0 max-w-md font-semibold text-foreground text-balance", tamanho === "sm" ? "text-body" : "text-subtitle")}>{t}</H>
-      {descricao && <p className={cn("m-0 mt-2 max-w-md text-pretty text-muted-foreground", tamanho === "sm" ? "text-body-sm" : "text-body-sm sm:text-body")}>{descricao}</p>}
+      <H className={cn("m-0 max-w-md font-semibold text-foreground", tamanho === "sm" ? "text-body" : "text-subtitle")}>{t}</H>
+      {descricao && <p className={cn("m-0 mt-2 max-w-md text-muted-foreground", tamanho === "sm" ? "text-body-sm" : "text-body-sm sm:text-body")}>{descricao}</p>}
       <Acoes className={tamanho === "sm" ? "mt-4" : undefined}>{acoes}</Acoes>
     </div>
   );
@@ -147,8 +147,8 @@ function EstadoFinal({ tom = "sucesso", icone, titulo: t, descricao, acoes, nive
       <span aria-hidden className={cn("mb-5 flex size-16 items-center justify-center rounded-full [&_svg]:size-8 motion-safe:animate-in motion-safe:zoom-in-50 motion-safe:duration-[var(--duration-slow)] motion-safe:ease-[var(--ease-back)]", base)}>
         {icone ?? <Icone />}
       </span>
-      <H ref={ref} tabIndex={-1} className="m-0 text-h3 font-bold leading-tight tracking-[-0.02em] text-foreground outline-none text-balance">{t}</H>
-      {descricao && <p className="m-0 mt-3 text-pretty text-body leading-relaxed text-muted-foreground">{descricao}</p>}
+      <H ref={ref} tabIndex={-1} className="m-0 text-h3 font-bold leading-tight tracking-[-0.02em] text-foreground outline-none">{t}</H>
+      {descricao && <p className="m-0 mt-3 text-body leading-relaxed text-muted-foreground">{descricao}</p>}
       {children && <div className="mt-6 w-full text-left">{children}</div>}
       <Acoes>{acoes}</Acoes>
       {comemorar && <Confete ativo />}
@@ -208,8 +208,8 @@ function PaginaDeErro({ codigo, ilustracao, titulo: t, descricao, acoes, telaChe
             <EtiquetaDeSecao className="mb-4">{textoDoSelo}</EtiquetaDeSecao>
           ) : null}
           {/* Título numa linha só no celular: 24 px até 480 px de largura, 32 px até 640 px e 36 px depois. */}
-          <h1 className="m-0 text-h3 font-bold leading-tight tracking-[-0.03em] text-foreground text-balance @min-[30rem]/erro:text-h2 @min-[40rem]/erro:text-display-md">{t}</h1>
-          {descricao && <p className="m-0 mt-3 max-w-xs text-balance text-body leading-relaxed text-muted-foreground">{descricao}</p>}
+          <h1 className="m-0 text-h3 font-bold leading-tight tracking-[-0.03em] text-foreground @min-[30rem]/erro:text-h2 @min-[40rem]/erro:text-display-md">{t}</h1>
+          {descricao && <p className="m-0 mt-3 max-w-xs text-body leading-relaxed text-muted-foreground">{descricao}</p>}
           {/* Uma ação só fica centralizada na largura do texto; duas ou mais seguem a regra das Acoes. */}
           <Acoes className="[&:has(>:only-child)]:items-center">{acoes}</Acoes>
         </Card>
@@ -220,8 +220,8 @@ function PaginaDeErro({ codigo, ilustracao, titulo: t, descricao, acoes, telaChe
           ) : codigo ? (
             <p aria-hidden className="m-0 mb-4 text-h1 font-bold leading-none tracking-[-0.04em] text-primary-text tabular-nums sm:text-display-lg">{codigo}</p>
           ) : null}
-          <h1 className="m-0 text-h2 font-bold leading-tight tracking-[-0.03em] text-foreground text-balance">{t}</h1>
-          {descricao && <p className="m-0 mt-3 text-pretty text-body leading-relaxed text-muted-foreground">{descricao}</p>}
+          <h1 className="m-0 text-h2 font-bold leading-tight tracking-[-0.03em] text-foreground">{t}</h1>
+          {descricao && <p className="m-0 mt-3 text-body leading-relaxed text-muted-foreground">{descricao}</p>}
           <Acoes className="mt-8">{acoes}</Acoes>
         </div>
       )}

@@ -146,7 +146,7 @@ function EscolhaOrdenada({
                 {escolhida && (o.exclusiva ? <Check className="size-4" strokeWidth={3} /> : tx.selo(pos + 1))}
               </span>
               <span className="min-w-0 flex-1">
-                <span className={cn("block text-body leading-snug text-pretty", escolhida ? "font-semibold text-foreground" : travada ? "text-disabled-foreground" : "text-foreground")}>
+                <span className={cn("block text-body leading-snug", escolhida ? "font-semibold text-foreground" : travada ? "text-disabled-foreground" : "text-foreground")}>
                   {o.titulo}
                   {escolhida && <span className="sr-only">, {o.exclusiva ? tx.escolhida : tx.lugar(pos + 1)}</span>}
                 </span>
