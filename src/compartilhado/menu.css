@@ -445,11 +445,13 @@ html.menu-aberto { overflow: hidden; }
 html body .gaveta-topo { padding-bottom: 2rem !important; border-bottom: 0 !important;
   background: linear-gradient(180deg, var(--graphite-50) 0%, var(--graphite-50) 72%, transparent 100%) !important; }
 
-/* celular: a faixa escura atrás dos botões flutuantes continua 6rem abaixo da borda da tela. No Safari do iPhone, ao chegar
-   de outra página já rolada, a tela mostra um pedaço além da borda informada ao site; sem isso ele ficava branco.
-   Dentro da tela, o degradê é o mesmo de antes. */
+/* celular: a faixa branca atrás dos botões flutuantes continua 6rem abaixo da borda da tela (no Safari do iPhone, ao
+   chegar de outra página já rolada, a tela mostra um pedaço além da borda informada ao site; sem isso ele ficava branco).
+   Na base, branco 100% e desfoque cheio de 24 px; daí para cima, o branco e o desfoque somem aos poucos, em degradê longo
+   e suave, até a transparência no alto. */
 @media (max-width: 767px) {
-  html body .faixa-flutuante { bottom: -6rem; height: 13.5rem;
-    background: linear-gradient(to top, color-mix(in srgb, var(--graphite-950) 60%, transparent) 0, color-mix(in srgb, var(--graphite-950) 60%, transparent) 6rem, color-mix(in srgb, var(--graphite-950) 35%, transparent) 9.375rem, transparent 13.5rem);
-    -webkit-mask-image: linear-gradient(to top, #000 9rem, transparent 13.5rem); mask-image: linear-gradient(to top, #000 9rem, transparent 13.5rem); }
+  html body .faixa-flutuante { bottom: -6rem; height: 17rem;
+    background: linear-gradient(to top, var(--card) 0, var(--card) 8.5rem, color-mix(in srgb, var(--card) 92%, transparent) 9.5rem, color-mix(in srgb, var(--card) 78%, transparent) 10.5rem, color-mix(in srgb, var(--card) 60%, transparent) 11.5rem, color-mix(in srgb, var(--card) 42%, transparent) 12.5rem, color-mix(in srgb, var(--card) 26%, transparent) 13.5rem, color-mix(in srgb, var(--card) 13%, transparent) 14.5rem, color-mix(in srgb, var(--card) 5%, transparent) 15.5rem, transparent 17rem);
+    -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+    -webkit-mask-image: linear-gradient(to top, #000 0, #000 10rem, rgba(0,0,0,.8) 11.5rem, rgba(0,0,0,.5) 13rem, rgba(0,0,0,.2) 14.5rem, rgba(0,0,0,.05) 15.75rem, transparent 17rem); mask-image: linear-gradient(to top, #000 0, #000 10rem, rgba(0,0,0,.8) 11.5rem, rgba(0,0,0,.5) 13rem, rgba(0,0,0,.2) 14.5rem, rgba(0,0,0,.05) 15.75rem, transparent 17rem); }
 }

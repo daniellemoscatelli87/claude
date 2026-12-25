@@ -411,12 +411,12 @@ main section h2 .text-coral-600, main section h2 span.text-coral-600 { color: va
 #cadastro-gaveta button.bg-coral-600 { background-color: var(--primary); }
 #cadastro-gaveta button.bg-coral-600:hover { background-color: var(--primary-hover); }
 
-/* Celular: faixa escura com desfoque no pé da tela, por trás dos botões flutuantes (só quando eles aparecem) */
+/* Celular: faixa branca com desfoque (total na base, sumindo para cima) no pé da tela, por trás dos botões flutuantes (só quando eles aparecem) */
 .faixa-flutuante { display: none; }
 @media (max-width: 767px) {
   .faixa-flutuante { display: block; position: fixed; left: 0; right: 0; bottom: 0; height: 7.5rem; z-index: 43; pointer-events: none;
-    background: linear-gradient(to top, color-mix(in srgb, var(--graphite-950) 60%, transparent) 0%, color-mix(in srgb, var(--graphite-950) 35%, transparent) 45%, transparent 100%);
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    background: linear-gradient(to top, color-mix(in srgb, var(--card) 92%, transparent) 0%, color-mix(in srgb, var(--card) 92%, transparent) 60%, transparent 100%);
+    -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
     -webkit-mask-image: linear-gradient(to top, #000 40%, transparent); mask-image: linear-gradient(to top, #000 40%, transparent);
     opacity: 0; transition: opacity .3s ease; }
   body:has(.cta-flutuante.visivel) .faixa-flutuante, body:has(.botao-subir.visivel) .faixa-flutuante, body:has(.ds-aviso-whatsapp:not([hidden])) .faixa-flutuante { opacity: 1; }
