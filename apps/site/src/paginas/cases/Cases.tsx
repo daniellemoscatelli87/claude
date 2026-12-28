@@ -25,6 +25,10 @@ import { CASES, FILTROS, separarCases, type TagDeCase } from "./dados";
 import { ABERTURA } from "./dados/abertura";
 
 // Um ícone por item de "Diversidade de projetos e soluções", na mesma ordem da lista (todos lucide, mesmo tamanho).
+// Palavra com hífen ("e-commerce") não quebra no meio da linha.
+const semQuebraNoHifen = (texto: string) =>
+  texto.split(/(\S+-\S+)/).map((parte, i) => (parte.includes("-") ? <span key={i} className="whitespace-nowrap">{parte}</span> : parte));
+
 const ICONES_DOS_NUMEROS = [BriefcaseBusiness, Building2];
 const ICONES_DA_DIVERSIDADE = [Layers, ShoppingCart, MessagesSquare, BrainCog, Component, Search, Workflow, Lightbulb];
 
@@ -42,7 +46,7 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
             da base; no celular, a folha branca sobe por cima do hero (classes .cases-* em styles/site.css). */}
         <section aria-labelledby="cases-titulo" className="cases-hero px-4 pb-16 pt-28 sm:px-6 lg:px-10 lg:pt-32">
           <div className="mx-auto w-full max-w-7xl">
-          <div className="grid items-start gap-10 xl:grid-cols-2 xl:gap-x-14">
+          <div className="grid items-stretch gap-10 xl:grid-cols-2 xl:gap-x-14">
             <SurgirAoRolar escalonar className="flex flex-col items-start gap-6">
               <EtiquetaComMarcador>{ABERTURA.etiqueta}</EtiquetaComMarcador>
               <Heading level={1} id="cases-titulo" size="hero" className="text-balance">
@@ -55,29 +59,33 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
                   const Icone = ICONES_DOS_NUMEROS[i];
                   return (
                     <li key={n.valor}>
-                      <Card className="h-full gap-2 p-6">
-                        <Icone aria-hidden="true" className="mb-2 size-6 text-primary" />
-                        <p className="text-h3 font-bold leading-tight text-foreground">{n.valor}</p>
-                        <p className="text-body-sm text-muted-foreground">{n.rotulo}</p>
+                      <Card className="h-full flex-row items-start gap-4 p-4">
+                        <Icone aria-hidden="true" className="mt-1 size-5 shrink-0 text-primary" />
+                        <div className="flex flex-col gap-1">
+                          <p className="text-h4 font-bold leading-tight text-foreground">{n.valor}</p>
+                          <p className="text-body-sm text-muted-foreground">{n.rotulo}</p>
+                        </div>
                       </Card>
                     </li>
                   );
                 })}
               </ul>
             </SurgirAoRolar>
-            <SurgirAoRolar escalonar className="flex flex-col gap-4 xl:pt-16">
-              <Heading level={2} size="card">{ABERTURA.tituloDaDiversidade}</Heading>
-              <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-                {ABERTURA.diversidade.map((texto, i) => {
-                  const Icone = ICONES_DA_DIVERSIDADE[i];
-                  return (
-                    <li key={texto} className="flex items-start gap-3 text-body text-foreground">
-                      <Icone aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
-                      {texto}
-                    </li>
-                  );
-                })}
-              </ul>
+            <SurgirAoRolar className="flex">
+              <Card className="w-full gap-6 p-6 sm:p-8">
+                <Heading level={2} size="card">{ABERTURA.tituloDaDiversidade}</Heading>
+                <ul className="grid flex-1 content-between gap-x-8 gap-y-6 sm:grid-cols-2">
+                  {ABERTURA.diversidade.map((texto, i) => {
+                    const Icone = ICONES_DA_DIVERSIDADE[i];
+                    return (
+                      <li key={texto} className="flex items-start gap-3 text-body text-foreground">
+                        <Icone aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
+                        <span>{semQuebraNoHifen(texto)}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </Card>
             </SurgirAoRolar>
           </div>
           <p className="mt-10 flex items-start justify-center gap-3 text-center text-body font-semibold text-foreground">

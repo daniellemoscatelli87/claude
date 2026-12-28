@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-28 · Site: colunas do hero de cases com o mesmo peso e altura
+
+- **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Pedido da dona do produto.
+- **O que mudou:** cards de números mais baixos (ícone ao lado do número, `p-4`, número em `text-h4`); "Diversidade de projetos e soluções" dentro de um Card do DS que ocupa a altura toda da coluna, com os itens distribuídos. Medido no navegador a 1280 px: as duas colunas começam e terminam na mesma altura (203 a 684 px). Palavras com hífen ("e-commerce") não quebram no meio.
+- **Testes executados:** tipos sem erro, `vitest` 85/85, conformidade sem desvio novo, build sem erro; navegador 1280, 820 e 390 px (tema claro) sem rolagem lateral nem erro; foco de teclado.
+
 ## 2026-12-28 · Site: hero de cases no modelo da home que está no ar
 
 - **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. A dona do produto apontou que a referência é a home no ar (`index.html` + `src/em-breve.css`), não a prévia React de `Inicio.tsx`.
