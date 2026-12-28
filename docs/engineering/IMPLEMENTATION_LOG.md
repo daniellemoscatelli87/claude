@@ -6,6 +6,13 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-28 · Site: hero de cases no modelo da home que está no ar
+
+- **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. A dona do produto apontou que a referência é a home no ar (`index.html` + `src/em-breve.css`), não a prévia React de `Inicio.tsx`.
+- **O que mudou:** classes `.cases-hero`, `.cases-alca` e `.cases-folha` em `apps/site/src/styles/site.css`, copiadas de `.ih-hero`/`.ih-alca`/`.ih-folha` com os tokens do DS: no computador, painel cinza-claro arredondado com 16 px de respiro e a alça "Explorar cases" (aba branca com a seta em pílula) no centro da base; no celular, a folha branca sobe por cima do hero com a borda arredondada e a alça some, como na home. Não reproduzido: o hero fixo atrás da folha no celular (a home move o campo de e-mail e as redes para a folha com JavaScript).
+- **Pendente:** o "Contato" do cabeçalho React (CabecalhoDoSite do DS) é botão com borda; na home no ar, no computador, é texto. Vale para todas as páginas React; a decisão é da dona do produto.
+- **Testes executados:** tipos sem erro, `vitest` 85/85, conformidade sem desvio novo, build sem erro; navegador 1280, 820 e 390 px (tema claro) sem rolagem lateral nem erro.
+
 ## 2026-12-28 · Site: hero de cases na estrutura da home
 
 - **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Pedido da dona do produto: seguir a estrutura da home e levar os cards para a coluna da esquerda.

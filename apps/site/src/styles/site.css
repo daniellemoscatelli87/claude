@@ -23,3 +23,25 @@ body:has([data-slot="botao-subir"][data-visivel="sim"]) .ds-aviso-whatsapp {
   .ds-aviso-whatsapp, html[data-aviso-rolando] .ds-aviso-whatsapp, body:has([data-slot="pilula-de-acao"][data-visivel="sim"]) .ds-aviso-whatsapp, body:has([data-slot="botao-subir"][data-visivel="sim"]) .ds-aviso-whatsapp { transition: none; }
 }
 
+
+/* Hero da página de cases no modelo da home que está no ar (index.html + src/em-breve.css, classes .ih-hero e .ih-alca):
+   no computador, painel cinza-claro arredondado com 16 px de respiro, o menu por cima e a alça "Saiba mais" recortada
+   no centro da base (aba branca que continua a folha de baixo); no celular e no tablet, o hero ocupa a largura e a
+   folha branca sobe por cima dele com a borda de cima arredondada. Ainda não é componente do DS: quando virar, sai daqui. */
+.cases-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--graphite-50); }
+.cases-folha { position: relative; z-index: 1; margin-top: -28px; border-radius: 28px 28px 0 0; background: var(--card); }
+.cases-alca { display: none; }
+@keyframes cases-alca-entra { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
+@media (min-width: 1024px) {
+  .cases-hero { margin: 1rem 1rem 0; padding-bottom: 4.75rem; min-height: calc(100svh - 2rem); border-radius: 32px; display: flex; align-items: center; }
+  .cases-folha { margin-top: 1rem; border-radius: 0; }
+  .cases-alca { position: absolute; z-index: 30; left: 0; right: 0; bottom: 0; margin: 0 auto; width: 320px; height: 56px; padding: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 16px; border-radius: 40px 40px 0 0; background: var(--card);
+    color: var(--foreground); font-size: 1rem; font-weight: 600; text-decoration: none; }
+  .cases-alca__seta { width: 20px; height: 32px; border-radius: 9999px; border: 1px solid var(--graphite-100); color: var(--primary);
+    display: flex; align-items: center; justify-content: center; transition: background-color .2s ease; }
+  .cases-alca__seta svg { width: 14px; height: 14px; }
+  .cases-alca:hover .cases-alca__seta { background: var(--primary-suave); }
+  .cases-alca:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--primary); }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) { .cases-alca { animation: cases-alca-entra .7s cubic-bezier(0.16, 1, 0.3, 1) .6s both; } }
