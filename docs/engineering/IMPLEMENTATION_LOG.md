@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-28 · Site: hero da página de cases no formato do Experience Intelligence
+
+- **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Pedido da dona do produto ("deixe o hero da página de cases similar ao hero da página Experience Intelligence").
+- **O que mudou:** hero com o Gradiente animado do DS ao fundo (mesmas manchas, cores, trajetória e tempos do hero de `public/experience-intelligence/`, com tons escuros no tema escuro e parado com "menos movimento"; CSS em `apps/site/src/styles/site.css` até o DS promover a peça a componente), texto à esquerda com destaque na cor da marca na última palavra do título, "Saiba mais" junto do texto; à direita, card grande com o manifesto e as competências e dois cards sobrepostos com as provas (no celular, empilhados dentro do card).
+- **Testes executados:** tipos sem erro, `vitest` 84/84, conformidade sem desvio novo, build sem erro; navegador 1280, 820 e 390 px nos dois temas sem rolagem lateral nem erro; filtros e foco de teclado; `inicio` passou.
+
 ## 2026-12-28 · Site: página de cases, nova copy e varredura de padrões
 
 - **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado.

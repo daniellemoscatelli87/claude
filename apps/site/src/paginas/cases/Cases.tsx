@@ -1,8 +1,8 @@
-// Página de cases (/cases/), na mesma arquitetura das outras páginas do site: cabeçalho fixo sobre o hero claro com
-// LuzesDifusas e LinkSaibaMais, seções alternando fundo, cabeçalho de seção centralizado, BotaoSubir e rodapé claro.
+// Página de cases (/cases/), na mesma arquitetura das outras páginas do site: cabeçalho fixo, hero no formato do da
+// página DM | Experience Intelligence (gradiente animado do DS), cabeçalho de seção centralizado, BotaoSubir e rodapé.
 // Ordem de leitura: identificação, posicionamento, atuação, manifesto, provas de senioridade, competências, filtros,
-// Evup em destaque e outros cases. Peças do DS: CascaDoSite, LuzesDifusas, SurgirAoRolar, EtiquetaComMarcador, Heading,
-// Citacao (manifesto), PilulaDeDestaque (provas), EtiquetaDeTema (competências), ChipFiltravel (filtros, aria-pressed),
+// Evup em destaque e outros cases. Peças do DS: CascaDoSite, SurgirAoRolar, EtiquetaComMarcador, Heading,
+// Citacao (manifesto), Card e IconeComBase (provas), EtiquetaDeTema (competências), ChipFiltravel (filtros, aria-pressed),
 // Card de publicação adaptado (CardDeCase), GradeDeCards, EstadoVazio, Button, LinkSaibaMais, BotaoSubir.
 // Dados separados em ./dados (abertura.ts, cases.ts reais, cases-exemplo.ts simulação).
 import { useState } from "react";
@@ -16,8 +16,8 @@ import { EtiquetaComMarcador, EtiquetaDeTema, GrupoDeEtiquetasDeTema } from "@/c
 import { GradeDeCards } from "@/components/ui/grade-de-cards";
 import { Heading } from "@/components/ui/heading";
 import { LinkSaibaMais } from "@/components/ui/link-saiba-mais";
-import { LuzesDifusas } from "@/components/ui/luzes-difusas";
-import { GrupoDePilulasDeDestaque, PilulaDeDestaque } from "@/components/ui/pilula-de-destaque";
+import { IconeComBase } from "@/components/ui/painel-dados";
+import { Card } from "@/components/ui/card";
 import { SurgirAoRolar } from "@/components/ui/surgir-ao-rolar";
 import { CabecalhoDeSecao } from "@/compartilhado/site/CabecalhoDeSecao";
 import { CascaDoSite } from "@/compartilhado/site/CascaDoSite";
@@ -33,28 +33,42 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
   return (
     <CascaDoSite atual="cases" posicaoDoCabecalho="fixed" rodape="claro" flutuantes={<BotaoSubir />}>
       <main id="conteudo" className="bg-card">
-        {/* Abertura: identificação, posicionamento, atuação, manifesto, provas e competências */}
-        <section aria-labelledby="cases-titulo" className="relative overflow-hidden bg-background px-4 pb-8 pt-28 sm:px-6 lg:px-8 lg:pt-32">
-          <LuzesDifusas variante="hero" dissolver />
-          <div className="relative z-[1] mx-auto grid max-w-6xl items-end gap-10 lg:grid-cols-2 lg:gap-16">
-            <SurgirAoRolar escalonar className="flex flex-col items-start gap-6">
+        {/* Abertura no formato do hero da página DM | Experience Intelligence: gradiente animado do DS ao fundo, texto à
+            esquerda e, à direita, um card grande (manifesto e competências) com dois cards sobrepostos (as provas). */}
+        <section aria-labelledby="cases-titulo" className="relative isolate overflow-hidden px-4 pb-16 pt-28 sm:px-6 lg:flex lg:min-h-svh lg:items-center lg:px-10 lg:pb-20 lg:pt-32">
+          <div aria-hidden="true" className="cases-fundo-hero"><span /><span /><span /><span /></div>
+          <div className="relative z-[1] mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[4fr_5fr] lg:gap-14">
+            <SurgirAoRolar escalonar className="mx-auto flex max-w-2xl flex-col items-center gap-6 text-center lg:mx-0 lg:items-start lg:text-left">
               <EtiquetaComMarcador>{ABERTURA.etiqueta}</EtiquetaComMarcador>
-              <Heading level={1} id="cases-titulo" size="hero">{ABERTURA.titulo}</Heading>
+              <Heading level={1} id="cases-titulo" size="hero" className="text-balance">
+                {/* destaque na cor da marca, como no título do hero do Experience Intelligence (a copy não muda) */}
+                {ABERTURA.titulo.replace(/(\S+)\.$/, "**$1**.")}
+              </Heading>
               <p className="max-w-xl text-body leading-relaxed text-muted-foreground sm:text-body-lg">{ABERTURA.apoio}</p>
+              <LinkSaibaMais href="#cases" direcao="direita" className="mt-2" />
             </SurgirAoRolar>
-            <SurgirAoRolar escalonar className="flex flex-col items-start gap-6">
-              <Citacao>{ABERTURA.manifesto}</Citacao>
-              <GrupoDePilulasDeDestaque alinhamento="inicio" aria-label="Senioridade e princípio de trabalho">
-                <PilulaDeDestaque icone={BriefcaseBusiness}>{ABERTURA.senioridade}</PilulaDeDestaque>
-                <PilulaDeDestaque icone={Scale}>{ABERTURA.principio}</PilulaDeDestaque>
-              </GrupoDePilulasDeDestaque>
-              <GrupoDeEtiquetasDeTema aria-label="Competências principais">
-                {ABERTURA.competencias.map((c) => <EtiquetaDeTema key={c}>{c}</EtiquetaDeTema>)}
-              </GrupoDeEtiquetasDeTema>
+
+            <SurgirAoRolar className="relative mx-auto w-full max-w-2xl lg:py-16">
+              <Card className="gap-8 p-6 sm:p-10 lg:py-14">
+                <Citacao className="text-left [&_blockquote]:text-h4 [&_blockquote]:font-semibold [&_blockquote]:leading-snug">{ABERTURA.manifesto}</Citacao>
+                <ul aria-label="Senioridade e princípio de trabalho" className="grid gap-4 sm:grid-cols-2 lg:absolute lg:inset-0 lg:block">
+                  {[
+                    { icone: <BriefcaseBusiness />, texto: ABERTURA.senioridade, lugar: "lg:absolute lg:right-0 lg:top-0 lg:w-80" },
+                    { icone: <Scale />, texto: ABERTURA.principio, lugar: "lg:absolute lg:-left-8 lg:bottom-0 lg:w-80" },
+                  ].map((p) => (
+                    <li key={p.texto} className={p.lugar}>
+                      <Card className="flex-row items-center gap-3 bg-card/90 px-4 py-3 backdrop-blur-md">
+                        <IconeComBase tom="informativo" tamanho="md">{p.icone}</IconeComBase>
+                        <p className="text-left text-body-sm font-semibold text-foreground">{p.texto}</p>
+                      </Card>
+                    </li>
+                  ))}
+                </ul>
+                <GrupoDeEtiquetasDeTema aria-label="Competências principais">
+                  {ABERTURA.competencias.map((c) => <EtiquetaDeTema key={c}>{c}</EtiquetaDeTema>)}
+                </GrupoDeEtiquetasDeTema>
+              </Card>
             </SurgirAoRolar>
-          </div>
-          <div className="relative z-[1] mt-10 flex justify-center">
-            <LinkSaibaMais href="#cases" />
           </div>
         </section>
 

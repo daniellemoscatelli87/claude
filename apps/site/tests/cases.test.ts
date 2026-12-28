@@ -12,11 +12,11 @@ import { CASES_DE_EXEMPLO } from "../src/paginas/cases/dados/cases-exemplo";
 const html = renderizar("cases");
 const TODOS: Case[] = [...CASES_REAIS, ...CASES_DE_EXEMPLO];
 const principal = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
-const visivel = html.replace(/<[^>]+>/g, " ");
+const visivel = html.replace(/<!-- -->/g, "").replace(/<\/?span[^>]*>/g, "").replace(/<[^>]+>/g, " ");
 
 describe("Cases: conteúdo", () => {
   it("a abertura vem na ordem: etiqueta, título, apoio, manifesto, provas, competências, filtros, Evup, outros", () => {
-    const ordem = ["Cases selecionados", "Complexidade vira direção.", "Eu conecto", "Estes cases não são", "Quase 20 anos", "Decisão antes da entrega", "Competências principais", "Filtrar cases", "Da ausência de Design", "Outros cases"];
+    const ordem = ["Cases selecionados", "Complexidade vira", "Eu conecto", "Estes cases não são", "Quase 20 anos", "Decisão antes da entrega", "Competências principais", "Filtrar cases", "Da ausência de Design", "Outros cases"];
     const pos = ordem.map((t) => html.indexOf(t));
     expect(pos.every((p) => p >= 0), String(pos)).toBe(true);
     expect([...pos].sort((a, b) => a - b)).toEqual(pos);
