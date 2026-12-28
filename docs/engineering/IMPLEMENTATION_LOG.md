@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-28 · Site: hero de cases na estrutura do /experience-intelligence-3/
+
+- **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Pedido da dona do produto ("copie essa estrutura de hero para cases (/experience-intelligence-3/). Porém use a copy que eu enviei anteriormente").
+- **O que mudou:** hero em 12 colunas (texto em 7, foto da Dani em 5, apoiada embaixo e entrando por trás da superfície branca grande que guarda o resto da página), com a copy oficial dos cases; sem o botão "Agendar diagnóstico" e sem as fotos de outras pessoas (não estão na copy). Foto copiada para `public/cases/dani-moscatelli.webp` (a de /experience-intelligence-3/ fica atrás de senha). Saiu o gradiente animado do hero anterior.
+- **Testes executados:** tipos sem erro, `vitest` 84/84, conformidade sem desvio novo, build do site sem erro; navegador 1280, 820 e 390 px nos dois temas sem rolagem lateral nem erro; filtros e foco de teclado; `inicio` passou.
+
 ## 2026-12-28 · Site: hero da página de cases no formato do Experience Intelligence
 
 - **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Pedido da dona do produto ("deixe o hero da página de cases similar ao hero da página Experience Intelligence").
