@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-28 · Site: hero de cases na estrutura da home
+
+- **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Pedido da dona do produto: seguir a estrutura da home e levar os cards para a coluna da esquerda.
+- **O que mudou:** hero com as mesmas classes e peças do hero da home (`Inicio.tsx`): fundo claro com LuzesDifusas, `max-w-7xl`, duas colunas a partir de xl, título no tamanho hero e o LinkSaibaMais centralizado embaixo; `main` em `bg-card` e sem a superfície branca arredondada do /experience-intelligence-3/. Esquerda: tag, título, descrição, convite e os cards de números; direita: diversidade; linha: princípio e "Explorar cases".
+- **Testes executados:** tipos sem erro, `vitest` 85/85, conformidade sem desvio novo, build sem erro; navegador 1280, 820 e 390 px (tema claro) sem rolagem lateral nem erro.
+
 ## 2026-12-28 · Site: hero de cases em duas colunas e uma linha, sem foto
 
 - **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Pedido da dona do produto: tirar a foto e dividir o hero em duas colunas e uma linha.
