@@ -76,8 +76,7 @@ describe("Cases: exemplos de layout", () => {
       expect(c.rota).toBeUndefined();
     }
     expect(html.match(/Exemplo de layout/g)).toHaveLength(6);
-    expect(principal.match(/<img\b/g)).toHaveLength(1); // só a foto da Dani no hero; nenhum card tem imagem
-    expect(principal).toContain('src="/cases/dani-moscatelli.webp"');
+    expect(principal.match(/<img\b/g) ?? []).toHaveLength(0);
     expect(principal.match(/<a\b[^>]*href="\/cases\//g)).toHaveLength(1); // o outro link do main é o "Saiba mais" do hero
   });
   it("tirar os exemplos deixa só o Evup", () => {

@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-28 · Site: hero de cases em duas colunas e uma linha, sem foto
+
+- **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Pedido da dona do produto: tirar a foto e dividir o hero em duas colunas e uma linha.
+- **O que mudou:** esquerda com tag, título, descrição e convite; direita com os cards "20 anos" e "+15 segmentos" e "Diversidade de projetos e soluções"; linha de fechamento com o princípio e o "Explorar cases" no mesmo LinkSaibaMais da home (centralizado, seta para baixo num círculo). Foto removida de `public/cases/`.
+- **Testes executados:** tipos sem erro, `vitest` 85/85, conformidade sem desvio novo, build sem erro; navegador 1280, 820 e 390 px (tema claro) sem rolagem lateral nem erro.
+
 ## 2026-12-28 · Site: novo conteúdo do hero de cases
 
 - **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Conteúdo enviado pela dona do produto (imagem com o hero), na estrutura do /experience-intelligence-3/.
