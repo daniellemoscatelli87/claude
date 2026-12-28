@@ -10,7 +10,7 @@ export const ABERTURA = {
   cartoes: ["Estratégia de produto", "Service Design", "AI-Augmented Design"],
   numeros: [
     { valor: "20 anos", rotulo: "de experiência em design, produto e inovação" },
-    { valor: "+15 segmentos", rotulo: "de mercado atendidos" },
+    { valor: "+15 segmentos", rotulo: "Saúde, beleza e bem-estar, varejo e atacado, energia, educação, governo, etc." },
     { valor: "+10 tipos de projetos", rotulo: "SaaS, Marketplaces, APPs, novos produtos, modelos de negócios, etc" },
   ],
 } as const;

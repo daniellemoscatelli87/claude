@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-28 · Site: números do hero de cases em GlassCard, mais abaixo
+
+- **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Pedido da dona do produto (print e mensagem).
+- **O que mudou:** os três números ficam em GlassCard do DS (acabamento padrão), mais abaixo no painel, perto da alça "Ver cases". Texto de "+15 segmentos" trocado para "Saúde, beleza e bem-estar, varejo e atacado, energia, educação, governo, etc.".
+- **Testes executados:** tipos sem erro, `vitest` 84/84, conformidade sem desvio novo, build sem erro; navegador 1280, 820 e 390 px (tema claro) sem rolagem lateral nem erro; foco de teclado.
+
 ## 2026-12-28 · Site: números fora do card e base da foto dissolvida no hero de cases
 
 - **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Pedido da dona do produto (print).

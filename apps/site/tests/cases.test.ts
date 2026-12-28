@@ -31,7 +31,7 @@ describe("Cases: conteúdo", () => {
     for (const t of [
       "Cases selecionados", "Da complexidade à transformação.",
       "Uma seleção de projetos que traduzem minha atuação na interseção entre estratégia, negócio, design e inovação.",
-      "Explorar cases", "20 anos", "de experiência em design, produto e inovação", "+15 segmentos", "de mercado atendidos",
+      "Explorar cases", "20 anos", "de experiência em design, produto e inovação", "+15 segmentos", "Saúde, beleza e bem-estar, varejo e atacado, energia, educação, governo, etc.",
       "+10 tipos de projetos", "SaaS, Marketplaces, APPs, novos produtos, modelos de negócios, etc", "Ver cases", "Evup", "Healthtech e beautytech", "Diretora de Design e Inovação", "dez. 2023 a dez. 2024",
       "Estágio 3 de maturidade em UX", "Modelo NN/g, alcançado em seis meses", "Research Ops", "Ver case completo",
       "A mesma estrutura, adaptada à natureza de cada projeto.",

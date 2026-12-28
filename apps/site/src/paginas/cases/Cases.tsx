@@ -20,6 +20,7 @@ import { Heading } from "@/components/ui/heading";
 import { SurgirAoRolar } from "@/components/ui/surgir-ao-rolar";
 import { CabecalhoDeSecao } from "@/compartilhado/site/CabecalhoDeSecao";
 import { CascaDoSite } from "@/compartilhado/site/CascaDoSite";
+import { GlassCard } from "@/components/ui/glass-card";
 import { CardDeCase } from "./CardDeCase";
 import { CASES, FILTROS, separarCases, type TagDeCase } from "./dados";
 import { ABERTURA } from "./dados/abertura";
@@ -39,8 +40,8 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
             em 5 colunas à direita, apoiada embaixo e entrando por trás da superfície branca que guarda o resto da página. */}
         {/* Hero no modelo da home que está no ar (painel arredondado e alça na base; classes .cases-* em styles/site.css),
             com a diagramação enviada pela dona do produto: texto e botão à esquerda, a foto com três cartões flutuantes à
-            direita (a base da foto se dissolve no fundo) e, embaixo, os três números soltos no painel. */}
-        <section aria-labelledby="cases-titulo" className="cases-hero px-4 pb-16 pt-28 sm:px-6 lg:px-10 lg:pb-24 lg:pt-28">
+            direita (a base da foto se dissolve no fundo) e, embaixo, os três números em GlassCard do DS, sobre a base dissolvida da foto. */}
+        <section aria-labelledby="cases-titulo" className="cases-hero px-4 pb-16 pt-28 sm:px-6 lg:px-10 lg:pb-20 lg:pt-28">
           <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 lg:gap-0">
             <div className="grid items-center gap-10 lg:grid-cols-[4fr_6fr] lg:gap-8">
               <SurgirAoRolar escalonar className="flex flex-col items-start gap-6 lg:pb-16">
@@ -68,16 +69,18 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
               </div>
             </div>
 
-            <ul aria-label="Números" className="grid gap-6 pt-2 md:grid-cols-3 md:gap-10 lg:pt-6">
+            <ul aria-label="Números" className="relative z-[1] grid gap-4 md:grid-cols-3 lg:mt-12">
                 {ABERTURA.numeros.map((n, i) => {
                   const Icone = ICONES_DOS_NUMEROS[i];
                   return (
-                    <li key={n.valor} className="flex items-start gap-4">
-                      <Icone aria-hidden="true" className="mt-1 size-6 shrink-0 text-primary" />
-                      <span className="flex flex-col gap-1">
-                        <strong className="text-h4 font-bold leading-tight text-foreground">{n.valor}</strong>
-                        <span className="text-body-sm text-muted-foreground">{n.rotulo}</span>
-                      </span>
+                    <li key={n.valor}>
+                      <GlassCard className="flex h-full items-start gap-4 p-5">
+                        <Icone aria-hidden="true" className="mt-1 size-6 shrink-0 text-primary" />
+                        <span className="flex flex-col gap-1">
+                          <strong className="text-h4 font-bold leading-tight text-foreground">{n.valor}</strong>
+                          <span className="text-body-sm text-muted-foreground">{n.rotulo}</span>
+                        </span>
+                      </GlassCard>
                     </li>
                   );
                 })}
