@@ -38,10 +38,7 @@ body:has([data-slot="botao-subir"][data-visivel="sim"]) .ds-aviso-whatsapp {
   .cases-alca { position: absolute; z-index: 30; left: 0; right: 0; bottom: 0; margin: 0 auto; width: 320px; height: 56px; padding: 12px;
     display: flex; align-items: center; justify-content: center; gap: 16px; border-radius: 40px 40px 0 0; background: var(--card);
     color: var(--foreground); font-size: 1rem; font-weight: 600; text-decoration: none; }
-  .cases-alca__seta { width: 20px; height: 32px; border-radius: 9999px; border: 1px solid var(--graphite-100); color: var(--primary);
-    display: flex; align-items: center; justify-content: center; transition: background-color .2s ease; }
-  .cases-alca__seta svg { width: 14px; height: 14px; }
-  .cases-alca:hover .cases-alca__seta { background: var(--primary-suave); }
+  .cases-alca:hover { color: var(--primary); }
   .cases-alca:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--primary); }
 }
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) { .cases-alca { animation: cases-alca-entra .7s cubic-bezier(0.16, 1, 0.3, 1) .6s both; } }

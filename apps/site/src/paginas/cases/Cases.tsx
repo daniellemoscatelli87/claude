@@ -7,7 +7,8 @@
 // Card de publicação adaptado (CardDeCase), GradeDeCards, EstadoVazio, Button, BotaoSubir.
 // Dados separados em ./dados (abertura.ts, cases.ts reais, cases-exemplo.ts simulação).
 import { useState } from "react";
-import { ArrowDown, BrainCog, BriefcaseBusiness, Building2, Component, Layers, Lightbulb, MessagesSquare, Scale, Search, SearchX, ShoppingCart, Workflow } from "lucide-react";
+import { ArrowDown, BriefcaseBusiness, ChartColumn, ChevronDown, Layers, Route, Scale, SearchX } from "lucide-react";
+import { CartaoFlutuante } from "@/components/ui/cartao-flutuante";
 import { Card } from "@/components/ui/card";
 import { BotaoSubir } from "@/components/ui/botao-subir";
 import { Button } from "@/components/ui/button";
@@ -24,13 +25,8 @@ import { CardDeCase } from "./CardDeCase";
 import { CASES, FILTROS, separarCases, type TagDeCase } from "./dados";
 import { ABERTURA } from "./dados/abertura";
 
-// Um ícone por item de "Diversidade de projetos e soluções", na mesma ordem da lista (todos lucide, mesmo tamanho).
-// Palavra com hífen ("e-commerce") não quebra no meio da linha.
-const semQuebraNoHifen = (texto: string) =>
-  texto.split(/(\S+-\S+)/).map((parte, i) => (parte.includes("-") ? <span key={i} className="whitespace-nowrap">{parte}</span> : parte));
-
-const ICONES_DOS_NUMEROS = [BriefcaseBusiness, Building2];
-const ICONES_DA_DIVERSIDADE = [Layers, ShoppingCart, MessagesSquare, BrainCog, Component, Search, Workflow, Lightbulb];
+// Ícones dos números (lucide, mesmo tamanho), na ordem da faixa.
+const ICONES_DOS_NUMEROS = [BriefcaseBusiness, ChartColumn];
 
 export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
   const [filtro, setFiltro] = useState<TagDeCase | null>(null);
@@ -42,60 +38,69 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
       <main id="conteudo" className="bg-card">
         {/* Abertura com a estrutura do hero de /experience-intelligence-3/: texto em 7 colunas à esquerda, foto da Dani
             em 5 colunas à direita, apoiada embaixo e entrando por trás da superfície branca que guarda o resto da página. */}
-        {/* Hero no modelo da home que está no ar: painel arredondado (computador) com a alça "Explorar cases" no centro
-            da base; no celular, a folha branca sobe por cima do hero (classes .cases-* em styles/site.css). */}
-        <section aria-labelledby="cases-titulo" className="cases-hero px-4 pb-16 pt-28 sm:px-6 lg:px-10 lg:pt-32">
-          <div className="mx-auto w-full max-w-7xl">
-          <div className="grid items-stretch gap-10 xl:grid-cols-2 xl:gap-x-14">
-            <SurgirAoRolar escalonar className="flex flex-col items-start gap-6">
-              <EtiquetaComMarcador>{ABERTURA.etiqueta}</EtiquetaComMarcador>
-              <Heading level={1} id="cases-titulo" size="hero" className="text-balance">
-                {`${ABERTURA.titulo} **${ABERTURA.destaque}**`}
-              </Heading>
-              <p className="max-w-xl text-body leading-relaxed text-muted-foreground sm:text-body-lg">{ABERTURA.apoio}</p>
-              <Citacao className="max-w-xl">{ABERTURA.convite}</Citacao>
-              <ul aria-label="Números" className="grid w-full gap-4 sm:grid-cols-2">
+        {/* Hero no modelo da home que está no ar (painel arredondado e alça na base; classes .cases-* em styles/site.css),
+            com a diagramação enviada pela dona do produto: texto e botão à esquerda, a foto com três cartões flutuantes à
+            direita e, embaixo, a faixa com os números, o princípio e as áreas. */}
+        <section aria-labelledby="cases-titulo" className="cases-hero px-4 pb-16 pt-28 sm:px-6 lg:px-10 lg:pb-24 lg:pt-28">
+          <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 lg:gap-0">
+            <div className="grid items-center gap-10 lg:grid-cols-[4fr_6fr] lg:gap-8">
+              <SurgirAoRolar escalonar className="flex flex-col items-start gap-6 lg:pb-16">
+                <EtiquetaComMarcador>{ABERTURA.etiqueta}</EtiquetaComMarcador>
+                <Heading level={1} id="cases-titulo" size="hero" className="text-balance">
+                  {`${ABERTURA.titulo} **${ABERTURA.destaque}**`}
+                </Heading>
+                <p className="max-w-xl text-body leading-relaxed text-muted-foreground sm:text-body-lg">{ABERTURA.apoio}</p>
+                <Button asChild size="lg">
+                  <a href="#cases"><ArrowDown aria-hidden="true" />{ABERTURA.acao}</a>
+                </Button>
+              </SurgirAoRolar>
+              <div className="relative lg:self-end">
+                <img
+                  src={ABERTURA.imagem.src}
+                  width={ABERTURA.imagem.largura}
+                  height={ABERTURA.imagem.altura}
+                  alt={ABERTURA.imagem.alt}
+                  {...{ fetchpriority: "high" }}
+                  className="h-auto w-full select-none object-contain"
+                />
+                <CartaoFlutuante icone={<ChartColumn />} titulo={ABERTURA.cartoes[0]} className="absolute left-0 top-0 max-sm:hidden lg:-top-8 lg:left-4" />
+                <CartaoFlutuante icone={<Route />} titulo={ABERTURA.cartoes[1]} atraso={0.3} className="absolute right-0 top-0 max-sm:hidden lg:-top-16" />
+                <CartaoFlutuante icone={<Layers />} titulo={ABERTURA.cartoes[2]} atraso={0.6} className="absolute right-0 top-1/4 max-sm:hidden lg:-right-2" />
+              </div>
+            </div>
+
+            <Card className="gap-6 bg-card/80 p-6 backdrop-blur-md sm:px-10">
+              <ul aria-label="Números e princípio" className="grid gap-6 md:grid-cols-3 md:items-center">
                 {ABERTURA.numeros.map((n, i) => {
                   const Icone = ICONES_DOS_NUMEROS[i];
                   return (
-                    <li key={n.valor}>
-                      <Card className="h-full flex-row items-start gap-4 p-4">
-                        <Icone aria-hidden="true" className="mt-1 size-5 shrink-0 text-primary" />
-                        <div className="flex flex-col gap-1">
-                          <p className="text-h4 font-bold leading-tight text-foreground">{n.valor}</p>
-                          <p className="text-body-sm text-muted-foreground">{n.rotulo}</p>
-                        </div>
-                      </Card>
+                    <li key={n.valor} className="flex items-start gap-4">
+                      <Icone aria-hidden="true" className="mt-1 size-6 shrink-0 text-primary" />
+                      <span className="flex flex-col gap-1">
+                        <strong className="text-h4 font-bold leading-tight text-foreground">{n.valor}</strong>
+                        <span className="text-body-sm text-muted-foreground">{n.rotulo}</span>
+                      </span>
                     </li>
                   );
                 })}
+                <li className="flex items-center gap-4">
+                  <Scale aria-hidden="true" className="size-6 shrink-0 text-primary" />
+                  <span className="text-body text-foreground">{ABERTURA.principio}</span>
+                </li>
               </ul>
-            </SurgirAoRolar>
-            <SurgirAoRolar className="flex">
-              <Card className="w-full gap-6 p-6 sm:p-8">
-                <Heading level={2} size="card">{ABERTURA.tituloDaDiversidade}</Heading>
-                <ul className="grid flex-1 content-between gap-x-8 gap-y-6 sm:grid-cols-2">
-                  {ABERTURA.diversidade.map((texto, i) => {
-                    const Icone = ICONES_DA_DIVERSIDADE[i];
-                    return (
-                      <li key={texto} className="flex items-start gap-3 text-body text-foreground">
-                        <Icone aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
-                        <span>{semQuebraNoHifen(texto)}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </Card>
-            </SurgirAoRolar>
-          </div>
-          <p className="mt-10 flex items-start justify-center gap-3 text-center text-body font-semibold text-foreground">
-            <Scale aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
-            {ABERTURA.principio}
-          </p>
+              <ul aria-label="Áreas de atuação" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-body-sm text-muted-foreground md:gap-x-4">
+                {ABERTURA.areas.map((area, i) => (
+                  <li key={area} className="flex items-center gap-4">
+                    {i > 0 && <span aria-hidden="true" className="size-1 rounded-full bg-muted-foreground max-md:hidden" />}
+                    {area}
+                  </li>
+                ))}
+              </ul>
+            </Card>
           </div>
           <a href="#cases" className="cases-alca">
-            {ABERTURA.acao}
-            <span className="cases-alca__seta" aria-hidden="true"><ArrowDown /></span>
+            {ABERTURA.alca}
+            <ChevronDown aria-hidden="true" className="size-4" />
           </a>
         </section>
 

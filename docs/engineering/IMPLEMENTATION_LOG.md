@@ -6,6 +6,13 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-28 · Site: hero de cases conforme o modelo enviado (foto na mesa)
+
+- **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Pedido da dona do produto: reproduzir o hero do anexo, com a imagem enviada.
+- **O que mudou:** imagem enviada (fundo transparente, recortada nas bordas) em `public/cases/mesa.webp`; copy nova em `dados/abertura.ts` (apoio mais curto, "Explorar cases", "Ver cases", três cartões e quatro áreas). Esquerda: tag, título, apoio e Button do DS "Explorar cases"; direita: a foto com três CartaoFlutuante do DS ("Dashboard de negócio", "Jornada do usuário", "Interface (UI)"), escondidos no celular; embaixo, faixa num Card com "20 anos", "+15 segmentos", o princípio e as áreas; alça "Ver cases" com seta para baixo, no painel arredondado da home. Saíram o convite e a lista "Diversidade de projetos e soluções".
+- **Diferença do modelo:** os cartões flutuantes mostram ícone e título, sem os minigráficos desenhados do modelo.
+- **Testes executados:** tipos sem erro, `vitest` 84/84, conformidade sem desvio novo, build sem erro; navegador 1280, 820 e 390 px (tema claro) sem rolagem lateral nem erro; filtros e foco de teclado.
+
 ## 2026-12-28 · Site: colunas do hero de cases com o mesmo peso e altura
 
 - **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Pedido da dona do produto.

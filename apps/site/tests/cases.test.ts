@@ -15,8 +15,8 @@ const principal = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
 const visivel = html.replace(/<!-- -->/g, "").replace(/<\/?span[^>]*>/g, "").replace(/<[^>]+>/g, " ");
 
 describe("Cases: conteúdo", () => {
-  it("a abertura vem na ordem: etiqueta, título, apoio, convite, números, diversidade, princípio, filtros, Evup, outros", () => {
-    const ordem = ["Cases selecionados", "Da complexidade à", "Uma seleção de projetos", "Conheça os desafios", "20 anos", "+15 segmentos", "Diversidade de projetos e soluções", "Plataformas SaaS", "Novos produtos, ofertas", "Decisão antes da entrega", "Explorar cases", "Filtrar cases", "Da ausência de Design", "Outros cases"];
+  it("a abertura vem na ordem: etiqueta, título, apoio, botão, números, princípio, áreas, filtros, Evup, outros", () => {
+    const ordem = ["Cases selecionados", "Da complexidade à", "Uma seleção de projetos", "Explorar cases", "20 anos", "+15 segmentos", "Decisão antes da entrega", "Estratégia e inovação", "Research &amp; Discovery", "Ver cases", "Filtrar cases", "Da ausência de Design", "Outros cases"];
     const pos = ordem.map((t) => html.indexOf(t));
     expect(pos.every((p) => p >= 0), String(pos)).toBe(true);
     expect([...pos].sort((a, b) => a - b)).toEqual(pos);
@@ -30,13 +30,10 @@ describe("Cases: conteúdo", () => {
   it("Evup com todos os textos exatos e o link com o nome do case", () => {
     for (const t of [
       "Cases selecionados", "Da complexidade à transformação.",
-      "Uma seleção de projetos que traduzem minha atuação na interseção entre estratégia, negócio, design e inovação, em diferentes contextos e níveis de complexidade.",
-      "Conheça os desafios que enfrentei, as decisões que conduzi, as soluções que construí e os resultados alcançados.",
-      "20 anos", "de experiência em design, produto e inovação", "+15 segmentos", "de mercado atendidos",
-      "Diversidade de projetos e soluções", "Plataformas SaaS e sistemas complexos", "Marketplaces, e-commerce e aplicativos",
-      "CRM e atendimento conversacional", "Produtos de dados, IA e automação", "Design Systems e operações de Design",
-      "Discovery e pesquisa de experiência", "Service Design e transformação organizacional", "Novos produtos, ofertas e modelos de negócio",
-      "Decisão antes da entrega, evidência antes da opinião.", "Explorar cases", "Evup", "Healthtech e beautytech", "Diretora de Design e Inovação", "dez. 2023 a dez. 2024",
+      "Uma seleção de projetos que traduzem minha atuação na interseção entre estratégia, negócio, design e inovação.",
+      "Explorar cases", "20 anos", "de experiência em design, produto e inovação", "+15 segmentos", "de mercado atendidos",
+      "Decisão antes da entrega, evidência antes da opinião.", "Estratégia e inovação", "Product Design", "Service Design",
+      "Research &amp; Discovery", "Ver cases", "Evup", "Healthtech e beautytech", "Diretora de Design e Inovação", "dez. 2023 a dez. 2024",
       "Estágio 3 de maturidade em UX", "Modelo NN/g, alcançado em seis meses", "Research Ops", "Ver case completo",
       "A mesma estrutura, adaptada à natureza de cada projeto.",
     ]) expect(visivel, t).toContain(t);
@@ -76,7 +73,8 @@ describe("Cases: exemplos de layout", () => {
       expect(c.rota).toBeUndefined();
     }
     expect(html.match(/Exemplo de layout/g)).toHaveLength(6);
-    expect(principal.match(/<img\b/g) ?? []).toHaveLength(0);
+    expect(principal.match(/<img\b/g)).toHaveLength(1); // só a foto do hero; nenhum card tem imagem
+    expect(principal).toContain('src="/cases/mesa.webp"');
     expect(principal.match(/<a\b[^>]*href="\/cases\//g)).toHaveLength(1); // o outro link do main é o "Saiba mais" do hero
   });
   it("tirar os exemplos deixa só o Evup", () => {
@@ -92,16 +90,5 @@ describe("Cases: publicar sem link quebrado", () => {
     if (REACT.cases !== "publicada") return;
     const caminhos = new Set(PAGINAS_DO_SITE.map((p) => p.caminho?.replace(/\/$/, "")));
     for (const c of CASES_REAIS) if (c.estado === "publicado") expect(caminhos.has(c.rota.replace(/\/$/, "")), c.rota).toBe(true);
-  });
-});
-
-describe("Cases: ícones da abertura", () => {
-  it("um ícone por item de Diversidade, sem repetir os dos números", async () => {
-    const fonte = (await import("node:fs")).readFileSync(new URL("../src/paginas/cases/Cases.tsx", import.meta.url), "utf8");
-    const lista = fonte.match(/ICONES_DA_DIVERSIDADE = \[([^\]]+)\]/)![1].split(",").map((s) => s.trim());
-    expect(lista).toHaveLength(8);
-    expect(new Set(lista).size).toBe(8);
-    expect(lista).not.toContain("BriefcaseBusiness");
-    expect(lista).not.toContain("Building2");
   });
 });
