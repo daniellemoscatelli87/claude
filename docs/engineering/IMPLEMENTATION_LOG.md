@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-28 · Site: novo conteúdo do hero de cases
+
+- **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Conteúdo enviado pela dona do produto (imagem com o hero), na estrutura do /experience-intelligence-3/.
+- **O que mudou:** copy nova em `apps/site/src/paginas/cases/dados/abertura.ts` (título "Da complexidade à transformação.", apoio, convite, números "20 anos" e "+15 segmentos", "Diversidade de projetos e soluções" com oito itens, princípio e "Explorar cases"). Peças: EtiquetaComMarcador, Heading, Citacao, Card (números), lista com ícones lucide no tom da marca, Separator, LinkSaibaMais. Saíram o manifesto, as competências e a frase "Quase 20 anos" da abertura anterior. A BarraDeNumeros do DS foi testada e descartada: com dois números ela deixa duas casas vazias e "+15 segmentos" não cabe no celular.
+- **Testes executados:** tipos sem erro, `vitest` 85/85 (novo: um ícone diferente por item), conformidade sem desvio novo, build sem erro; navegador 1280, 820 e 390 px sem rolagem lateral nem erro; filtros e foco de teclado.
+
 ## 2026-12-28 · Site: hero de cases na estrutura do /experience-intelligence-3/
 
 - **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Pedido da dona do produto ("copie essa estrutura de hero para cases (/experience-intelligence-3/). Porém use a copy que eu enviei anteriormente").

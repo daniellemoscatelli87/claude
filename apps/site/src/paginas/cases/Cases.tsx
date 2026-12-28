@@ -3,11 +3,13 @@
 // a superfície branca grande com o resto da página).
 // Ordem de leitura: identificação, posicionamento, atuação, manifesto, provas de senioridade, competências, filtros,
 // Evup em destaque e outros cases. Peças do DS: CascaDoSite, SurgirAoRolar, EtiquetaComMarcador, Heading,
-// Citacao (manifesto), PilulaDeDestaque (provas), EtiquetaDeTema (competências), ChipFiltravel (filtros, aria-pressed),
+// Citacao (convite), Card (números), Separator, ChipFiltravel (filtros, aria-pressed),
 // Card de publicação adaptado (CardDeCase), GradeDeCards, EstadoVazio, Button, LinkSaibaMais, BotaoSubir.
 // Dados separados em ./dados (abertura.ts, cases.ts reais, cases-exemplo.ts simulação).
 import { useState } from "react";
-import { BriefcaseBusiness, Scale, SearchX } from "lucide-react";
+import { BrainCog, BriefcaseBusiness, Building2, Component, Layers, Lightbulb, MessagesSquare, Scale, Search, SearchX, ShoppingCart, Workflow } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { BotaoSubir } from "@/components/ui/botao-subir";
 import { Button } from "@/components/ui/button";
 import { ChipFiltravel } from "@/components/ui/chip-filtravel";
@@ -17,13 +19,16 @@ import { EtiquetaComMarcador, EtiquetaDeTema, GrupoDeEtiquetasDeTema } from "@/c
 import { GradeDeCards } from "@/components/ui/grade-de-cards";
 import { Heading } from "@/components/ui/heading";
 import { LinkSaibaMais } from "@/components/ui/link-saiba-mais";
-import { GrupoDePilulasDeDestaque, PilulaDeDestaque } from "@/components/ui/pilula-de-destaque";
 import { SurgirAoRolar } from "@/components/ui/surgir-ao-rolar";
 import { CabecalhoDeSecao } from "@/compartilhado/site/CabecalhoDeSecao";
 import { CascaDoSite } from "@/compartilhado/site/CascaDoSite";
 import { CardDeCase } from "./CardDeCase";
 import { CASES, FILTROS, separarCases, type TagDeCase } from "./dados";
 import { ABERTURA } from "./dados/abertura";
+
+// Um ícone por item de "Diversidade de projetos e soluções", na mesma ordem da lista (todos lucide, mesmo tamanho).
+const ICONES_DOS_NUMEROS = [BriefcaseBusiness, Building2];
+const ICONES_DA_DIVERSIDADE = [Layers, ShoppingCart, MessagesSquare, BrainCog, Component, Search, Workflow, Lightbulb];
 
 export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
   const [filtro, setFiltro] = useState<TagDeCase | null>(null);
@@ -40,19 +45,44 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
             <SurgirAoRolar escalonar className="flex flex-col items-start gap-6 lg:col-span-7">
               <EtiquetaComMarcador>{ABERTURA.etiqueta}</EtiquetaComMarcador>
               <Heading level={1} id="cases-titulo" size="page" className="text-balance">
-                {/* destaque na cor da marca, como no título do hero de /experience-intelligence-3/ (a copy não muda) */}
-                {ABERTURA.titulo.replace(/(\S+)\.$/, "**$1**.")}
+                {`${ABERTURA.titulo} **${ABERTURA.destaque}**`}
               </Heading>
-              <p className="max-w-xl text-body leading-relaxed text-muted-foreground sm:text-body-lg">{ABERTURA.apoio}</p>
-              <Citacao className="max-w-xl">{ABERTURA.manifesto}</Citacao>
-              <GrupoDePilulasDeDestaque alinhamento="inicio" aria-label="Senioridade e princípio de trabalho">
-                <PilulaDeDestaque icone={BriefcaseBusiness}>{ABERTURA.senioridade}</PilulaDeDestaque>
-                <PilulaDeDestaque icone={Scale}>{ABERTURA.principio}</PilulaDeDestaque>
-              </GrupoDePilulasDeDestaque>
-              <GrupoDeEtiquetasDeTema aria-label="Competências principais">
-                {ABERTURA.competencias.map((c) => <EtiquetaDeTema key={c}>{c}</EtiquetaDeTema>)}
-              </GrupoDeEtiquetasDeTema>
-              <LinkSaibaMais href="#cases" direcao="direita" />
+              <p className="max-w-2xl text-body leading-relaxed text-muted-foreground sm:text-body-lg">{ABERTURA.apoio}</p>
+              <Citacao className="max-w-2xl">{ABERTURA.convite}</Citacao>
+              <ul aria-label="Números" className="grid w-full gap-4 sm:grid-cols-2">
+                {ABERTURA.numeros.map((n, i) => {
+                  const Icone = ICONES_DOS_NUMEROS[i];
+                  return (
+                    <li key={n.valor}>
+                      <Card className="h-full gap-2 p-6">
+                        <Icone aria-hidden="true" className="mb-2 size-6 text-primary" />
+                        <p className="text-h3 font-bold leading-tight text-foreground">{n.valor}</p>
+                        <p className="text-body-sm text-muted-foreground">{n.rotulo}</p>
+                      </Card>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className="flex w-full flex-col gap-4">
+                <Heading level={2} size="card">{ABERTURA.tituloDaDiversidade}</Heading>
+                <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+                  {ABERTURA.diversidade.map((texto, i) => {
+                    const Icone = ICONES_DA_DIVERSIDADE[i];
+                    return (
+                      <li key={texto} className="flex items-start gap-3 text-body text-foreground">
+                        <Icone aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
+                        {texto}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+              <Separator />
+              <p className="flex items-start gap-3 text-body font-semibold text-foreground">
+                <Scale aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
+                {ABERTURA.principio}
+              </p>
+              <LinkSaibaMais href="#cases" className="flex-row gap-3">{ABERTURA.acao}</LinkSaibaMais>
             </SurgirAoRolar>
             <div className="flex justify-center lg:col-span-5 lg:-mb-24 lg:justify-end lg:self-end">
               <img src="/cases/dani-moscatelli.webp" alt="Dani Moscatelli" width={341} height={512} {...{ fetchpriority: "high" }} className="h-auto w-full max-w-sm select-none object-contain sm:max-w-md" />
