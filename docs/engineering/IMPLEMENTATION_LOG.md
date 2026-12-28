@@ -6,6 +6,13 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-28 · Site: hero de cases sem o efeito solto na foto; três propostas no DS
+
+- **Status:** branch `claude/pagina-cases`; não publicado. Respostas da dona do produto: propor no DS o ícone da BarraDeNumeros, a ilustração do CartaoFlutuante e o efeito que dissolve a foto.
+- **No site:** saiu a máscara solta da foto (`mask-b-*`); a foto volta a terminar reta até a ImagemDissolvida chegar pela sincronização. Os números continuam no GlassCard até a BarraDeNumeros com ícone ser aprovada; os cartões seguem no CartaoFlutuante como é hoje.
+- **No DS** (`daniellemoscatelli87/DaniMoscatelli-DesignSystem`, sem merge): branches `componente/barra-de-numeros-icone`, `componente/cartao-flutuante-ilustracao` (com a nova MiniIlustracao) e `componente/imagem-dissolvida`, cada uma com componente, documentação, changelog, catálogo e proposta em `propostas/2026-12-28-*.md`.
+- **Testes executados:** site: tipos, `vitest` 84/84, conformidade e build; DS: `pnpm build` e `pnpm catalogo:check` em cada branch; páginas do DS abertas em 1440 e 390 px sem rolagem lateral nem erro no console.
+
 ## 2026-12-28 · Site: hero de cases com HeroComAba e CartaoFlutuante do DS (correção)
 
 - **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Correção pedida pela dona do produto: nenhuma peça visual feita à mão.

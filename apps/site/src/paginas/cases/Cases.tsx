@@ -60,7 +60,7 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
                   height={ABERTURA.imagem.altura}
                   alt={ABERTURA.imagem.alt}
                   {...{ fetchpriority: "high" }}
-                  className="h-auto w-full select-none object-contain mask-b-from-70% mask-b-to-100%"
+                  className="h-auto w-full select-none object-contain"
                 />
                 <CartaoFlutuante icone={<Target />} titulo={ABERTURA.cartoes[0]} className="absolute left-[8%] top-0 max-sm:hidden" />
                 <CartaoFlutuante icone={<Workflow />} titulo={ABERTURA.cartoes[1]} atraso={0.3} className="absolute right-0 top-[-4%] max-sm:hidden" />
