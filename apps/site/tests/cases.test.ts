@@ -15,8 +15,8 @@ const principal = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
 const visivel = html.replace(/<!-- -->/g, "").replace(/<\/?span[^>]*>/g, "").replace(/<[^>]+>/g, " ");
 
 describe("Cases: conteúdo", () => {
-  it("a abertura vem na ordem: etiqueta, título, apoio, botão, números, princípio, áreas, filtros, Evup, outros", () => {
-    const ordem = ["Cases selecionados", "Da complexidade à", "Uma seleção de projetos", "Explorar cases", "20 anos", "+15 segmentos", "Decisão antes da entrega", "Estratégia e inovação", "Research &amp; Discovery", "Ver cases", "Filtrar cases", "Da ausência de Design", "Outros cases"];
+  it("a abertura vem na ordem: etiqueta, título, apoio, botão, números, alça, filtros, Evup, outros", () => {
+    const ordem = ["Cases selecionados", "Da complexidade à", "Uma seleção de projetos", "Explorar cases", "20 anos", "+15 segmentos", "+10 tipos de projetos", "Ver cases", "Filtrar cases", "Da ausência de Design", "Outros cases"];
     const pos = ordem.map((t) => html.indexOf(t));
     expect(pos.every((p) => p >= 0), String(pos)).toBe(true);
     expect([...pos].sort((a, b) => a - b)).toEqual(pos);
@@ -32,8 +32,7 @@ describe("Cases: conteúdo", () => {
       "Cases selecionados", "Da complexidade à transformação.",
       "Uma seleção de projetos que traduzem minha atuação na interseção entre estratégia, negócio, design e inovação.",
       "Explorar cases", "20 anos", "de experiência em design, produto e inovação", "+15 segmentos", "de mercado atendidos",
-      "Decisão antes da entrega, evidência antes da opinião.", "Estratégia e inovação", "Product Design", "Service Design",
-      "Research &amp; Discovery", "Ver cases", "Evup", "Healthtech e beautytech", "Diretora de Design e Inovação", "dez. 2023 a dez. 2024",
+      "+10 tipos de projetos", "SaaS, Marketplaces, APPs, novos produtos, modelos de negócios, etc", "Ver cases", "Evup", "Healthtech e beautytech", "Diretora de Design e Inovação", "dez. 2023 a dez. 2024",
       "Estágio 3 de maturidade em UX", "Modelo NN/g, alcançado em seis meses", "Research Ops", "Ver case completo",
       "A mesma estrutura, adaptada à natureza de cada projeto.",
     ]) expect(visivel, t).toContain(t);

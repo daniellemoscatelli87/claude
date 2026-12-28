@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-28 · Site: novos cartões ilustrados e terceiro número no hero de cases
+
+- **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Pedido da dona do produto (texto e print).
+- **O que mudou:** cartões flutuantes trocados por "Estratégia de produto" (um problema escolhido entre vários, ligado ao alvo do valor), "Service Design" (mini blueprint: jornada da pessoa pelos canais, linha de visibilidade, operação e bastidores) e "AI-Augmented Design" (pesquisa, síntese, concepção, prototipação e validação numa linha que a IA percorre). Na faixa, "Decisão antes da entrega..." deu lugar a "+10 tipos de projetos" com "SaaS, Marketplaces, APPs, novos produtos, modelos de negócios, etc"; a linha das áreas saiu (respostas dela: sem "Estratégia de produto" como subtítulo; áreas saem).
+- **Testes executados:** tipos sem erro, `vitest` 84/84, conformidade sem desvio novo, build sem erro; navegador 1280, 820 e 390 px (tema claro) sem rolagem lateral nem erro; foco de teclado.
+
 ## 2026-12-28 · Site: cartões ilustrados em volta da foto do hero de cases
 
 - **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. A dona do produto apontou que os cartões do modelo tinham ilustrações.

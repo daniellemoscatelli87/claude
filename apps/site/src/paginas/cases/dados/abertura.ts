@@ -7,11 +7,10 @@ export const ABERTURA = {
   acao: "Explorar cases",
   alca: "Ver cases",
   imagem: { src: "/cases/mesa.webp", largura: 1515, altura: 979, alt: "Dani Moscatelli de costas, trabalhando no computador com a página de cases aberta na tela" },
-  cartoes: ["Dashboard de negócio", "Jornada do usuário", "Interface (UI)"],
+  cartoes: ["Estratégia de produto", "Service Design", "AI-Augmented Design"],
   numeros: [
     { valor: "20 anos", rotulo: "de experiência em design, produto e inovação" },
     { valor: "+15 segmentos", rotulo: "de mercado atendidos" },
+    { valor: "+10 tipos de projetos", rotulo: "SaaS, Marketplaces, APPs, novos produtos, modelos de negócios, etc" },
   ],
-  principio: "Decisão antes da entrega, evidência antes da opinião.",
-  areas: ["Estratégia e inovação", "Product Design", "Service Design", "Research & Discovery"],
 } as const;

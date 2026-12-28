@@ -7,8 +7,8 @@
 // Card de publicação adaptado (CardDeCase), GradeDeCards, EstadoVazio, Button, BotaoSubir.
 // Dados separados em ./dados (abertura.ts, cases.ts reais, cases-exemplo.ts simulação).
 import { useState } from "react";
-import { ArrowDown, BriefcaseBusiness, ChartColumn, ChevronDown, Scale, SearchX } from "lucide-react";
-import { CartaoDashboard, CartaoInterface, CartaoJornada } from "./IlustracoesDoHero";
+import { ArrowDown, BriefcaseBusiness, ChartColumn, ChevronDown, LayoutGrid, SearchX } from "lucide-react";
+import { CartaoEstrategia, CartaoIA, CartaoServiceDesign } from "./IlustracoesDoHero";
 import { Card } from "@/components/ui/card";
 import { BotaoSubir } from "@/components/ui/botao-subir";
 import { Button } from "@/components/ui/button";
@@ -26,7 +26,7 @@ import { CASES, FILTROS, separarCases, type TagDeCase } from "./dados";
 import { ABERTURA } from "./dados/abertura";
 
 // Ícones dos números (lucide, mesmo tamanho), na ordem da faixa.
-const ICONES_DOS_NUMEROS = [BriefcaseBusiness, ChartColumn];
+const ICONES_DOS_NUMEROS = [BriefcaseBusiness, ChartColumn, LayoutGrid];
 
 export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
   const [filtro, setFiltro] = useState<TagDeCase | null>(null);
@@ -40,7 +40,7 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
             em 5 colunas à direita, apoiada embaixo e entrando por trás da superfície branca que guarda o resto da página. */}
         {/* Hero no modelo da home que está no ar (painel arredondado e alça na base; classes .cases-* em styles/site.css),
             com a diagramação enviada pela dona do produto: texto e botão à esquerda, a foto com três cartões flutuantes à
-            direita e, embaixo, a faixa com os números, o princípio e as áreas. */}
+            direita e, embaixo, a faixa com os três números. */}
         <section aria-labelledby="cases-titulo" className="cases-hero px-4 pb-16 pt-28 sm:px-6 lg:px-10 lg:pb-24 lg:pt-28">
           <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 lg:gap-0">
             <div className="grid items-center gap-10 lg:grid-cols-[4fr_6fr] lg:gap-8">
@@ -63,14 +63,14 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
                   {...{ fetchpriority: "high" }}
                   className="h-auto w-full select-none object-contain"
                 />
-                <CartaoDashboard titulo={ABERTURA.cartoes[0]} className="absolute left-[8%] top-[-10%] w-[30%] max-sm:hidden lg:w-[36%]" />
-                <CartaoJornada titulo={ABERTURA.cartoes[1]} className="absolute right-[2%] top-[-10%] w-[27%] max-sm:hidden" />
-                <CartaoInterface titulo={ABERTURA.cartoes[2]} className="absolute right-[-2%] top-[18%] w-[23%] max-sm:hidden" />
+                <CartaoEstrategia titulo={ABERTURA.cartoes[0]} className="absolute left-[8%] top-[-10%] w-[32%] max-sm:hidden" />
+                <CartaoServiceDesign titulo={ABERTURA.cartoes[1]} className="absolute right-[2%] top-[-12%] w-[30%] max-sm:hidden" />
+                <CartaoIA titulo={ABERTURA.cartoes[2]} className="absolute right-[-2%] top-[26%] w-[30%] max-sm:hidden" />
               </div>
             </div>
 
-            <Card className="gap-6 bg-card/80 p-6 backdrop-blur-md sm:px-10">
-              <ul aria-label="Números e princípio" className="grid gap-6 md:grid-cols-3 md:items-center">
+            <Card className="bg-card/80 p-6 backdrop-blur-md sm:px-10">
+              <ul aria-label="Números" className="grid gap-6 md:grid-cols-3">
                 {ABERTURA.numeros.map((n, i) => {
                   const Icone = ICONES_DOS_NUMEROS[i];
                   return (
@@ -83,18 +83,6 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
                     </li>
                   );
                 })}
-                <li className="flex items-center gap-4">
-                  <Scale aria-hidden="true" className="size-6 shrink-0 text-primary" />
-                  <span className="text-body text-foreground">{ABERTURA.principio}</span>
-                </li>
-              </ul>
-              <ul aria-label="Áreas de atuação" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-body-sm text-muted-foreground md:gap-x-4">
-                {ABERTURA.areas.map((area, i) => (
-                  <li key={area} className="flex items-center gap-4">
-                    {i > 0 && <span aria-hidden="true" className="size-1 rounded-full bg-muted-foreground max-md:hidden" />}
-                    {area}
-                  </li>
-                ))}
               </ul>
             </Card>
           </div>
