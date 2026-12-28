@@ -13,12 +13,18 @@ describe("mapa de páginas", () => {
   it("lista todas as páginas públicas de hoje, cada uma com o HTML que a serve", () => {
     expect(PAGINAS_DO_SITE.map((p) => p.id)).toEqual([
       "inicio", "projeto-piloto", "rede-parceiros", "rede-parceiros-cadastro", "galeria-autorizar", "pesquisa-moda",
-      "privacidade", "descadastro", "erro-404", "experience-intelligence", "experience-intelligence-2", "experience-intelligence-3",
+      "privacidade", "descadastro", "erro-404", "cases", "experience-intelligence", "experience-intelligence-2", "experience-intelligence-3",
     ]);
-    for (const p of PAGINAS_DO_SITE) expect(existsSync(raiz(p.origem)), p.origem).toBe(true);
+    for (const p of PAGINAS_DO_SITE) if (p.origem !== null) expect(existsSync(raiz(p.origem)), p.origem).toBe(true);
+  });
+  it("página nova (sem HTML de antes) é feita em React", () => {
+    for (const p of PAGINAS_DO_SITE.filter((p) => p.origem === null)) {
+      expect(p.lote, p.id).toBe("nova");
+      expect(REACT[p.id], p.id).toBeDefined();
+    }
   });
   it("cada página tem um lote do plano (S2 a S8)", () => {
-    for (const p of PAGINAS_DO_SITE) expect(p.lote, p.id).toMatch(/^S[2-8]$/);
+    for (const p of PAGINAS_DO_SITE) if (p.origem !== null) expect(p.lote, p.id).toMatch(/^S[2-8]$/);
   });
   it("cada página em React tem componente, entrada e cabeça", () => {
     for (const id of Object.keys(REACT)) {

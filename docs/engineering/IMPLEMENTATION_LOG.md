@@ -6,6 +6,13 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-28 · Site: página de cases (prévia)
+
+- **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado (prévia em `/site/previa/cases/`).
+- **Arquivos:** `apps/site/src/paginas/cases/**`, `apps/site/src/rotas.json` e `rotas.ts` (página nova com `origem: null`), `apps/site/src/paginas/registro.ts`, `apps/site/src/compartilhado/site/navegacao.ts` (item "Cases"), `apps/site/tests/{cases,rotas,cabeca}.test.ts`, `docs/engineering/SITE_REACT.md` (seção 6h).
+- **Testes executados:** tipos sem erro, `vitest` 83/83, conformidade sem desvio novo, build sem erro; navegador a 1280, 820 e 390 px nos temas claro e escuro, sem rolagem lateral e sem erro no console; filtros (destaque sai em "Estratégia"), foco de teclado no "Ver case completo" e estado vazio (build com `VITE_CASES_OCULTAR_EXEMPLOS=1`). `inicio` passou; `paginas` só com as falhas que já existem no `main` (404 e descadastro).
+- **Pendente:** página `/cases/evup` (o link leva à 404 na prévia); item "Cases" nas páginas de HTML ao publicar.
+
 ## 2026-12-06 · Abas sem "0" enquanto a página carrega
 
 - **Status:** feito e testado localmente; branch `claude/sem-trilha-menu`; não publicado. Pedido da dona do produto ("Sim", 06/12/2026) ao ver o print de Lançamento carregando.

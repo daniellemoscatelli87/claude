@@ -256,6 +256,15 @@ O que não muda (e o teste do lote deve conferir rodando o script de hoje, como 
 
 Fluxo testado com a função `pesquisa` simulada nas duas versões (status, identificação, verificar, parcial, enviar, 409, 410, erro do servidor), sem erros no console.
 
+## 6h. Página de cases (`/cases/`, página nova, prévia)
+
+- **Endereço:** prévia em `/site/previa/cases/` (sem indexação). Página nova, sem HTML de antes: em `src/rotas.json` tem `origem: null` e `lote: "nova"`.
+- **Arquivos:** `apps/site/src/paginas/cases/` (`Cases.tsx`, `CardDeCase.tsx`, `Visuais.tsx`, `entrada.tsx`) e os dados em `dados/` (`tipos.ts`, `cases.ts` = reais, `cases-exemplo.ts` = SIMULAÇÃO, `index.ts`). Teste: `apps/site/tests/cases.test.ts`.
+- **Peças do DS:** CascaDoSite (cabeçalho com o item "Cases" marcado, rodapé), EtiquetaComMarcador (abertura e "Exemplo de layout"), Heading, ChipFiltravel (filtros com aria-pressed), classes do Card de publicação e da linha de ação (`.ds-card-publicacao*`, `.ds-acoes-do-card`), EtiquetaDeTema (tags), ChipDeEstado ("Em preparação"), GradeDeCards, EstadoVazio, Button.
+- **Novo case real:** acrescente um item em `dados/cases.ts` (`estado: "publicado"` com `rota`, ou `estado: "em-preparacao"` sem rota). Campos opcionais que faltam não deixam buraco. Imagem real e autorizada: `imagem: { src, alt, legenda? }` (alt vazio só se for decorativa); sem imagem, `composicao: "geometrica"`.
+- **Exemplos de layout:** somem sozinhos quando a página fica `"publicada"` em `rotas.json`, ou com `VITE_CASES_OCULTAR_EXEMPLOS=1` no build. Para tirar de vez: apague `dados/cases-exemplo.ts` e a linha que o importa em `dados/index.ts`.
+- **Antes de publicar:** a página `/cases/evup` precisa existir; com a página publicada, o teste falha se um case publicado apontar para uma página que não existe. O item "Cases" no cabeçalho das páginas de HTML de hoje (`src/compartilhado/partes.ts`) entra junto com a publicação.
+
 ## 7. Páginas de apresentação do EI: três versões (decisão da dona do produto pendente)
 
 Todas privadas (`noindex`, login de administrador pelas funções `functions/experience-intelligence*/_middleware.js`). Nenhuma página pública tem link para elas.

@@ -20,6 +20,7 @@ function cabecaDe(html: string) {
 describe("cabeça igual à da página de HTML", () => {
   for (const id of Object.keys(REACT)) {
     const pagina = PAGINAS_DO_SITE.find((p) => p.id === id)!;
+    if (pagina.origem === null) continue; // página nova: não há HTML de antes para comparar
     it(id, () => {
       const antes = cabecaDe(readFileSync(new URL(`../../../${pagina.origem}`, import.meta.url), "utf8"));
       const agora = cabecaDe(montarCabeca(pagina.cabeca).join("\n") + "</head>");
