@@ -4,7 +4,7 @@
 // Para retirar de vez: apague este arquivo e a linha que o importa em dados/index.ts.
 import type { CaseDeExemplo } from "./tipos";
 
-const exemplo = (c: Omit<CaseDeExemplo, "isMock" | "estado" | "composicao">): CaseDeExemplo => ({ ...c, isMock: true, estado: "exemplo", composicao: "geometrica" });
+const exemplo = (c: Omit<CaseDeExemplo, "isMock" | "estado">): CaseDeExemplo => ({ ...c, isMock: true, estado: "exemplo" });
 
 export const CASES_DE_EXEMPLO: CaseDeExemplo[] = [
   exemplo({

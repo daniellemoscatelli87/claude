@@ -17,6 +17,7 @@ export const useAbrirContato = () => useContext(ContextoDoContato);
 
 const LINKS_DO_RODAPE = [
   { href: "/", rotulo: "Home" },
+  { href: "/cases/", rotulo: "Cases" },
   { href: "/projeto-piloto/", rotulo: "Projeto Piloto" },
   { href: "/rede-parceiros/", rotulo: "Seja Parceiro" },
   { href: "/privacidade/", rotulo: "Política de privacidade" },

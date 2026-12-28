@@ -1,14 +1,10 @@
-// Visuais dos cards de case, em HTML/CSS/SVG com os tokens Graphite e Crimson do DS (nenhuma imagem de cliente).
+// Visual do card de case: composição própria em HTML/CSS/SVG com os tokens Graphite e Crimson do DS (nenhuma imagem de cliente).
 // Uma imagem real e autorizada (case.imagem) entra no lugar da composição sem refazer o card.
 import type { Case } from "./dados";
 
 /** Losangos de fundo (decorativos). */
-function Losangos({ className, variacao = 0 }: { className?: string; variacao?: number }) {
-  const conjuntos = [
-    [[78, 18, 26], [92, 70, 14], [12, 82, 18], [40, 4, 8]],
-    [[16, 20, 22], [70, 76, 26], [94, 12, 10], [44, 92, 8]],
-    [[88, 40, 30], [8, 14, 12], [30, 86, 20], [60, 8, 8]],
-  ][variacao % 3];
+function Losangos({ className }: { className?: string }) {
+  const conjuntos = [[78, 18, 26], [92, 70, 14], [12, 82, 18], [40, 4, 8]];
   return (
     <svg aria-hidden="true" focusable="false" className={className} viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" fill="none">
       {conjuntos.map(([x, y, r], i) => (
@@ -18,49 +14,37 @@ function Losangos({ className, variacao = 0 }: { className?: string; variacao?: 
   );
 }
 
-const ETAPAS_EVUP = [
-  { titulo: "Investigar", texto: "Evidências antes das soluções", lugar: "col-start-1 row-start-1" },
-  { titulo: "Priorizar", texto: "Critérios comuns para decidir", lugar: "col-start-2 row-start-1" },
-  { titulo: "Desenvolver", texto: "Método aplicado ao produto", lugar: "col-start-2 row-start-2" },
-  { titulo: "Aprender", texto: "Qualidade avaliada continuamente", lugar: "col-start-1 row-start-2" },
-];
+/**
+ * Composição do case Evup, sem texto (decorativa: o card já diz tudo). Lê-se da esquerda para a direita: muitos
+ * pontos soltos (investigação), poucos caminhos escolhidos (priorização) e um ponto em Crimson (decisão), num sistema.
+ */
+const ENTRADAS = [42, 84, 126, 174, 216, 258];
+const MEIO = [96, 150, 204];
+const DECISAO = 150;
+const losango = (x: number, y: number, r: number) => `M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z`;
 
-/** Composição editorial do case Evup: painel Graphite escuro, losangos ao fundo e quatro etapas ligadas em ciclo. */
 function ComposicaoEvup() {
   return (
-    <div className="dark relative flex h-full min-h-full items-center bg-graphite-950 p-6 sm:p-8">
-      <Losangos className="pointer-events-none absolute inset-0 size-full text-graphite-700" />
-      <div className="relative mx-auto w-full max-w-lg">
-        {/* o ciclo que liga as quatro etapas, passando pelo centro de cada uma */}
-        <span aria-hidden="true" className="absolute inset-x-1/4 inset-y-1/4 rounded-lg border border-dashed border-crimson-500/60" />
-        <ol className="relative grid grid-cols-2 grid-rows-2 gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8">
-          {ETAPAS_EVUP.map((e) => (
-            <li key={e.titulo} className={`${e.lugar} flex flex-col gap-1 rounded-lg border border-graphite-700 bg-graphite-900 p-3 sm:p-5`}>
-              <span className="flex items-center gap-2">
-                <span aria-hidden="true" className="size-2 shrink-0 rotate-45 bg-crimson-500" />
-                <span className="text-body-sm font-bold text-white sm:text-body">{e.titulo}</span>
-              </span>
-              <span className="text-label leading-snug text-graphite-300 sm:text-body-sm">{e.texto}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
+    <div aria-hidden="true" className="relative flex h-full min-h-56 items-center justify-center bg-graphite-950 p-6 sm:min-h-72 sm:p-10">
+      <Losangos className="pointer-events-none absolute inset-0 size-full text-graphite-800" />
+      <svg viewBox="0 0 400 300" className="relative h-auto w-full max-w-md" fill="none" focusable="false">
+        {ENTRADAS.map((y, i) => MEIO.filter((_, j) => Math.abs(i / 2 - j) <= 1).map((m) => (
+          <path key={`${y}-${m}`} d={`M72 ${y}C140 ${y} 132 ${m} 200 ${m}`} className="stroke-graphite-700" strokeWidth={1} />
+        )))}
+        {MEIO.map((m) => (
+          <path key={m} d={`M200 ${m}C268 ${m} 262 ${DECISAO} 326 ${DECISAO}`} className="stroke-crimson-500" strokeOpacity={0.7} strokeWidth={1.5} />
+        ))}
+        {ENTRADAS.map((y) => <path key={y} d={losango(64, y, 7)} className="fill-graphite-950 stroke-graphite-500" strokeWidth={1.5} />)}
+        {MEIO.map((m) => <path key={m} d={losango(200, m, 10)} className="fill-graphite-900 stroke-graphite-300" strokeWidth={1.5} />)}
+        <path d={losango(338, DECISAO, 22)} className="stroke-crimson-500" strokeOpacity={0.4} strokeWidth={1} />
+        <path d={losango(338, DECISAO, 13)} className="fill-crimson-500" />
+      </svg>
     </div>
   );
 }
 
-/** Composição geométrica dos cards de exemplo: só losangos, com um acento Crimson. Decorativa. */
-function ComposicaoGeometrica({ variacao }: { variacao: number }) {
-  const acento = ["left-[22%] top-[38%]", "left-[64%] top-[30%]", "left-[42%] top-[56%]"][variacao % 3];
-  return (
-    <div aria-hidden="true" className="relative size-full bg-muted">
-      <Losangos variacao={variacao} className="absolute inset-0 size-full text-graphite-300 dark:text-graphite-600" />
-      <span className={`absolute ${acento} size-3 rotate-45 bg-crimson-500`} />
-    </div>
-  );
-}
-
-const variacaoDe = (slug: string) => [...slug].reduce((s, c) => s + c.charCodeAt(0), 0);
+/** O card tem visual? (imagem real ou composição própria) */
+export const temVisual = (caso: Case) => Boolean(caso.imagem || caso.composicao);
 
 /** O visual do card: a imagem real, se houver; senão, a composição do case. */
 export function VisualDoCase({ caso }: { caso: Case }) {
@@ -75,5 +59,5 @@ export function VisualDoCase({ caso }: { caso: Case }) {
     );
   }
   if (caso.composicao === "evup") return <ComposicaoEvup />;
-  return <ComposicaoGeometrica variacao={variacaoDe(caso.slug)} />;
+  return null;
 }

@@ -15,6 +15,12 @@ const principal = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
 const visivel = html.replace(/<[^>]+>/g, " ");
 
 describe("Cases: conteúdo", () => {
+  it("a abertura vem na ordem: etiqueta, título, apoio, manifesto, provas, competências, filtros, Evup, outros", () => {
+    const ordem = ["Cases selecionados", "Complexidade vira direção.", "Eu conecto", "Estes cases não são", "Quase 20 anos", "Decisão antes da entrega", "Competências principais", "Filtrar cases", "Da ausência de Design", "Outros cases"];
+    const pos = ordem.map((t) => html.indexOf(t));
+    expect(pos.every((p) => p >= 0), String(pos)).toBe(true);
+    expect([...pos].sort((a, b) => a - b)).toEqual(pos);
+  });
   it("um h1, o título do destaque e 'Outros cases' em h2, os cards em h3", () => {
     expect(html.match(/<h1\b/g)).toHaveLength(1);
     expect(html).toMatch(/<h2[^>]*>Da ausência de Design a uma operação orientada por evidências<\/h2>/);
@@ -23,7 +29,11 @@ describe("Cases: conteúdo", () => {
   });
   it("Evup com todos os textos exatos e o link com o nome do case", () => {
     for (const t of [
-      "Decisões que geram valor.", "Evup", "Healthtech e beautytech", "Diretora de Design e Inovação", "dez. 2023 a dez. 2024",
+      "Cases selecionados", "Complexidade vira direção.",
+      "Eu conecto estratégia, experiência e negócio para transformar cenários complexos em decisões claras, produtos relevantes e operações mais inteligentes.",
+      "Estes cases não são uma galeria de telas. São registros de como interpretei problemas, mobilizei pessoas, escolhi caminhos e gerei valor.",
+      "Quase 20 anos de experiência em design, produto e inovação.", "Decisão antes da entrega, evidência antes da opinião.",
+      "Business Design", "UX Research", "Evup", "Healthtech e beautytech", "Diretora de Design e Inovação", "dez. 2023 a dez. 2024",
       "Estágio 3 de maturidade em UX", "Modelo NN/g, alcançado em seis meses", "Research Ops", "Ver case completo",
       "A mesma estrutura, adaptada à natureza de cada projeto.",
     ]) expect(visivel, t).toContain(t);
@@ -63,7 +73,8 @@ describe("Cases: exemplos de layout", () => {
       expect(c.rota).toBeUndefined();
     }
     expect(html.match(/Exemplo de layout/g)).toHaveLength(6);
-    expect(principal.match(/<a\b/g)).toHaveLength(1);
+    expect(principal.match(/<img\b/g) ?? []).toHaveLength(0);
+    expect(principal.match(/<a\b[^>]*href="\/cases\//g)).toHaveLength(1); // o outro link do main é o "Saiba mais" do hero
   });
   it("tirar os exemplos deixa só o Evup", () => {
     expect(CASES.filter((c) => !c.isMock).map((c) => c.slug)).toEqual(["evup"]);

@@ -21,8 +21,8 @@ export type EstadoDoCase = "publicado" | "em-preparacao" | "exemplo";
 /** Imagem real e autorizada do case. alt obrigatório quando a imagem informa algo; vazio quando é decorativa. */
 export type ImagemDoCase = { src: string; alt: string; legenda?: string };
 
-/** Composição visual desenhada em HTML/CSS/SVG, usada enquanto não há imagem real. */
-export type ComposicaoDoCase = "evup" | "geometrica";
+/** Composição visual própria (HTML/CSS/SVG), usada enquanto não há imagem real. Sem imagem e sem composição, o card fica só com o texto. */
+export type ComposicaoDoCase = "evup";
 
 type BaseDoCase = {
   slug: string;

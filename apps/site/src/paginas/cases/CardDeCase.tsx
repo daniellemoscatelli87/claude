@@ -1,13 +1,13 @@
 // Card de case: o Card de publicação do DS (classes .ds-card-publicacao e .ds-acoes-do-card do theme.css, bloco
-// "@ds-css-puro:cards-acao") com os campos de um case. Etiquetas do DS: EtiquetaComMarcador pequena sobre o visual
-// ("Exemplo de layout"), EtiquetaDeTema para as tags (metadados, não links) e ChipDeEstado para "Em preparação".
+// "@ds-css-puro:cards-acao") com os campos de um case. Sem imagem nem composição, o corpo ocupa o card (regra do DS).
+// EtiquetaDeTema para as tags (metadados, não links) e ChipDeEstado para o estado ("Exemplo de layout", "Em preparação").
 // Só o case publicado tem link ("Ver case completo"), que cobre o card todo; o exemplo e o em preparação não têm.
-import { Clock } from "lucide-react";
+import { Clock, LayoutTemplate } from "lucide-react";
 import { ChipDeEstado } from "@/components/ui/chip-de-estado";
-import { EtiquetaComMarcador, EtiquetaDeTema, GrupoDeEtiquetasDeTema } from "@/components/ui/etiqueta";
+import { EtiquetaDeTema, GrupoDeEtiquetasDeTema } from "@/components/ui/etiqueta";
 import { cn } from "@/components/ui/utils";
 import type { Case } from "./dados";
-import { VisualDoCase } from "./Visuais";
+import { VisualDoCase, temVisual } from "./Visuais";
 
 const SETA = (
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
@@ -40,12 +40,16 @@ export function CardDeCase({ caso, emDestaque = false }: { caso: Case; emDestaqu
         )}
         aria-labelledby={`case-${caso.slug}`}
       >
-        <div className={cn("ds-card-publicacao__midia", emDestaque ? "aspect-auto" : "aspect-[3/1]")}>
-          <VisualDoCase caso={caso} />
-          {caso.isMock && <EtiquetaComMarcador tamanho="pequena" className="ds-card-publicacao__selo">Exemplo de layout</EtiquetaComMarcador>}
-        </div>
+        {temVisual(caso) && (
+          <div className={cn("ds-card-publicacao__midia", emDestaque && "aspect-auto")}>
+            <VisualDoCase caso={caso} />
+          </div>
+        )}
 
         <div className={cn("ds-card-publicacao__corpo", emDestaque && "@3xl/card-publicacao:p-10")}>
+          {caso.isMock && (
+            <ChipDeEstado tom="neutro" icone={<LayoutTemplate />} className="mb-4 self-start">Exemplo de layout</ChipDeEstado>
+          )}
           <p className="ds-card-publicacao__meta">
             <span className="ds-card-publicacao__categoria">{caso.cliente}</span>
             {caso.contextoDoCliente && <span aria-hidden="true">·</span>}
@@ -66,7 +70,7 @@ export function CardDeCase({ caso, emDestaque = false }: { caso: Case; emDestaqu
               </div>
             ))}
             {caso.resultado && (
-              <div className={cn("min-w-0 border-l-2 border-primary pl-4", dados.length > 1 && "col-span-2")}>
+              <div className={cn("min-w-0", dados.length > 1 && "col-span-2")}>
                 <dt className="text-label font-semibold uppercase tracking-wider text-muted-foreground">Resultado</dt>
                 <dd className={cn("m-0 mt-1 font-bold text-foreground", emDestaque ? "text-h4 leading-snug" : "text-body")}>{caso.resultado}</dd>
                 {caso.contextoDoResultado && <dd className="m-0 mt-1 text-body-sm text-muted-foreground">{caso.contextoDoResultado}</dd>}

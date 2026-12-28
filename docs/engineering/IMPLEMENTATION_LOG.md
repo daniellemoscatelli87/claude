@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-28 · Site: página de cases, nova copy e varredura de padrões
+
+- **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado.
+- **O que mudou:** copy nova da abertura (Cases selecionados, manifesto, provas, competências) na ordem pedida; página na mesma arquitetura das outras (cabeçalho fixo, hero com LuzesDifusas e Saiba mais, BotaoSubir, cabeçalho de seção centralizado); "Cases" também no rodapé; exemplos sem visual, com ChipDeEstado "Exemplo de layout"; composição da Evup sem texto (decorativa); resultado sem a barra rosa (a barra fica só no manifesto).
+- **Testes executados:** tipos sem erro, `vitest` 84/84, conformidade sem desvio novo, build sem erro; navegador 1280, 820 e 390 px nos dois temas sem rolagem lateral nem erro; filtros e foco de teclado; `inicio` e `rede-parceiros` passaram; `projeto-piloto` falha igual sem as mudanças (seletor "Qua" do teste da gaveta de contato).
+
 ## 2026-12-28 · Site: página de cases (prévia)
 
 - **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado (prévia em `/site/previa/cases/`).
