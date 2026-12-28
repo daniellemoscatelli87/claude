@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-28 · Site: cartões ilustrados em volta da foto do hero de cases
+
+- **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. A dona do produto apontou que os cartões do modelo tinham ilustrações.
+- **O que mudou:** `apps/site/src/paginas/cases/IlustracoesDoHero.tsx` com três cartões decorativos (aria-hidden), feitos com tokens do DS e o movimento do CartaoFlutuante: "Dashboard de negócio" (gráfico de área e anel), "Jornada do usuário" (pessoa e etapas, a última na cor da marca) e "Interface (UI)" (três telas, uma com botão). Substituem os três CartaoFlutuante; somem no celular. Ilustração da página, como a composição do card da Evup; não é componente reutilizável.
+- **Testes executados:** tipos sem erro, `vitest` 84/84, conformidade sem desvio novo, build sem erro; navegador 1280, 820 e 390 px (tema claro) sem rolagem lateral nem erro; foco de teclado.
+
 ## 2026-12-28 · Site: hero de cases conforme o modelo enviado (foto na mesa)
 
 - **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Pedido da dona do produto: reproduzir o hero do anexo, com a imagem enviada.

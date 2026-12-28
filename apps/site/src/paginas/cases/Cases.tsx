@@ -7,8 +7,8 @@
 // Card de publicação adaptado (CardDeCase), GradeDeCards, EstadoVazio, Button, BotaoSubir.
 // Dados separados em ./dados (abertura.ts, cases.ts reais, cases-exemplo.ts simulação).
 import { useState } from "react";
-import { ArrowDown, BriefcaseBusiness, ChartColumn, ChevronDown, Layers, Route, Scale, SearchX } from "lucide-react";
-import { CartaoFlutuante } from "@/components/ui/cartao-flutuante";
+import { ArrowDown, BriefcaseBusiness, ChartColumn, ChevronDown, Scale, SearchX } from "lucide-react";
+import { CartaoDashboard, CartaoInterface, CartaoJornada } from "./IlustracoesDoHero";
 import { Card } from "@/components/ui/card";
 import { BotaoSubir } from "@/components/ui/botao-subir";
 import { Button } from "@/components/ui/button";
@@ -63,9 +63,9 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
                   {...{ fetchpriority: "high" }}
                   className="h-auto w-full select-none object-contain"
                 />
-                <CartaoFlutuante icone={<ChartColumn />} titulo={ABERTURA.cartoes[0]} className="absolute left-0 top-0 max-sm:hidden lg:-top-8 lg:left-4" />
-                <CartaoFlutuante icone={<Route />} titulo={ABERTURA.cartoes[1]} atraso={0.3} className="absolute right-0 top-0 max-sm:hidden lg:-top-16" />
-                <CartaoFlutuante icone={<Layers />} titulo={ABERTURA.cartoes[2]} atraso={0.6} className="absolute right-0 top-1/4 max-sm:hidden lg:-right-2" />
+                <CartaoDashboard titulo={ABERTURA.cartoes[0]} className="absolute left-[8%] top-[-10%] w-[30%] max-sm:hidden lg:w-[36%]" />
+                <CartaoJornada titulo={ABERTURA.cartoes[1]} className="absolute right-[2%] top-[-10%] w-[27%] max-sm:hidden" />
+                <CartaoInterface titulo={ABERTURA.cartoes[2]} className="absolute right-[-2%] top-[18%] w-[23%] max-sm:hidden" />
               </div>
             </div>
 
