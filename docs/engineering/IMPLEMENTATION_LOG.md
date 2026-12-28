@@ -6,6 +6,13 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-28 · Site: hero de cases com HeroComAba e CartaoFlutuante do DS (correção)
+
+- **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Correção pedida pela dona do produto: nenhuma peça visual feita à mão.
+- **O que mudou:** saíram as classes próprias `.cases-hero`, `.cases-alca` e `.cases-folha` (`styles/site.css`) e o arquivo local `IlustracoesDoHero.tsx`. Painel e aba "Ver cases" agora são o HeroComAba do DS (com a AbaSaibaMais; no celular, o cartão da seção seguinte sobe por cima). Os três cartões em volta da foto são o CartaoFlutuante do DS, como ele é hoje (ícone e título, sem mini ilustração).
+- **Pendente (perguntado à dona do produto):** números em BarraDeNumeros (ela não tem ícone) e se os cartões seguem como estão ou se a variação com ilustração é proposta ao DS. Até a resposta, os números continuam no GlassCard.
+- **Testes executados:** tipos sem erro, `vitest` 84/84, conformidade sem desvio novo, build sem erro; navegador 1280, 820 e 390 px (tema claro) sem rolagem lateral nem erro; foco de teclado.
+
 ## 2026-12-28 · Site: números do hero de cases em GlassCard, mais abaixo
 
 - **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Pedido da dona do produto (print e mensagem).

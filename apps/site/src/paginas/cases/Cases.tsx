@@ -7,8 +7,9 @@
 // Card de publicação adaptado (CardDeCase), GradeDeCards, EstadoVazio, Button, BotaoSubir.
 // Dados separados em ./dados (abertura.ts, cases.ts reais, cases-exemplo.ts simulação).
 import { useState } from "react";
-import { ArrowDown, BriefcaseBusiness, ChartColumn, ChevronDown, LayoutGrid, SearchX } from "lucide-react";
-import { CartaoEstrategia, CartaoIA, CartaoServiceDesign } from "./IlustracoesDoHero";
+import { ArrowDown, BriefcaseBusiness, ChartColumn, LayoutGrid, SearchX, Sparkles, Target, Workflow } from "lucide-react";
+import { CartaoFlutuante } from "@/components/ui/cartao-flutuante";
+import { HeroComAba } from "@/components/ui/hero-com-aba";
 import { BotaoSubir } from "@/components/ui/botao-subir";
 import { Button } from "@/components/ui/button";
 import { ChipFiltravel } from "@/components/ui/chip-filtravel";
@@ -36,12 +37,10 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
   return (
     <CascaDoSite atual="cases" posicaoDoCabecalho="fixed" rodape="claro" flutuantes={<BotaoSubir />}>
       <main id="conteudo" className="bg-card">
-        {/* Abertura com a estrutura do hero de /experience-intelligence-3/: texto em 7 colunas à esquerda, foto da Dani
-            em 5 colunas à direita, apoiada embaixo e entrando por trás da superfície branca que guarda o resto da página. */}
-        {/* Hero no modelo da home que está no ar (painel arredondado e alça na base; classes .cases-* em styles/site.css),
-            com a diagramação enviada pela dona do produto: texto e botão à esquerda, a foto com três cartões flutuantes à
-            direita (a base da foto se dissolve no fundo) e, embaixo, os três números em GlassCard do DS, sobre a base dissolvida da foto. */}
-        <section aria-labelledby="cases-titulo" className="cases-hero px-4 pb-16 pt-28 sm:px-6 lg:px-10 lg:pb-20 lg:pt-28">
+        {/* Hero: HeroComAba do DS (painel arredondado e aba "Ver cases"); texto e botão à esquerda, foto com três
+            CartaoFlutuante do DS à direita e, embaixo, os números. */}
+        <HeroComAba rotulo={ABERTURA.alca} alvo="#cases" aria-labelledby="cases-titulo">
+          <div className="px-4 pb-8 pt-28 sm:px-6 lg:px-10">
           <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 lg:gap-0">
             <div className="grid items-center gap-10 lg:grid-cols-[4fr_6fr] lg:gap-8">
               <SurgirAoRolar escalonar className="flex flex-col items-start gap-6 lg:pb-16">
@@ -63,9 +62,9 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
                   {...{ fetchpriority: "high" }}
                   className="h-auto w-full select-none object-contain mask-b-from-70% mask-b-to-100%"
                 />
-                <CartaoEstrategia titulo={ABERTURA.cartoes[0]} className="absolute left-[8%] top-[-10%] w-[32%] max-sm:hidden" />
-                <CartaoServiceDesign titulo={ABERTURA.cartoes[1]} className="absolute right-[2%] top-[-12%] w-[30%] max-sm:hidden" />
-                <CartaoIA titulo={ABERTURA.cartoes[2]} className="absolute right-[-2%] top-[26%] w-[30%] max-sm:hidden" />
+                <CartaoFlutuante icone={<Target />} titulo={ABERTURA.cartoes[0]} className="absolute left-[8%] top-0 max-sm:hidden" />
+                <CartaoFlutuante icone={<Workflow />} titulo={ABERTURA.cartoes[1]} atraso={0.3} className="absolute right-0 top-[-4%] max-sm:hidden" />
+                <CartaoFlutuante icone={<Sparkles />} titulo={ABERTURA.cartoes[2]} atraso={0.6} className="absolute right-0 top-[24%] max-sm:hidden" />
               </div>
             </div>
 
@@ -86,13 +85,9 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
                 })}
             </ul>
           </div>
-          <a href="#cases" className="cases-alca">
-            {ABERTURA.alca}
-            <ChevronDown aria-hidden="true" className="size-4" />
-          </a>
-        </section>
+          </div>
+        </HeroComAba>
 
-        <div className="cases-folha">
         {/* Filtros e case em destaque */}
         <section id="cases" aria-label="Cases" className="scroll-mt-20 px-4 pt-16 sm:px-6 sm:pt-24 lg:px-8">
           <div className="mx-auto flex max-w-6xl flex-col gap-8">
@@ -131,7 +126,6 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
           </section>
         )}
         <div aria-hidden="true" className="h-16 sm:h-24" />
-        </div>
       </main>
     </CascaDoSite>
   );
