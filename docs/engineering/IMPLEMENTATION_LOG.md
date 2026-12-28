@@ -6,6 +6,12 @@ Distinguir sempre: **implementado** (código existe), **testado** (comando execu
 
 ---
 
+## 2026-12-28 · Site: números fora do card e base da foto dissolvida no hero de cases
+
+- **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Pedido da dona do produto (print).
+- **O que mudou:** os três números saíram do Card e ficam soltos no painel, no espaço entre a foto e a alça; a base da foto (pés da mesa e da cadeira) se dissolve no fundo do hero com máscara em degradê (`mask-b-from-70% mask-b-to-100%`, utilitário do Tailwind).
+- **Testes executados:** tipos sem erro, `vitest` 84/84, conformidade sem desvio novo, build sem erro; navegador 1280, 820 e 390 px (tema claro) sem rolagem lateral nem erro.
+
 ## 2026-12-28 · Site: novos cartões ilustrados e terceiro número no hero de cases
 
 - **Status:** feito e testado localmente; branch `claude/pagina-cases`; não publicado. Pedido da dona do produto (texto e print).

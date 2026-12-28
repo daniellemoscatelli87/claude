@@ -9,7 +9,6 @@
 import { useState } from "react";
 import { ArrowDown, BriefcaseBusiness, ChartColumn, ChevronDown, LayoutGrid, SearchX } from "lucide-react";
 import { CartaoEstrategia, CartaoIA, CartaoServiceDesign } from "./IlustracoesDoHero";
-import { Card } from "@/components/ui/card";
 import { BotaoSubir } from "@/components/ui/botao-subir";
 import { Button } from "@/components/ui/button";
 import { ChipFiltravel } from "@/components/ui/chip-filtravel";
@@ -40,7 +39,7 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
             em 5 colunas à direita, apoiada embaixo e entrando por trás da superfície branca que guarda o resto da página. */}
         {/* Hero no modelo da home que está no ar (painel arredondado e alça na base; classes .cases-* em styles/site.css),
             com a diagramação enviada pela dona do produto: texto e botão à esquerda, a foto com três cartões flutuantes à
-            direita e, embaixo, a faixa com os três números. */}
+            direita (a base da foto se dissolve no fundo) e, embaixo, os três números soltos no painel. */}
         <section aria-labelledby="cases-titulo" className="cases-hero px-4 pb-16 pt-28 sm:px-6 lg:px-10 lg:pb-24 lg:pt-28">
           <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 lg:gap-0">
             <div className="grid items-center gap-10 lg:grid-cols-[4fr_6fr] lg:gap-8">
@@ -61,7 +60,7 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
                   height={ABERTURA.imagem.altura}
                   alt={ABERTURA.imagem.alt}
                   {...{ fetchpriority: "high" }}
-                  className="h-auto w-full select-none object-contain"
+                  className="h-auto w-full select-none object-contain mask-b-from-70% mask-b-to-100%"
                 />
                 <CartaoEstrategia titulo={ABERTURA.cartoes[0]} className="absolute left-[8%] top-[-10%] w-[32%] max-sm:hidden" />
                 <CartaoServiceDesign titulo={ABERTURA.cartoes[1]} className="absolute right-[2%] top-[-12%] w-[30%] max-sm:hidden" />
@@ -69,8 +68,7 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
               </div>
             </div>
 
-            <Card className="bg-card/80 p-6 backdrop-blur-md sm:px-10">
-              <ul aria-label="Números" className="grid gap-6 md:grid-cols-3">
+            <ul aria-label="Números" className="grid gap-6 pt-2 md:grid-cols-3 md:gap-10 lg:pt-6">
                 {ABERTURA.numeros.map((n, i) => {
                   const Icone = ICONES_DOS_NUMEROS[i];
                   return (
@@ -83,8 +81,7 @@ export function Cases({ cases = CASES }: { cases?: typeof CASES }) {
                     </li>
                   );
                 })}
-              </ul>
-            </Card>
+            </ul>
           </div>
           <a href="#cases" className="cases-alca">
             {ABERTURA.alca}
